@@ -1,0 +1,5 @@
+{
+ "haiku": {"runner": "claude", "model": "haiku", "label": "Haiku 5.5 (Claude)"},
+ "terra": {"runner": "codex", "model": "gpt-6.1-terra", "label": "Terra 6.1"},
+ "luna":  {"runner": "codex", "model": "gpt-6-luna", "label": "Luna (gpt-6-luna)"}
+}

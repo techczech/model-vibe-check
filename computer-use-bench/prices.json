@@ -1,0 +1,5 @@
+{
+ "_note": "USD per million tokens. null = unknown; cost then shows 'price unknown'. Codex models only; Haiku cost comes from claude's total_cost_usd. All costs are notional (subscription plans).",
+ "gpt-6.1-terra": {"input": null, "cached_input": null, "output": null},
+ "gpt-6-luna":    {"input": null, "cached_input": null, "output": null}
+}

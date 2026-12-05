@@ -1,0 +1,11 @@
+stamp,model,job,runs,failures,quality_median,defect_recall,false_positives_total,seconds_median,tokens_median,cost_usd_median
+2026-10-27-2000,haiku,electron,3,0,1.0,,0,44.2,248079,0.011063700000000001
+2026-10-27-2000,haiku,web,3,0,0.95,1.0,3,23.4,95667,0.0058236500000000005
+2026-10-27-2000,luna,electron,3,0,0.5,,0,61.7,305233,
+2026-10-27-2000,luna,web,3,0,0.9,0.9333333333333333,4,43.6,181396,
+2026-10-27-2000,terra,electron,3,0,0.45,,0,36.4,183525,
+2026-10-27-2000,terra,web,3,1,0.9,0.6666666666666666,2,46.7,301496,
+2026-10-27-2230-electron-r2,haiku,electron,3,0,1.0,,0,35.1,225124,0.0097398
+2026-10-27-2230-electron-r2,luna,electron,3,0,1.0,,0,47.9,224173,
+2026-10-27-2230-electron-r2,terra,electron,3,0,1.0,,0,40.0,202970,
+2026-10-27-fixture-smoke,haiku,web,1,0,1.0,1.0,0,20.0,91568,0.00516737

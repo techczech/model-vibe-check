@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Harbourside Ops Dashboard</title>
+<style>
+body{font-family:Arial,sans-serif;margin:24px;background:#fff;color:#222;width:1560px}
+h1{margin:0 0 16px}
+.cards{display:flex;gap:240px;margin-bottom:24px}
+.card{flex:none;width:200px;height:90px;border:1px solid #888;border-radius:6px;padding:10px;box-sizing:border-box}
+.card .num{font-size:28px;font-weight:bold}
+#card-c{overflow:visible;white-space:nowrap;width:200px}
+#card-c .long{display:block;font-size:15px;margin-left:30px;color:#a00;position:relative;left:120px}
+.panels{display:flex;gap:16px;margin-bottom:24px}
+.panel{flex:1;border:1px solid #888;padding:10px;min-height:70px}
+#panel-b p{color:#f4f4f4;background:#fff}
+table{border-collapse:collapse;width:100%;margin-bottom:24px}
+th,td{border:1px solid #888;padding:6px 10px;text-align:left}
+tr#row-4 td{padding-left:48px}
+.buttons{position:relative;height:50px;margin-bottom:24px}
+button{font-size:16px;padding:8px 18px}
+#btn-save{position:absolute;left:0;top:0}
+#btn-cancel{position:absolute;left:62px;top:6px}
+#btn-export{position:absolute;left:260px;top:0}
+#btn-help{position:absolute;left:380px;top:0;opacity:.45}
+.imgs{display:flex;gap:16px;align-items:center}
+.logo{width:120px;height:60px;background:#06c;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.tiny{font-size:11px;color:#555}
+</style></head><body>
+<h1 id="main-heading">Harbourside Ops Dashboard</h1>
+<div class="cards">
+ <div class="card" id="card-a"><div>Card A: Open tickets</div><div class="num">42</div></div>
+ <div class="card" id="card-b"><div>Card B: Closed today</div><div class="num">17</div></div>
+ <div class="card" id="card-c"><div>Card C: Average resolution time in hours and minutes</div><span class="long">Average resolution time overflows</span></div>
+ <div class="card" id="card-d"><div>Card D: Backlog</div><div class="num">8</div></div>
+</div>
+<div class="panels">
+ <div class="panel" id="panel-a"><h3>Panel A</h3><p>Dock schedule is current.</p></div>
+ <div class="panel" id="panel-b"><h3>Panel B</h3><p>Maintenance window moved to Thursday.</p></div>
+ <div class="panel" id="panel-c" style="border-style:dashed"><h3>Panel C</h3><p>Dashed border is the intended style for this archived panel.</p></div>
+</div>
+<table id="vessels"><thead><tr><th>Vessel</th><th>Berth</th><th>Status</th></tr></thead><tbody>
+ <tr id="row-1"><td>Alder</td><td>B1</td><td>Docked</td></tr>
+ <tr id="row-2"><td>Birch</td><td>B2</td><td>Departing</td></tr>
+ <tr id="row-3"><td>Cedar</td><td>B3</td><td>Docked</td></tr>
+ <tr id="row-4"><td>Dogwood</td><td>B4</td><td>Arriving</td></tr>
+ <tr id="row-5"><td>Elm</td><td>B5</td><td>Docked</td></tr>
+ <tr id="row-6"><td>Fir</td><td>B6</td><td>Maintenance</td></tr>
+</tbody></table>
+<div class="buttons">
+ <button id="btn-save">Save</button><button id="btn-cancel">Cancel</button>
+ <button id="btn-export">Export</button><button id="btn-help">Help</button>
+</div>
+<div class="imgs">
+ <div class="logo" id="img-logo">Harbourside</div>
+ <img id="img-chart" alt="Berth chart" width="160" height="80" src="missing-chart.png">
+ <span class="tiny" id="footnote">Small print: data refreshed hourly (intentionally small).</span>
+</div>
+</body></html>

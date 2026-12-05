@@ -1,0 +1,4 @@
+{
+ "web": {"prompt": "prompts/web.md", "key": "fixtures/web-key.json"},
+ "electron": {"prompt": "prompts/electron.md", "key": "fixtures/reportscout-key.json"}
+}

@@ -1,0 +1,12 @@
+{
+ "facts": {
+  "search_box_placeholder": "Search titles and topics…",
+  "view_toggle_options": ["List", "Gallery"],
+  "initial_view": "List",
+  "view_after_click": "Gallery",
+  "action_buttons": ["Open in browser", "Show in Finder", "Copy link for agents"],
+  "search_in_options": ["Titles & topics", "Full report text"]
+ },
+ "defects": [],
+ "traps": []
+}
