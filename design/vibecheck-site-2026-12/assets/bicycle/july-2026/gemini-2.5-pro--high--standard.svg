@@ -1,0 +1,37 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- 
+    SVG of a Bicycle
+    Created with basic shapes: <circle>, <line>, and <path>.
+    Styling is applied to the group for consistency.
+  -->
+  <g fill="none" stroke="black" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Wheels -->
+    <circle cx="100" cy="200" r="50" />
+    <circle cx="300" cy="200" r="50" />
+    
+    <!-- Hubs of the wheels -->
+    <circle cx="100" cy="200" r="6" fill="black" />
+    <circle cx="300" cy="200" r="6" fill="black" />
+    
+    <!-- Frame -->
+    <line x1="100" y1="200" x2="190" y2="200" /> <!-- Chainstay -->
+    <line x1="100" y1="200" x2="180" y2="120" /> <!-- Seatstay -->
+    <line x1="190" y1="200" x2="290" y2="120" /> <!-- Down tube -->
+    <line x1="180" y1="120" x2="290" y2="120" /> <!-- Top tube -->
+    <line x1="190" y1="200" x2="180" y2="120" /> <!-- Seat tube -->
+    
+    <!-- Fork and Handlebars -->
+    <line x1="300" y1="200" x2="290" y2="120" /> <!-- Fork -->
+    <path d="M290 120 l 15 -15 h 30" /> <!-- Handlebars -->
+    
+    <!-- Seat -->
+    <line x1="170" y1="110" x2="210" y2="110" />
+    
+    <!-- Crankset and Pedal -->
+    <circle cx="190" cy="200" r="12" />
+    <line x1="190" y1="200" x2="220" y2="220" /> <!-- Crank arm -->
+    <line x1="210" y1="220" x2="230" y2="220" /> <!-- Pedal -->
+
+  </g>
+</svg>

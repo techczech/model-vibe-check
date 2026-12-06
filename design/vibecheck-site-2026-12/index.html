@@ -1,0 +1,157 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Model Vibe Check: three site directions</title><meta name="color-scheme" content="light dark"><script>(function(){try{var t=localStorage.getItem('vc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script><style>
+*{box-sizing:border-box}
+html{font-size:112.5%;-webkit-text-size-adjust:100%;color-scheme:light dark;scroll-behavior:auto}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;font-size:1rem}
+img,svg{max-width:100%}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{color:var(--link-h)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.5rem 1rem;z-index:99}
+.skip:focus{left:0}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+p{text-wrap:pretty;margin:0 0 .75rem}
+.ic{width:1.1rem;height:1.1rem;flex:none;vertical-align:-.2em}
+.mono{font-family:var(--mono)}
+button{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--surface);border-radius:.5rem;padding:.35rem .7rem;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* mockup ribbon: identity badge top-left so directions can be named out of order */
+.ribbon{display:flex;align-items:center;gap:.75rem;padding:.4rem 1rem;background:var(--ribbon-bg);color:var(--ribbon-ink);font-size:1rem}
+.ribbon b.badge{display:inline-grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:.6rem;background:var(--ribbon-ink);color:var(--ribbon-bg);font-size:1.5rem;line-height:1}
+.ribbon a{color:inherit}
+.ribbon .spacer{flex:1}
+/* header */
+.hdr{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.2rem;text-decoration:none;color:var(--ink)}
+.brand .logo{display:grid;place-items:center;width:2rem;height:2rem;border-radius:.5rem;background:var(--accent);color:var(--on-accent)}
+.nav{display:flex;gap:.25rem;flex-wrap:wrap;flex:1}
+.nav a{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .7rem;border-radius:.5rem;text-decoration:none;color:var(--ink)}
+.nav a[aria-current=page]{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.nav a:hover{background:var(--accent-soft)}
+.tools{display:flex;gap:.4rem}
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:.3rem;padding:.1rem .55rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.w-api{border-color:var(--c-cloud);color:var(--c-cloud)}
+.w-router{border-color:var(--c-router);color:var(--c-router)}
+.w-cli{border-color:var(--c-cli);color:var(--c-cli)}
+.w-spark{border-color:var(--c-spark);color:var(--c-spark)}
+.w-mac{border-color:var(--c-mac);color:var(--c-mac)}
+.state{display:inline-flex;align-items:center;gap:.3rem}
+.not-run{background:repeating-linear-gradient(135deg,transparent 0 7px,var(--hatch) 7px 9px);color:var(--muted)}
+/* dialogs */
+dialog{border:1px solid var(--line);border-radius:.8rem;background:var(--surface);color:var(--ink);padding:0;max-width:min(46rem,94vw);width:100%}
+dialog::backdrop{background:var(--overlay)}
+dialog .dlg-h{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem;border-bottom:1px solid var(--line)}
+dialog .dlg-b{padding:1rem;max-height:70vh;overflow:auto}
+.dlg-search input{width:100%;font:inherit;padding:.6rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink)}
+.dlg-search ul{list-style:none;margin:.75rem 0 0;padding:0}
+.dlg-search li a{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--ink)}
+.dlg-search li a:hover,.dlg-search li a:focus-visible{background:var(--accent-soft)}
+.dlg-search .grp{font-weight:700;margin-top:.8rem;color:var(--muted)}
+.keys-table{width:100%;border-collapse:collapse}
+.keys-table td{padding:.3rem .2rem;border-bottom:1px solid var(--line)}
+kbd{font-family:var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:.3rem;padding:0 .4rem;background:var(--bg)}
+.toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.4rem .9rem;border-radius:.5rem;opacity:0;pointer-events:none}
+.toast.on{opacity:1}
+footer.ftr{border-top:1px solid var(--line);padding:1rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center;background:var(--surface)}
+footer.ftr .spacer{flex:1}
+table{border-collapse:collapse}
+th{text-align:left}
+@media (max-width:48rem){.chip{white-space:normal}}
+@media (prefers-reduced-motion:no-preference){.card,.btn{transition:border-color .15s,box-shadow .15s}}
+@media (forced-colors:active){.not-run{background:none;border:1px dashed CanvasText}.chip{border:1px solid CanvasText}}
+@media print{.ribbon,.hdr,.tools,footer.ftr{display:none}}
+:root{--bg:#f6f7f8;--surface:#ffffff;--ink:#14202b;--muted:#4b5a68;--line:#d0d8df;--link:#124fb8;--link-h:#0b3a8c;--accent:#175cd3;--accent-soft:#e6eefc;--on-accent:#fff;--focus:#b54708;--hatch:#c9d0db;--overlay:rgba(10,15,30,.55);--ribbon-bg:#14202b;--ribbon-ink:#fff;--sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--c-cloud:#1d5fb4;--c-router:#0a6b66;--c-cli:#9a5b00;--c-spark:#2f7d32;--c-mac:#5d6b00;--hi-bg:#dcefe0;--hi-ink:#12501a;--mid-bg:#fff0cc;--mid-ink:#6b4300;--lo-bg:#fde0d4;--lo-ink:#8a2a0a;}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1318;--surface:#161d24;--ink:#e8edf2;--muted:#9fb0bf;--line:#2a3641;--link:#8fb7ff;--link-h:#bfd5ff;--accent:#7fb0ff;--accent-soft:#17233c;--on-accent:#08142a;--focus:#ffbd6e;--hatch:#2a3641;--overlay:rgba(0,0,0,.65);--ribbon-bg:#e8edf2;--ribbon-ink:#0e1318;--c-cloud:#7db4ff;--c-router:#5fd3c8;--c-cli:#f3b25c;--c-spark:#7fd68a;--c-mac:#cbd84f;--hi-bg:#1b3a22;--hi-ink:#9be3a7;--mid-bg:#3d3114;--mid-ink:#f3cf7d;--lo-bg:#40241a;--lo-ink:#f4ab8f;}}:root[data-theme=dark]{--bg:#0e1318;--surface:#161d24;--ink:#e8edf2;--muted:#9fb0bf;--line:#2a3641;--link:#8fb7ff;--link-h:#bfd5ff;--accent:#7fb0ff;--accent-soft:#17233c;--on-accent:#08142a;--focus:#ffbd6e;--hatch:#2a3641;--overlay:rgba(0,0,0,.65);--ribbon-bg:#e8edf2;--ribbon-ink:#0e1318;--c-cloud:#7db4ff;--c-router:#5fd3c8;--c-cli:#f3b25c;--c-spark:#7fd68a;--c-mac:#cbd84f;--hi-bg:#1b3a22;--hi-ink:#9be3a7;--mid-bg:#3d3114;--mid-ink:#f3cf7d;--lo-bg:#40241a;--lo-ink:#f4ab8f;}
+table.plain{width:100%}
+table.plain th,table.plain td{padding:.45rem .7rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.plain thead th{border-bottom:2px solid var(--line);color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.score{display:inline-block;min-width:3rem;text-align:center;border-radius:.4rem;padding:0 .4rem;font-family:var(--mono);font-weight:700;border:1px solid var(--line)}
+.s-hi{background:var(--hi-bg);color:var(--hi-ink)}.s-mid{background:var(--mid-bg);color:var(--mid-ink)}.s-lo{background:var(--lo-bg);color:var(--lo-ink)}
+.muted{color:var(--muted)}
+
+.wrap{max-width:78rem;margin:0 auto;padding:1.2rem 1rem 3rem}
+h1{font-size:2.4rem;margin:.3rem 0 .6rem}
+.top{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:1.1rem 1.3rem;margin-bottom:1.4rem}
+.top .ask{font-size:1.35rem;font-weight:700;margin:0 0 .5rem}
+.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.dir{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;overflow:hidden;display:flex;flex-direction:column}
+.dir:has(a:focus-visible){border-color:var(--accent)}
+.dir img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);background:#fff}
+.dir .in{padding:.9rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.dir h2{display:flex;gap:.6rem;align-items:center;font-size:1.5rem}
+.dir h2 .bd{display:inline-grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:.6rem;background:var(--ink);color:var(--bg);font-size:1.7rem}
+.dir ul{margin:0;padding:0;list-style:none;display:grid;gap:.15rem}
+.dir li a{display:flex;gap:.4rem;align-items:center}
+.dir .btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700;justify-content:center}
+h2.sec{font-size:1.6rem;margin:2rem 0 .6rem}
+.real{background:var(--surface);border:1px dashed var(--line);border-radius:.8rem;padding:.8rem 1.1rem}
+@media (max-width:60rem){.dirs{grid-template-columns:1fr}h1{font-size:2rem}}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<div class="ribbon" role="note"><span><b>Mockups for choosing a direction.</b> Nothing is built. 6 Dec 2026 (Sun, today).</span><span class="spacer"></span><button class="btn" id="theme-btn" type="button"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg><span class="lbl">System</span></button></div>
+<main id="main" class="wrap"><h1>Model Vibe Check: three site directions</h1>
+<div class="top"><p class="ask">Decision required: choose one direction, or name the parts of two to combine.</p>
+<p style="margin:0">The planned site, vibecheck.semanticmachines.fyi, is a public record of qualitative model tests: you read what models produced, side by side, with scores underneath. It replaces the one-off pages under semanticmachines.fyi/benchmarks. One result is one model on one test, with its setup (provider or machine, engine, quantisation) and date. The three directions differ in what the home page is.</p>
+<p style="margin:.7rem 0 0"><b>Recommendation: C as the base.</b> It is the only direction where partial coverage is the structure of the page rather than a note, and each new release adds a row without redesign. Take B’s article layout for checks and A’s wall as the view inside each test gallery. If you want only one, C.</p></div>
+<div class="dirs"><section class="dir"><a href="a-gallery-first/index.html" tabindex="-1" aria-hidden="true"><img src="screens/a-home.png" alt="" loading="lazy"></a><div class="in"><h2><span class="bd" aria-hidden="true">A</span>Gallery first</h2><p style="margin:0">Home is a wall of real outputs, filtered by test, model family and where it ran.</p><p style="margin:0" class="muted">A comparison is a saved set of filters plus notes. Coverage shows as greyed filter values marked “not run”.</p><ul><li><a href="a-gallery-first/index.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Home: the wall</a></li><li><a href="a-gallery-first/bicycle.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Test gallery: bicycle</a></li><li><a href="a-gallery-first/family-gemini.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Family: Gemini</a></li><li><a href="a-gallery-first/check-spark-dec-2026.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Check: Spark, Dec 2026</a></li></ul><a class="btn pri" href="a-gallery-first/index.html">Open direction A</a></div></section><section class="dir"><a href="b-story-first/index.html" tabindex="-1" aria-hidden="true"><img src="screens/b-home.png" alt="" loading="lazy"></a><div class="in"><h2><span class="bd" aria-hidden="true">B</span>Story first</h2><p style="margin:0">Home is a list of checks. Each one reads as a short article: question, answer in plain sentences, outputs, numbers.</p><p style="margin:0" class="muted">Galleries are the archive behind the articles. Coverage shows in a “what was not run” list on every check and model page.</p><ul><li><a href="b-story-first/index.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Home: checks and archive</a></li><li><a href="b-story-first/check-spark-dec-2026.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Check: Spark, Dec 2026</a></li><li><a href="b-story-first/bicycle.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Test archive: bicycle</a></li><li><a href="b-story-first/model-gemma4-31b.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Model: Gemma 4 31B</a></li></ul><a class="btn pri" href="b-story-first/index.html">Open direction B</a></div></section><section class="dir"><a href="c-matrix-first/index.html" tabindex="-1" aria-hidden="true"><img src="screens/c-home.png" alt="" loading="lazy"></a><div class="in"><h2><span class="bd" aria-hidden="true">C</span>Matrix first</h2><p style="margin:0">Home is one grid: every model against every test. Filled cells open the outputs; empty cells say “not run”.</p><p style="margin:0" class="muted">Coverage is the structure of the page, not a note on it. Galleries open from column headings, family names and cells.</p><ul><li><a href="c-matrix-first/index.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Home: model by test matrix</a></li><li><a href="c-matrix-first/bicycle.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Test gallery: bicycle</a></li><li><a href="c-matrix-first/family-qwen.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Family: Qwen</a></li><li><a href="c-matrix-first/check-spark-dec-2026.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Check: Spark, Dec 2026</a></li></ul><a class="btn pri" href="c-matrix-first/index.html">Open direction C</a></div></section></div>
+<h2 class="sec">How each direction meets the four constraints</h2>
+<div class="tablewrap"><table class="plain"><thead><tr><th></th><th>A. Gallery first</th><th>B. Story first</th><th>C. Matrix first</th></tr></thead><tbody>
+<tr><th scope="row">Partial coverage</th><td>Filter values with no results are greyed and say “not run”; a coverage line on each gallery.</td><td>“What was not run” list on each check; “not run” entries on model and archive pages.</td><td>The grid itself: hatched cells for not run, amber for tried and failed, grey for cannot take the input. 159 of 196 pairs are not run.</td></tr>
+<tr><th scope="row">Gallery per test</th><td>Filterable wall with a setup record behind every card.</td><td>Archive grouped by round, with a paragraph on how each round ran.</td><td>Model by setting grid of drawings, with “not run” cells visible.</td></tr>
+<tr><th scope="row">Per model and family</th><td>Family page: one column per generation, drawings plus a coverage grid.</td><td>Model page: setups, coverage list, results newest first.</td><td>Family page: model rows by test columns, gaps for earlier generations.</td></tr>
+<tr><th scope="row">Comparison</th><td>A saved view with pinned outputs; opens as a wall.</td><td>An article with a short answer and outputs in the text.</td><td>A small matrix of the check’s models against measures, each number linking to its outputs.</td></tr>
+<tr><th scope="row">Where it ran</th><td>A filter on every wall; a chip on every card.</td><td>A setup box at the top of each check; a chip on every result.</td><td>Setup under each model name; a chip beside each model in test grids.</td></tr></tbody></table></div>
+<h2 class="sec">What is real in the mockups</h2>
+<div class="real"><p>All outputs, scores, counts and setups are from the record: the bicycle, Czech transcription, Gemma video and July vibe-run pages, and the December 2026 Spark comparison (580 outputs, 28 models). Counts such as “159 not run” are computed from that record.</p>
+<p>The blind design gallery for the December comparison is shown with four of its screenshots, model names hidden; the full gallery is an offline archive with no public address yet. Speed and energy numbers link to <a href="https://datapoints.semanticmachines.fyi/">Model Data Points</a> instead of being repeated. Page types without a mockup link to one explanatory page.</p>
+<p class="muted">Rules applied in all three: light and dark with a system, light, dark switch; phone width; base text 18px with nothing below it; search on <kbd>/</kbd> and <kbd>⌘K</kbd>; a <kbd>?</kbd> keys sheet with an off switch; no purple or pink. Set up and rebuild: <code>_source/build.py</code>.</p></div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var modes=['system','light','dark'];
+function applyTheme(m){var h=document.documentElement;if(m==='light'||m==='dark')h.setAttribute('data-theme',m);else h.removeAttribute('data-theme');var b=$('#theme-btn');if(b){b.setAttribute('aria-label','Theme: '+m+'. Activate to change.');var l=$('.lbl',b);if(l)l.textContent=m.charAt(0).toUpperCase()+m.slice(1)}}
+var cur=store('vc-theme')||'system';applyTheme(cur);
+function cycle(){cur=modes[(modes.indexOf(cur)+1)%3];store('vc-theme',cur==='system'?'':cur);applyTheme(cur);toast('Theme: '+cur)}
+var tb=$('#theme-btn');if(tb)tb.addEventListener('click',cycle);
+function toast(t){var el=$('#toast');if(!el)return;el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},1600)}
+function open(id){var d=$(id);if(d&&d.showModal&&!d.open)d.showModal();return d}
+$$('[data-open]').forEach(function(b){b.addEventListener('click',function(){var d=open(b.getAttribute('data-open'));var i=d&&$('input[type=search]',d);if(i)setTimeout(function(){i.focus()},0)})});
+$$('dialog [data-close]').forEach(function(b){b.addEventListener('click',function(){b.closest('dialog').close()})});
+$$('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+var keysOn=store('vc-keys')!=='off';var sw=$('#keys-switch');if(sw){sw.checked=keysOn;sw.addEventListener('change',function(){keysOn=sw.checked;store('vc-keys',keysOn?'on':'off')})}
+document.addEventListener('keydown',function(e){
+  var t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();var d=open('#search-dialog');var i=d&&$('input[type=search]',d);if(i)i.focus();return}
+  if(typing||e.metaKey||e.ctrlKey||e.altKey||!keysOn||$('dialog[open]'))return;
+  if(e.key==='/'){e.preventDefault();var d2=open('#search-dialog');var i2=d2&&$('input[type=search]',d2);if(i2)setTimeout(function(){i2.focus()},0)}
+  else if(e.key==='?'){open('#keys-dialog')}
+  else if(e.key==='m'){cycle()}
+});
+var si=$('#search-dialog input[type=search]');if(si)si.addEventListener('input',function(){var q=si.value.toLowerCase();$$('#search-dialog li').forEach(function(li){li.hidden=q&&li.textContent.toLowerCase().indexOf(q)<0})});
+/* facets */
+var wall=$('[data-wall]');
+if(wall){
+  var cards=$$('[data-card]',wall),boxes=$$('input[data-facet]');
+  var count=$('#count'),empty=$('#empty');
+  function refresh(){
+    var sel={};boxes.forEach(function(b){if(b.checked){(sel[b.dataset.facet]=sel[b.dataset.facet]||[]).push(b.value)}});
+    var n=0;cards.forEach(function(c){var ok=true;for(var f in sel){var v=(c.dataset[f]||'').split('|');if(!sel[f].some(function(x){return v.indexOf(x)>=0}))ok=false}c.hidden=!ok;if(ok)n++});
+    if(count)count.textContent=n;if(empty)empty.hidden=n!==0;
+    $$('[data-group]').forEach(function(g){var any=$$('[data-card]',g).some(function(c){return !c.hidden});g.hidden=!any});
+  }
+  boxes.forEach(function(b){b.addEventListener('change',refresh)});
+  var clr=$('#clear');if(clr)clr.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});refresh()});
+  var sort=$('#sort');if(sort)sort.addEventListener('change',function(){var k=sort.value;var list=cards.slice().sort(function(a,b){var x=(a.dataset['s'+k]||''),y=(b.dataset['s'+k]||'');return x<y?-1:x>y?1:0});list.forEach(function(c){c.parentNode.appendChild(c)})});
+  $$('[data-detail]',wall).forEach(function(b){b.addEventListener('click',function(){var d=$('#detail-dialog');var src=$('.detail',b.closest('[data-card]'));var tgt=$('.dlg-b',d);tgt.replaceChildren();tgt.appendChild(src.cloneNode(true)).hidden=false;$('.dlg-title',d).textContent=b.getAttribute('data-detail');d.showModal()})});
+}
+if(window.matchMedia&&window.matchMedia('(max-width:56rem)').matches){$$('.rail-body').forEach(function(r){r.hidden=true});$$('.rail-toggle').forEach(function(b){b.setAttribute('aria-expanded','false')})}
+/* tabs-as-anchors for in-page "show output" toggles */
+$$('[data-toggle]').forEach(function(b){b.addEventListener('click',function(){var t=$(b.dataset.toggle);if(t){t.hidden=!t.hidden;b.setAttribute('aria-expanded',String(!t.hidden))}})});
+})();
+</script></body></html>

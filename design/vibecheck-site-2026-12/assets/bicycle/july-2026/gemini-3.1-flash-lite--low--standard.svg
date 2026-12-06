@@ -1,0 +1,19 @@
+<svg width="400" height="250" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+  <!-- Wheels -->
+  <circle cx="80" cy="180" r="50" stroke="black" stroke-width="8" fill="none" />
+  <circle cx="320" cy="180" r="50" stroke="black" stroke-width="8" fill="none" />
+
+  <!-- Frame -->
+  <polyline points="80,180 150,180 200,100 320,180" stroke="black" stroke-width="6" fill="none" />
+  <line x1="200" y1="100" x2="160" y2="100" stroke="black" stroke-width="6" />
+  <line x1="200" y1="100" x2="220" y2="60" stroke="black" stroke-width="6" />
+  <line x1="150" y1="180" x2="220" y2="60" stroke="black" stroke-width="6" />
+  
+  <!-- Handlebars -->
+  <line x1="220" y1="60" x2="240" y2="60" stroke="black" stroke-width="6" />
+  <line x1="240" y1="60" x2="250" y2="40" stroke="black" stroke-width="6" />
+
+  <!-- Seat -->
+  <line x1="190" y1="100" x2="210" y2="100" stroke="black" stroke-width="6" />
+  <line x1="200" y1="100" x2="190" y2="70" stroke="black" stroke-width="6" />
+</svg>

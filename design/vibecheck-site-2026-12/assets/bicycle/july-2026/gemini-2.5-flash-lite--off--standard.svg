@@ -1,0 +1,85 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Background (optional, for context) -->
+  <rect width="100%" height="100%" fill="#f0f0f0"/>
+
+  <!-- Ground Line -->
+  <line x1="0" y1="250" x2="400" y2="250" stroke="#888" stroke-width="5"/>
+
+  <!-- Bicycle Components -->
+
+  <!-- Rear Wheel -->
+  <circle cx="280" cy="210" r="40" fill="#333" stroke="#111" stroke-width="3"/>
+  <!-- Rear Wheel Spokes -->
+  <g fill="none" stroke="#aaa" stroke-width="1">
+    <line x1="280" y1="170" x2="280" y2="250"/>
+    <line x1="240" y1="210" x2="320" y2="210"/>
+    <line x1="253" y1="183" x2="307" y2="237"/>
+    <line x1="253" y1="237" x2="307" y2="183"/>
+    <line x1="260" y1="190" x2="300" y2="230"/>
+    <line x1="260" y1="230" x2="300" y2="190"/>
+  </g>
+  <!-- Rear Hub -->
+  <circle cx="280" cy="210" r="8" fill="#555"/>
+
+  <!-- Front Wheel -->
+  <circle cx="120" cy="210" r="40" fill="#333" stroke="#111" stroke-width="3"/>
+  <!-- Front Wheel Spokes -->
+  <g fill="none" stroke="#aaa" stroke-width="1">
+    <line x1="120" y1="170" x2="120" y2="250"/>
+    <line x1="80" y1="210" x2="160" y2="210"/>
+    <line x1="93" y1="183" x2="147" y2="237"/>
+    <line x1="93" y1="237" x2="147" y2="183"/>
+    <line x1="100" y1="190" x2="140" y2="230"/>
+    <line x1="100" y1="230" x2="140" y2="190"/>
+  </g>
+  <!-- Front Hub -->
+  <circle cx="120" cy="210" r="8" fill="#555"/>
+
+  <!-- Frame -->
+
+  <!-- Seat Tube -->
+  <line x1="230" y1="170" x2="180" y2="120" stroke="#5a5a5a" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Top Tube -->
+  <line x1="180" y1="120" x2="100" y2="130" stroke="#5a5a5a" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Down Tube -->
+  <line x1="180" y1="120" x2="160" y2="190" stroke="#5a5a5a" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Seat Stay -->
+  <line x1="230" y1="170" x2="200" y2="130" stroke="#5a5a5a" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Chain Stay -->
+  <line x1="200" y1="190" x2="280" y2="210" stroke="#5a5a5a" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Rear Dropouts -->
+  <line x1="280" y1="210" x2="295" y2="225" stroke="#5a5a5a" stroke-width="4"/>
+  <line x1="280" y1="210" x2="265" y2="195" stroke="#5a5a5a" stroke-width="4"/>
+
+  <!-- Front Dropouts -->
+  <line x1="120" y1="210" x2="135" y2="225" stroke="#5a5a5a" stroke-width="4"/>
+  <line x1="120" y1="210" x2="105" y2="195" stroke="#5a5a5a" stroke-width="4"/>
+
+  <!-- Crankset -->
+  <circle cx="180" cy="190" r="12" fill="#555"/>
+  <!-- Crank Arm -->
+  <line x1="180" y1="190" x2="160" y2="220" stroke="#5a5a5a" stroke-width="5" stroke-linecap="round"/>
+  <!-- Pedals (simplified) -->
+  <rect x="152" y="215" width="16" height="8" rx="2" fill="#888"/>
+  <rect x="188" y="183" width="16" height="8" rx="2" fill="#888" transform="rotate(180 196 187)"/>
+
+
+  <!-- Handlebars -->
+  <line x1="100" y1="130" x2="70" y2="110" stroke="#5a5a5a" stroke-width="6" stroke-linecap="round"/>
+  <line x1="70" y1="110" x2="60" y2="130" stroke="#5a5a5a" stroke-width="6" stroke-linecap="round"/>
+  <line x1="70" y1="110" x2="80" y2="130" stroke="#5a5a5a" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Seat -->
+  <path d="M 170 115 L 190 115 L 185 125 L 175 125 Z" fill="#8b4513"/>
+
+  <!-- Stem -->
+  <line x1="150" y1="130" x2="100" y2="130" stroke="#5a5a5a" stroke-width="6" stroke-linecap="round"/>
+  <line x1="150" y1="130" x2="150" y2="110" stroke="#5a5a5a" stroke-width="6" stroke-linecap="round"/>
+
+</svg>

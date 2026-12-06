@@ -1,0 +1,67 @@
+<svg width="400" height="250" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-labelledby="title" role="img">
+  <title id="title">A line drawing of a bicycle</title>
+
+  <style>
+    .bike-body {
+      fill: none;
+      stroke: #333;
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .spokes {
+      stroke: #777;
+      stroke-width: 1;
+    }
+  </style>
+
+  <g class="bike-body">
+    <!-- Wheels -->
+    <circle cx="90" cy="180" r="50"/>
+    <circle cx="310" cy="180" r="50"/>
+
+    <!-- Main Frame (Triangle) -->
+    <path d="M90,180 l65,-80 h100 l-30,80"/>
+
+    <!-- Rear Triangle (Seatstays & Chainstays) -->
+    <path d="M155,100 L90,180 L195,180"/>
+    
+    <!-- Fork (connects front wheel to handlebars) -->
+    <line x1="310" y1="180" x2="255" y2="100"/>
+    
+    <!-- Handlebars -->
+    <path d="M255,100 l-10,-20 a20,20 0 0,1 35,0 z"/>
+
+    <!-- Seat and Seat Post -->
+    <line x1="155" y1="100" x2="140" y2="80"/>
+    <line x1="130" y1="80" x2="155" y2="80"/>
+    
+    <!-- Pedals and Crank -->
+    <circle cx="195" cy="180" r="15"/>
+    <line x1="195" y1="180" x2="205" y2="195"/>
+    <line x1="202" y1="195" x2="212" y2="192"/>
+  </g>
+  
+  <!-- Spokes for the wheels -->
+  <g class="spokes">
+    <!-- Rear Wheel Spokes -->
+    <line x1="90" y1="180" x2="90" y2="130" />
+    <line x1="90" y1="180" x2="90" y2="230" />
+    <line x1="90" y1="180" x2="40" y2="180" />
+    <line x1="90" y1="180" x2="140" y2="180" />
+    <line x1="90" y1="180" x2="54.6" y2="154.6" />
+    <line x1="90" y1="180" x2="125.4" y2="205.4" />
+    <line x1="90" y1="180" x2="54.6" y2="205.4" />
+    <line x1="90" y1="180" x2="125.4" y2="154.6" />
+
+    <!-- Front Wheel Spokes -->
+    <line x1="310" y1="180" x2="310" y2="130" />
+    <line x1="310" y1="180" x2="310" y2="230" />
+    <line x1="310" y1="180" x2="260" y2="180" />
+    <line x1="310" y1="180" x2="360" y2="180" />
+    <line x1="310" y1="180" x2="274.6" y2="154.6" />
+    <line x1="310" y1="180" x2="345.4" y2="205.4" />
+    <line x1="310" y1="180" x2="274.6" y2="205.4" />
+    <line x1="310" y1="180" x2="345.4" y2="154.6" />
+  </g>
+</svg>
