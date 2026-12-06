@@ -2,9 +2,10 @@
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import dir_a, dir_b, dir_c, index_page
+import dir_a, dir_b, dir_c, dir_d, index_page
 
-for folder, mod in (("a-gallery-first", dir_a), ("b-story-first", dir_b), ("c-matrix-first", dir_c)):
+os.makedirs(os.path.join(ROOT, "d-round-2"), exist_ok=True)
+for folder, mod in (("b-story-first", dir_b), ("c-matrix-first", dir_c), ("d-round-2", dir_d), ("a-gallery-first", dir_a)):
     for name, html in mod.all_pages().items():
         with open(os.path.join(ROOT, folder, name), "w", encoding="utf-8") as f:
             f.write(html)

@@ -16,6 +16,12 @@ CSS = P.tokens(
 h1{font-size:2.4rem;margin:.3rem 0 .6rem}
 .top{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:1.1rem 1.3rem;margin-bottom:1.4rem}
 .top .ask{font-size:1.35rem;font-weight:700;margin:0 0 .5rem}
+.r2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--surface);border:2px solid var(--accent);border-radius:.9rem;overflow:hidden;margin-bottom:1.4rem}
+.r2 img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;background:#fff}
+.r2 .in{padding:1rem 1.3rem 1.2rem;display:flex;flex-direction:column;gap:.6rem}
+.r2 h2{font-size:1.8rem}.r2 ul{margin:0;padding:0;list-style:none}.r2 li a{display:flex;gap:.4rem;align-items:center}
+.r2 .btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700;justify-content:center}
+.kick2{color:var(--muted);margin:0}
 .dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .dir{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;overflow:hidden;display:flex;flex-direction:column}
 .dir:has(a:focus-visible){border-color:var(--accent)}
@@ -28,7 +34,7 @@ h1{font-size:2.4rem;margin:.3rem 0 .6rem}
 .dir .btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700;justify-content:center}
 h2.sec{font-size:1.6rem;margin:2rem 0 .6rem}
 .real{background:var(--surface);border:1px dashed var(--line);border-radius:.8rem;padding:.8rem 1.1rem}
-@media (max-width:60rem){.dirs{grid-template-columns:1fr}h1{font-size:2rem}}
+@media (max-width:60rem){.r2{grid-template-columns:1fr}.dirs{grid-template-columns:1fr}h1{font-size:2rem}}
 """
 
 DIRS = [
@@ -55,9 +61,14 @@ def html():
 <body><a class="skip" href="#main">Skip to content</a>
 <div class="ribbon" role="note"><span><b>Mockups for choosing a direction.</b> Nothing is built. 6 Dec 2026 (Sun, today).</span><span class="spacer"></span><button class="btn" id="theme-btn" type="button">{ic("theme")}<span class="lbl">System</span></button></div>
 <main id="main" class="wrap"><h1>Model Vibe Check: three site directions</h1>
-<div class="top"><p class="ask">Decision required: choose one direction, or name the parts of two to combine.</p>
+<section class="r2"><a href="d-round-2/index.html" tabindex="-1" aria-hidden="true"><img src="screens/d-home.png" alt="" loading="lazy"></a><div class="in"><p class="kick2">Round 2 · 6 Dec 2026 (Sun, today), after your verdict on round 1</p><h2>A’s look with a news-style front page</h2>
+<p style="margin:0">The front page opens with a short intro, then the latest checks as news items. Each has a headline that states the finding and a strip of real evidence: output thumbnails, winner badges, mini bars, score dots and a coverage line. A browse band leads into the galleries. The Dec 2026 comparison is now an article.</p>
+<ul><li><a href="d-round-2/index.html">{ic("arrow")}Front page: latest checks</a></li><li><a href="d-round-2/check-spark-dec-2026.html">{ic("arrow")}Article: No one model wins on the Spark</a></li><li><a href="d-round-2/bicycle.html">{ic("arrow")}Bicycle gallery (A’s wall)</a></li><li><a href="d-round-2/family-gemini.html">{ic("arrow")}Family page: Gemini (A’s columns)</a></li></ul>
+<a class="btn pri" href="d-round-2/index.html">Open round 2</a></div></section>
+<h2 class="sec">Round 1: three directions</h2>
+<div class="top"><p class="ask">Decision required: is round 2 the direction to build, or what should change?</p>
 <p style="margin:0">The planned site, vibecheck.semanticmachines.fyi, is a public record of qualitative model tests: you read what models produced, side by side, with scores underneath. It replaces the one-off pages under semanticmachines.fyi/benchmarks. One result is one model on one test, with its setup (provider or machine, engine, quantisation) and date. The three directions differ in what the home page is.</p>
-<p style="margin:.7rem 0 0"><b>Recommendation: C as the base.</b> It is the only direction where partial coverage is the structure of the page rather than a note, and each new release adds a row without redesign. Take B’s article layout for checks and A’s wall as the view inside each test gallery. If you want only one, C.</p></div>
+<p style="margin:.7rem 0 0"><b>Round 1 recommendation, now superseded by your verdict: C as the base.</b> It is the only direction where partial coverage is the structure of the page rather than a note, and each new release adds a row without redesign. Take B’s article layout for checks and A’s wall as the view inside each test gallery. If you want only one, C.</p></div>
 <div class="dirs">{"".join(cards)}</div>
 <h2 class="sec">How each direction meets the four constraints</h2>
 <div class="tablewrap"><table class="plain"><thead><tr><th></th><th>A. Gallery first</th><th>B. Story first</th><th>C. Matrix first</th></tr></thead><tbody>

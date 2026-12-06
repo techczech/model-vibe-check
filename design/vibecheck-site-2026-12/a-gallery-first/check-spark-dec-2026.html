@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-GB">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spark comparison, Dec 2026 · Model Vibe Check · mockup A</title>
+<title>Spark comparison, Dec 2026 · Model Vibe Check · mockup D</title>
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var t=localStorage.getItem('vc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <style>
@@ -147,17 +147,117 @@ figure.quote blockquote{margin:0;white-space:pre-wrap}
  .rev li{grid-template-columns:1fr}
  .wall{grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr))}
 }
+
+.wrap-d{max-width:78rem;margin:0 auto;padding:1.2rem 1rem 3rem}
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:1.1rem 1.4rem;margin-bottom:1.6rem}
+.intro h1{font-size:2.3rem;margin-bottom:.5rem}
+.intro p{font-size:1.15rem;max-width:56rem}
+.facts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.facts .k{border:1px solid var(--line);background:var(--bg);border-radius:.6rem;padding:.2rem .7rem;display:flex;gap:.4rem;align-items:baseline}
+.facts .k b{font-family:var(--mono);font-size:1.3rem}
+h2.sec{font-size:1.7rem;margin:1.8rem 0 .7rem}
+.news{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:1.1rem 1.3rem}
+.news:hover,.news:has(a:focus-visible){border-color:var(--accent)}
+.news.lead{margin-bottom:1.2rem;padding:1.3rem 1.5rem}
+.kick{color:var(--muted);display:flex;gap:.4rem .8rem;flex-wrap:wrap;align-items:center;margin-bottom:.2rem}
+.news h2{font-size:2.1rem;margin:.2rem 0 .6rem}
+.news h3{font-size:1.4rem;margin:.1rem 0 .4rem;line-height:1.25}
+.news h2 a,.news h3 a{color:var(--ink);text-decoration:none}
+.news h2 a:hover,.news h3 a:hover{text-decoration:underline}
+.news p.d{font-size:1.1rem;max-width:56rem}
+.sub-h{font-weight:700;margin:.8rem 0 .3rem;display:flex;gap:.4rem;align-items:center}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.strip figure,.mstrip figure{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:.6rem;overflow:hidden}
+.strip img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;background:#fff;border-bottom:1px solid var(--line)}
+.strip figcaption,.mstrip figcaption{padding:.35rem .6rem;display:flex;flex-direction:column;gap:.1rem}
+.strip figure.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.mstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));gap:.5rem}
+.mstrip img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}
+.mstrip figcaption{line-height:1.25}
+.mstrip .no{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:.3rem;border-bottom:1px dashed var(--line)}
+.ind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:.9rem}
+.indc{border:1px solid var(--line);border-radius:.7rem;padding:.55rem .8rem .7rem;background:var(--bg)}
+.indc h4{margin:0 0 .35rem;font-size:1rem;display:flex;gap:.4rem;align-items:center;justify-content:space-between}
+.win{display:inline-flex;gap:.25rem;align-items:center;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:0 .6rem;font-weight:700;white-space:nowrap}
+.win .ic{width:1rem;height:1rem}
+.mb{display:grid;gap:.3rem}
+.mb .r{display:grid;grid-template-columns:7.6rem minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center}
+.mb .bar{height:.95rem;border-radius:.3rem;background:var(--line);overflow:hidden}
+.mb .bar i{display:block;height:100%;background:var(--muted);border-radius:.3rem}
+.mb .r.top .bar i{background:var(--accent)}
+.mb .r.top{font-weight:700}
+.mb .v{font-family:var(--mono);text-align:right}
+.dots{display:inline-flex;gap:.2rem;vertical-align:middle}
+.dots i{width:.85rem;height:.85rem;border-radius:50%;border:2px solid var(--accent);display:inline-block}
+.dots i.on{background:var(--accent)}
+.dots.sq i{border-radius:.2rem}
+.dots.sq i.off{border-color:var(--line);background:repeating-linear-gradient(135deg,transparent 0 3px,var(--hatch) 3px 5px)}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-top:.9rem}
+.qt{background:var(--bg);border:1px solid var(--line);border-radius:.7rem;padding:.55rem .8rem}
+.qt q{font-size:1.1rem;display:block;margin:.2rem 0}
+.covrow{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem;align-items:center}
+.cta{margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.btn.pri:hover{color:var(--on-accent)}
+.newsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.newsgrid .news{display:flex;flex-direction:column;gap:.1rem}
+.newsgrid .news p.d{margin-bottom:.5rem}
+.browse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.bcol{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:.8rem 1rem 1rem}
+.bcol h3{font-size:1.3rem;display:flex;gap:.4rem;align-items:center;margin-bottom:.6rem}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.7rem;padding:.5rem .7rem;margin-bottom:.6rem}
+.tile:hover,.tile:focus-visible{border-color:var(--accent)}
+.tile b{display:block}
+.tile .mstrip{margin:.35rem 0 .2rem;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile .mstrip img{aspect-ratio:4/3}
+.tile .q{display:block;font-style:italic;margin:.2rem 0}
+.tile .meta{display:block;color:var(--muted)}
+/* article */
+.art{display:grid;grid-template-columns:13rem minmax(0,50rem);gap:2.2rem;justify-content:center;padding:1.2rem 1rem 3rem}
+.art>*{min-width:0}
+.toc{position:sticky;top:.8rem;align-self:start}
+.toc b{display:block;margin-bottom:.4rem}
+.toc a{display:block;padding:.25rem .6rem;text-decoration:none;border-radius:.4rem;color:var(--ink)}
+.toc a[aria-current=location]{background:var(--accent-soft);font-weight:700}
+article.story h1{font-size:2.5rem;line-height:1.15;margin:.2rem 0 .8rem}
+article.story h2{font-size:1.75rem;margin:2.3rem 0 .6rem}
+article.story p,article.story li{font-size:1.1rem;line-height:1.6}
+.finding{background:var(--surface);border:2px solid var(--accent);border-radius:.9rem;padding:1rem 1.2rem;margin:1rem 0 1rem}
+.finding p{font-size:1.2rem;margin:0 0 .5rem}
+.winners{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem;margin:.8rem 0 1.4rem}
+.winners .w{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.5rem .7rem}
+.winners .w b{display:block;font-size:1.25rem}
+.winners .w .win{margin:.15rem 0}
+.sbox{background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:.2rem 1rem .8rem;margin:1rem 0}
+.sbox summary{cursor:pointer;font-weight:700;padding:.5rem 0}
+.note{background:var(--bg);border:1px dashed var(--line);border-radius:.7rem;padding:.6rem .9rem;margin:1rem 0}
+.secind{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.8rem 0 1rem}
+table.heat td{text-align:center;font-family:var(--mono)}
+table.heat td.best{font-weight:700}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem;margin:.8rem 0}
+.dgrid figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:.7rem;overflow:hidden}
+.dgrid img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;background:#fff;border-bottom:1px solid var(--line)}
+.dgrid figcaption{padding:.4rem .7rem}
+.cites{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.7rem 1rem;margin-top:2rem}
+@media (max-width:60rem){
+ .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ind,.quotes,.newsgrid,.browse{grid-template-columns:1fr}
+ .art{grid-template-columns:1fr}.toc{display:none}
+ .news h2{font-size:1.7rem}.intro h1{font-size:2rem}article.story h1{font-size:2rem}
+ .mb .r{grid-template-columns:6.6rem minmax(0,1fr) 3.4rem}
+ .tile .mstrip{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="ribbon" role="note"><b class="badge" aria-hidden="true">A</b><span><b>Direction A: gallery first.</b> Mockup, not the built site.</span><span class="spacer"></span><a href="../index.html">All three directions</a></div>
+<div class="ribbon" role="note"><b class="badge" aria-hidden="true">D</b><span><b>Direction D: round 2, news front page in A’s design.</b> Mockup, not the built site.</span><span class="spacer"></span><a href="../index.html">All rounds</a></div>
 <header class="hdr" role="banner"><a class="brand" href="index.html"><span class="logo"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Model Vibe Check</a>
-<nav class="nav" aria-label="Main"><a href="index.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Wall</a><a href="bicycle.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Tests</a><a href="family-gemini.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>Models</a><a href="check-spark-dec-2026.html" aria-current=page><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M11 18H8a2 2 0 0 1-2-2V9"/></svg>Checks</a></nav>
+<nav class="nav" aria-label="Main"><a href="index.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L8 14.2 3 9.3l6.9-1L12 2Z"/></svg>Latest</a><a href="bicycle.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Tests</a><a href="family-gemini.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>Models</a><a href="wall.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>All outputs</a><a href="stub.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/></svg>About</a></nav>
 <div class="tools"><button class="btn" type="button" data-open="#search-dialog" aria-label="Search (press /)"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="lbl-s">Search</span></button><button class="btn" type="button" id="theme-btn"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg><span class="lbl">System</span></button></div></header>
 <main id="main"><div class="layout" style="grid-template-columns:minmax(0,1fr)"><div class="top"><p class="muted" style="margin:0 0 .3rem">Check · saved view with notes</p>
 <h1>Spark comparison, December 2026</h1>
 <p class="sub">Qwen 4 35B-A3B and Inkling 2 Mini against Qwen 3.8 27B and Gemma 4 31B, all on one DGX Spark, 5–6 Dec 2026. Gemma 4 scored highest on the 42-item pack (0.85 with thinking on). Qwen 4 generated 60.6 tokens a second against Gemma 4’s 22.9.</p>
-<div class="savedview"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3Z"/></svg><span>This check is a saved view: <b>4 models · DGX Spark · 5–6 Dec 2026 · 335 outputs</b></span><a class="btn" href="index.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Open all 335 in the wall</a><a class="btn" href="index.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Rilke title across every run</a></div>
+<div class="savedview"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3Z"/></svg><span>This check is a saved view: <b>4 models · DGX Spark · 5–6 Dec 2026 · 335 outputs</b></span><a class="btn" href="wall.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Open all 335 in the wall</a><a class="btn" href="wall.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Rilke title across every run</a></div>
 <div class="tablewrap"><table class="plain"><thead><tr><th>Model</th><th>Size</th><th>Engine</th><th>Quantisation</th></tr></thead><tbody><tr><th scope=row>Qwen 4 35B-A3B</th><td>35B total, 3B active (MoE)</td><td>Ollama 0.40.21</td><td>Q4_K_M</td></tr><tr><th scope=row>Inkling 2 Mini 26B-A5B</th><td>26B total, 5B active (MoE)</td><td>Ollama 0.40.21</td><td>Q4 (official Ollama build)</td></tr><tr><th scope=row>Qwen 3.8 27B</th><td>27B dense</td><td>Ollama 0.40.21</td><td>Q4</td></tr><tr><th scope=row>Gemma 4 31B</th><td>31B dense</td><td>Ollama 0.40.21</td><td>Q4 (Q8 for the video test)</td></tr></tbody></table></div>
 <p class="muted">Machine: NVIDIA DGX Spark (GB10). Scores from a Haiku judge where marked; 30 of the 42 items are letter puzzles. One output is missing: Qwen 3.8 with thinking off, one Czech sentence item, HTTP 500.</p>
 <h2 class="sec">One prompt, four answers</h2>
@@ -174,7 +274,7 @@ figure.quote blockquote{margin:0;white-space:pre-wrap}
 </div></div></main>
 <footer class="ftr"><span>vibecheck.semanticmachines.fyi (planned)</span><span class="spacer"></span><a href="https://datapoints.semanticmachines.fyi/">Model Data Points: speed and energy <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><button class="btn" type="button" data-open="#keys-dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>Keyboard keys</button></footer>
 <dialog id="search-dialog" aria-label="Search"><div class="dlg-h"><b>Search</b><button class="btn" data-close type="button"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close</button></div>
-<div class="dlg-b dlg-search"><input type="search" placeholder="Model, test, check or setup" aria-label="Search the site"><ul><li class="grp" role="presentation">Tests</li><li><a href="bicycle.html"><span>Bicycle drawing</span><span class="muted">23 results</span></a></li><li><a href="stub.html"><span>Czech speech transcription</span><span class="muted">5 results</span></a></li><li><a href="stub.html"><span>Rilke title translation</span><span class="muted">English and Czech</span></a></li><li><a href="stub.html"><span>Letter reversal</span><span class="muted">Dec 2026</span></a></li><li class="grp" role="presentation">Models</li><li><a href="stub.html"><span>Gemma 4 31B</span><span class="muted">Dec 2026</span></a></li><li><a href="stub.html"><span>Qwen 4 35B-A3B</span><span class="muted">Dec 2026</span></a></li><li><a href="stub.html"><span>Gemini 3.8 Flash</span><span class="muted">Sep 2026</span></a></li><li class="grp" role="presentation">Checks</li><li><a href="stub.html"><span>Spark comparison, December 2026</span><span class="muted">5–6 Dec 2026</span></a></li></ul>
+<div class="dlg-b dlg-search"><input type="search" placeholder="Model, test, check or setup" aria-label="Search the site"><ul><li class="grp" role="presentation">Checks</li><li><a href="check-spark-dec-2026.html"><span>Spark comparison, December 2026</span><span class="muted">6 Dec 2026</span></a></li><li><a href="bicycle.html"><span>Bicycle test, October 2026</span><span class="muted">13 Oct 2026</span></a></li><li class="grp" role="presentation">Tests</li><li><a href="bicycle.html"><span>Bicycle drawing</span><span class="muted">23 results</span></a></li><li><a href="stub.html"><span>Rilke title translation</span><span class="muted">English and Czech</span></a></li><li><a href="check-spark-dec-2026.html#design"><span>Design briefs</span><span class="muted">56 runs</span></a></li><li class="grp" role="presentation">Models</li><li><a href="stub.html"><span>Inkling 2 Mini</span><span class="muted">Dec 2026</span></a></li><li><a href="stub.html"><span>Gemma 4 31B</span><span class="muted">Dec 2026</span></a></li><li><a href="family-gemini.html"><span>Gemini family</span><span class="muted">9 models</span></a></li></ul>
 <p class="muted" style="margin-top:1rem">Mockup: search lists a few real pages. The built site searches every result, with accents folded.</p></div></dialog><dialog id="keys-dialog" aria-label="Keyboard keys"><div class="dlg-h"><b>Keyboard keys</b><button class="btn" data-close type="button"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close</button></div>
 <div class="dlg-b"><table class="keys-table"><tr><td><kbd>/</kbd> or <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd></td><td>Search</td></tr><tr><td><kbd>m</kbd></td><td>Change theme (system, light, dark)</td></tr><tr><td><kbd>?</kbd></td><td>This sheet</td></tr></table>
 <p style="margin-top:1rem"><label><input type="checkbox" id="keys-switch" checked> Single-key shortcuts on. Untick to turn off <kbd>/</kbd>, <kbd>m</kbd> and <kbd>?</kbd>; <kbd>⌘K</kbd> keeps working.</label></p></div></dialog>

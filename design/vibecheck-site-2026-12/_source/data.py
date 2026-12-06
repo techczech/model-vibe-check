@@ -242,3 +242,34 @@ OUTPUTS = dict(
     bike=len(BICYCLE), cz=5, gv=2, vibe_jul=71, vibe_dec=335, agent=144,
 )
 OUTPUTS["total"] = sum(OUTPUTS.values())
+
+
+# ---------- Spark design benchmark (blind, two judges), 6 Dec 2026 ----------
+AL = os.path.expanduser("~/gitrepos/02_writing-creation/ai-creations/tools/benchmark-results/runs/agentlab-20261206-design")
+TAG2KEY = {v: k for k, v in TAGSCORE.items()}
+DESIGN_TASKS = [("frontend-landing", "Driftglass landing page"), ("frontend-dashboard", "Studio usage dashboard"),
+                ("frontend-settings", "Hush notification settings"), ("frontend-reading", "Phone-first field note"),
+                ("generation-animation", "Siltline animation"), ("generation-slides", "Volunteer slide deck"),
+                ("generation-mountain-flight", "Mountain flight")]
+
+def load_design():
+    d = json.load(open(f"{AL}/run.json")); bk = json.load(open(f"{AL}/blind-key.json"))
+    sub = {s["id"]: s for s in d["subjects"]}
+    rows = {}
+    for r in d["rounds"]:
+        for s in r["scores"]:
+            if s["criterion"] == "overall" and s["score"] is not None:
+                rows.setdefault(s["subject"], {}).setdefault(s["judge"], []).append(s["score"])
+    per = {}; best = {}
+    for sid, js in rows.items():
+        task = sid.split("/")[0]; letter = sub[sid]["name"].split()[-1][0]
+        key = TAG2KEY[bk[task][letter]]
+        ps = sum(sum(v) / len(v) for v in js.values()) / len(js)
+        per.setdefault(key, {}).setdefault(task, []).append(ps)
+        if (key, task) not in best or ps > best[(key, task)][0]:
+            best[(key, task)] = (ps, sid.split("/")[1])
+    means = {k: {t: sum(v) / len(v) for t, v in tt.items()} for k, tt in per.items()}
+    overall = {k: sum(v.values()) / len(v) for k, v in means.items()}
+    return dict(means=means, overall=overall, best=best, scored=len(rows), total=len(d["subjects"]))
+
+DESIGN = load_design()
