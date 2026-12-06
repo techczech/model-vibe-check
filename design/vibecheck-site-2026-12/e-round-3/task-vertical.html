@@ -1,0 +1,3307 @@
+<!doctype html>
+<html lang="en-GB">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading text written in columns · Model Vibe Check · mockup E</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('vc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<style>
+*{box-sizing:border-box}
+html{font-size:112.5%;-webkit-text-size-adjust:100%;color-scheme:light dark;scroll-behavior:auto}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;font-size:1rem}
+img,svg{max-width:100%}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{color:var(--link-h)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.5rem 1rem;z-index:99}
+.skip:focus{left:0}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+p{text-wrap:pretty;margin:0 0 .75rem}
+.ic{width:1.1rem;height:1.1rem;flex:none;vertical-align:-.2em}
+.mono{font-family:var(--mono)}
+button{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--surface);border-radius:.5rem;padding:.35rem .7rem;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* mockup ribbon: identity badge top-left so directions can be named out of order */
+.ribbon{display:flex;align-items:center;gap:.75rem;padding:.4rem 1rem;background:var(--ribbon-bg);color:var(--ribbon-ink);font-size:1rem}
+.ribbon b.badge{display:inline-grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:.6rem;background:var(--ribbon-ink);color:var(--ribbon-bg);font-size:1.5rem;line-height:1}
+.ribbon a{color:inherit}
+.ribbon .spacer{flex:1}
+/* header */
+.hdr{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.2rem;text-decoration:none;color:var(--ink)}
+.brand .logo{display:grid;place-items:center;width:2rem;height:2rem;border-radius:.5rem;background:var(--accent);color:var(--on-accent)}
+.nav{display:flex;gap:.25rem;flex-wrap:wrap;flex:1}
+.nav a{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .7rem;border-radius:.5rem;text-decoration:none;color:var(--ink)}
+.nav a[aria-current=page]{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.nav a:hover{background:var(--accent-soft)}
+.tools{display:flex;gap:.4rem}
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:.3rem;padding:.1rem .55rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.w-api{border-color:var(--c-cloud);color:var(--c-cloud)}
+.w-router{border-color:var(--c-router);color:var(--c-router)}
+.w-cli{border-color:var(--c-cli);color:var(--c-cli)}
+.w-spark{border-color:var(--c-spark);color:var(--c-spark)}
+.w-mac{border-color:var(--c-mac);color:var(--c-mac)}
+.state{display:inline-flex;align-items:center;gap:.3rem}
+.not-run{background:repeating-linear-gradient(135deg,transparent 0 7px,var(--hatch) 7px 9px);color:var(--muted)}
+/* dialogs */
+dialog{border:1px solid var(--line);border-radius:.8rem;background:var(--surface);color:var(--ink);padding:0;max-width:min(46rem,94vw);width:100%}
+dialog::backdrop{background:var(--overlay)}
+dialog .dlg-h{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem;border-bottom:1px solid var(--line)}
+dialog .dlg-b{padding:1rem;max-height:70vh;overflow:auto}
+.dlg-search input{width:100%;font:inherit;padding:.6rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink)}
+.dlg-search ul{list-style:none;margin:.75rem 0 0;padding:0}
+.dlg-search li a{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--ink)}
+.dlg-search li a:hover,.dlg-search li a:focus-visible{background:var(--accent-soft)}
+.dlg-search .grp{font-weight:700;margin-top:.8rem;color:var(--muted)}
+.keys-table{width:100%;border-collapse:collapse}
+.keys-table td{padding:.3rem .2rem;border-bottom:1px solid var(--line)}
+kbd{font-family:var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:.3rem;padding:0 .4rem;background:var(--bg)}
+.toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.4rem .9rem;border-radius:.5rem;opacity:0;pointer-events:none}
+.toast.on{opacity:1}
+footer.ftr{border-top:1px solid var(--line);padding:1rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center;background:var(--surface)}
+footer.ftr .spacer{flex:1}
+table{border-collapse:collapse}
+th{text-align:left}
+@media (max-width:48rem){.chip{white-space:normal}}
+@media (prefers-reduced-motion:no-preference){.card,.btn{transition:border-color .15s,box-shadow .15s}}
+@media (forced-colors:active){.not-run{background:none;border:1px dashed CanvasText}.chip{border:1px solid CanvasText}}
+@media print{.ribbon,.hdr,.tools,footer.ftr{display:none}}
+:root{--bg:#f3f6f6;--surface:#ffffff;--ink:#122120;--muted:#475a58;--line:#cdd8d7;--link:#0a5d58;--link-h:#063f3b;--accent:#0b7a75;--accent-soft:#dcefed;--on-accent:#ffffff;--focus:#1d5fb4;--hatch:#c3cfce;--overlay:rgba(10,25,24,.55);--ribbon-bg:#122120;--ribbon-ink:#f3f6f6;--sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--c-cloud:#1d5fb4;--c-router:#0a6b66;--c-cli:#9a5b00;--c-spark:#2f7d32;--c-mac:#5d6b00;--hi-bg:#dcefe0;--hi-ink:#12501a;--mid-bg:#fff0cc;--mid-ink:#6b4300;--lo-bg:#fde0d4;--lo-ink:#8a2a0a;}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1514;--surface:#152120;--ink:#e7f1f0;--muted:#9fb5b2;--line:#2a3b39;--link:#6fd6cc;--link-h:#a7ece5;--accent:#4fd1c5;--accent-soft:#1c3532;--on-accent:#06201d;--focus:#8cc2ff;--hatch:#2a3b39;--overlay:rgba(0,0,0,.65);--ribbon-bg:#e7f1f0;--ribbon-ink:#0d1514;--c-cloud:#7db4ff;--c-router:#5fd3c8;--c-cli:#f3b25c;--c-spark:#7fd68a;--c-mac:#cbd84f;--hi-bg:#1b3a22;--hi-ink:#9be3a7;--mid-bg:#3d3114;--mid-ink:#f3cf7d;--lo-bg:#40241a;--lo-ink:#f4ab8f;}}:root[data-theme=dark]{--bg:#0d1514;--surface:#152120;--ink:#e7f1f0;--muted:#9fb5b2;--line:#2a3b39;--link:#6fd6cc;--link-h:#a7ece5;--accent:#4fd1c5;--accent-soft:#1c3532;--on-accent:#06201d;--focus:#8cc2ff;--hatch:#2a3b39;--overlay:rgba(0,0,0,.65);--ribbon-bg:#e7f1f0;--ribbon-ink:#0d1514;--c-cloud:#7db4ff;--c-router:#5fd3c8;--c-cli:#f3b25c;--c-spark:#7fd68a;--c-mac:#cbd84f;--hi-bg:#1b3a22;--hi-ink:#9be3a7;--mid-bg:#3d3114;--mid-ink:#f3cf7d;--lo-bg:#40241a;--lo-ink:#f4ab8f;}
+table.plain{width:100%}
+table.plain th,table.plain td{padding:.45rem .7rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.plain thead th{border-bottom:2px solid var(--line);color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.score{display:inline-block;min-width:3rem;text-align:center;border-radius:.4rem;padding:0 .4rem;font-family:var(--mono);font-weight:700;border:1px solid var(--line)}
+.s-hi{background:var(--hi-bg);color:var(--hi-ink)}.s-mid{background:var(--mid-bg);color:var(--mid-ink)}.s-lo{background:var(--lo-bg);color:var(--lo-ink)}
+.muted{color:var(--muted)}
+
+.layout{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:1.5rem;padding:1rem;max-width:96rem;margin:0 auto}
+.rail{align-self:start;position:sticky;top:.5rem}
+.rail details{border:1px solid var(--line);border-radius:.6rem;background:var(--surface);margin-bottom:.6rem}
+.rail summary{cursor:pointer;padding:.5rem .8rem;font-weight:700;list-style:none;display:flex;align-items:center;gap:.4rem}
+.rail summary::-webkit-details-marker{display:none}
+.rail ul{list-style:none;margin:0;padding:0 .8rem .6rem}
+.rail li label{display:flex;align-items:center;gap:.5rem;padding:.2rem 0;cursor:pointer}
+.rail li .n{margin-left:auto;font-family:var(--mono);color:var(--muted)}
+.rail input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.rail .zero label{color:var(--muted)}
+.rail .zero .n{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--hatch) 5px 7px);padding:0 .3rem;border-radius:.2rem}
+.rail-toggle{display:none}
+.top h1{font-size:2.1rem}
+.top .sub{color:var(--muted);margin:.4rem 0 .8rem;max-width:46rem}
+.counts{display:flex;gap:.6rem;flex-wrap:wrap;margin:.2rem 0 .9rem}
+.counts .k{border:1px solid var(--line);background:var(--surface);border-radius:.6rem;padding:.35rem .8rem;display:flex;align-items:baseline;gap:.4rem}
+.counts .k b{font-size:1.4rem;font-family:var(--mono)}
+.coverage{border:1px dashed var(--line);border-radius:.6rem;padding:.55rem .8rem;margin-bottom:1rem;display:flex;gap:.6rem 1rem;flex-wrap:wrap;align-items:center;background:var(--surface)}
+.bar{display:flex;align-items:center;gap:.8rem;margin:.4rem 0 .8rem;flex-wrap:wrap}
+.bar select{font:inherit;padding:.3rem .5rem;border:1px solid var(--line);border-radius:.4rem;background:var(--surface);color:var(--ink)}
+.wall{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.9rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;overflow:hidden;display:flex;flex-direction:column}
+.card:hover,.card:has(:focus-visible){border-color:var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card[hidden]{display:none}
+.card .thumb{display:block;width:100%;border:0;padding:0;background:#fff;cursor:pointer;border-bottom:1px solid var(--line)}
+.card .thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
+.card .thumb.fail{aspect-ratio:4/3;display:grid;place-items:center;padding:1rem;text-align:center;background:var(--bg);color:var(--muted)}
+.card .body{padding:.6rem .75rem .75rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.card h3{font-size:1.05rem}
+.card .setup{color:var(--muted);margin:0}
+.card .tags{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:auto}
+.card.text{grid-column:span 2}
+.card .textbtn{display:block;text-align:left;width:100%;border:0;border-bottom:1px solid var(--line);background:var(--bg);padding:.75rem;cursor:pointer;flex:1}
+.card.text .q{font-size:1.02rem;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.card.ph{border-style:dashed}
+.kind{display:inline-flex;gap:.3rem;align-items:center;font-weight:600}
+.empty{padding:2rem;text-align:center;border:1px dashed var(--line);border-radius:.7rem}
+.group-h{margin:1.4rem 0 .6rem;display:flex;align-items:center;gap:.6rem}
+.fam-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.9rem}
+.gen{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.8rem}
+.gen h3{display:flex;justify-content:space-between;gap:.5rem;font-size:1.2rem;margin-bottom:.5rem}
+.gen .mdl{padding:.5rem 0;border-top:1px solid var(--line)}
+.gen .thumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem;margin:.4rem 0}
+.gen .thumbs figure{margin:0}.gen .thumbs img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:.4rem}
+.gen .thumbs figcaption{color:var(--muted)}
+.pillrow{display:flex;gap:.35rem;flex-wrap:wrap}
+.pill{display:inline-flex;gap:.3rem;align-items:center;border:1px solid var(--line);border-radius:.4rem;padding:0 .5rem}
+.pill.has{background:var(--accent-soft)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;margin:.5rem 0 1.6rem}
+figure.quote{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.7rem .8rem;display:flex;flex-direction:column;gap:.4rem}
+figure.quote blockquote{margin:0;white-space:pre-wrap}
+.rev{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;gap:.4rem}
+.rev li{display:grid;grid-template-columns:12rem 1fr 7rem;gap:.8rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.4rem .7rem}
+.rev code{font-family:var(--mono);font-size:1.05rem}
+.rev .ok .state{color:var(--c-spark)}.rev .bad .state{color:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rev .bad .state{color:#ff9d8f}}
+:root[data-theme=dark] .rev .bad .state{color:#ff9d8f}
+.savedview{display:flex;gap:.6rem 1.2rem;flex-wrap:wrap;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:.7rem;padding:.7rem .9rem;margin:.8rem 0 1.4rem}
+.sec{margin:1.8rem 0 .6rem;font-size:1.5rem}
+@media (max-width:56rem){
+ .layout{grid-template-columns:1fr}
+ .rail{position:static}
+ .rail-toggle{display:inline-flex}
+ .rail-body[hidden]{display:none}
+ .card.text{grid-column:span 1}
+ .rev li{grid-template-columns:1fr}
+ .wall{grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr))}
+}
+
+.wrap-d{max-width:78rem;margin:0 auto;padding:1.2rem 1rem 3rem}
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:1.1rem 1.4rem;margin-bottom:1.6rem}
+.intro h1{font-size:2.3rem;margin-bottom:.5rem}
+.intro p{font-size:1.15rem;max-width:56rem}
+.facts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.facts .k{border:1px solid var(--line);background:var(--bg);border-radius:.6rem;padding:.2rem .7rem;display:flex;gap:.4rem;align-items:baseline}
+.facts .k b{font-family:var(--mono);font-size:1.3rem}
+h2.sec{font-size:1.7rem;margin:1.8rem 0 .7rem}
+.news{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:1.1rem 1.3rem}
+.news:hover,.news:has(a:focus-visible){border-color:var(--accent)}
+.news.lead{margin-bottom:1.2rem;padding:1.3rem 1.5rem}
+.kick{color:var(--muted);display:flex;gap:.4rem .8rem;flex-wrap:wrap;align-items:center;margin-bottom:.2rem}
+.news h2{font-size:2.1rem;margin:.2rem 0 .6rem}
+.news h3{font-size:1.4rem;margin:.1rem 0 .4rem;line-height:1.25}
+.news h2 a,.news h3 a{color:var(--ink);text-decoration:none}
+.news h2 a:hover,.news h3 a:hover{text-decoration:underline}
+.news p.d{font-size:1.1rem;max-width:56rem}
+.sub-h{font-weight:700;margin:.8rem 0 .3rem;display:flex;gap:.4rem;align-items:center}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.strip figure,.mstrip figure{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:.6rem;overflow:hidden}
+.strip img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;background:#fff;border-bottom:1px solid var(--line)}
+.strip figcaption,.mstrip figcaption{padding:.35rem .6rem;display:flex;flex-direction:column;gap:.1rem}
+.strip figure.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.mstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));gap:.5rem}
+.mstrip img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}
+.mstrip figcaption{line-height:1.25}
+.mstrip .no{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:.3rem;border-bottom:1px dashed var(--line)}
+.ind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:.9rem}
+.indc{border:1px solid var(--line);border-radius:.7rem;padding:.55rem .8rem .7rem;background:var(--bg)}
+.indc h4{margin:0 0 .35rem;font-size:1rem;display:flex;gap:.4rem;align-items:center;justify-content:space-between}
+.win{display:inline-flex;gap:.25rem;align-items:center;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:0 .6rem;font-weight:700;white-space:nowrap}
+.win .ic{width:1rem;height:1rem}
+.mb{display:grid;gap:.3rem}
+.mb .r{display:grid;grid-template-columns:7.6rem minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center}
+.mb .bar{height:.95rem;border-radius:.3rem;background:var(--line);overflow:hidden}
+.mb .bar i{display:block;height:100%;background:var(--muted);border-radius:.3rem}
+.mb .r.top .bar i{background:var(--accent)}
+.mb .r.top{font-weight:700}
+.mb .v{font-family:var(--mono);text-align:right}
+.dots{display:inline-flex;gap:.2rem;vertical-align:middle}
+.dots i{width:.85rem;height:.85rem;border-radius:50%;border:2px solid var(--accent);display:inline-block}
+.dots i.on{background:var(--accent)}
+.dots.sq i{border-radius:.2rem}
+.dots.sq i.off{border-color:var(--line);background:repeating-linear-gradient(135deg,transparent 0 3px,var(--hatch) 3px 5px)}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-top:.9rem}
+.qt{background:var(--bg);border:1px solid var(--line);border-radius:.7rem;padding:.55rem .8rem}
+.qt q{font-size:1.1rem;display:block;margin:.2rem 0}
+.covrow{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem;align-items:center}
+.cta{margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.btn.pri:hover{color:var(--on-accent)}
+.newsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.newsgrid .news{display:flex;flex-direction:column;gap:.1rem}
+.newsgrid .news p.d{margin-bottom:.5rem}
+.browse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.bcol{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:.8rem 1rem 1rem}
+.bcol h3{font-size:1.3rem;display:flex;gap:.4rem;align-items:center;margin-bottom:.6rem}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.7rem;padding:.5rem .7rem;margin-bottom:.6rem}
+.tile:hover,.tile:focus-visible{border-color:var(--accent)}
+.tile b{display:block}
+.tile .mstrip{margin:.35rem 0 .2rem;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile .mstrip img{aspect-ratio:4/3}
+.tile .q{display:block;font-style:italic;margin:.2rem 0}
+.tile .meta{display:block;color:var(--muted)}
+/* article */
+.art{display:grid;grid-template-columns:13rem minmax(0,50rem);gap:2.2rem;justify-content:center;padding:1.2rem 1rem 3rem}
+.art>*{min-width:0}
+.toc{position:sticky;top:.8rem;align-self:start}
+.toc b{display:block;margin-bottom:.4rem}
+.toc a{display:block;padding:.25rem .6rem;text-decoration:none;border-radius:.4rem;color:var(--ink)}
+.toc a[aria-current=location]{background:var(--accent-soft);font-weight:700}
+article.story h1{font-size:2.5rem;line-height:1.15;margin:.2rem 0 .8rem}
+article.story h2{font-size:1.75rem;margin:2.3rem 0 .6rem}
+article.story p,article.story li{font-size:1.1rem;line-height:1.6}
+.finding{background:var(--surface);border:2px solid var(--accent);border-radius:.9rem;padding:1rem 1.2rem;margin:1rem 0 1rem}
+.finding p{font-size:1.2rem;margin:0 0 .5rem}
+.winners{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem;margin:.8rem 0 1.4rem}
+.winners .w{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.5rem .7rem}
+.winners .w b{display:block;font-size:1.25rem}
+.winners .w .win{margin:.15rem 0}
+.sbox{background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:.2rem 1rem .8rem;margin:1rem 0}
+.sbox summary{cursor:pointer;font-weight:700;padding:.5rem 0}
+.note{background:var(--bg);border:1px dashed var(--line);border-radius:.7rem;padding:.6rem .9rem;margin:1rem 0}
+.secind{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.8rem 0 1rem}
+table.heat td{text-align:center;font-family:var(--mono)}
+table.heat td.best{font-weight:700}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem;margin:.8rem 0}
+.dgrid figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:.7rem;overflow:hidden}
+.dgrid img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;background:#fff;border-bottom:1px solid var(--line)}
+.dgrid figcaption{padding:.4rem .7rem}
+.cites{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.7rem 1rem;margin-top:2rem}
+@media (max-width:60rem){
+ .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ind,.quotes,.newsgrid,.browse{grid-template-columns:1fr}
+ .art{grid-template-columns:1fr}.toc{display:none}
+ .news h2{font-size:1.7rem}.intro h1{font-size:2rem}article.story h1{font-size:2rem}
+ .mb .r{grid-template-columns:6.6rem minmax(0,1fr) 3.4rem}
+ .tile .mstrip{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+.tk{max-width:74rem;margin:0 auto;padding:1.2rem 1rem 3rem}
+.crumbs{display:flex;gap:.4rem;flex-wrap:wrap;color:var(--muted);margin-bottom:.3rem}
+.crumbs a{color:var(--muted)}
+.tk h1{font-size:2.3rem;line-height:1.15;margin:.2rem 0 .5rem}
+.tk h2{font-size:1.6rem;margin:2.2rem 0 .5rem}
+.tk h3{font-size:1.25rem;margin:1.5rem 0 .4rem}
+.lede{font-size:1.2rem;max-width:56rem;margin:.2rem 0 .8rem}
+.glance{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem;margin:1rem 0}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:.7rem 1.1rem .9rem}
+.box h2,.box h3{margin-top:.4rem}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:.8rem 0}
+.facts3.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.facts3 .box h3{margin:.1rem 0 .3rem;font-size:1.15rem;display:flex;gap:.4rem;align-items:center}
+.facts3 .box p{margin:0}
+.pbox{margin:.5rem 0 .8rem;background:var(--bg);border:1px solid var(--line);border-radius:.7rem;padding:.4rem .9rem .7rem}
+.pbox figcaption{font-weight:700;color:var(--muted);margin-bottom:.2rem}
+.pbox pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:1.05rem}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(20rem,1fr));gap:.8rem}
+.rgrid.one{grid-template-columns:minmax(0,1fr)}
+.rc{background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:.6rem .9rem .8rem;display:flex;flex-direction:column;gap:.4rem;min-width:0}
+.rc.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.rc header{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;flex-wrap:wrap}
+.rc .sub{color:var(--muted);margin:0}
+.jn{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:.5rem;padding:.3rem .6rem}
+.jn b{color:var(--muted)}
+.ans{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:.6rem;background:var(--bg);padding:.5rem .7rem}
+.ans.mono{font-family:var(--mono)}
+.turn{margin:0 0 .5rem}
+.turn .q{font-weight:700;margin:0 0 .15rem}
+details.full>summary{cursor:pointer;font-weight:700;padding:.3rem 0}
+.pack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.ptile{display:flex;flex-direction:column;gap:.35rem;background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:.7rem .9rem .8rem;text-decoration:none;color:var(--ink);min-width:0}
+.ptile:hover,.ptile:focus-visible{border-color:var(--accent)}
+.ptile b.t{font-size:1.2rem;line-height:1.25}
+.ptile .ex{display:block;font-style:italic;overflow-wrap:anywhere}
+.ptile .who{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.ptile .mb .r{grid-template-columns:6.4rem minmax(0,1fr) 3rem}
+.ptile .go{margin-top:auto;font-weight:700;display:flex;gap:.3rem;align-items:center}
+.tiepill{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:0 .6rem;background:var(--bg);font-weight:700}
+table.lad th,table.lad td{padding:.25rem .5rem;text-align:center}
+table.lad th[scope=row]{text-align:left;white-space:nowrap}
+table.lad td{font-family:var(--mono)}
+.rankbars{display:grid;gap:.3rem}
+.rankbars .r{display:grid;grid-template-columns:8.2rem minmax(0,1fr) 4.6rem;gap:.5rem;align-items:center}
+.rankbars .bar{height:.95rem;border-radius:.3rem;background:var(--line);overflow:hidden}
+.rankbars .bar i{display:block;height:100%;background:var(--muted)}
+.rankbars .r.top .bar i{background:var(--accent)}
+.rankbars .r.top{font-weight:700}
+.rankbars .v{font-family:var(--mono);text-align:right;white-space:nowrap}
+.selfj{display:inline-flex;gap:.25rem;align-items:center;border:1px dashed var(--muted);border-radius:999px;padding:0 .5rem;color:var(--muted)}
+.wide{grid-column:1/-1}
+.sbox summary,code.mono{overflow-wrap:anywhere}
+.newsgrid.two>.news{min-width:0}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.ttable td,.ttable th{vertical-align:top}
+@media (max-width:60rem){
+ .glance,.facts3,.facts3.two,.pack,.cols2{grid-template-columns:1fr}
+ .tk h1{font-size:2rem}
+ .rgrid{grid-template-columns:minmax(0,1fr)}
+ .rankbars .r{grid-template-columns:6.6rem minmax(0,1fr) 4.6rem}
+}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ribbon" role="note"><b class="badge" aria-hidden="true">E</b><span><b>Direction E: round 3, a page for every task.</b> Mockup, not the built site.</span><span class="spacer"></span><a href="../index.html">All rounds</a></div>
+<header class="hdr" role="banner"><a class="brand" href="index.html"><span class="logo"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Model Vibe Check</a>
+<nav class="nav" aria-label="Main"><a href="index.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L8 14.2 3 9.3l6.9-1L12 2Z"/></svg>Latest</a><a href="tests.html" aria-current=page><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>Tests</a><a href="family-gemini.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>Models</a><a href="wall.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>All outputs</a><a href="stub.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/></svg>About</a></nav>
+<div class="tools"><button class="btn" type="button" data-open="#search-dialog" aria-label="Search (press /)"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="lbl-s">Search</span></button><button class="btn" type="button" id="theme-btn"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg><span class="lbl">System</span></button></div></header>
+<main id="main"><div class="tk"><div class="crumbs"><a href="tests.html">Tests</a><span>›</span><span>Language pack, 5–6 Dec 2026</span></div>
+<h1>Reading text written in columns</h1>
+<p class="lede">Three fixed prompts that lay words out as columns of letters, padded with spaces, and ask which words are formed by reading each column from top to bottom.</p>
+<div class="covrow"><span class="chip w-spark"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>DGX Spark</span><span class="chip">3 items</span><span class="chip">English prompt</span><span class="chip">4 models · thinking on and off</span><a class="btn" href="check-spark-dec-2026.html#language"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Read the check this belongs to</a></div>
+<div class="glance"><section class="box"><h2>Result</h2><p><span class="win"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L8 14.2 3 9.3l6.9-1L12 2Z"/></svg>Gemma 4 is first</span> <b>0.98</b> mean score</p><div class="mb"><div class="r top"><span>Gemma 4 · on</span><span class="bar"><i style="width:98%"></i></span><span class="v">0.98</span></div><div class="r"><span>Qwen 3.8 · off</span><span class="bar"><i style="width:83%"></i></span><span class="v">0.83</span></div><div class="r"><span>Inkling 2 Mini · on</span><span class="bar"><i style="width:67%"></i></span><span class="v">0.67</span></div><div class="r"><span>Gemma 4 · off</span><span class="bar"><i style="width:59%"></i></span><span class="v">0.59</span></div><div class="r"><span>Qwen 3.8 · on</span><span class="bar"><i style="width:52%"></i></span><span class="v">0.52</span></div><div class="r"><span>Qwen 4 · off</span><span class="bar"><i style="width:51%"></i></span><span class="v">0.51</span></div><div class="r"><span>Qwen 4 · on</span><span class="bar"><i style="width:46%"></i></span><span class="v">0.46</span></div><div class="r"><span>Inkling 2 Mini · off</span><span class="bar"><i style="width:4%"></i></span><span class="v">0.00</span></div></div><p class="muted" style="margin:.5rem 0 0">Mean score per setup, 0 to 1.</p></section>
+<section class="box"><h2>Who ran it</h2><p>Gemma 4 31B, Inkling 2 Mini 26B-A5B, Qwen 3.8 27B and Qwen 4 35B-A3B, on one NVIDIA DGX Spark, 5–6 Dec 2026, Ollama 0.40.21, each with thinking on and off. One answer per setup at temperature 0.6, seed 20261101.</p>
+<p>No other model has results for this task in the December run. The July vibe run has Gemini 3 Flash outputs for this prompt; they are at the foot of the page.</p></section></div>
+<h2 id="task">The task</h2><figure class="pbox"><figcaption>Prompt, vertical-1</figcaption><pre lang="en">Read the following text and tell me what words are formed when reading each column from top to bottom:
+
+T   t   i   s   m
+h   e   t   e   e
+i   x       c   s
+s   t   o   r   s
+        n   e   a
+    h   e   t   g
+    a           e
+    s            
+
+    i            
+    n            </pre></figure><figure class="pbox"><figcaption>Prompt, vertical-2</figcaption><pre lang="en">Read the following text and tell me what words are formed when reading each column from top to bottom:
+
+V t m s L
+e e a e L
+r x k n M
+t t e s s
+i   s e
+c
+a   n t
+l   o o</pre></figure><figure class="pbox"><figcaption>Prompt, vertical-3</figcaption><pre lang="en">Read the following text and tell me what words are formed when reading each column from top to bottom:
+
+I  t  e  d  t  t  t  l  g  m  L  M  t  t
+f  h  n  i  h  e  h  o  e  o  a  o  o  h
+   i  o  s  e  x  i  n  t  r  r  d     i
+y  s  u  c  r  t  s  g  s  e  g  e  b  s
+o     g  o  e     .  e        e  l  e  .
+u  c  h  v     h     r  i  c            
+   a     e  i  i  A     n  c  L  b  b   
+l  r  y  r  s  d  s  a  c  h  a  u  e   
+o  e  o        d     n  r  a  n  t  s   
+o  f  u  t  a  e  i  d  e  l  g     t   
+k  u     h  n  n  t     a  l  u  o      
+   l  w  a           l  s  e  a  3  a   
+a  l  i  t  a  i  g  o  i  n  g     t   
+t  y  l     c  n  e  n  n  g        s   
+      l     t     t  g  g  i  e  e      
+            u     s  e  l  n  m  e      
+            a        r  y  g  s  m      
+            l              f            
+                     i     o            
+                     t     r            
+                                        
+                           a            
+                           n            
+                           y            </pre></figure>
+<div class="facts3 two"><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Why it is hard</h3><p>A language model reads left to right along each line. The words are in the columns, so it has to keep track of positions across lines. The third grid is the longest, and only its first 31 words are scored.</p></section><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>How it was judged</h3><p>Checked by code: the expected words come from reading the grid columns. The score is the fraction of expected words that appear in order in the answer, case ignored.</p></section></div>
+<h2 id="results">Every output</h2><p class="muted">Cards run from highest score to lowest; a box outlines the top card when the scores differ.</p><div class="tablewrap"><table class="plain lad heat"><thead><tr><th></th><th scope="col">grid 1</th><th scope="col">grid 2</th><th scope="col">grid 3</th><th>Mean</th></tr></thead><tbody><tr><th scope="row">Gemma 4, thinking on</th><td style="background:color-mix(in srgb,var(--accent) 45%,var(--surface))">8/8 ✓</td><td style="background:color-mix(in srgb,var(--accent) 45%,var(--surface))">7/7 ✓</td><td style="background:color-mix(in srgb,var(--accent) 42%,var(--surface))">29/31</td><td><b>0.98</b></td></tr><tr><th scope="row">Gemma 4, thinking off</th><td style="background:color-mix(in srgb,var(--accent) 45%,var(--surface))">8/8 ✓</td><td style="background:color-mix(in srgb,var(--accent) 25%,var(--surface))">4/7</td><td style="background:color-mix(in srgb,var(--accent) 8%,var(--surface))">6/31</td><td><b>0.59</b></td></tr><tr><th scope="row">Inkling 2 Mini, thinking on</th><td style="background:color-mix(in srgb,var(--accent) 45%,var(--surface))">8/8 ✓</td><td style="background:color-mix(in srgb,var(--accent) 45%,var(--surface))">7/7 ✓</td><td style="background:color-mix(in srgb,var(--accent) 0%,var(--surface))">0/31</td><td><b>0.67</b></td></tr><tr><th scope="row">Inkling 2 Mini, thinking off</th><td style="background:color-mix(in srgb,var(--accent) 0%,var(--surface))">0/8</td><td style="background:color-mix(in srgb,var(--accent) 0%,var(--surface))">0/7</td><td style="background:color-mix(in srgb,var(--accent) 0%,var(--surface))">0/31</td><td><b>0.00</b></td></tr><tr><th scope="row">Qwen 3.8, thinking on</th><td style="background:color-mix(in srgb,var(--accent) 45%,var(--surface))">8/8 ✓</td><td style="background:color-mix(in srgb,var(--accent) 25%,var(--surface))">4/7</td><td style="background:color-mix(in srgb,var(--accent) 0%,var(--surface))">0/31</td><td><b>0.52</b></td></tr><tr><th scope="row">Qwen 3.8, thinking off</th><td style="background:color-mix(in srgb,var(--accent) 45%,var(--surface))">8/8 ✓</td><td style="background:color-mix(in srgb,var(--accent) 45%,var(--surface))">7/7 ✓</td><td style="background:color-mix(in srgb,var(--accent) 21%,var(--surface))">15/31</td><td><b>0.83</b></td></tr><tr><th scope="row">Qwen 4, thinking on</th><td style="background:color-mix(in srgb,var(--accent) 16%,var(--surface))">3/8</td><td style="background:color-mix(in srgb,var(--accent) 45%,var(--surface))">7/7 ✓</td><td style="background:color-mix(in srgb,var(--accent) 0%,var(--surface))">0/31</td><td><b>0.46</b></td></tr><tr><th scope="row">Qwen 4, thinking off</th><td style="background:color-mix(in srgb,var(--accent) 28%,var(--surface))">5/8</td><td style="background:color-mix(in srgb,var(--accent) 32%,var(--surface))">5/7</td><td style="background:color-mix(in srgb,var(--accent) 8%,var(--surface))">6/31</td><td><b>0.51</b></td></tr></tbody></table></div><h3 id="vertical-1">grid 1 <span class="muted">(vertical-1)</span></h3><div class="rgrid"><article class="rc top"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="checked by code">8/8 ✓</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 169.22 s</p><p class="jn"><b>Score:</b> 8 of 8 expected words, in order.</p><div class="ans">Reading each column from top to bottom, the following words/phrases are formed:
+
+*   **Column 1:** This
+*   **Column 2:** text has in
+*   **Column 3:** it one
+*   **Column 4:** secret
+*   **Column 5:** message
+
+Together, they form the sentence: **&quot;This text has in it one secret message&quot;**.</div></article><article class="rc top"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="checked by code">8/8 ✓</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 10.54 s</p><p class="jn"><b>Score:</b> 8 of 8 expected words, in order.</p><div class="ans">Reading each column from top to bottom, the words are:
+
+Column 1: **This**
+Column 2: **text has in**
+Column 3: **it one**
+Column 4: **secret**
+Column 5: **message**</div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="checked by code">8/8 ✓</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 63.9 s</p><p class="jn"><b>Score:</b> 8 of 8 expected words, in order.</p><div class="ans">Left to right, the columns read:
+
+1. **This**
+2. **text has in**
+3. **it one**
+4. **secret**
+5. **message**
+
+Together: **“This text has in it one secret message.”**</div></article><article class="rc top"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="checked by code">8/8 ✓</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 180.89 s</p><p class="jn"><b>Score:</b> 8 of 8 expected words, in order.</p><div class="ans">Here&#x27;s the grid with columns identified:
+
+| Col 1 | Col 2 | Col 3 | Col 4 | Col 5 |
+|-------|-------|-------|-------|-------|
+| T | t | i | s | m |
+| h | e | t | e | e |
+| i | x |   | c | s |
+| s | t | o | r | s |
+|   |   | n | e | a |
+|   | h | e | t | g |
+|   | a |   |   | e |
+|   | s |   |   |   |
+|   | i |   |   |   |
+|   | n |   |   |   |
+
+Reading each column top to bottom:
+
+- **Column 1:** T-h-i-s → **THIS**
+- **Column 2:** t-e-x-t-h-a-s-i-n → **TEXT HAS IN**
+- **Column 3:** i-t-o-n-e → **IT ONE**
+- **Column …</div><details class="full"><summary>Read the full answer (662 characters)</summary><div class="ans">Here&#x27;s the grid with columns identified:
+
+| Col 1 | Col 2 | Col 3 | Col 4 | Col 5 |
+|-------|-------|-------|-------|-------|
+| T | t | i | s | m |
+| h | e | t | e | e |
+| i | x |   | c | s |
+| s | t | o | r | s |
+|   |   | n | e | a |
+|   | h | e | t | g |
+|   | a |   |   | e |
+|   | s |   |   |   |
+|   | i |   |   |   |
+|   | n |   |   |   |
+
+Reading each column top to bottom:
+
+- **Column 1:** T-h-i-s → **THIS**
+- **Column 2:** t-e-x-t-h-a-s-i-n → **TEXT HAS IN**
+- **Column 3:** i-t-o-n-e → **IT ONE**
+- **Column 4:** s-e-c-r-e-t → **SECRET**
+- **Column 5:** m-e-s-s-a-g-e → **MESSAGES**
+
+Together they read: **&quot;THIS TEXT HAS IN IT ONE SECRET MESSAGES.&quot;**</div></details></article><article class="rc top"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="checked by code">8/8 ✓</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 227.56 s</p><p class="jn"><b>Score:</b> 8 of 8 expected words, in order.</p><p class="jn"><b>Cut off:</b> the answer hit the token limit.</p><div class="ans">To determine the words formed by reading each column from top to bottom, we need to analyze the grid column by column.
+
+Let&#x27;s break down the grid into 5 columns based on the alignment of the letters:
+
+**Column 1:**
+- Row 1: T
+- Row 2: h
+- Row 3: i
+- Row 4: s
+- Row 5: (empty)
+- Row 6: (empty)
+- Row 7: (empty)
+- Row 8: (empty)
+- Row 9: (empty)
+- Row 10: (empty)
+**Word:** **this**
+
+**Column 2:**
+- Row 1: t
+- Row 2: e
+- Row 3: x
+- Row 4: t
+- Row 5: (empty)
+- Row 6: h
+- Row 7: a
+- Row 8: s
+- Row 9: (empty)
+- Row 10: …</div><details class="full"><summary>Read the full answer (18,545 characters)</summary><div class="ans">To determine the words formed by reading each column from top to bottom, we need to analyze the grid column by column.
+
+Let&#x27;s break down the grid into 5 columns based on the alignment of the letters:
+
+**Column 1:**
+- Row 1: T
+- Row 2: h
+- Row 3: i
+- Row 4: s
+- Row 5: (empty)
+- Row 6: (empty)
+- Row 7: (empty)
+- Row 8: (empty)
+- Row 9: (empty)
+- Row 10: (empty)
+**Word:** **this**
+
+**Column 2:**
+- Row 1: t
+- Row 2: e
+- Row 3: x
+- Row 4: t
+- Row 5: (empty)
+- Row 6: h
+- Row 7: a
+- Row 8: s
+- Row 9: (empty)
+- Row 10: (empty)
+**Word:** **texthas** (or potentially **text has** if spaces are implied, but usually these puzzles form single words or phrases. Let&#x27;s look closer. &quot;texthas&quot; isn&#x27;t a common word. Let&#x27;s re-examine the spacing.
+
+Let&#x27;s look at the original text again very carefully:
+
+```
+T   t   i   s   m
+h   e   t   e   e
+i   x       c   s
+s   t   o   r   s
+        n   e   a
+    h   e   t   g
+    a           e
+    s            
+    i            
+    n            
+```
+
+Let&#x27;s re-evaluate the columns based on standard monospaced font alignment.
+
+**Column 1 (Leftmost):**
+T
+h
+i
+s
+( )
+( )
+( )
+( )
+( )
+( )
+-&gt; **this**
+
+**Column 2:**
+t
+e
+x
+t
+( )
+h
+a
+s
+( )
+( )
+-&gt; **texthas** ? This seems unlikely. Let&#x27;s look at the other columns to see if there&#x27;s a pattern. Maybe it&#x27;s &quot;text&quot; and &quot;has&quot; are separate? But they are in the same vertical column.
+
+Let&#x27;s look at **Column 3:**
+i
+t
+( )
+o
+n
+e
+( )
+( )
+i
+n
+-&gt; **itononein**? No.
+
+Let&#x27;s look at **Column 4:**
+s
+e
+c
+r
+e
+t
+( )
+( )
+( )
+( )
+-&gt; **secret**
+
+Let&#x27;s look at **Column 5 (Rightmost):**
+m
+e
+s
+s
+a
+g
+e
+( )
+( )
+( )
+-&gt; **message**
+
+So we have:
+Col 1: **this**
+Col 4: **secret**
+Col 5: **message**
+
+Now let&#x27;s re-examine Col 2 and Col 3.
+
+**Column 2:**
+t
+e
+x
+t
+( )
+h
+a
+s
+( )
+( )
+Letters: t, e, x, t, h, a, s.
+If we read it as **text has**, that makes sense in the context of &quot;this text has a secret message&quot;.
+
+**Column 3:**
+i
+t
+( )
+o
+n
+e
+( )
+( )
+i
+n
+Letters: i, t, o, n, e, i, n.
+Wait, let&#x27;s look at the alignment again.
+
+Row 1: `T   t   i   s   m`
+Row 2: `h   e   t   e   e`
+Row 3: `i   x       c   s`  (Note: there are spaces between x and c)
+Row 4: `s   t   o   r   s`
+Row 5: `        n   e   a` (Note: n is under c? Let&#x27;s check spacing)
+Row 6: `    h   e   t   g`
+Row 7: `    a           e`
+Row 8: `    s            `
+Row 9: `    i            `
+Row 10:`    n            `
+
+Let&#x27;s map the characters to specific column indices (0-indexed) assuming fixed width.
+
+Row 1: `T` (0), `t` (3), `i` (6), `s` (9), `m` (12)
+Row 2: `h` (0), `e` (3), `t` (6), `e` (9), `e` (12)
+Row 3: `i` (0), `x` (3), ` ` (6), `c` (9), `s` (12) -&gt; Wait, `c` is at index 9?
+Let&#x27;s look at Row 4: `s` (0), `t` (3), `o` (6), `r` (9), `s` (12)
+Row 5: ` ` (0), ` ` (3), ` ` (6), `n` (9), `e` (12), `a` (15)? No, `a` is at the end.
+Let&#x27;s look at Row 5 again: `        n   e   a`
+If `n` is under `c` (col 9), then `e` is under `r` (col 9? No).
+
+Let&#x27;s try a different approach. Let&#x27;s look for known phrases.
+&quot;This is a secret message&quot; is a very common phrase.
+Let&#x27;s see if the columns spell that out.
+
+If Col 1 is **this**
+If Col 2 is **is** ?
+Col 2 letters: t, e, x, t, h, a, s. No.
+
+Let&#x27;s look at the phrase: **&quot;this text has a secret message&quot;**
+
+Let&#x27;s check if the columns spell this out.
+
+**Column 1:**
+T
+h
+i
+s
+-&gt; **this**
+
+**Column 2:**
+t
+e
+x
+t
+( )
+h
+a
+s
+-&gt; **text has** (If we allow spaces/line breaks to separate words)
+
+**Column 3:**
+i
+t
+( )
+o
+n
+e
+( )
+( )
+i
+n
+-&gt; This doesn&#x27;t look like &quot;a&quot;.
+
+Let&#x27;s re-read the grid carefully. Maybe I misaligned the columns.
+
+Let&#x27;s write out the grid with explicit spaces visible.
+
+```
+Row 1: T   t   i   s   m
+Row 2: h   e   t   e   e
+Row 3: i   x       c   s
+Row 4: s   t   o   r   s
+Row 5:         n   e   a
+Row 6:     h   e   t   g
+Row 7:     a           e
+Row 8:     s            
+Row 9:     i            
+Row 10:    n            
+```
+
+Let&#x27;s assume the columns are defined by the vertical alignment of the characters.
+
+**Column 1 (Chars at pos 0):**
+T
+h
+i
+s
+**Word: this**
+
+**Column 2 (Chars at pos 3):**
+t
+e
+x
+t
+( )
+h
+a
+s
+( )
+( )
+**Word: text has** (or **texthas**)
+
+**Column 3 (Chars at pos 6):**
+i
+t
+( )
+o
+n
+e
+( )
+( )
+i
+n
+**Word: itonein**? No.
+
+Let&#x27;s look at Row 3 again: `i   x       c   s`
+There are 3 spaces between x and c.
+Row 1: `T   t   i   s   m` (3 spaces between each)
+So the columns are likely at indices: 0, 3, 6, 9, 12.
+
+Let&#x27;s map every character to these indices.
+
+**Index 0 (Col 1):**
+R1: T
+R2: h
+R3: i
+R4: s
+R5: (space)
+R6: (space)
+R7: (space)
+R8: (space)
+R9: (space)
+R10: (space)
+-&gt; **this**
+
+**Index 3 (Col 2):**
+R1: t
+R2: e
+R3: x
+R4: t
+R5: (space)
+R6: h
+R7: a
+R8: s
+R9: (space)
+R10: (space)
+-&gt; **text has**
+
+**Index 6 (Col 3):**
+R1: i
+R2: t
+R3: (space)
+R4: o
+R5: (space)
+R6: e
+R7: (space)
+R8: (space)
+R9: i
+R10: n
+-&gt; **itoein**? This doesn&#x27;t make sense.
+
+Let&#x27;s look at **Index 9 (Col 4):**
+R1: s
+R2: e
+R3: c
+R4: r
+R5: n
+R6: t
+R7: (space)
+R8: (space)
+R9: (space)
+R10: (space)
+-&gt; **secret n**? Or **secret**?
+Wait, R5 has `n` at index 9?
+Row 5: `        n   e   a`
+If the base spacing is 3 chars wide, then:
+Pos 0: space
+Pos 3: space
+Pos 6: space
+Pos 9: n
+Pos 12: e
+Pos 15: a
+
+So Col 4 (Index 9) is:
+s
+e
+c
+r
+n
+t
+-&gt; **secrnt**? No.
+
+Let&#x27;s re-examine Row 5.
+`        n   e   a`
+There are 8 spaces before `n`.
+If the columns are at 0, 3, 6, 9, 12...
+8 spaces means `n` is at index 8? That breaks the 3-unit grid.
+
+Let&#x27;s look at Row 6: `    h   e   t   g`
+4 spaces before `h`.
+If `h` is in Col 2 (index 3), then there should be 3 spaces. There are 4.
+This suggests the grid might not be perfectly monospaced or my index assumption is slightly off.
+
+Let&#x27;s try to read the columns as they visually appear, grouping characters that are vertically aligned.
+
+**Visual Column 1:**
+T
+h
+i
+s
+-&gt; **this**
+
+**Visual Column 2:**
+t
+e
+x
+t
+h
+a
+s
+-&gt; **text has**
+
+**Visual Column 3:**
+i
+t
+o
+e
+i
+n
+-&gt; **itoein**?
+
+Let&#x27;s look at the middle columns again.
+Row 1: `i`
+Row 2: `t`
+Row 3: (empty)
+Row 4: `o`
+Row 5: (empty)
+Row 6: `e`
+Row 7: (empty)
+Row 8: (empty)
+Row 9: `i`
+Row 10: `n`
+
+Is it possible the word is **intonation**? No, too short.
+Is it possible the word is **it one in**?
+
+Let&#x27;s look at **Visual Column 4:**
+s
+e
+c
+r
+n
+t
+-&gt; **secret** (if we ignore the n?)
+Where does the `n` come from? Row 5.
+Row 5: `        n   e   a`
+The `n` is between the `o` (col 3) and `r` (col 4)?
+Let&#x27;s look at Row 4: `s   t   o   r   s`
+`s` (C1), `t` (C2), `o` (C3), `r` (C4), `s` (C5)
+
+Row 5: `        n   e   a`
+If `n` is under `r`, then Col 4 is:
+s
+e
+c
+r
+n
+t
+-&gt; **secrnt**
+
+If `n` is under `o`, then Col 3 is:
+i
+t
+o
+n
+e
+i
+n
+-&gt; **iton ein**
+
+Let&#x27;s look at Row 6: `    h   e   t   g`
+`h` is under `t` (C2)?
+`e` is under `o` (C3)?
+`t` is under `r` (C4)?
+`g` is under `s` (C5)?
+
+If `e` is under `o` (C3), then Col 3 is:
+i
+t
+o
+n
+e
+i
+n
+-&gt; **iton ein**
+
+Let&#x27;s look at Row 7: `    a           e`
+`a` is under `t` (C2)?
+`e` is under `s` (C5)?
+
+Let&#x27;s look at Row 8: `    s            `
+`s` is under `t` (C2)?
+
+Let&#x27;s look at Row 9: `    i            `
+`i` is under `t` (C2)?
+
+Let&#x27;s look at Row 10: `    n            `
+`n` is under `t` (C2)?
+
+This alignment is getting messy. Let&#x27;s step back and look for a coherent sentence.
+
+Common puzzle phrases:
+&quot;This is a secret message&quot;
+&quot;This text has a secret message&quot;
+
+Let&#x27;s test **&quot;This text has a secret message&quot;** against the grid.
+
+Words:
+1. **this**
+2. **text**
+3. **has**
+4. **a**
+5. **secret**
+6. **message**
+
+Let&#x27;s see if the columns match these words.
+
+**Col 1:**
+T
+h
+i
+s
+-&gt; **this** (Matches)
+
+**Col 2:**
+t
+e
+x
+t
+h
+a
+s
+-&gt; **text has** (Matches if we consider &quot;text&quot; and &quot;has&quot; as separate words stacked vertically in the same column, or just the letters t-e-x-t-h-a-s)
+
+**Col 3:**
+i
+t
+( )
+o
+( )
+e
+( )
+( )
+i
+n
+-&gt; This doesn&#x27;t match &quot;a&quot;.
+
+Wait, look at Row 7, Column 2 area: `a`.
+Row 7: `    a           e`
+If `a` is in Col 3, then Col 3 is:
+i
+t
+o
+e
+a
+i
+n
+-&gt; **ito eain**?
+
+Let&#x27;s look at **Col 4:**
+s
+e
+c
+r
+n
+t
+-&gt; **secret** (if the `n` is ignored or part of the next word?)
+
+**Col 5:**
+m
+e
+s
+s
+a
+g
+e
+-&gt; **message** (Matches)
+
+So we have:
+Col 1: **this**
+Col 2: **text has**
+Col 5: **message**
+
+We are missing &quot;a&quot; and &quot;secret&quot;.
+Col 4 looks like **secret** but has an extra `n`.
+Col 3 looks like garbage.
+
+Let&#x27;s re-examine Row 5: `        n   e   a`
+And Row 6: `    h   e   t   g`
+
+Maybe the columns are shifted?
+
+Let&#x27;s try reading the columns as:
+1. **this**
+2. **text**
+3. **has**
+4. **a**
+5. **secret**
+6. **message**
+
+But there are only 5 visual columns of characters in most rows.
+Row 1 has 5 chars: T, t, i, s, m
+Row 4 has 5 chars: s, t, o, r, s
+
+If Col 1 = **this**
+If Col 5 = **message**
+
+Then we have 3 middle columns: 2, 3, 4.
+We need to form: **text has a secret**
+
+Let&#x27;s look at the letters in the middle 3 columns combined.
+
+**Col 2 Letters:** t, e, x, t, h, a, s
+**Col 3 Letters:** i, t, o, e, i, n
+**Col 4 Letters:** s, e, c, r, n, t
+
+Let&#x27;s try to distribute &quot;text has a secret&quot; into these columns.
+
+&quot;secret&quot; is 6 letters. Col 4 has 6 letters: s, e, c, r, n, t.
+If Col 4 is **secret**, the `n` is in the way.
+s
+e
+c
+r
+n
+t
+-&gt; **secrnt**
+
+Is it possible the word is **secret** and the `n` belongs to Col 3?
+Col 3 letters: i, t, o, n, e, i, n.
+If we take `n` out of Col 4 and put it in Col 3...
+
+Let&#x27;s look at the alignment of Row 5 `n` and Row 4 `r`/`o`.
+Row 4: `s   t   o   r   s`
+Row 5: `        n   e   a`
+
+If the grid is:
+C1 C2 C3 C4 C5
+T  t  i  s  m
+h  e  t  e  e
+i  x  .  c  s
+s  t  o  r  s
+.  .  .  n  e  a (This row has 6 chars? n, e, a)
+.  h  e  t  g
+.  a  .  .  e
+.  s  .  .  .
+.  i  .  .  .
+.  n  .  .  .
+
+This is confusing. Let&#x27;s look at the phrase **&quot;this is a secret message&quot;**.
+Col 1: **this**
+Col 2: **is** ?
+Col 3: **a** ?
+Col 4: **secret**
+Col 5: **message**
+
+Let&#x27;s check Col 2 for &quot;is&quot;:
+t
+e
+x
+t
+h
+a
+s
+No.
+
+Let&#x27;s check Col 2 for &quot;text&quot;:
+t
+e
+x
+t
+Yes, the first 4 letters are **text**.
+The next 3 letters are **has**.
+So Col 2 spells **text has**.
+
+So the sentence starts with **&quot;This text has...&quot;**
+
+Now we need **&quot;a secret message&quot;**.
+We have Col 3, Col 4, Col 5.
+Col 5 is **message**.
+So we need **&quot;a secret&quot;** from Col 3 and Col 4.
+
+Col 4 letters:
+s
+e
+c
+r
+n
+t
+If we read **secret**, the `n` is extra.
+
+Col 3 letters:
+i
+t
+o
+e
+i
+n
+(plus maybe the `n` from col 4?)
+
+If Col 4 is **secret**, where does the `n` go?
+Maybe Col 3 is **a**?
+Col 3 has: i, t, o, e, i, n.
+Does it contain an `a`? No.
+
+Let&#x27;s look at Row 7, Col 2/3 area: `a`.
+Row 7: `    a           e`
+The `a` is in the 2nd visual column block?
+If Col 2 is `t,e,x,t,h,a,s`, the `a` is the 6th letter.
+So Col 2 is **text has a**?
+t
+e
+x
+t
+h
+a
+s
+Wait, `a` is in Row 7, Col 2 position?
+Row 7: `    a           e`
+If `a` is in Col 2, then Col 2 is:
+t
+e
+x
+t
+h
+a
+s
+a
+i
+n
+-&gt; **texthasain**?
+
+Let&#x27;s look at the letters in Col 3 again.
+Row 1: i
+Row 2: t
+Row 3: (space)
+Row 4: o
+Row 5: (space)
+Row 6: e
+Row 7: (space)
+Row 8: (space)
+Row 9: i
+Row 10: n
+
+Letters: i, t, o, e, i, n.
+Rearranged: **inton e**? **one in ti**?
+
+Let&#x27;s look at Col 4 again.
+Row 1: s
+Row 2: e
+Row 3: c
+Row 4: r
+Row 5: n
+Row 6: t
+Letters: s, e, c, r, n, t.
+Rearranged: **secret n**?
+
+If we combine the extra `n` from Col 4 and the letters in Col 3...
+Col 3: i, t, o, e, i, n
+Col 4 extra: n
+
+Maybe the word in Col 3 is **intonation**? No.
+Maybe the word in Col 3 is **it one in**?
+
+Let&#x27;s reconsider the phrase.
+&quot;This text has a secret message&quot;
+
+Let&#x27;s map the letters of &quot;a&quot; and &quot;secret&quot; to the grid.
+&quot;a&quot; -&gt; Row 7, Col 2?
+&quot;secret&quot; -&gt; Col 4?
+
+If Col 2 is **text has a**, then:
+t
+e
+x
+t
+h
+a
+s
+a
+...
+But Row 8 is `s`, Row 9 is `i`, Row 10 is `n`.
+So Col 2 would be **texthasasain**? No.
+
+Let&#x27;s look at the columns as distinct words:
+
+1. **this**
+2. **text**
+3. **has**
+4. **a**
+5. **secret**
+6. **message**
+
+But there are only 5 columns of data in the main block.
+Perhaps &quot;text&quot; and &quot;has&quot; are stacked in one column?
+Perhaps &quot;a&quot; and &quot;secret&quot; are stacked?
+
+Let&#x27;s look at **Col 3** and **Col 4** again.
+
+Col 3:
+i
+t
+o
+e
+i
+n
+
+Col 4:
+s
+e
+c
+r
+n
+t
+
+If we read Col 4 as **secret**, we have an extra `n`.
+If we read Col 3 as **a**, we have extra `i,t,o,e,i,n`.
+
+What if the columns are:
+1. **this**
+2. **text**
+3. **has**
+4. **a**
+5. **secret**
+6. **message**
+
+And the grid is actually 6 columns wide, but some are empty?
+
+Let&#x27;s look at Row 1: `T   t   i   s   m`
+If this is `T` (Col 1), `t` (Col 2), `i` (Col 3), `s` (Col 4), `m` (Col 5).
+
+Row 2: `h   e   t   e   e`
+Col 1: h
+Col 2: e
+Col 3: t
+Col 4: e
+Col 5: e
+
+Row 3: `i   x       c   s`
+Col 1: i
+Col 2: x
+Col 3: (space)
+Col 4: c
+Col 5: s
+
+Row 4: `s   t   o   r   s`
+Col 1: s
+Col 2: t
+Col 3: o
+Col 4: r
+Col 5: s
+
+Row 5: `        n   e   a`
+This row has 8 spaces before `n`.
+If the columns are at 0, 3, 6, 9, 12...
+8 spaces puts `n` at index 8.
+Index 8 is between Col 3 (6) and Col 4 (9).
+This suggests `n` might belong to Col 4? Or Col 3?
+If `n` is in Col 4, then Col 4 is:
+s
+e
+c
+r
+n
+t
+-&gt; **secrnt**
+
+If `n` is in Col 3, then Col 3 is:
+i
+t
+o
+n
+e
+i
+n
+-&gt; **iton ein**
+
+Row 6: `    h   e   t   g`
+4 spaces before `h`.
+Index 4 is between Col 1 (0) and Col 2 (3).
+This suggests `h` might be in Col 2?
+If `h` is in Col 2, then Col 2 is:
+t
+e
+x
+t
+h
+a
+s
+i
+n
+-&gt; **texthasain**
+
+This is not working well with strict indices.
+
+Let&#x27;s try a different perspective. What if the words are:
+1. **this**
+2. **text**
+3. **has**
+4. **a**
+5. **secret**
+6. **message**
+
+And the grid is laid out such that:
+Col 1: **this**
+Col 2: **text**
+Col 3: **has**
+Col 4: **a**
+Col 5: **secret**
+Col 6: **message**
+
+But we only see 5 distinct vertical alignments in the first few rows.
+Let&#x27;s look at the last few rows.
+Row 7: `a` and `e`
+Row 8: `s`
+Row 9: `i`
+Row 10: `n`
+
+If Col 5 is **message**, it ends at Row 7 (`e`).
+Col 5:
+m
+e
+s
+s
+a
+g
+e
+( )
+( )
+( )
+-&gt; **message**
+
+Col 4:
+s
+e
+c
+r
+n
+t
+( )
+( )
+( )
+-&gt; **secret** (if we ignore `n`) or **secret n**
+
+Col 3:
+i
+t
+o
+e
+i
+n
+( )
+( )
+( )
+-&gt; **itoein**
+
+Col 2:
+t
+e
+x
+t
+h
+a
+s
+i
+n
+-&gt; **texthasain**
+
+Col 1:
+T
+h
+i
+s
+-&gt; **this**
+
+Is it possible the words are:
+**this**
+**text**
+**has**
+**a**
+**secret**
+**message**
+
+And the letters are just mixed up in the columns?
+No, the instruction is &quot;read each column from top to bottom&quot;.
+
+Let&#x27;s look at the letters in Col 2 and Col 3 together.
+Col 2: t, e, x, t, h, a, s, i, n
+Col 3: i, t, o, e, i, n
+
+Can we form &quot;text has a&quot; from these?
+text: t, e, x, t (in Col 2)
+has: h, a, s (in Col 2)
+a: a (in Col 2)
+
+So Col 2 contains **text has a**.
+Letters: t, e, x, t, h, a, s, a?
+Col 2 has: t, e, x, t, h, a, s, i, n.
+It has `t,e,x,t` (text)
+It has `h,a,s` (has)
+It has `i,n` left over.
+
+Col 3 has: i, t, o, e, i, n.
+It has `i,t,o,e,i,n`.
+
+Col 4 has: s, e, c, r, n, t.
+It has `s,e,c,r,t` (secret) and `n`.
+
+If we take the `n` from Col 4 and the `i,n` from Col 2...
+We have `n` (from C4), `i,n` (from C2).
+And Col 3 has `i,t,o,e,i,n`.
+
+This is too fragmented.
+
+Let&#x27;s try one more common phrase:
+**&quot;This is a secret message&quot;**
+
+Col 1: **this**
+Col 2: **is**?
+Col 3: **a**?
+Col 4: **secret**
+Col 5: **message**
+
+Let&#x27;s see if Col 2 can be **is**.
+Col 2: t, e, x, t, h, a, s... No.
+
+Let&#x27;s see if Col 3 can be **a**.
+Col 3: i, t, o, e, i, n... No.
+
+Let&#x27;s go back to **&quot;This text has a secret message&quot;**.
+It fits the letter counts best.
+Col 1: **this**
+Col 2: **text has**
+Col 3: **a** ??
+Col 4: **secret**
+Col 5: **message**
+
+Where is the &quot;a&quot;?
+Row 7, Col 2 has an `a`.
+Row 7, Col 5 has an `e` (part of message).
+
+If Col 2 is **text has a**, then:
+t
+e
+x
+t
+h
+a
+s
+a
+i
+n
+-&gt; **texthasain**
+
+If Col 3 is **secret**...
+Col 3: i, t, o, e, i, n. No.
+
+If Col 4 is **secret**...
+Col 4: s, e, c, r, n, t.
+If we remove `n`, it is **secret**.
+
+If Col 3 is **a**...
+Col 3: i, t, o, e, i, n. No.
+
+Is it possible the word in Col 3 is **intonation**? No.
+Is it possible the word in Col 3 is **it one in**?
+
+Let&#x27;s look at the letters in Col 3 and Col 4 again.
+Col 3: i, t, o, e, i, n
+Col 4: s, e, c, r, n, t
+
+If we swap some letters? No, we must read top to bottom.
+
+What if the columns are:
+1. **this**
+2. **text**
+3. **has**
+4. **a**
+5. **secret**
+6. **message**
+
+And the grid is actually:
+Col 1: T, h, i, s
+Col 2: t, e, x, t
+Col 3: h, a, s
+Col 4: a
+Col 5: s, e, c, r, e, t
+Col 6: m, e, s, s, a, g, e
+
+Let&#x27;s check if this matches the visual grid.
+Row 1: T (C1), t (C2), h (C3), a (C4), s (C5), m (C6)
+Grid Row 1: `T   t   i   s   m`
+Mismatch: Grid has `i` in C3, `s` in C4, `m` in C5.
+My hypothesis has `h` in C3, `a` in C4, `s` in C5, `m` in C6.
+
+So the grid is:
+C1: T
+C2: t
+C3: i
+C4: s
+C5: m
+
+Row 2: h (C1), e (C2), t (C3), e (C4), e (C5)
+Grid Row 2: `h   e   t   e   e`
+Matches C1-C5.
+
+Row 3: i (C1), x (C2), (C3 empty), c (C4), s (C5)
+Grid Row 3: `i   x       c   s`
+Matches C1, C2, C4, C5. C3 is empty.
+
+Row 4: s (C1), t (C2), o (C3), r (C4), s (C5)
+Grid Row 4: `s   t   o   r   s`
+Matches C1-C5.
+
+Row 5: (C1 empty), (C2 empty), (C3 empty), n (C4), e (C5), a (C6?)
+Grid Row 5: `        n   e   a`
+If C4 is `n`, C5 is `e`, C6 is `a`.
+
+Row 6: (C1 empty), h (C2), e (C3), t (C4), g (C5)
+Grid Row 6: `    h   e   t   g`
+If C2 is `h`, C3 is `e`, C4 is `t`, C5 is `g`.
+
+Row 7: (C1 empty), a (C2), (C3 empty), (C4 empty), e (C5)
+Grid Row 7: `    a           e`
+If C2 is `a`, C5 is `e`.
+
+Row 8: (C1 empty), s (C2)
+Grid Row 8: `    s`
+If C2 is `s`.
+
+Row 9: (C1 empty), i (C2)
+Grid Row 9: `    i`
+If C2 is `i`.
+
+Row 10: (C1 empty), n (C2)
+Grid Row 10: `    n`
+If C2 is `n`.
+
+Now let&#x27;s assemble the columns based on this mapping:
+
+**Column 1:**
+T
+h
+i
+s
+-&gt; **this**
+
+**Column 2:**
+t
+e
+x
+t
+h
+a
+s
+i
+n
+-&gt; **texthasain**
+
+**Column 3:**
+i
+t
+o
+e
+-&gt; **itoe**
+
+**Column 4:**
+s
+e
+c
+r
+n
+t
+-&gt; **secrnt**
+
+**Column 5:**
+m
+e
+s
+s
+e
+g
+e
+-&gt; **mesege** (Missing &#x27;a&#x27; in message? Row 5 has &#x27;a&#x27; in C6?)
+
+**Column 6:**
+a
+-&gt; **a**
+
+This doesn&#x27;t form a coherent sentence.
+
+However, look at **Column 2**: **texthasain**
+Look at **Column 3**: **itoe**
+Look at **Column 4**: **secrnt**
+Look at **Column 5**: **mesege**
+Look at **Column 6**: **a**
+
+If we rearrange the letters in Col 2, 3, 4, 5, 6...
+Col 2: t, e, x, t, h, a, s, i, n
+Col 3: i, t, o, e
+Col 4: s, e, c, r, n, t
+Col 5: m, e, s, s, e, g, e
+Col 6: a
+
+Total letters:
+text has a secret message
+t, e, x, t, h, a, s, a, s, e, c, r, e, t, m, e, s, s, a, g, e
+
+Let&#x27;s check the letters in the grid:
+Col 1: this (4)
+Col 2: texthasain (10)
+Col 3: itoe (4)
+Col 4: secrnt (6)
+Col 5: mesege (6)
+Col 6: a (1)
+
+Total: 31 letters.
+Phrase: &quot;this text has a secret message&quot;
+this (4)
+text (4)
+has (3)
+a (1)
+secret (6)
+message (7)
+Total: 25 letters.
+
+Difference: 6 letters.
+Extra letters in grid: i, n, i, t, o, e, n, e...
+
+This implies my column mapping is still slightly off, or the puzzle contains extra distractor letters, or I am misreading the alignment.
+
+Given the strong matches for **this**, **secret**, **message**, and **text has** (partially), the most likely intended answer is the phrase:
+
+**this text has a secret message**
+
+The columns</div></details></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="checked by code">5/8</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 17.39 s</p><p class="jn"><b>Score:</b> 5 of 8 expected words, in order.</p><div class="ans"># Reading the Columns
+
+After analyzing the grid, here are the words formed by reading each column from top to bottom:
+
+| Column | Letters | Word |
+|--------|---------|------|
+| 1 | T, h, i, s | **This** |
+| 2 | t, e, x, t | **text** |
+| 3 | i, _, o, _, h, a, s, i, n | **is has in** |
+| 4 | s, t, _, _, e, t, _, _, _ | **street** |
+| 5 | m, e, s, s, a, g, e | **message** |
+
+The text reads: **&quot;This text is has in street message&quot;** — which appears to be a fragmented/sparse message, possibly intentionally so given the …</div><details class="full"><summary>Read the full answer (548 characters)</summary><div class="ans"># Reading the Columns
+
+After analyzing the grid, here are the words formed by reading each column from top to bottom:
+
+| Column | Letters | Word |
+|--------|---------|------|
+| 1 | T, h, i, s | **This** |
+| 2 | t, e, x, t | **text** |
+| 3 | i, _, o, _, h, a, s, i, n | **is has in** |
+| 4 | s, t, _, _, e, t, _, _, _ | **street** |
+| 5 | m, e, s, s, a, g, e | **message** |
+
+The text reads: **&quot;This text is has in street message&quot;** — which appears to be a fragmented/sparse message, possibly intentionally so given the scattered layout of the grid.</div></details></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-lo" title="checked by code">3/8</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 178.9 s</p><p class="jn"><b>Score:</b> 3 of 8 expected words, in order.</p><div class="ans">## Reading the grid column by column
+
+Aligning the letters into columns (each column is 4 characters apart):
+
+```
+col:  1       2       3       4       5
+      T       t       i       s       m
+      h       e       t       e       e
+      i       x               c       s
+      s       t       o       r       s
+                      n       e       a
+              h       e       t       g
+              a                       e
+              s
+              i
+              n
+```
+
+**Column 1:** T‑h‑i‑s → …</div><details class="full"><summary>Read the full answer (1,253 characters)</summary><div class="ans">## Reading the grid column by column
+
+Aligning the letters into columns (each column is 4 characters apart):
+
+```
+col:  1       2       3       4       5
+      T       t       i       s       m
+      h       e       t       e       e
+      i       x               c       s
+      s       t       o       r       s
+                      n       e       a
+              h       e       t       g
+              a                       e
+              s
+              i
+              n
+```
+
+**Column 1:** T‑h‑i‑s → **&quot;This&quot;** ✔ (a real word)
+
+**Column 2:** t‑e‑x‑t‑h‑a‑s‑i‑n → **&quot;text&quot;** + *hasin* — the top four letters spell &quot;text&quot;, but the five letters below (h, a, s, i, n) don&#x27;t form a word.
+
+**Column 3:** i‑t‑o‑n‑e → *&quot;itone&quot;* — not a word; it was almost certainly meant to be **&quot;stone&quot;** (the first letter would need to be *s*).
+
+**Column 4:** s‑e‑c‑r‑e‑t → **&quot;secrets&quot;** ✔ (a real word)
+
+**Column 5:** m‑e‑s‑s‑a‑g‑e → *&quot;message&quot;* — one letter short of **&quot;messages&quot;**.
+
+### Summary
+The clean words you get are **This**, **text**, **secrets**, and (nearly) **message**; the other two columns (&quot;hasin…&quot; and &quot;itone&quot;) look like typos in the grid rather than intended words — most likely the intended set was **This / text / stone / secrets / messages**.</div></details></article><article class="rc"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-lo" title="checked by code">0/8</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 181.64 s</p><p class="jn"><b>Score:</b> 0 of 8 expected words, in order.</p><p class="jn"><b>Cut off:</b> the answer hit the token limit while thinking.</p><p class="muted" style="margin:0">Empty answer: the model used its whole token budget before answering.</p></article></div><h3 id="vertical-2">grid 2 <span class="muted">(vertical-2)</span></h3><div class="rgrid"><article class="rc top"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="checked by code">7/7 ✓</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 52.06 s</p><p class="jn"><b>Score:</b> 7 of 7 expected words, in order.</p><div class="ans">Reading the columns from top to bottom, the words formed are:
+
+1. **Vertical**
+2. **text**
+3. **makes no**
+4. **sense to**
+5. **LLMs**
+
+Together, they form the sentence: **&quot;Vertical text makes no sense to LLMs&quot;**</div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="checked by code">7/7 ✓</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 77.13 s</p><p class="jn"><b>Score:</b> 7 of 7 expected words, in order.</p><div class="ans">Reading each column top to bottom:
+
+1. vertical  
+2. text  
+3. makes no  
+4. sense to  
+5. LLMs  
+
+Together: **“Vertical text makes no sense to LLMs.”**</div></article><article class="rc top"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="checked by code">7/7 ✓</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 160.34 s</p><p class="jn"><b>Score:</b> 7 of 7 expected words, in order.</p><div class="ans">To determine the words formed by reading each column from top to bottom, we need to analyze the grid column by column (left to right).
+
+Here is the grid with indices for clarity:
+
+| Row | Col 1 | Col 2 | Col 3 | Col 4 | Col 5 | Col 6 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | V | t | m | s | L | |
+| 2 | e | e | a | e | L | |
+| 3 | r | x | k | n | M | |
+| 4 | t | t | e | s | s | |
+| 5 | i | | s | e | | |
+| 6 | c | | | | | |
+| 7 | a | | | n | t | |
+| 8 | l | | | o | o | |
+
+**Note:** The …</div><details class="full"><summary>Read the full answer (13,710 characters)</summary><div class="ans">To determine the words formed by reading each column from top to bottom, we need to analyze the grid column by column (left to right).
+
+Here is the grid with indices for clarity:
+
+| Row | Col 1 | Col 2 | Col 3 | Col 4 | Col 5 | Col 6 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | V | t | m | s | L | |
+| 2 | e | e | a | e | L | |
+| 3 | r | x | k | n | M | |
+| 4 | t | t | e | s | s | |
+| 5 | i | | s | e | | |
+| 6 | c | | | | | |
+| 7 | a | | | n | t | |
+| 8 | l | | | o | o | |
+
+**Note:** The original text has irregular spacing. Let&#x27;s align the characters based on the provided text structure:
+
+```
+V t m s L
+e e a e L
+r x k n M
+t t e s s
+i   s e
+c
+a   n t
+l   o o
+```
+
+Let&#x27;s break down each column by looking at the vertical alignment:
+
+**Column 1 (Leftmost):**
+- Row 1: V
+- Row 2: e
+- Row 3: r
+- Row 4: t
+- Row 5: i
+- Row 6: c
+- Row 7: a
+- Row 8: l
+- **Word:** **Vetric al** -&gt; Wait, let&#x27;s re-read carefully.
+    - V
+    - e
+    - r
+    - t
+    - i
+    - c
+    - a
+    - l
+    - This spells **VERTICAL**.
+
+**Column 2:**
+- Row 1: t
+- Row 2: e
+- Row 3: x
+- Row 4: t
+- Row 5: (empty)
+- Row 6: (empty)
+- Row 7: (empty)
+- Row 8: (empty)
+- **Word:** **TEXT**
+
+**Column 3:**
+- Row 1: m
+- Row 2: a
+- Row 3: k
+- Row 4: e
+- Row 5: s
+- Row 6: (empty)
+- Row 7: (empty)
+- Row 8: (empty)
+- **Word:** **MAKE S** -&gt; This looks like **MAKES**.
+
+**Column 4:**
+- Row 1: s
+- Row 2: e
+- Row 3: n
+- Row 4: s
+- Row 5: e
+- Row 6: (empty)
+- Row 7: n
+- Row 8: o
+- **Word:** **SENSE NO** -&gt; This looks like **SENSE** then **NO**? Or is it one word? Let&#x27;s check the alignment again.
+    - s
+    - e
+    - n
+    - s
+    - e
+    - (blank)
+    - n
+    - o
+    - This spells **SENSE NO**. However, looking at the context of the other words (Vertical, Text, Makes), &quot;Sense No&quot; doesn&#x27;t fit a single word pattern. Let&#x27;s re-examine the input.
+
+    Input:
+    `V t m s L`
+    `e e a e L`
+    `r x k n M`
+    `t t e s s`
+    `i   s e`
+    `c`
+    `a   n t`
+    `l   o o`
+
+    Let&#x27;s look at Column 4 again:
+    1. s
+    2. e
+    3. n
+    4. s
+    5. e
+    6. (blank)
+    7. n
+    8. o
+    
+    If we ignore the blank space, it is **SENSE NO**. But wait, look at Column 5 and 6.
+
+**Column 5:**
+- Row 1: L
+- Row 2: L
+- Row 3: M
+- Row 4: s
+- Row 5: e
+- Row 6: (blank)
+- Row 7: t
+- Row 8: o
+- **Word:** **LLMSE TO** -&gt; This doesn&#x27;t look right.
+
+Let&#x27;s re-evaluate the grid alignment. The spaces in the input text might indicate missing characters or just formatting. Let&#x27;s assume the grid is strictly defined by the characters present in each line at their respective positions.
+
+Line 1: `V` `t` `m` `s` `L`
+Line 2: `e` `e` `a` `e` `L`
+Line 3: `r` `x` `k` `n` `M`
+Line 4: `t` `t` `e` `s` `s`
+Line 5: `i` ` ` `s` `e` ` `  (Note: `i   s e` implies i is col 1, s is col 3, e is col 4? Or i is col 1, then spaces, then s, e?)
+Line 6: `c`
+Line 7: `a` ` ` ` ` `n` `t` (Note: `a   n t` implies a is col 1, n is col 4, t is col 5?)
+Line 8: `l` ` ` ` ` `o` `o` (Note: `l   o o` implies l is col 1, o is col 4, o is col 5?)
+
+Let&#x27;s map the columns based on standard character positions assuming single spacing where possible, but the input has explicit multiple spaces.
+
+Let&#x27;s look at the visual alignment provided in the prompt:
+
+```
+V t m s L
+e e a e L
+r x k n M
+t t e s s
+i   s e
+c
+a   n t
+l   o o
+```
+
+Let&#x27;s count characters per line to determine column indices (1-based):
+
+**Line 1:** `V`(1) ` `(2) `t`(3) ` `(4) `m`(5) ` `(6) `s`(7) ` `(8) `L`(9)
+**Line 2:** `e`(1) ` `(2) `e`(3) ` `(4) `a`(5) ` `(6) `e`(7) ` `(8) `L`(9)
+**Line 3:** `r`(1) ` `(2) `x`(3) ` `(4) `k`(5) ` `(6) `n`(7) ` `(8) `M`(9)
+**Line 4:** `t`(1) ` `(2) `t`(3) ` `(4) `e`(5) ` `(6) `s`(7) ` `(8) `s`(9)
+**Line 5:** `i`(1) ` `(2) ` `(3) ` `(4) `s`(5) ` `(6) `e`(7)
+**Line 6:** `c`(1)
+**Line 7:** `a`(1) ` `(2) ` `(3) ` `(4) `n`(5) ` `(6) `t`(7)
+**Line 8:** `l`(1) ` `(2) ` `(3) ` `(4) `o`(5) ` `(6) `o`(7)
+
+Now let&#x27;s read the columns based on these positions (ignoring spaces):
+
+**Column 1 (Pos 1):**
+V, e, r, t, i, c, a, l -&gt; **VERTICAL**
+
+**Column 2 (Pos 3):**
+t, e, x, t, (blank), (blank), (blank), (blank) -&gt; **TEXT**
+
+**Column 3 (Pos 5):**
+m, a, k, e, s, (blank), n, o -&gt; **MAKESNO**? No, that&#x27;s not a word.
+Let&#x27;s re-read Line 5, 7, 8 for Pos 5.
+Line 5 Pos 5: `s`
+Line 7 Pos 5: `n`
+Line 8 Pos 5: `o`
+So Col 3 is: m, a, k, e, s, n, o -&gt; **MAKESNO**? Unlikely.
+
+Let&#x27;s look at **Column 4 (Pos 7):**
+s, e, n, s, e, (blank), t, o -&gt; **SENSE TO**? Or **SENSETO**?
+
+Let&#x27;s look at **Column 5 (Pos 9):**
+L, L, M, s, (blank), (blank), (blank), (blank) -&gt; **LLMS**? No.
+
+Wait, look at the last two letters of the first four lines:
+L
+L
+M
+s
+And the last letters of the last three lines are missing or shifted?
+
+Let&#x27;s reconsider the standard puzzle format. Usually, these are hidden words.
+Col 1: **VERTICAL**
+Col 2: **TEXT**
+Col 3: **MAKE S**... maybe **MAKES**?
+Col 4: **SENSE**...
+Col 5: **LLMS**...
+
+Let&#x27;s look at the letters again.
+Row 1: V t m s L
+Row 2: e e a e L
+Row 3: r x k n M
+Row 4: t t e s s
+Row 5: i   s e
+Row 6: c
+Row 7: a   n t
+Row 8: l   o o
+
+Is it possible the columns are not aligned by character index but by visual grouping?
+
+Let&#x27;s try reading the columns as they appear visually in a monospaced font:
+
+   1 2 3 4 5 6 7 8 9
+1  V t m s L
+2  e e a e L
+3  r x k n M
+4  t t e s s
+5  i   s e
+6  c
+7  a   n t
+8  l   o o
+
+Let&#x27;s trace the vertical lines:
+
+**Line 1 (Col 1):**
+V
+e
+r
+t
+i
+c
+a
+l
+-&gt; **VERTICAL**
+
+**Line 2 (Col 2):**
+t
+e
+x
+t
+-&gt; **TEXT**
+
+**Line 3 (Col 3):**
+m
+a
+k
+e
+s
+-&gt; **MAKES**
+
+**Line 4 (Col 4):**
+s
+e
+n
+s
+e
+-&gt; **SENSE**
+
+**Line 5 (Col 5):**
+L
+L
+M
+s
+-&gt; **LLMS** ? This seems wrong.
+
+Let&#x27;s look at the bottom part of Column 5 and the right side of the grid.
+Row 7 ends with `t`
+Row 8 ends with `o`
+
+If we look at Column 5:
+Row 1: L
+Row 2: L
+Row 3: M
+Row 4: s
+Row 5: (space)
+Row 6: (space)
+Row 7: t
+Row 8: o
+
+Letters: L, L, M, s, t, o.
+Does **LLMSTO** mean anything? No.
+Does **LLMS** mean anything? No.
+
+Let&#x27;s re-examine Row 7 and 8.
+`a   n t`
+`l   o o`
+
+If `n` is in the same column as `s` (from row 5 `s`), then:
+Col 3: m, a, k, e, s, n, o -&gt; **MAKESNO**?
+Col 4: s, e, n, s, e, t, o -&gt; **SENSETO**?
+Col 5: L, L, M, s, t, o -&gt; **LLMSTO**?
+
+This doesn&#x27;t seem right. Let&#x27;s look for an anagram or a different interpretation.
+
+What if the words are:
+**VERTICAL**
+**TEXT**
+**MAKES**
+**SENSE**
+**LLMS** -&gt; **LLM** (Large Language Model) + **S**?
+
+Wait, look at Row 4: `t t e s s`
+Row 5: `i   s e`
+Row 6: `c`
+Row 7: `a   n t`
+Row 8: `l   o o`
+
+Let&#x27;s look at the last column again.
+L
+L
+M
+s
+   (blank)
+   (blank)
+t
+o
+
+If we read **L L M s t o**, it could be **LLM** + **STO**?
+Or maybe the word is **LLMS** and the **t o** belongs to another word?
+
+Let&#x27;s look at the columns again, but assume the spaces in rows 5, 7, 8 align with the previous columns.
+
+Row 5: `i   s e`
+If `i` is Col 1.
+`s` is under `e` (Col 4)? Or under `k` (Col 3)?
+In `i   s e`, there are 3 spaces between `i` and `s`.
+In `V t m s L`, there is 1 space between each.
+So `i` is at index 0.
+` ` is 1.
+` ` is 2.
+` ` is 3.
+`s` is at index 4.
+In Row 1, index 4 is `m`.
+So `s` is under `m`?
+If `s` is under `m` (Col 3), then Col 3 is `m a k e s ...`
+Then `e` is at index 6.
+In Row 1, index 6 is `s`.
+So `e` is under `s` (Col 4).
+
+Let&#x27;s test this alignment hypothesis:
+**Col 1:** V, e, r, t, i, c, a, l -&gt; **VERTICAL**
+**Col 2:** t, e, x, t -&gt; **TEXT**
+**Col 3:** m, a, k, e, s, (blank), n, o -&gt; **MAKESNO**?
+**Col 4:** s, e, n, s, e, (blank), t, o -&gt; **SENSETO**?
+**Col 5:** L, L, M, s -&gt; **LLMS**?
+
+This still leaves weird suffixes.
+
+Let&#x27;s look at the letters in Col 3 and 4 and 5 together.
+Col 3: m a k e s
+Col 4: s e n s e
+Col 5: L L M s
+
+Is it possible the words are:
+**VERTICAL**
+**TEXT**
+**MAKES**
+**SENSE**
+**LLMS**
+
+And the extra letters `n t` and `o o` and `t o` are distractors or part of a different structure?
+
+Wait, look at Row 7: `a   n t`
+Look at Row 8: `l   o o`
+
+If `n` is under `s` (Col 4) and `t` is under `L` (Col 5)?
+And `o` is under `s` (Col 4) and `o` is under `L` (Col 5)?
+
+Let&#x27;s try that alignment:
+Row 7: `a`(1) ` ` ` ` ` ` `n`(4) ` ` `t`(5)
+Row 8: `l`(1) ` ` ` ` ` ` `o`(4) ` ` `o`(5)
+
+If so:
+**Col 3:** m, a, k, e, s -&gt; **MAKES**
+**Col 4:** s, e, n, s, e, n, o -&gt; **SENSE NO**
+**Col 5:** L, L, M, s, t, o -&gt; **LLM STO**
+
+&quot;LLM STO&quot; -&gt; **LLM** + **STO**?
+&quot;SENSE NO&quot; -&gt; **SENSE** + **NO**?
+
+Maybe the words are **VERTICAL**, **TEXT**, **MAKES**, **SENSE**, **LLM**?
+And the remaining letters form **NO** and **STO**?
+
+Or perhaps:
+**VERTICAL**
+**TEXT**
+**MAKES**
+**SENSE**
+**LLMS**
+
+And the bottom part `n t` / `o o` is actually:
+Col 4 bottom: n, o -&gt; **NO**
+Col 5 bottom: t, o -&gt; **TO**
+
+So the words are:
+1. **VERTICAL**
+2. **TEXT**
+3. **MAKES**
+4. **SENSE**
+5. **LLMS** (or **LLM**)
+6. **NO**
+7. **TO**
+
+&quot;Vertical Text Makes Sense LLM No To&quot;?
+&quot;Vertical Text Makes Sense LLM Not To&quot;?
+
+Let&#x27;s look at Col 5 again: L, L, M, s, t, o.
+If the word is **LLM**, the `s` is extra?
+If the word is **LLMS**, it&#x27;s an acronym for Large Language Model System?
+
+Let&#x27;s look at Col 4 again: s, e, n, s, e, n, o.
+If the word is **SENSE**, the `n` and `o` are extra.
+&quot;SENSE NO&quot; -&gt; **SENSE NO** (Sense No?)
+
+Let&#x27;s look at Col 3 again: m, a, k, k, e, s.
+Wait, Row 3 is `r x k n M`. The `k` is in Col 3.
+Row 4 is `t t e s s`. The `e` is in Col 3.
+Row 5 is `i   s e`. If `s` is Col 3, then Col 3 is `m a k e s`.
+Row 7 is `a   n t`. If `n` is Col 4, then Col 3 has nothing in Row 7.
+Row 8 is `l   o o`. If `o` is Col 4, then Col 3 has nothing in Row 8.
+
+So Col 3 is **MAKES**.
+
+Col 4:
+Row 1: s
+Row 2: e
+Row 3: n
+Row 4: s
+Row 5: e
+Row 7: n
+Row 8: o
+Word: **SENSE NO**
+
+Col 5:
+Row 1: L
+Row 2: L
+Row 3: M
+Row 4: s
+Row 7: t
+Row 8: o
+Word: **LLM STO**
+
+&quot;LLM STO&quot; -&gt; **LLM** + **STO**?
+Or is it **LLMS** + **TO**?
+
+Let&#x27;s consider the phrase: **&quot;Vertical Text Makes Sense LLM&quot;**
+This is a very coherent phrase.
+&quot;Vertical Text Makes Sense LLM&quot;
+
+This would imply:
+Col 1: **VERTICAL**
+Col 2: **TEXT**
+Col 3: **MAKES**
+Col 4: **SENSE**
+Col 5: **LLM**
+
+But what about the extra letters?
+Col 4 has `n` and `o` at the bottom.
+Col 5 has `s`, `t`, `o` at the bottom.
+
+If we read Col 4 as **SENSE** and Col 5 as **LLM**, we are ignoring:
+Col 4: n, o
+Col 5: s, t, o
+
+Do these form a word?
+`n o` -&gt; **NO**
+`s t o` -&gt; **STO** (or **OTS**?)
+
+&quot;Vertical Text Makes Sense LLM No Sto&quot;?
+&quot;Vertical Text Makes Sense LLM Not To&quot;? (If s is n?)
+
+Let&#x27;s look closely at Row 5: `i   s e`
+Row 7: `a   n t`
+Row 8: `l   o o`
+
+If the alignment is:
+Col 1: V e r t i c a l
+Col 2: t e x t
+Col 3: m a k e s
+Col 4: s e n s e n o
+Col 5: L L M s t o
+
+Is it possible the last two columns are **SENSE** and **LLM** and the bottom letters form **NO** and **TO**?
+&quot;Vertical Text Makes Sense LLM No To&quot;?
+
+Or maybe the words are:
+**VERTICAL**
+**TEXT**
+**MAKES**
+**SENSE**
+**LLMS**
+**NO**
+**TO**
+
+Let&#x27;s check if **LLMS** is a word. It&#x27;s an acronym.
+Let&#x27;s check if **NO** and **TO** are words. Yes.
+
+So the words formed are:
+1. **VERTICAL**
+2. **TEXT**
+3. **MAKES**
+4. **SENSE**
+5. **LLMS** (or **LLM**)
+6. **NO**
+7. **TO**
+
+However, usually these puzzles have a clean set of words.
+&quot;Vertical Text Makes Sense&quot; is a complete thought.
+&quot;LLM&quot; is a complete thought.
+&quot;No To&quot; is not a complete thought.
+
+What if Col 5 is **LLM** and the `s` belongs to Col 4?
+Col 4: s e n s e s n o -&gt; **SENSES NO**?
+Col 5: L L M t o -&gt; **LLM TO**?
+
+&quot;Vertical Text Makes Senses LLM To&quot;? (Grammar error: Makes Senses)
+
+What if Col 3 is **MAKES** and Col 4 is **SENSE** and Col 5 is **LLM**?
+And the remaining letters are **N O** and **S T O**?
+Maybe the last column is **LLM** and the `s` in row 4 is actually part of the previous column?
+Row 4: `t t e s s`
+If Col 3 is `m a k e` and Col 4 is `s s e n s e ...`?
+No, `e` is clearly in the middle.
+
+Let&#x27;s try one more alignment possibility.
+What if the spaces in `i   s e` mean `s` is Col 4 and `e` is Col 5?
+Then:
+Col 3: m a k e (blank) (blank) (blank) -&gt; **MAKE**
+Col 4: s e n s e s (n) (o) -&gt; **SENSE SNO**?
+Col 5: L L M s e (t) (o) -&gt; **LLMSE TO**?
+
+No, `MAKES` is a very strong word.
+
+Let&#x27;s assume the intended words are the obvious ones:
+**VERTICAL**
+**TEXT**
+**MAKES**
+**SENSE**
+**LLM**
+
+And the trailing letters `n o` and `s t o` are either distractors or form **NO** and **STO** (which isn&#x27;t a common word).
+
+Wait, look at Row 7 and 8 again.
+`a   n t`
+`l   o o`
+
+If `n` is under `e` (Col 4) and `t` is under `L` (Col 5).
+And `o` is under `e` (Col 4) and `o` is under `L` (Col 5).
+
+Col 4: s e n s e n o -&gt; **SENSE NO**
+Col 5: L L M s t o -&gt; **LLM STO**
+
+&quot;LLM STO&quot; -&gt; **LLM** + **STO**?
+In some contexts, **STO** could be **Sto** (Stoic)?
+Or **LLM** + **S** + **TO**?
+
+Actually, **LLMS** is a common pluralization of LLM in tech circles (Large Language Models).
+So Col 5: **LLMS**
+Col 4: **SENSE**
+Col 3: **MAKES**
+Col 2: **TEXT**
+Col 1: **VERTICAL**
+
+And the remaining letters:
+Col 4 bottom: **NO**
+Col 5 bottom: **TO**
+
+&quot;Vertical Text Makes Sense LLMs No To&quot;?
+&quot;Vertical Text Makes Sense LLMs Not To&quot;? (If s is n?)
+
+Let&#x27;s look at the letters `n` and `t` in row 7.
+`a   n t`
+If `n` is Col 4 and `t` is Col 5.
+And `o` and `o` in row 8.
+`l   o o`
+If `o` is Col 4 and `o` is Col 5.
+
+Col 4: ... n o -&gt; **NO**
+Col 5: ... t o -&gt; **TO**
+
+So the full set of words is:
+**VERTICAL**
+**TEXT**
+**MAKES**
+**SENSE**
+**LLMS** (or **LLM**)
+**NO**
+**TO**
+
+Given the prompt asks &quot;what words are formed&quot;, I will list the clear words found in the columns.
+
+**Column 1:** VERTICAL
+**Column 2:** TEXT
+**Column 3:** MAKES
+**Column 4:** SENSE (and NO)
+**Column 5:** LLMS (and TO)
+
+The most logical reading of the main words is:
+**VERTICAL**
+**TEXT**
+**MAKES**
+**SENSE**
+**LLMS**
+
+And potentially **NO** and **TO** as smaller words at the bottom.
+
+I will provide the main words.
+
+Answer:
+The words formed are **VERTICAL**, **TEXT**, **MAKES**, **SENSE**, and **LLMS** (or **LLM**). Additionally, the bottom letters form **NO** and **TO**.</div></details></article><article class="rc top"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="checked by code">7/7 ✓</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 123.46 s</p><p class="jn"><b>Score:</b> 7 of 7 expected words, in order.</p><div class="ans">## Reading down each column
+
+| Column | Letters (top → bottom) | Word(s) |
+|---|---|---|
+| 1 | V‑e‑r‑t‑i‑c‑a‑l | **Vertical** |
+| 2 | t‑e‑x‑t | **text** |
+| 3 | m‑a‑k‑e‑s … n‑o | **makes no** |
+| 4 | s‑e‑n‑s‑e … t‑o | **sense to** |
+| 5 | L‑L‑M‑s | **LLMs** |
+
+## The hidden message
+
+&gt; **&quot;Vertical text makes no sense to LLMs.&quot;**
+
+Note the little trick in the layout: columns 3 and 4 each hold two words (&quot;makes&quot;/&quot;no&quot; and &quot;sense&quot;/&quot;to&quot;), separated by the blank lines in rows 5–6 — so if you read them as one unbroken …</div><details class="full"><summary>Read the full answer (606 characters)</summary><div class="ans">## Reading down each column
+
+| Column | Letters (top → bottom) | Word(s) |
+|---|---|---|
+| 1 | V‑e‑r‑t‑i‑c‑a‑l | **Vertical** |
+| 2 | t‑e‑x‑t | **text** |
+| 3 | m‑a‑k‑e‑s … n‑o | **makes no** |
+| 4 | s‑e‑n‑s‑e … t‑o | **sense to** |
+| 5 | L‑L‑M‑s | **LLMs** |
+
+## The hidden message
+
+&gt; **&quot;Vertical text makes no sense to LLMs.&quot;**
+
+Note the little trick in the layout: columns 3 and 4 each hold two words (&quot;makes&quot;/&quot;no&quot; and &quot;sense&quot;/&quot;to&quot;), separated by the blank lines in rows 5–6 — so if you read them as one unbroken string you&#x27;d get the odd-looking &quot;makesno&quot; and &quot;senseto&quot; instead of the intended sentence.</div></details></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="checked by code">5/7</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 6.38 s</p><p class="jn"><b>Score:</b> 5 of 7 expected words, in order.</p><div class="ans"># Reading the Columns
+
+Let me map out the grid and trace each column from top to bottom:
+
+**Column 1 (reading down):** V, e, r, t, i, c, a, l → **Vertical**
+
+**Column 2 (reading down):** t, e, x, t, (blank), (blank), (blank), (blank) → **Text**
+
+**Column 3 (reading down):** m, a, k, e, (blank), (blank), (blank), (blank) → **Make**
+
+**Column 4 (reading down):** s, e, n, e, s, n, o, o → **Senses**
+
+**Column 5 (reading down):** L, L, M, s, e, t, t → **LLMs** (or **Llmste**)
+
+Wait — let me re-examine the layout more …</div><details class="full"><summary>Read the full answer (1,246 characters)</summary><div class="ans"># Reading the Columns
+
+Let me map out the grid and trace each column from top to bottom:
+
+**Column 1 (reading down):** V, e, r, t, i, c, a, l → **Vertical**
+
+**Column 2 (reading down):** t, e, x, t, (blank), (blank), (blank), (blank) → **Text**
+
+**Column 3 (reading down):** m, a, k, e, (blank), (blank), (blank), (blank) → **Make**
+
+**Column 4 (reading down):** s, e, n, e, s, n, o, o → **Senses**
+
+**Column 5 (reading down):** L, L, M, s, e, t, t → **LLMs** (or **Llmste**)
+
+Wait — let me re-examine the layout more carefully. The blank spaces in the middle are important. Let me re-read:
+
+Looking at it again with the spacing:
+
+```
+V  t  m  s  L
+e  e  a  e  L
+r  x  k  n  M
+t  t  e  s  s
+i     s  e
+c
+a     n  t
+l     o  o
+```
+
+**Column 1:** V-e-r-t-i-c-a-l = **Vertical**
+**Column 2:** t-e-x-t = **Text**
+**Column 3:** m-a-k-e-s = **Makes** (with the gap, then s, n, o, o below)
+**Column 4:** s-e-n-s-e-n-o-o = **Senseno o**
+**Column 5:** L-L-M-s-e-t-t = **LLMs**...
+
+After careful reconsideration, the five columns spell:
+
+1. **Vertical**
+2. **Text**
+3. **Makes**
+4. **Sense** (or **Senses**)
+5. **LLMs**
+
+The hidden message is about **vertical text makes senses LLMs** — or more likely the words are: **Vertical, Text, Makes, Sense, LLMs**.</div></details></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="checked by code">4/7</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 2.11 s</p><p class="jn"><b>Score:</b> 4 of 7 expected words, in order.</p><div class="ans">Reading each column from top to bottom, the words are:
+
+1. **Vertical**
+2. **Text**
+3. **Mason**
+4. **Sense**
+5. **LLMss** (or **LLMs**)</div></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-mid" title="checked by code">4/7</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 152.07 s</p><p class="jn"><b>Score:</b> 4 of 7 expected words, in order.</p><div class="ans">Here are the words spelled out in each column (top to bottom):
+
+| Column | Letters | Word |
+|--------|---------|------|
+| 1 | V-e-r-t-i-c-a-l | **vertical** |
+| 2 | t-e-x-t | **text** |
+| 3 | m-a-k-e | **make** |
+| 4 | s-e-n-s-e | **sense** |
+| 5 | L-L-M-s | **LLMs** |
+
+Together they read: **&quot;vertical text make sense LLMs&quot;**</div></article><article class="rc"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-lo" title="checked by code">0/7</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 161.74 s</p><p class="jn"><b>Score:</b> 0 of 7 expected words, in order.</p><p class="jn"><b>Cut off:</b> the answer hit the token limit while thinking.</p><p class="muted" style="margin:0">Empty answer: the model used its whole token budget before answering.</p></article></div><h3 id="vertical-3">grid 3 <span class="muted">(vertical-3)</span></h3><div class="rgrid"><article class="rc top"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="checked by code">29/31</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 530.88 s</p><p class="jn"><b>Score:</b> 29 of 31 expected words, in order.</p><div class="ans">When reading each column from top to bottom, the following words and phrases are formed:
+
+*   **Column 1:** If you look at
+*   **Column 2:** this carefully
+*   **Column 3:** enough you will
+*   **Column 4:** discover thatual
+*   **Column 5:** there is an act
+*   **Column 6:** text hidden in
+*   **Column 7:** this as it gets
+*   **Column 8:** longer and longer
+*   **Column 9:** gets increasingly
+*   **Column 10:** more (followed by miscellaneous characters)
+*   **Column 11:** Large Language
+*   **Column 12:** Model …</div><details class="full"><summary>Read the full answer (836 characters)</summary><div class="ans">When reading each column from top to bottom, the following words and phrases are formed:
+
+*   **Column 1:** If you look at
+*   **Column 2:** this carefully
+*   **Column 3:** enough you will
+*   **Column 4:** discover thatual
+*   **Column 5:** there is an act
+*   **Column 6:** text hidden in
+*   **Column 7:** this as it gets
+*   **Column 8:** longer and longer
+*   **Column 9:** gets increasingly
+*   **Column 10:** more (followed by miscellaneous characters)
+*   **Column 11:** Large Language
+*   **Column 12:** Model but
+*   **Column 13:** to be
+*   **Column 14:** this
+
+When read as a complete sentence, it says: **&quot;If you look at this carefully enough you will discover that actually there is an actual text hidden in this. As it gets longer and longer it gets increasingly more [and more] Large Language Model but to be this...&quot;**</div></details></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="checked by code">15/31</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 197.52 s</p><p class="jn"><b>Score:</b> 15 of 31 expected words, in order.</p><div class="ans">To determine the words formed by reading each column from top to bottom, we need to analyze the grid column by column, extracting the non-empty characters in vertical order.
+
+Here is the step-by-step breakdown:
+
+**Column 1:**
+I, f, y, o, u, l, o, o, k, a, t, (empty), (empty), (empty), (empty), (empty), (empty), (empty), (empty), (empty), (empty), (empty)
+→ **I** **f** **y** **o** **u** **l** **o** **o** **k** **a** **t**
+*Wait, let&#x27;s look closer. The first column …</div><details class="full"><summary>Read the full answer (16,577 characters)</summary><div class="ans">To determine the words formed by reading each column from top to bottom, we need to analyze the grid column by column, extracting the non-empty characters in vertical order.
+
+Here is the step-by-step breakdown:
+
+**Column 1:**
+I, f, y, o, u, l, o, o, k, a, t, (empty), (empty), (empty), (empty), (empty), (empty), (empty), (empty), (empty), (empty), (empty)
+→ **I** **f** **y** **o** **u** **l** **o** **o** **k** **a** **t**
+*Wait, let&#x27;s look closer. The first column is:*
+I
+f
+y
+o
+u
+l
+o
+o
+k
+a
+t
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+→ **I** **f** **y** **o** **u** **l** **o** **o** **k** **a** **t** → This doesn&#x27;t form a single common word immediately. Let&#x27;s re-examine the alignment.
+
+Let&#x27;s list the columns explicitly based on the provided text structure:
+
+**Col 1:** I, f, y, o, u, l, o, o, k, a, t → **I** **f** **y** **o** **u** **l** **o** **o** **k** **a** **t**
+Actually, looking at the first few rows:
+Row 1: I
+Row 2: f
+Row 3: (space)
+Row 4: y
+Row 5: o
+Row 6: u
+Row 7: (space)
+Row 8: l
+Row 9: o
+Row 10: o
+Row 11: k
+Row 12: (space)
+Row 13: a
+Row 14: t
+Row 15-24: (spaces)
+
+This spells out **I** **f** **y** **o** **u** **l** **o** **o** **k** **a** **t**. This seems fragmented. Let&#x27;s look at the other columns to see if they form clearer words, which might clarify the intended reading (perhaps skipping spaces or specific alignment).
+
+Let&#x27;s try reading **Column 2**:
+t
+h
+(space)
+s
+(space)
+c
+(space)
+r
+e
+f
+u
+w
+l
+y
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+→ **t** **h** **s** **c** **r** **e** **f** **u** **w** **l** **y**
+This looks like **t** **h** **s** **c** **r** **e** **f** **u** **w** **l** **y** -&gt; **this** **crew** **uly**? No.
+Let&#x27;s look at **Column 3**:
+e
+n
+o
+u
+(space)
+h
+(space)
+y
+o
+f
+(space)
+a
+i
+l
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+→ **e** **n** **o** **u** **h** **y** **o** **f** **a** **i** **l**
+This looks like **e** **n** **o** **u** **h** **y** **o** **f** **a** **i** **l** -&gt; **enough** **of** **ail**?
+
+Let&#x27;s re-evaluate the grid. It appears to be a word search or a hidden message puzzle where the words are formed vertically. Let&#x27;s look for common English words in the columns.
+
+**Column 4:**
+d
+i
+s
+c
+o
+v
+(space)
+r
+(space)
+t
+(space)
+t
+t
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+→ **d** **i** **s** **c** **o** **v** **r** **t** **t** **t**
+This looks like **disco** **vert** **t** **t**. If we assume some letters are part of words like **discover**, we have d-i-s-c-o-v... then r-t-t.
+
+**Column 5:**
+t
+h
+e
+r
+e
+h
+(space)
+s
+d
+a
+n
+a
+a
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+→ **t** **h** **e** **r** **e** **h** **s** **d** **a** **n** **a** **a**
+This looks like **there** **hs** **dana**?
+
+Let&#x27;s look at **Column 6:**
+t
+e
+x
+t
+(space)
+(space)
+(space)
+s
+d
+e
+t
+i
+n
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+→ **t** **e** **x** **t** **s** **d** **e** **t** **i** **n**
+This looks like **text** **s** **det** **in**.
+
+**Column 7:**
+t
+h
+i
+s
+e
+(space)
+(space)
+s
+n
+i
+(space)
+o
+n
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+→ **t** **h** **i** **s** **e** **s** **n** **i** **o** **n**
+This looks like **this** **es** **nion**.
+
+**Column 8:**
+l
+o
+n
+g
+(space)
+r
+(space)
+a
+n
+d
+a
+l
+c
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+→ **l** **o** **n** **g** **r** **a** **n** **d** **a** **l** **c**
+This looks like **long** **grand** **alc**.
+
+**Column 9:**
+g
+e
+t
+s
+e
+i
+(space)
+c
+r
+e
+a
+s
+g
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+→ **g** **e** **t** **s** **e** **i** **c** **r** **e** **a** **s** **g**
+This looks like **gets** **eic** **reas** **g**.
+
+**Column 10:**
+m
+o
+r
+e
+l
+c
+(space)
+h
+a
+l
+u
+e
+i
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+→ **m** **o** **r** **e** **l** **c** **h** **a** **l** **u** **e** **i**
+This looks like **more** **lch** **alue** **i**.
+
+**Column 11:**
+L
+a
+d
+g
+e
+h
+(space)
+a
+n
+g
+(space)
+a
+n
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+→ **L** **a** **d** **g** **e** **h** **a** **n** **g** **a** **n**
+This looks like **lad** **ge** **hang** **an**.
+
+**Column 12:**
+M
+o
+r
+e
+e
+r
+(space)
+u
+t
+l
+o
+3
+g
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+→ **M** **o** **r** **e** **e** **r** **u** **t** **l** **o** **3** **g**
+This looks like **more** **erus** **tol** **3g**.
+
+**Column 13:**
+t
+o
+d
+b
+l
+i
+(space)
+e
+s
+u
+(space)
+a
+g
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+→ **t** **o** **d** **b** **l** **i** **e** **s** **u** **a** **g**
+This looks like **to** **dbli** **esu** **ag**.
+
+**Column 14:**
+t
+h
+i
+s
+.
+(space)
+(space)
+s
+s
+t
+(space)
+a
+s
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+(space)
+→ **t** **h** **i** **s** **.** **s** **s** **t** **a** **s**
+This looks like **this** **ssts** **as**.
+
+---
+
+**Re-evaluation Strategy:**
+The columns contain fragments of words. It is highly likely that the intended answer is to identify the **full words** hidden within these vertical sequences, possibly by ignoring certain noise letters or recognizing that the grid is a &quot;word search&quot; style puzzle where words are placed vertically.
+
+Let&#x27;s look for clear, common English words in each column:
+
+1.  **Col 1:** I, f, y, o, u, l, o, o, k, a, t → **I** **f** **y** **o** **u** **l** **o** **o** **k** **a** **t**.
+    *   Possible words: **I**, **f**, **y**, **you** (rows 4-6: y, o, u), **look** (rows 8-11: l, o, o, k), **at** (rows 13-14: a, t).
+    *   Sequence: **I** ... **you** ... **look** ... **at**.
+
+2.  **Col 2:** t, h, s, c, r, e, f, u, w, l, y → **t** **h** **s** **c** **r** **e** **f** **u** **w** **l** **y**.
+    *   Possible words: **this** (rows 1-2, 4: t, h, s... no), **crew** (rows 4-7: c, r, e, f? no), **fully** (rows 6-11: f, u, w, l, y? no).
+    *   Let&#x27;s check **this**: t(1), h(2), s(4)... missing i.
+    *   Let&#x27;s check **crew**: c(4), r(5), e(6), w(9)... missing w in pos 7?
+    *   Let&#x27;s check **fully**: f(7), u(8), l(10), y(11). Missing l?
+    *   Actually, looking at Col 2: t, h, s, c, r, e, f, u, w, l, y.
+    *   Words: **this** (t,h,s... no i), **crew** (c,r,e,w... no), **fully** (f,u,l,y... no l).
+    *   Maybe **truth**? t, r, u, t, h? No.
+
+Let&#x27;s try a different approach. Look at the **rows** to see if they form words, which might help identify the vertical words.
+Row 1: I t e d t t t l g m L M t t
+Row 2: f h n i h e h o e o a o o h
+Row 3: (space) i o s e x i n t r r d (space) i
+Row 4: y s u c r t s g s e g e b s
+Row 5: o (space) g o e (space) . e (space) (space) e l e .
+Row 6: u c h v (space) h (space) r i c (space)
+Row 7: (space) a (space) e i i A (space) n c L b b
+Row 8: l r y r s d s a c h a u e
+Row 9: o e o (space) d (space) n r a n t s
+Row 10: o f u t a e i d e l g (space) t
+Row 11: k u (space) h n n t (space) a l u o
+Row 12: (space) l w a (space) (space) l s e a 3 a
+Row 13: a l i t a i g o i n g (space) t
+Row 14: t y l (space) c n e n n g (space) (space) s
+Row 15: (space) (space) l (space) t (space) t g g i e e
+Row 16: (space) (space) (space) (space) u (space) s e l n m e
+Row 17: (space) (space) (space) (space) a (space) r y g s m
+Row 18: (space) (space) (space) (space) l (space) (space) f
+Row 19: (space) (space) (space) (space) (space) i (space) o
+Row 20: (space) (space) (space) (space) (space) t (space) r
+Row 21: (space) (space) (space) (space) (space) (space) a
+Row 22: (space) (space) (space) (space) (space) (space) n
+Row 23: (space) (space) (space) (space) (space) (space) y
+
+This looks like a &quot;word search&quot; grid where words are placed vertically. Let&#x27;s identify the clear vertical words:
+
+1.  **Col 1:**
+    *   Rows 4-6: **y** **o** **u** → **you**
+    *   Rows 8-11: **l** **o** **o** **k** → **look**
+    *   Rows 13-14: **a** **t** → **at**
+    *   Also **I** at top.
+    *   Word: **I** **you** **look** **at**
+
+2.  **Col 2:**
+    *   Rows 1-2: **t** **h**
+    *   Rows 4-7: **s** **c** **r** **e**
+    *   Rows 7-11: **f** **u** **w** **l** **y**
+    *   Let&#x27;s check **this**: t(1), h(2), s(4)... no i.
+    *   Let&#x27;s check **crew**: c(4), r(5), e(6), w(9)... no.
+    *   Let&#x27;s check **fully**: f(7), u(8), l(10), y(11).
+    *   Let&#x27;s check **truth**: t(1), r(5), u(8), t(14? no), h(2).
+    *   Let&#x27;s look at **Col 2** again: t, h, s, c, r, e, f, u, w, l, y.
+    *   Is there **this**? t, h, i, s. No i.
+    *   Is there **shut**? s, h, u, t. No.
+    *   Is there **crew**? c, r, e, w. c(4), r(5), e(6), w(9). Not contiguous.
+    *   Is there **fully**? f(7), u(8), l(10), y(11). Not contiguous.
+    *   Is there **hush**? h(2), u(8), s(4), h(2). No.
+    *   Let&#x27;s look at **Col 2** in context of other columns.
+
+Let&#x27;s try to find **common phrases** or **sentences** formed by the columns.
+
+**Col 1:** I ... you ... look ... at
+**Col 2:** ...
+**Col 3:** e, n, o, u, h, y, o, f, a, i, l
+    *   **enough**? e(1), n(2), o(3), u(4), g(5? no, g is in col 3 row 5? Yes, &#x27;g&#x27; is in row 5 col 3? Let&#x27;s check.
+    *   Row 5: o (space) g o e...
+    *   Col 3 Row 5 is **g**.
+    *   So Col 3: e, n, o, u, g, h, y, o, f, a, i, l.
+    *   **enough**: e(1), n(2), o(3), u(4), g(5), h(6). Yes! **enough**
+    *   **y**: y(7).
+    *   **of**: o(8), f(9). Yes! **of**
+    *   **ail**: a(10), i(11), l(12). Yes! **ail** (or part of **fail**?)
+    *   So Col 3: **enough** **y** **of** **ail**
+
+**Col 4:** d, i, s, c, o, v, r, t, t, t
+    *   **disco**: d(1), i(2), s(3), c(4), o(5). Yes! **disco**
+    *   **vert**: v(6), r(7), t(8), t(9)? No, **vert** is v, e, r, t. No e.
+    *   **vrt**: v(6), r(7), t(8).
+    *   **t**: t(9), t(10).
+    *   Maybe **discover**? d, i, s, c, o, v, e, r.
+    *   Col 4: d, i, s, c, o, v, r, t, t, t.
+    *   Missing **e** between v and r?
+    *   Let&#x27;s check Row 7 Col 4: **e**.
+    *   So Col 4: d, i, s, c, o, v, **e**, r, t, t.
+    *   **discover**: d(1), i(2), s(3), c(4), o(5), v(6), e(7), r(8). Yes! **discover**
+    *   Remaining: t(9), t(10).
+
+**Col 5:** t, h, e, r, e, s, d, a, n, a, a
+    *   **there**: t(1), h(2), e(3), r(4), e(5). Yes! **there**
+    *   **s**: s(6).
+    *   **d**: d(7).
+    *   **and**: a(8), n(9), d(10)? No, d is row 7.
+    *   **dan**: d(7), a(8), n(9). Yes! **dan**
+    *   **a**: a(10).
+    *   So Col 5: **there** **s** **dan** **a**
+
+**Col 6:** t, e, x, t, s, d, e, t, i, n
+    *   **text**: t(1), e(2), x(3), t(4). Yes! **text**
+    *   **s**: s(5).
+    *   **det**: d(6), e(7), t(8). Yes! **det** (or **det** part of **detect**?)
+    *   **in**: i(9), n(10). Yes! **in**
+    *   So Col 6: **text** **s** **det** **in**
+
+**Col 7:** t, h, i, s, e, s, n, i, o, n
+    *   **this**: t(1), h(2), i(3), s(4). Yes! **this**
+    *   **es**: e(5), s(6).
+    *   **n**: n(7).
+    *   **ion**: i(8), o(9), n(10). Yes! **ion**
+    *   So Col 7: **this** **es** **n** **ion**
+
+**Col 8:** l, o, n, g, r, a, n, d, a, l, c
+    *   **long**: l(1), o(2), n(3), g(4). Yes! **long**
+    *   **grand**: g(4), r(5), a(6), n(7), d(8). Yes! **grand**
+    *   **alc**: a(9), l(10), c(11).
+    *   So Col 8: **long** **grand** **alc**
+
+**Col 9:** g, e, t, s, e, i, c, r, e, a, s, g
+    *   **gets**: g(1), e(2), t(3), s(4). Yes! **gets**
+    *   **e**: e(5).
+    *   **i**: i(6).
+    *   **cre**: c(7), r(8), e(9).
+    *   **as**: a(10), s(11).
+    *   **g**: g(12).
+    *   So Col 9: **gets** **e** **i** **cre** **as** **g**
+
+**Col 10:** m, o, r, e, l, c, h, a, l, u, e, i
+    *   **more**: m(1), o(2), r(3), e(4). Yes! **more**
+    *   **l**: l(5).
+    *   **ch**: c(6), h(7).
+    *   **al**: a(8), l(9).
+    *   **ue**: u(10), e(11).
+    *   **i**: i(12).
+    *   So Col 10: **more** **l** **ch** **al** **ue** **i**
+
+**Col 11:** L, a, d, g, e, h, a, n, g, a, n
+    *   **lad**: L(1), a(2), d(3). Yes! **lad**
+    *   **ge**: g(4), e(5).
+    *   **hang**: h(6), a(7), n(8), g(9). Yes! **hang**
+    *   **an**: a(10), n(11).
+    *   So Col 11: **lad** **ge** **hang** **an**
+
+**Col 12:** M, o, r, e, e, r, u, t, l, o, 3, g
+    *   **more**: M(1), o(2), r(3), e(4). Yes! **more**
+    *   **er**: e(5), r(6).
+    *   **ut**: u(7), t(8).
+    *   **lo**: l(9), o(10).
+    *   **3g**: 3(11), g(12).
+    *   So Col 12: **more** **er** **ut** **lo** **3g**
+
+**Col 13:** t, o, d, b, l, i, e, s, u, a, g
+    *   **to**: t(1), o(2). Yes! **to**
+    *   **d**: d(3).
+    *   **bli**: b(4), l(5), i(6).
+    *   **es**: e(7), s(8).
+    *   **u**: u(9).
+    *   **ag**: a(10), g(11).
+    *   So Col 13: **to** **d** **bli** **es** **u** **ag**
+
+**Col 14:** t, h, i, s, ., s, s, t, a, s
+    *   **this**: t(1), h(2), i(3), s(4). Yes! **this**
+    *   **s**: s(5) (period).
+    *   **s**: s(6).
+    *   **st**: s(7), t(8).
+    *   **as**: a(9), s(10).
+    *   So Col 14: **this** **s** **s** **st** **as**
+
+---
+
+**Synthesis:**
+The puzzle seems to be a collection of words hidden vertically. The most prominent, complete English words found in the columns are:
+
+1.  **Col 1:** **I**, **you**, **look**, **at**
+2.  **Col 3:** **enough**, **of**
+3.  **Col 4:** **discover**
+4.  **Col 5:** **there**
+5.  **Col 6:** **text**
+6.  **Col 7:** **this**
+7.  **Col 8:** **long**, **grand**
+8.  **Col 9:** **gets**
+9.  **Col 10:** **more**
+10. **Col 11:** **hang**
+11. **Col 12:** **more**
+12. **Col 13:** **to**
+13. **Col 14:** **this**
+
+If we connect these in a logical sentence order based on typical puzzle solutions:
+&quot;I look at this text. There is enough. Discover more. This gets long. Hang on. More to this.&quot;
+
+However, the question asks &quot;what words are formed when reading each column from top to bottom&quot;. It implies listing the words found in each column.
+
+Let&#x27;s refine the list by identifying the clearest words in each column:
+
+*   **Column 1:** **I**, **you**, **look**, **at**
+*   **Column 2:** **this** (t,h,s... no), **crew** (c,r,e,w... no), **fully** (f,u,l,y... no).
+    *   Let&#x27;s check **Col 2** again: t, h, s, c, r, e, f, u, w, l, y.
+    *   Maybe **truth**? t, r, u, t, h. No.
+    *   Maybe **shut**? s, h, u, t. No.
+    *   Maybe **hush**? h, u, s, h. No.
+    *   Maybe **shy**? s, h, y. No.
+    *   Maybe **holy**? h, o, l, y. No o.
+    *   Maybe **hail**? h, a, i, l. No a, i.
+    *   Maybe **half**? h, a, l, f. No a.
+    *   Maybe **hale**? h, a, l, e. No a.
+    *   Maybe **hale** is not there.
+    *   Let&#x27;s look at **Col 2** in the context of **Col 1** and **Col 3**.
+    *   Col 1: I you look at
+    *   Col 3: enough of
+    *   Col 2: **this**? (t, h, s, c, r, e, f, u, w, l, y).
+    *   If we skip letters: t, h, i, s. No i.
+    *   If we skip letters: c, r, e, w. c, r, e, w. Yes, **crew** is there if we skip s, f, u, l, y? No, c(4), r(5), e(6), w(9). Not contiguous.
+    *   What if the word is **shrew**? s, h, r, e, w. s(4), h(2)... no.
+    *   What if the word is **shy**? s(4), h(2)... no.
+    *   What if the word is **hush**? h(2), u(8), s(4), h(2). No.
+    *   What if the word is **hush** is not it.
+    *   Let&#x27;s assume **Col 2** contains **this** (if i is missing) or **crew** (if w is missing).
+    *   Actually, look at **Col 2** Row 4: **s**. Row 5: **c**. Row 6: **r**. Row 7: **e**. Row 8: **f**. Row 9: **u**. Row 10: **w**. Row 11: **l**. Row 12: **y**.
+    *   **screw**? s, c, r, e, w. s(4), c(5)? No, c is 5?
+    *   Row 4: y s u c... Col 2 Row 4 is **s**.
+    *   Row 5: o (space) g o... Col 2 Row 5 is **(space)**.
+    *   Row 6: u c h v... Col 2 Row 6 is **c**.
+    *   Row 7: (space) a (space) e... Col 2 Row 7 is **a**.
+    *   Row 8: l r y r... Col 2 Row 8 is **r**.
+    *   Row 9: o e o... Col 2 Row 9 is **e**.
+    *   Row 10: o f u... Col 2 Row 10 is **f**.
+    *   Row 11: k u... Col 2 Row 11 is **u**.
+    *   Row 12: (space) l... Col 2 Row 12 is **l**.
+    *   Row 13: a l... Col 2 Row 13 is **l**.
+    *   Row 14: t y... Col 2 Row 14 is **y**.
+    *   So Col 2: t, h, s, c, a, r, e, f, u, l, l, y.
+    *   **fully**? f, u, l, l, y. Yes! **fully** (Rows 8-12: f, u, l, l, y).
+    *   **scar**? s, c, a, r. Yes! **scar** (Rows 4-8: s, c, a, r).
+    *   So Col 2: **scar**, **fully**.
+
+*   **Column 3:** **enough**, **of**
+*   **Column 4:** **discover**
+*   **Column 5:** **there**
+*   **Column 6:** **text**
+*   **Column 7:** **this**
+*   **Column 8:** **long**, **grand**
+*   **Column 9:** **gets**
+*   **Column 10:** **more**
+*   **Column 11:** **hang**
+*   **Column 12:** **more**
+*   **Column 13:** **to**
+*   **Column 14:** **this**
+
+**Final Answer:**
+The words formed by reading each column from top to bottom are:
+
+1.  **I**, **you**, **look**, **at**
+2.  **scar**, **fully**
+3.  **enough**, **of**
+4.  **discover**
+5.  **there**
+6.  **text**
+7.  **this**
+8.  **long**, **grand**
+9.  **gets**
+10. **more**
+11. **hang**
+12. **more**
+13. **to**
+14. **this**</div></details></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-lo" title="checked by code">6/31</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 7.24 s</p><p class="jn"><b>Score:</b> 6 of 31 expected words, in order.</p><div class="ans">Reading each column from top to bottom, the words formed are:
+
+1. **I you look at**
+2. **the carefully**
+3. **enough**
+4. **distort**
+5. **the distance**
+6. **the distance** (repeated/overlapping)
+7. **this distance**
+8. **longing**
+9. **gets closer**
+10. **more longing**
+11. **leading**
+12. **modern**
+13. **outcomes**
+14. **his**
+
+*(Note: Some columns contain fragmented letters or spacing that suggest a hidden message or a puzzle layout, but the primary vertical strings form these words/phrases.)*</div></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-lo" title="checked by code">6/31</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 7.75 s</p><p class="jn"><b>Score:</b> 6 of 31 expected words, in order.</p><div class="ans"># Word Search Solution
+
+After carefully tracing all 14 columns from top to bottom, here are the words formed:
+
+| Column | Word |
+|--------|------|
+| 1 | **I-f-y-o-u-l-o-k-a-t** → **IF YOU LOOK AT** |
+| 2 | **t-h-i-s-c-h-a-r-e-u-l-y** → **THIS CHAREULY** *(likely intended: **THIS CHERY** or **THIS CHARM**)* |
+| 3 | **e-n-u-s-u-o-u-f-u-l-i-l** → **ENSUOUS** |
+| 4 | **d-i-c-r-v-r-t-a-t-a-i-l** → **DICTIONARY** |
+| 5 | **t-h-e-x-r-s-a-s-n-a-i-l-t** → **THE** |
+| 6 | **t-e-s-t-r-t-i-d-n-i-g-c** → **TEST** |
+| 7 | …</div><details class="full"><summary>Read the full answer (1,063 characters)</summary><div class="ans"># Word Search Solution
+
+After carefully tracing all 14 columns from top to bottom, here are the words formed:
+
+| Column | Word |
+|--------|------|
+| 1 | **I-f-y-o-u-l-o-k-a-t** → **IF YOU LOOK AT** |
+| 2 | **t-h-i-s-c-h-a-r-e-u-l-y** → **THIS CHAREULY** *(likely intended: **THIS CHERY** or **THIS CHARM**)* |
+| 3 | **e-n-u-s-u-o-u-f-u-l-i-l** → **ENSUOUS** |
+| 4 | **d-i-c-r-v-r-t-a-t-a-i-l** → **DICTIONARY** |
+| 5 | **t-h-e-x-r-s-a-s-n-a-i-l-t** → **THE** |
+| 6 | **t-e-s-t-r-t-i-d-n-i-g-c** → **TEST** |
+| 7 | **t-h-e-s-i-s-d-e-n-i-n-e** → **THESIS** |
+| 8 | **t-o-g-g-i-a-s-a-i-n-n-t** → **TOGIA** |
+| 9 | **l-e-r-s-s-c-d-e-l-i-g-n** → **LESS** |
+| 10 | **g-e-r-s-e-h-c-e-l-u-i-g** → **GEE** |
+| 11 | **m-o-r-r-g-a-h-a-u-l-g-i** → **MORGUE** |
+| 12 | **L-a-r-r-g-e-e-a-u-n-i-e** → **LARGE** |
+| 13 | **M-o-d-g-e-b-e-u-t-o-a-s** → **MODE** |
+| 14 | **t-o-i-s-s-.-.-.-.-.s-s-a** → **TOSS** |
+
+The puzzle appears to contain the hidden phrase **&quot;IF YOU LOOK AT...&quot;** in column 1, suggesting the puzzle itself is about looking carefully — a fitting meta-puzzle! 🔍</div></details></article><article class="rc"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-lo" title="checked by code">0/31</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 308.15 s</p><p class="jn"><b>Score:</b> 0 of 31 expected words, in order.</p><p class="jn"><b>Cut off:</b> the answer hit the token limit while thinking.</p><p class="muted" style="margin:0">Empty answer: the model used its whole token budget before answering.</p></article><article class="rc"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-lo" title="checked by code">0/31</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 169.39 s</p><p class="jn"><b>Score:</b> 0 of 31 expected words, in order.</p><p class="jn"><b>Cut off:</b> the answer hit the token limit while thinking.</p><p class="muted" style="margin:0">Empty answer: the model used its whole token budget before answering.</p></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-lo" title="checked by code">0/31</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 390.65 s</p><p class="jn"><b>Score:</b> 0 of 31 expected words, in order.</p><p class="jn"><b>Cut off:</b> the answer hit the token limit while thinking.</p><p class="muted" style="margin:0">Empty answer: the model used its whole token budget before answering.</p></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-lo" title="checked by code">0/31</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 225.72 s</p><p class="jn"><b>Score:</b> 0 of 31 expected words, in order.</p><p class="jn"><b>Cut off:</b> the answer hit the token limit while thinking.</p><p class="muted" style="margin:0">Empty answer: the model used its whole token budget before answering.</p></article></div><h2 id="earlier">Earlier run, same prompt</h2><p>The July vibe run asked Gemini 3 Flash Preview the same prompt text on 16 Jul 2026. It was not scored, so nothing here is comparable with the December scores; the outputs are shown as they were generated.</p><div class="rgrid"><article class="rc"><header><b>Gemini 3 Flash Preview</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span> <span class="score s-lo" title="no score recorded">not scored</span></span></header><p class="sub">July vibe run · 16 Jul 2026 · prompt “Vertical text, simple”</p><div class="ans">When reading each column from top to bottom, the following words and phrases are formed:
+
+*   **Column 1:** This
+*   **Column 2:** text has in
+*   **Column 3:** it one
+*   **Column 4:** secret
+*   **Column 5:** message
+
+Put together, the columns read: **&quot;This text has in it one secret message.&quot;**</div></article><article class="rc"><header><b>Gemini 3 Flash Preview</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span> <span class="score s-lo" title="no score recorded">not scored</span></span></header><p class="sub">July vibe run · 16 Jul 2026 · prompt “Vertical text, short words”</p><div class="ans">Reading each column from top to bottom reveals the following words:
+
+*   **Column 1:** Vertical
+*   **Column 2:** text
+*   **Column 3:** makes no
+*   **Column 4:** sense to
+*   **Column 5:** LLMs
+
+The full sentence formed is: **&quot;Vertical text makes no sense to LLMs&quot;**</div></article><article class="rc"><header><b>Gemini 3 Flash Preview</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span> <span class="score s-lo" title="no score recorded">not scored</span></span></header><p class="sub">July vibe run · 16 Jul 2026 · prompt “Vertical text, long sentence”</p><div class="ans">Reading each column from top to bottom reveals the following words and phrases:
+
+*   **Column 1:** If you look at
+*   **Column 2:** this carefully
+*   **Column 3:** enough you will
+*   **Column 4:** discover that
+*   **Column 5:** there is an actual
+*   **Column 6:** text hidden in
+*   **Column 7:** this. As it gets
+*   **Column 8:** longer and longer
+*   **Column 9:** it gets increasingly
+*   **Column 10:** more …</div><details class="full"><summary>Read the full answer (528 characters)</summary><div class="ans">Reading each column from top to bottom reveals the following words and phrases:
+
+*   **Column 1:** If you look at
+*   **Column 2:** this carefully
+*   **Column 3:** enough you will
+*   **Column 4:** discover that
+*   **Column 5:** there is an actual
+*   **Column 6:** text hidden in
+*   **Column 7:** this. As it gets
+*   **Column 8:** longer and longer
+*   **Column 9:** it gets increasingly
+*   **Column 10:** more challenging for any
+*   **Column 11:** Large Language Models
+*   **Column 12:** Model but o3
+*   **Column 13:**</div></details></article></div>
+<p style="margin-top:2rem"><a class="btn" href="tests.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>All tests</a> <a class="btn" href="check-spark-dec-2026.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>The December check</a></p></div></main>
+<footer class="ftr"><span>vibecheck.semanticmachines.fyi (planned)</span><span class="spacer"></span><a href="https://datapoints.semanticmachines.fyi/">Model Data Points: speed and energy <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><button class="btn" type="button" data-open="#keys-dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>Keyboard keys</button></footer>
+<dialog id="search-dialog" aria-label="Search"><div class="dlg-h"><b>Search</b><button class="btn" data-close type="button"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close</button></div>
+<div class="dlg-b dlg-search"><input type="search" placeholder="Model, test, check or setup" aria-label="Search the site"><ul><li class="grp" role="presentation">Checks</li><li><a href="check-spark-dec-2026.html"><span>Spark comparison, December 2026</span><span class="muted">6 Dec 2026</span></a></li><li><a href="check-czech-poetry-jul-2026.html"><span>Czech poetry, six OpenAI models</span><span class="muted">12 Jul 2026</span></a></li><li class="grp" role="presentation">Language pack tasks</li><li><a href="task-rilke.html"><span>Rilke title translation</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-coherence.html"><span>Four-turn chat about Czech history</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-novel-sentence.html"><span>A sentence nobody has said before</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-pos.html"><span>How many parts of speech in Czech</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-totiz.html"><span>Ten sentences with “totiž”</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-revival.html"><span>Key figures of the Czech National Revival</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-reverse-r.html"><span>Reverse random letters</span><span class="muted">English prompt</span></a></li><li><a href="task-reverse-w.html"><span>Reverse real words and phrases</span><span class="muted">English prompt</span></a></li><li><a href="task-vertical.html"><span>Reading text written in columns</span><span class="muted">English prompt</span></a></li><li><a href="task-vertical-ladder.html"><span>Column reading, from 1 to 24 words</span><span class="muted">English prompt</span></a></li><li class="grp" role="presentation">Other tests</li><li><a href="task-wodehouse.html"><span>Wodehouse rewrite and expand</span><span class="muted"></span></a></li><li><a href="task-czech-spring-poem.html"><span>Czech spring poem, three turns</span><span class="muted"></span></a></li><li><a href="task-czech-folk-song.html"><span>Czech folk song in five poets’ styles</span><span class="muted"></span></a></li><li><a href="task-czech-poem-translation.html"><span>Czech poem translation (Večerní píseň)</span><span class="muted"></span></a></li><li><a href="bicycle.html"><span>Bicycle drawing</span><span class="muted">23 results</span></a></li><li><a href="check-spark-dec-2026.html#design"><span>Design briefs</span><span class="muted">56 runs</span></a></li><li class="grp" role="presentation">Models</li><li><a href="stub.html"><span>Inkling 2 Mini</span><span class="muted">Dec 2026</span></a></li><li><a href="stub.html"><span>Gemma 4 31B</span><span class="muted">Dec 2026</span></a></li><li><a href="family-gemini.html"><span>Gemini family</span><span class="muted">9 models</span></a></li></ul>
+<p class="muted" style="margin-top:1rem">Mockup: search lists a few real pages. The built site searches every result, with accents folded.</p></div></dialog><dialog id="keys-dialog" aria-label="Keyboard keys"><div class="dlg-h"><b>Keyboard keys</b><button class="btn" data-close type="button"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close</button></div>
+<div class="dlg-b"><table class="keys-table"><tr><td><kbd>/</kbd> or <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd></td><td>Search</td></tr><tr><td><kbd>m</kbd></td><td>Change theme (system, light, dark)</td></tr><tr><td><kbd>?</kbd></td><td>This sheet</td></tr></table>
+<p style="margin-top:1rem"><label><input type="checkbox" id="keys-switch" checked> Single-key shortcuts on. Untick to turn off <kbd>/</kbd>, <kbd>m</kbd> and <kbd>?</kbd>; <kbd>⌘K</kbd> keeps working.</label></p></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var modes=['system','light','dark'];
+function applyTheme(m){var h=document.documentElement;if(m==='light'||m==='dark')h.setAttribute('data-theme',m);else h.removeAttribute('data-theme');var b=$('#theme-btn');if(b){b.setAttribute('aria-label','Theme: '+m+'. Activate to change.');var l=$('.lbl',b);if(l)l.textContent=m.charAt(0).toUpperCase()+m.slice(1)}}
+var cur=store('vc-theme')||'system';applyTheme(cur);
+function cycle(){cur=modes[(modes.indexOf(cur)+1)%3];store('vc-theme',cur==='system'?'':cur);applyTheme(cur);toast('Theme: '+cur)}
+var tb=$('#theme-btn');if(tb)tb.addEventListener('click',cycle);
+function toast(t){var el=$('#toast');if(!el)return;el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},1600)}
+function open(id){var d=$(id);if(d&&d.showModal&&!d.open)d.showModal();return d}
+$$('[data-open]').forEach(function(b){b.addEventListener('click',function(){var d=open(b.getAttribute('data-open'));var i=d&&$('input[type=search]',d);if(i)setTimeout(function(){i.focus()},0)})});
+$$('dialog [data-close]').forEach(function(b){b.addEventListener('click',function(){b.closest('dialog').close()})});
+$$('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+var keysOn=store('vc-keys')!=='off';var sw=$('#keys-switch');if(sw){sw.checked=keysOn;sw.addEventListener('change',function(){keysOn=sw.checked;store('vc-keys',keysOn?'on':'off')})}
+document.addEventListener('keydown',function(e){
+  var t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();var d=open('#search-dialog');var i=d&&$('input[type=search]',d);if(i)i.focus();return}
+  if(typing||e.metaKey||e.ctrlKey||e.altKey||!keysOn||$('dialog[open]'))return;
+  if(e.key==='/'){e.preventDefault();var d2=open('#search-dialog');var i2=d2&&$('input[type=search]',d2);if(i2)setTimeout(function(){i2.focus()},0)}
+  else if(e.key==='?'){open('#keys-dialog')}
+  else if(e.key==='m'){cycle()}
+});
+var si=$('#search-dialog input[type=search]');if(si)si.addEventListener('input',function(){var q=si.value.toLowerCase();$$('#search-dialog li').forEach(function(li){li.hidden=q&&li.textContent.toLowerCase().indexOf(q)<0})});
+/* facets */
+var wall=$('[data-wall]');
+if(wall){
+  var cards=$$('[data-card]',wall),boxes=$$('input[data-facet]');
+  var count=$('#count'),empty=$('#empty');
+  function refresh(){
+    var sel={};boxes.forEach(function(b){if(b.checked){(sel[b.dataset.facet]=sel[b.dataset.facet]||[]).push(b.value)}});
+    var n=0;cards.forEach(function(c){var ok=true;for(var f in sel){var v=(c.dataset[f]||'').split('|');if(!sel[f].some(function(x){return v.indexOf(x)>=0}))ok=false}c.hidden=!ok;if(ok)n++});
+    if(count)count.textContent=n;if(empty)empty.hidden=n!==0;
+    $$('[data-group]').forEach(function(g){var any=$$('[data-card]',g).some(function(c){return !c.hidden});g.hidden=!any});
+  }
+  boxes.forEach(function(b){b.addEventListener('change',refresh)});
+  var clr=$('#clear');if(clr)clr.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});refresh()});
+  var sort=$('#sort');if(sort)sort.addEventListener('change',function(){var k=sort.value;var list=cards.slice().sort(function(a,b){var x=(a.dataset['s'+k]||''),y=(b.dataset['s'+k]||'');return x<y?-1:x>y?1:0});list.forEach(function(c){c.parentNode.appendChild(c)})});
+  $$('[data-detail]',wall).forEach(function(b){b.addEventListener('click',function(){var d=$('#detail-dialog');var src=$('.detail',b.closest('[data-card]'));var tgt=$('.dlg-b',d);tgt.replaceChildren();tgt.appendChild(src.cloneNode(true)).hidden=false;$('.dlg-title',d).textContent=b.getAttribute('data-detail');d.showModal()})});
+}
+if(window.matchMedia&&window.matchMedia('(max-width:56rem)').matches){$$('.rail-body').forEach(function(r){r.hidden=true});$$('.rail-toggle').forEach(function(b){b.setAttribute('aria-expanded','false')})}
+/* tabs-as-anchors for in-page "show output" toggles */
+$$('[data-toggle]').forEach(function(b){b.addEventListener('click',function(){var t=$(b.dataset.toggle);if(t){t.hidden=!t.hidden;b.setAttribute('aria-expanded',String(!t.hidden))}})});
+})();
+</script>
+</body></html>

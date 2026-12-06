@@ -52,21 +52,35 @@ DIRS = [
      [("Home: model by test matrix", "index.html"), ("Test gallery: bicycle", "bicycle.html"), ("Family: Qwen", "family-qwen.html"), ("Check: Spark, Dec 2026", "check-spark-dec-2026.html")]),
 ]
 
+def round_card(kick, title, text, links, folder, img, primary=True):
+    lis = "".join(f'<li><a href="{folder}/{h}">{ic("arrow")}{E(t)}</a></li>' for t, h in links)
+    return f'''<section class="r2"><a href="{folder}/index.html" tabindex="-1" aria-hidden="true"><img src="screens/{img}" alt="" loading="lazy"></a><div class="in"><p class="kick2">{E(kick)}</p><h2>{E(title)}</h2>
+<p style="margin:0">{E(text)}</p><ul>{lis}</ul><a class="btn pri" href="{folder}/index.html">Open {E(kick.split(" ·")[0].lower())}</a></div></section>'''
+
+R3_LINKS = [("Front page: latest checks, with the language pack", "index.html"), ("All tests", "tests.html"), ("Task page: Rilke title translation", "task-rilke.html"), ("Task page: Wodehouse", "task-wodehouse.html"),
+            ("Task page: Czech folk song in five poets’ styles", "task-czech-folk-song.html"), ("Article: Dec 2026 Spark comparison", "check-spark-dec-2026.html"), ("Article: Czech poetry", "check-czech-poetry-jul-2026.html")]
+
 def html():
     cards = []
     for badge, name, folder, l1, l2, links in DIRS:
         lis = "".join(f'<li><a href="{folder}/{h}">{ic("arrow")}{E(t)}</a></li>' for t, h in links)
         cards.append(f'''<section class="dir"><a href="{folder}/index.html" tabindex="-1" aria-hidden="true"><img src="screens/{badge.lower()}-home.png" alt="" loading="lazy"></a><div class="in"><h2><span class="bd" aria-hidden="true">{badge}</span>{E(name)}</h2><p style="margin:0">{E(l1)}</p><p style="margin:0" class="muted">{E(l2)}</p><ul>{lis}</ul><a class="btn pri" href="{folder}/index.html">Open direction {badge}</a></div></section>''')
-    html = f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Model Vibe Check: three site directions</title><meta name="color-scheme" content="light dark">{THEME_PREPAINT}<style>{BASE_CSS}{CSS}</style></head>
+    R3 = round_card("Round 3 · 6 Dec 2026 (Sun, today), after your verdict on round 2", "A page for every task, and articles that point to the tasks",
+                    "Every test now has its own page: the prompt in full, what it checks and why it is hard, how it was judged, and every model’s output with its score and the judge’s reason. That includes all ten tasks in the December language pack, the Wodehouse test and the Czech poetry tests. The front page and the articles show the pack task by task and link to each page.",
+                    R3_LINKS, "e-round-3", "e-home.png")
+    html = f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Model Vibe Check: site directions</title><meta name="color-scheme" content="light dark">{THEME_PREPAINT}<style>{BASE_CSS}{CSS}</style></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<div class="ribbon" role="note"><span><b>Mockups for choosing a direction.</b> Nothing is built. 6 Dec 2026 (Sun, today).</span><span class="spacer"></span><button class="btn" id="theme-btn" type="button">{ic("theme")}<span class="lbl">System</span></button></div>
-<main id="main" class="wrap"><h1>Model Vibe Check: three site directions</h1>
+<div class="ribbon" role="note"><span><b>Mockups for choosing a direction.</b> Nothing is built. Round 3 is the latest. 6 Dec 2026 (Sun, today).</span><span class="spacer"></span><button class="btn" id="theme-btn" type="button">{ic("theme")}<span class="lbl">System</span></button></div>
+<main id="main" class="wrap"><h1>Model Vibe Check: site directions</h1>
+<div class="top"><p class="ask">Decision required: is round 3 the direction to build, or what should change?</p><p style="margin:0">Round 3 answers your note on round 2: the full language pack is shown, task by task, and articles point to the task pages as well as the model results. Rounds 1 and 2 are below, unchanged.</p></div>
+{R3}
+<h2 class="sec">Round 2: news-style front page</h2>
 <section class="r2"><a href="d-round-2/index.html" tabindex="-1" aria-hidden="true"><img src="screens/d-home.png" alt="" loading="lazy"></a><div class="in"><p class="kick2">Round 2 · 6 Dec 2026 (Sun, today), after your verdict on round 1</p><h2>A’s look with a news-style front page</h2>
 <p style="margin:0">The front page opens with a short intro, then the latest checks as news items. Each has a headline that states the finding and a strip of real evidence: output thumbnails, winner badges, mini bars, score dots and a coverage line. A browse band leads into the galleries. The Dec 2026 comparison is now an article.</p>
 <ul><li><a href="d-round-2/index.html">{ic("arrow")}Front page: latest checks</a></li><li><a href="d-round-2/check-spark-dec-2026.html">{ic("arrow")}Article: No one model wins on the Spark</a></li><li><a href="d-round-2/bicycle.html">{ic("arrow")}Bicycle gallery (A’s wall)</a></li><li><a href="d-round-2/family-gemini.html">{ic("arrow")}Family page: Gemini (A’s columns)</a></li></ul>
 <a class="btn pri" href="d-round-2/index.html">Open round 2</a></div></section>
 <h2 class="sec">Round 1: three directions</h2>
-<div class="top"><p class="ask">Decision required: is round 2 the direction to build, or what should change?</p>
+<div class="top">
 <p style="margin:0">The planned site, vibecheck.semanticmachines.fyi, is a public record of qualitative model tests: you read what models produced, side by side, with scores underneath. It replaces the one-off pages under semanticmachines.fyi/benchmarks. One result is one model on one test, with its setup (provider or machine, engine, quantisation) and date. The three directions differ in what the home page is.</p>
 <p style="margin:.7rem 0 0"><b>Round 1 recommendation, now superseded by your verdict: C as the base.</b> It is the only direction where partial coverage is the structure of the page rather than a note, and each new release adds a row without redesign. Take B’s article layout for checks and A’s wall as the view inside each test gallery. If you want only one, C.</p></div>
 <div class="dirs">{"".join(cards)}</div>

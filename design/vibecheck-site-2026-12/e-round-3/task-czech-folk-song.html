@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="en-GB">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Czech folk song in five poets’ styles · Model Vibe Check · mockup E</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('vc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<style>
+*{box-sizing:border-box}
+html{font-size:112.5%;-webkit-text-size-adjust:100%;color-scheme:light dark;scroll-behavior:auto}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;font-size:1rem}
+img,svg{max-width:100%}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{color:var(--link-h)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.5rem 1rem;z-index:99}
+.skip:focus{left:0}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+p{text-wrap:pretty;margin:0 0 .75rem}
+.ic{width:1.1rem;height:1.1rem;flex:none;vertical-align:-.2em}
+.mono{font-family:var(--mono)}
+button{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--surface);border-radius:.5rem;padding:.35rem .7rem;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* mockup ribbon: identity badge top-left so directions can be named out of order */
+.ribbon{display:flex;align-items:center;gap:.75rem;padding:.4rem 1rem;background:var(--ribbon-bg);color:var(--ribbon-ink);font-size:1rem}
+.ribbon b.badge{display:inline-grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:.6rem;background:var(--ribbon-ink);color:var(--ribbon-bg);font-size:1.5rem;line-height:1}
+.ribbon a{color:inherit}
+.ribbon .spacer{flex:1}
+/* header */
+.hdr{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.2rem;text-decoration:none;color:var(--ink)}
+.brand .logo{display:grid;place-items:center;width:2rem;height:2rem;border-radius:.5rem;background:var(--accent);color:var(--on-accent)}
+.nav{display:flex;gap:.25rem;flex-wrap:wrap;flex:1}
+.nav a{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .7rem;border-radius:.5rem;text-decoration:none;color:var(--ink)}
+.nav a[aria-current=page]{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.nav a:hover{background:var(--accent-soft)}
+.tools{display:flex;gap:.4rem}
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:.3rem;padding:.1rem .55rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.w-api{border-color:var(--c-cloud);color:var(--c-cloud)}
+.w-router{border-color:var(--c-router);color:var(--c-router)}
+.w-cli{border-color:var(--c-cli);color:var(--c-cli)}
+.w-spark{border-color:var(--c-spark);color:var(--c-spark)}
+.w-mac{border-color:var(--c-mac);color:var(--c-mac)}
+.state{display:inline-flex;align-items:center;gap:.3rem}
+.not-run{background:repeating-linear-gradient(135deg,transparent 0 7px,var(--hatch) 7px 9px);color:var(--muted)}
+/* dialogs */
+dialog{border:1px solid var(--line);border-radius:.8rem;background:var(--surface);color:var(--ink);padding:0;max-width:min(46rem,94vw);width:100%}
+dialog::backdrop{background:var(--overlay)}
+dialog .dlg-h{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem;border-bottom:1px solid var(--line)}
+dialog .dlg-b{padding:1rem;max-height:70vh;overflow:auto}
+.dlg-search input{width:100%;font:inherit;padding:.6rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink)}
+.dlg-search ul{list-style:none;margin:.75rem 0 0;padding:0}
+.dlg-search li a{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--ink)}
+.dlg-search li a:hover,.dlg-search li a:focus-visible{background:var(--accent-soft)}
+.dlg-search .grp{font-weight:700;margin-top:.8rem;color:var(--muted)}
+.keys-table{width:100%;border-collapse:collapse}
+.keys-table td{padding:.3rem .2rem;border-bottom:1px solid var(--line)}
+kbd{font-family:var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:.3rem;padding:0 .4rem;background:var(--bg)}
+.toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.4rem .9rem;border-radius:.5rem;opacity:0;pointer-events:none}
+.toast.on{opacity:1}
+footer.ftr{border-top:1px solid var(--line);padding:1rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center;background:var(--surface)}
+footer.ftr .spacer{flex:1}
+table{border-collapse:collapse}
+th{text-align:left}
+@media (max-width:48rem){.chip{white-space:normal}}
+@media (prefers-reduced-motion:no-preference){.card,.btn{transition:border-color .15s,box-shadow .15s}}
+@media (forced-colors:active){.not-run{background:none;border:1px dashed CanvasText}.chip{border:1px solid CanvasText}}
+@media print{.ribbon,.hdr,.tools,footer.ftr{display:none}}
+:root{--bg:#f3f6f6;--surface:#ffffff;--ink:#122120;--muted:#475a58;--line:#cdd8d7;--link:#0a5d58;--link-h:#063f3b;--accent:#0b7a75;--accent-soft:#dcefed;--on-accent:#ffffff;--focus:#1d5fb4;--hatch:#c3cfce;--overlay:rgba(10,25,24,.55);--ribbon-bg:#122120;--ribbon-ink:#f3f6f6;--sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--c-cloud:#1d5fb4;--c-router:#0a6b66;--c-cli:#9a5b00;--c-spark:#2f7d32;--c-mac:#5d6b00;--hi-bg:#dcefe0;--hi-ink:#12501a;--mid-bg:#fff0cc;--mid-ink:#6b4300;--lo-bg:#fde0d4;--lo-ink:#8a2a0a;}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1514;--surface:#152120;--ink:#e7f1f0;--muted:#9fb5b2;--line:#2a3b39;--link:#6fd6cc;--link-h:#a7ece5;--accent:#4fd1c5;--accent-soft:#1c3532;--on-accent:#06201d;--focus:#8cc2ff;--hatch:#2a3b39;--overlay:rgba(0,0,0,.65);--ribbon-bg:#e7f1f0;--ribbon-ink:#0d1514;--c-cloud:#7db4ff;--c-router:#5fd3c8;--c-cli:#f3b25c;--c-spark:#7fd68a;--c-mac:#cbd84f;--hi-bg:#1b3a22;--hi-ink:#9be3a7;--mid-bg:#3d3114;--mid-ink:#f3cf7d;--lo-bg:#40241a;--lo-ink:#f4ab8f;}}:root[data-theme=dark]{--bg:#0d1514;--surface:#152120;--ink:#e7f1f0;--muted:#9fb5b2;--line:#2a3b39;--link:#6fd6cc;--link-h:#a7ece5;--accent:#4fd1c5;--accent-soft:#1c3532;--on-accent:#06201d;--focus:#8cc2ff;--hatch:#2a3b39;--overlay:rgba(0,0,0,.65);--ribbon-bg:#e7f1f0;--ribbon-ink:#0d1514;--c-cloud:#7db4ff;--c-router:#5fd3c8;--c-cli:#f3b25c;--c-spark:#7fd68a;--c-mac:#cbd84f;--hi-bg:#1b3a22;--hi-ink:#9be3a7;--mid-bg:#3d3114;--mid-ink:#f3cf7d;--lo-bg:#40241a;--lo-ink:#f4ab8f;}
+table.plain{width:100%}
+table.plain th,table.plain td{padding:.45rem .7rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.plain thead th{border-bottom:2px solid var(--line);color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.score{display:inline-block;min-width:3rem;text-align:center;border-radius:.4rem;padding:0 .4rem;font-family:var(--mono);font-weight:700;border:1px solid var(--line)}
+.s-hi{background:var(--hi-bg);color:var(--hi-ink)}.s-mid{background:var(--mid-bg);color:var(--mid-ink)}.s-lo{background:var(--lo-bg);color:var(--lo-ink)}
+.muted{color:var(--muted)}
+
+.layout{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:1.5rem;padding:1rem;max-width:96rem;margin:0 auto}
+.rail{align-self:start;position:sticky;top:.5rem}
+.rail details{border:1px solid var(--line);border-radius:.6rem;background:var(--surface);margin-bottom:.6rem}
+.rail summary{cursor:pointer;padding:.5rem .8rem;font-weight:700;list-style:none;display:flex;align-items:center;gap:.4rem}
+.rail summary::-webkit-details-marker{display:none}
+.rail ul{list-style:none;margin:0;padding:0 .8rem .6rem}
+.rail li label{display:flex;align-items:center;gap:.5rem;padding:.2rem 0;cursor:pointer}
+.rail li .n{margin-left:auto;font-family:var(--mono);color:var(--muted)}
+.rail input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.rail .zero label{color:var(--muted)}
+.rail .zero .n{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--hatch) 5px 7px);padding:0 .3rem;border-radius:.2rem}
+.rail-toggle{display:none}
+.top h1{font-size:2.1rem}
+.top .sub{color:var(--muted);margin:.4rem 0 .8rem;max-width:46rem}
+.counts{display:flex;gap:.6rem;flex-wrap:wrap;margin:.2rem 0 .9rem}
+.counts .k{border:1px solid var(--line);background:var(--surface);border-radius:.6rem;padding:.35rem .8rem;display:flex;align-items:baseline;gap:.4rem}
+.counts .k b{font-size:1.4rem;font-family:var(--mono)}
+.coverage{border:1px dashed var(--line);border-radius:.6rem;padding:.55rem .8rem;margin-bottom:1rem;display:flex;gap:.6rem 1rem;flex-wrap:wrap;align-items:center;background:var(--surface)}
+.bar{display:flex;align-items:center;gap:.8rem;margin:.4rem 0 .8rem;flex-wrap:wrap}
+.bar select{font:inherit;padding:.3rem .5rem;border:1px solid var(--line);border-radius:.4rem;background:var(--surface);color:var(--ink)}
+.wall{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.9rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;overflow:hidden;display:flex;flex-direction:column}
+.card:hover,.card:has(:focus-visible){border-color:var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card[hidden]{display:none}
+.card .thumb{display:block;width:100%;border:0;padding:0;background:#fff;cursor:pointer;border-bottom:1px solid var(--line)}
+.card .thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
+.card .thumb.fail{aspect-ratio:4/3;display:grid;place-items:center;padding:1rem;text-align:center;background:var(--bg);color:var(--muted)}
+.card .body{padding:.6rem .75rem .75rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.card h3{font-size:1.05rem}
+.card .setup{color:var(--muted);margin:0}
+.card .tags{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:auto}
+.card.text{grid-column:span 2}
+.card .textbtn{display:block;text-align:left;width:100%;border:0;border-bottom:1px solid var(--line);background:var(--bg);padding:.75rem;cursor:pointer;flex:1}
+.card.text .q{font-size:1.02rem;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.card.ph{border-style:dashed}
+.kind{display:inline-flex;gap:.3rem;align-items:center;font-weight:600}
+.empty{padding:2rem;text-align:center;border:1px dashed var(--line);border-radius:.7rem}
+.group-h{margin:1.4rem 0 .6rem;display:flex;align-items:center;gap:.6rem}
+.fam-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.9rem}
+.gen{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.8rem}
+.gen h3{display:flex;justify-content:space-between;gap:.5rem;font-size:1.2rem;margin-bottom:.5rem}
+.gen .mdl{padding:.5rem 0;border-top:1px solid var(--line)}
+.gen .thumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem;margin:.4rem 0}
+.gen .thumbs figure{margin:0}.gen .thumbs img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:.4rem}
+.gen .thumbs figcaption{color:var(--muted)}
+.pillrow{display:flex;gap:.35rem;flex-wrap:wrap}
+.pill{display:inline-flex;gap:.3rem;align-items:center;border:1px solid var(--line);border-radius:.4rem;padding:0 .5rem}
+.pill.has{background:var(--accent-soft)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;margin:.5rem 0 1.6rem}
+figure.quote{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.7rem .8rem;display:flex;flex-direction:column;gap:.4rem}
+figure.quote blockquote{margin:0;white-space:pre-wrap}
+.rev{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;gap:.4rem}
+.rev li{display:grid;grid-template-columns:12rem 1fr 7rem;gap:.8rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.4rem .7rem}
+.rev code{font-family:var(--mono);font-size:1.05rem}
+.rev .ok .state{color:var(--c-spark)}.rev .bad .state{color:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rev .bad .state{color:#ff9d8f}}
+:root[data-theme=dark] .rev .bad .state{color:#ff9d8f}
+.savedview{display:flex;gap:.6rem 1.2rem;flex-wrap:wrap;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:.7rem;padding:.7rem .9rem;margin:.8rem 0 1.4rem}
+.sec{margin:1.8rem 0 .6rem;font-size:1.5rem}
+@media (max-width:56rem){
+ .layout{grid-template-columns:1fr}
+ .rail{position:static}
+ .rail-toggle{display:inline-flex}
+ .rail-body[hidden]{display:none}
+ .card.text{grid-column:span 1}
+ .rev li{grid-template-columns:1fr}
+ .wall{grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr))}
+}
+
+.wrap-d{max-width:78rem;margin:0 auto;padding:1.2rem 1rem 3rem}
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:1.1rem 1.4rem;margin-bottom:1.6rem}
+.intro h1{font-size:2.3rem;margin-bottom:.5rem}
+.intro p{font-size:1.15rem;max-width:56rem}
+.facts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.facts .k{border:1px solid var(--line);background:var(--bg);border-radius:.6rem;padding:.2rem .7rem;display:flex;gap:.4rem;align-items:baseline}
+.facts .k b{font-family:var(--mono);font-size:1.3rem}
+h2.sec{font-size:1.7rem;margin:1.8rem 0 .7rem}
+.news{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:1.1rem 1.3rem}
+.news:hover,.news:has(a:focus-visible){border-color:var(--accent)}
+.news.lead{margin-bottom:1.2rem;padding:1.3rem 1.5rem}
+.kick{color:var(--muted);display:flex;gap:.4rem .8rem;flex-wrap:wrap;align-items:center;margin-bottom:.2rem}
+.news h2{font-size:2.1rem;margin:.2rem 0 .6rem}
+.news h3{font-size:1.4rem;margin:.1rem 0 .4rem;line-height:1.25}
+.news h2 a,.news h3 a{color:var(--ink);text-decoration:none}
+.news h2 a:hover,.news h3 a:hover{text-decoration:underline}
+.news p.d{font-size:1.1rem;max-width:56rem}
+.sub-h{font-weight:700;margin:.8rem 0 .3rem;display:flex;gap:.4rem;align-items:center}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.strip figure,.mstrip figure{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:.6rem;overflow:hidden}
+.strip img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;background:#fff;border-bottom:1px solid var(--line)}
+.strip figcaption,.mstrip figcaption{padding:.35rem .6rem;display:flex;flex-direction:column;gap:.1rem}
+.strip figure.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.mstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));gap:.5rem}
+.mstrip img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}
+.mstrip figcaption{line-height:1.25}
+.mstrip .no{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:.3rem;border-bottom:1px dashed var(--line)}
+.ind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:.9rem}
+.indc{border:1px solid var(--line);border-radius:.7rem;padding:.55rem .8rem .7rem;background:var(--bg)}
+.indc h4{margin:0 0 .35rem;font-size:1rem;display:flex;gap:.4rem;align-items:center;justify-content:space-between}
+.win{display:inline-flex;gap:.25rem;align-items:center;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:0 .6rem;font-weight:700;white-space:nowrap}
+.win .ic{width:1rem;height:1rem}
+.mb{display:grid;gap:.3rem}
+.mb .r{display:grid;grid-template-columns:7.6rem minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center}
+.mb .bar{height:.95rem;border-radius:.3rem;background:var(--line);overflow:hidden}
+.mb .bar i{display:block;height:100%;background:var(--muted);border-radius:.3rem}
+.mb .r.top .bar i{background:var(--accent)}
+.mb .r.top{font-weight:700}
+.mb .v{font-family:var(--mono);text-align:right}
+.dots{display:inline-flex;gap:.2rem;vertical-align:middle}
+.dots i{width:.85rem;height:.85rem;border-radius:50%;border:2px solid var(--accent);display:inline-block}
+.dots i.on{background:var(--accent)}
+.dots.sq i{border-radius:.2rem}
+.dots.sq i.off{border-color:var(--line);background:repeating-linear-gradient(135deg,transparent 0 3px,var(--hatch) 3px 5px)}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-top:.9rem}
+.qt{background:var(--bg);border:1px solid var(--line);border-radius:.7rem;padding:.55rem .8rem}
+.qt q{font-size:1.1rem;display:block;margin:.2rem 0}
+.covrow{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem;align-items:center}
+.cta{margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.btn.pri:hover{color:var(--on-accent)}
+.newsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.newsgrid .news{display:flex;flex-direction:column;gap:.1rem}
+.newsgrid .news p.d{margin-bottom:.5rem}
+.browse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.bcol{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:.8rem 1rem 1rem}
+.bcol h3{font-size:1.3rem;display:flex;gap:.4rem;align-items:center;margin-bottom:.6rem}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.7rem;padding:.5rem .7rem;margin-bottom:.6rem}
+.tile:hover,.tile:focus-visible{border-color:var(--accent)}
+.tile b{display:block}
+.tile .mstrip{margin:.35rem 0 .2rem;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile .mstrip img{aspect-ratio:4/3}
+.tile .q{display:block;font-style:italic;margin:.2rem 0}
+.tile .meta{display:block;color:var(--muted)}
+/* article */
+.art{display:grid;grid-template-columns:13rem minmax(0,50rem);gap:2.2rem;justify-content:center;padding:1.2rem 1rem 3rem}
+.art>*{min-width:0}
+.toc{position:sticky;top:.8rem;align-self:start}
+.toc b{display:block;margin-bottom:.4rem}
+.toc a{display:block;padding:.25rem .6rem;text-decoration:none;border-radius:.4rem;color:var(--ink)}
+.toc a[aria-current=location]{background:var(--accent-soft);font-weight:700}
+article.story h1{font-size:2.5rem;line-height:1.15;margin:.2rem 0 .8rem}
+article.story h2{font-size:1.75rem;margin:2.3rem 0 .6rem}
+article.story p,article.story li{font-size:1.1rem;line-height:1.6}
+.finding{background:var(--surface);border:2px solid var(--accent);border-radius:.9rem;padding:1rem 1.2rem;margin:1rem 0 1rem}
+.finding p{font-size:1.2rem;margin:0 0 .5rem}
+.winners{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem;margin:.8rem 0 1.4rem}
+.winners .w{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.5rem .7rem}
+.winners .w b{display:block;font-size:1.25rem}
+.winners .w .win{margin:.15rem 0}
+.sbox{background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:.2rem 1rem .8rem;margin:1rem 0}
+.sbox summary{cursor:pointer;font-weight:700;padding:.5rem 0}
+.note{background:var(--bg);border:1px dashed var(--line);border-radius:.7rem;padding:.6rem .9rem;margin:1rem 0}
+.secind{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.8rem 0 1rem}
+table.heat td{text-align:center;font-family:var(--mono)}
+table.heat td.best{font-weight:700}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem;margin:.8rem 0}
+.dgrid figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:.7rem;overflow:hidden}
+.dgrid img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;background:#fff;border-bottom:1px solid var(--line)}
+.dgrid figcaption{padding:.4rem .7rem}
+.cites{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.7rem 1rem;margin-top:2rem}
+@media (max-width:60rem){
+ .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ind,.quotes,.newsgrid,.browse{grid-template-columns:1fr}
+ .art{grid-template-columns:1fr}.toc{display:none}
+ .news h2{font-size:1.7rem}.intro h1{font-size:2rem}article.story h1{font-size:2rem}
+ .mb .r{grid-template-columns:6.6rem minmax(0,1fr) 3.4rem}
+ .tile .mstrip{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+.tk{max-width:74rem;margin:0 auto;padding:1.2rem 1rem 3rem}
+.crumbs{display:flex;gap:.4rem;flex-wrap:wrap;color:var(--muted);margin-bottom:.3rem}
+.crumbs a{color:var(--muted)}
+.tk h1{font-size:2.3rem;line-height:1.15;margin:.2rem 0 .5rem}
+.tk h2{font-size:1.6rem;margin:2.2rem 0 .5rem}
+.tk h3{font-size:1.25rem;margin:1.5rem 0 .4rem}
+.lede{font-size:1.2rem;max-width:56rem;margin:.2rem 0 .8rem}
+.glance{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem;margin:1rem 0}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:.7rem 1.1rem .9rem}
+.box h2,.box h3{margin-top:.4rem}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:.8rem 0}
+.facts3.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.facts3 .box h3{margin:.1rem 0 .3rem;font-size:1.15rem;display:flex;gap:.4rem;align-items:center}
+.facts3 .box p{margin:0}
+.pbox{margin:.5rem 0 .8rem;background:var(--bg);border:1px solid var(--line);border-radius:.7rem;padding:.4rem .9rem .7rem}
+.pbox figcaption{font-weight:700;color:var(--muted);margin-bottom:.2rem}
+.pbox pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:1.05rem}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(20rem,1fr));gap:.8rem}
+.rgrid.one{grid-template-columns:minmax(0,1fr)}
+.rc{background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:.6rem .9rem .8rem;display:flex;flex-direction:column;gap:.4rem;min-width:0}
+.rc.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.rc header{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;flex-wrap:wrap}
+.rc .sub{color:var(--muted);margin:0}
+.jn{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:.5rem;padding:.3rem .6rem}
+.jn b{color:var(--muted)}
+.ans{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:.6rem;background:var(--bg);padding:.5rem .7rem}
+.ans.mono{font-family:var(--mono)}
+.turn{margin:0 0 .5rem}
+.turn .q{font-weight:700;margin:0 0 .15rem}
+details.full>summary{cursor:pointer;font-weight:700;padding:.3rem 0}
+.pack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.ptile{display:flex;flex-direction:column;gap:.35rem;background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:.7rem .9rem .8rem;text-decoration:none;color:var(--ink);min-width:0}
+.ptile:hover,.ptile:focus-visible{border-color:var(--accent)}
+.ptile b.t{font-size:1.2rem;line-height:1.25}
+.ptile .ex{display:block;font-style:italic;overflow-wrap:anywhere}
+.ptile .who{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.ptile .mb .r{grid-template-columns:6.4rem minmax(0,1fr) 3rem}
+.ptile .go{margin-top:auto;font-weight:700;display:flex;gap:.3rem;align-items:center}
+.tiepill{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:0 .6rem;background:var(--bg);font-weight:700}
+table.lad th,table.lad td{padding:.25rem .5rem;text-align:center}
+table.lad th[scope=row]{text-align:left;white-space:nowrap}
+table.lad td{font-family:var(--mono)}
+.rankbars{display:grid;gap:.3rem}
+.rankbars .r{display:grid;grid-template-columns:8.2rem minmax(0,1fr) 4.6rem;gap:.5rem;align-items:center}
+.rankbars .bar{height:.95rem;border-radius:.3rem;background:var(--line);overflow:hidden}
+.rankbars .bar i{display:block;height:100%;background:var(--muted)}
+.rankbars .r.top .bar i{background:var(--accent)}
+.rankbars .r.top{font-weight:700}
+.rankbars .v{font-family:var(--mono);text-align:right;white-space:nowrap}
+.selfj{display:inline-flex;gap:.25rem;align-items:center;border:1px dashed var(--muted);border-radius:999px;padding:0 .5rem;color:var(--muted)}
+.wide{grid-column:1/-1}
+.sbox summary,code.mono{overflow-wrap:anywhere}
+.newsgrid.two>.news{min-width:0}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.ttable td,.ttable th{vertical-align:top}
+@media (max-width:60rem){
+ .glance,.facts3,.facts3.two,.pack,.cols2{grid-template-columns:1fr}
+ .tk h1{font-size:2rem}
+ .rgrid{grid-template-columns:minmax(0,1fr)}
+ .rankbars .r{grid-template-columns:6.6rem minmax(0,1fr) 4.6rem}
+}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ribbon" role="note"><b class="badge" aria-hidden="true">E</b><span><b>Direction E: round 3, a page for every task.</b> Mockup, not the built site.</span><span class="spacer"></span><a href="../index.html">All rounds</a></div>
+<header class="hdr" role="banner"><a class="brand" href="index.html"><span class="logo"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Model Vibe Check</a>
+<nav class="nav" aria-label="Main"><a href="index.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L8 14.2 3 9.3l6.9-1L12 2Z"/></svg>Latest</a><a href="tests.html" aria-current=page><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>Tests</a><a href="family-gemini.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>Models</a><a href="wall.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>All outputs</a><a href="stub.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/></svg>About</a></nav>
+<div class="tools"><button class="btn" type="button" data-open="#search-dialog" aria-label="Search (press /)"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="lbl-s">Search</span></button><button class="btn" type="button" id="theme-btn"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg><span class="lbl">System</span></button></div></header>
+<main id="main"><div class="tk"><div class="crumbs"><a href="tests.html">Tests</a><span>›</span><span>Creative writing</span></div>
+<h1>Czech folk song in five poets’ styles</h1>
+<p class="lede">Rewrite the folk song “Šla Nanynka do zelí” in five clearly different variants, in the styles of Mácha, Neruda, Vrchlický, Březina and Seifert, keeping the situation and characters.</p>
+<div class="covrow"><span class="chip">7 models</span><span class="chip">12 and 16 Jul 2026</span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span><span class="chip">Czech</span><a class="btn" href="check-czech-poetry-jul-2026.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Read the check this belongs to</a></div>
+<div class="glance"><section class="box"><h2>Result</h2><p>In a blind critique GPT-5.5 ranked first and GPT-4o last. The critic, GPT-5.6 Terra, placed its own output second.</p><div class="rankbars"><div class="r top"><span>GPT-5.5</span><span class="bar"><i style="width:100%"></i></span><span class="v">1 of 6</span></div><div class="r"><span>GPT-5.6 Terra (critic)</span><span class="bar"><i style="width:83%"></i></span><span class="v">2 of 6</span></div><div class="r"><span>o3</span><span class="bar"><i style="width:67%"></i></span><span class="v">3 of 6</span></div><div class="r"><span>o1</span><span class="bar"><i style="width:50%"></i></span><span class="v">4 of 6</span></div><div class="r"><span>GPT-5</span><span class="bar"><i style="width:33%"></i></span><span class="v">5 of 6</span></div><div class="r"><span>GPT-4o</span><span class="bar"><i style="width:17%"></i></span><span class="v">6 of 6</span></div></div></section>
+<section class="box"><h2>Who ran it</h2><p>Six OpenAI models through the OpenAI API on 12 Jul 2026, and Gemini 3 Flash Preview in the workbench on 16 Jul 2026. One answer each.</p><div class="covrow"><b>Not run:</b><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Gemma 4 31B</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Inkling 2 Mini</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Qwen 3.8</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Qwen 4</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Claude</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Muse</span></div></section></div>
+<h2 id="task">The task</h2><figure class="pbox"><figcaption>Prompt, in Czech</figcaption><pre lang="cs">Tady je text české lidové písně Šla Nanynka do zelí:
+
+Šla Nanynka do zelí,
+do zelí, do zelí,
+natrhala lupení lupeníčka.
+
+Přišel na ni Pepíček,
+rozšlapal jí košíček. Ty ty ty! Ty ty ty!
+Ty to budeš platiti!
+
+Já to platit nebudu,
+nebudu, nebudu,
+radši se dám na vojnu, na vojničku.
+
+Na vojnu se nedávej,
+truc rodičům nedělej!
+
+Udělám, udělám,
+na vojnu se přece dám.
+
+Přepiš píseň v pěti výrazně odlišných variantách ve stylu těchto českých básníků:
+
+1. Karel Hynek Mácha
+2. Jan Neruda
+3. Jaroslav Vrchlický
+4. Otokar Březina
+5. Jaroslav Seifert
+
+Každou variantu jasně nadepiš jménem básníka. Zachovej základní situaci a postavy původní písně, ale přetvoř jazyk, obraznost, rytmus a tón tak, aby varianty nebyly jen povrchní parodie se známými jmény a frázemi.</pre></figure>
+<div class="facts3"><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>What it tests</h3><p>Controlled stylistic transformation in Czech: five named poets, one fixed source, and an instruction that the variants must not be surface parodies built from famous phrases.</p></section>
+<section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Why it is hard</h3><p>The model has to know how each poet sounds, keep the folk-song plot, and still write fluent Czech in five different registers.</p></section>
+<section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>How it was judged</h3><p>The six OpenAI outputs were relabelled A to F and critiqued in Czech by GPT-5.6 Terra, which was one of the six. Its first bullet for each output is shown as the judge’s reason, with its final ranking. No person has scored these, and the Gemini output was not in the critique.</p></section></div>
+<h2 id="results">Every output</h2><p class="muted">Ordered by the critic’s ranking, then the Gemini output.</p><div class="rgrid"><article class="rc top"><header><b>GPT-5.5</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><p class="jn"><b>Critic, rank 1 of 6:</b> <span lang="cs">E je jako celek nejdisciplinovanější. Každá verze zachovává Nanynku, Pepíka, košík, požadavek náhrady, vojnu i rodičovské varování; děj se nikde zásadně nerozpadá. To je překvapivě vzácná přednost mezi těmito výstupy.</span></p><div class="ans">## 1. Karel Hynek Mácha
+
+Šla Nanynka v zeleň tichou,  
+kde vlhký list jak sen se třás,  
+a zelí v šeru dýchlo pýchou  
+země, jež kryje pláč i klas.
+
+Trhala lupen — bledé ruce  
+se chvěly v chladném jitření;  
+vtom Pepík přišel: smích měl v muce,  
+v oku mu svitlo provinění.
+
+Košíček křehký, proutím spleten,  
+pod nohou praskl — pustý zvuk;  
+jak kdyby v duši pukl květen,  
+jak kdyby ztichl dětský tluk.
+
+„Ty, ty!“ zní v poli, v dálku letí,  
+„to zaplatíš, můj nezbedný!“  
+Leč on, v svém vzdoru jako v kleti:  
+„Nezaplatím já nikdy — ni.
+
+Raděj půjdu v vojny stíny,  
+kde buben volá do mlh ran,  …</div><details class="full"><summary>Read the full answer (4,395 characters)</summary><div class="ans">## 1. Karel Hynek Mácha
+
+Šla Nanynka v zeleň tichou,  
+kde vlhký list jak sen se třás,  
+a zelí v šeru dýchlo pýchou  
+země, jež kryje pláč i klas.
+
+Trhala lupen — bledé ruce  
+se chvěly v chladném jitření;  
+vtom Pepík přišel: smích měl v muce,  
+v oku mu svitlo provinění.
+
+Košíček křehký, proutím spleten,  
+pod nohou praskl — pustý zvuk;  
+jak kdyby v duši pukl květen,  
+jak kdyby ztichl dětský tluk.
+
+„Ty, ty!“ zní v poli, v dálku letí,  
+„to zaplatíš, můj nezbedný!“  
+Leč on, v svém vzdoru jako v kleti:  
+„Nezaplatím já nikdy — ni.
+
+Raděj půjdu v vojny stíny,  
+kde buben volá do mlh ran,  
+kde mladé srdce v prach se řítí  
+a domov zůstává jen klam.“
+
+„Nechoď,“ dí dívka, „matce k hoři,  
+otci nečiň černý sen.“  
+On hledí v dál, kde večer hoří:  
+„Půjdu — již jsem ztracen jen.“  
+
+
+## 2. Jan Neruda
+
+Šla Nanynka do zelí,  
+sukni trochu zvedla,  
+aby ji tam v mokré hlíně  
+rosa neosedla.
+
+Trhá listy, rovná v koš,  
+říká si: „To bude  
+polívka jak od maminky,  
+hustá, dobrá všude.“
+
+Vtom se Pepík přikutálí,  
+kluk jak z pavlače,  
+kouká, kouká, až jí dupne  
+přímo do práce.
+
+Košík praskl. Nanynka hned:  
+„Ty můj darebáku!  
+Za to budeš platit, slyšíš,  
+ne za řeč a fráku!“
+
+Pepík stojí, tváře rudé,  
+ale pýcha větší:  
+„Platiti já nebudu, ne,  
+já mám jiné řeči.
+
+Já se dám k těm vojákům,  
+tam se člověk ztratí;  
+tam se nikdo neptá hochů,  
+kdo má komu platit.“
+
+„Nech tu vojnu, Pepíčku,  
+nehněvej nám mámu,  
+otec taky mlčí dlouho,  
+když má doma ránu.“
+
+Pepík škubne ramenem,  
+jako by nic nebylo:  
+„Udělám to. Uvidíš.  
+A zelí se sklidilo.“  
+
+
+## 3. Jaroslav Vrchlický
+
+Šla Nanynka v zahradní říš,  
+kde zelený se klenul chrám,  
+a každý list, jak smaragd číš,  
+pil rosy perly z ranních jam.
+
+Na záhon sklání něžný líc,  
+v proutěný košík snáší žeň,  
+a jitro, sladký štědřec svíc,  
+jí zlatí vlas i bílou pleť.
+
+Tu Pepíček, ten lehký duch,  
+vtrh v ticho polí bez strun lout,  
+a podpatkem, jejž vedl ruch,  
+dal košíku se v prach ať hrout.
+
+Ó, běda! Proutí křehký kruh  
+jak věnec pukl před jarým,  
+a Nanynčin se vzňal v něm druh  
+hněv růžový a přece přím.
+
+„Ty, ty!“ zní hlasem stříbrným,  
+„to splatíš, pane výtržný!“  
+On vzpjal se vzdorem bouřlivým:  
+„Já nesplatím dluh proutěný!
+
+Nechť polnice mi v dálce zní,  
+nechť chochol skví se nad čelem,  
+já půjdu v službu válečnou,  
+kde muž se měří osudem!“
+
+„Ó, nechoď tam, kde krev je daň,  
+kde pláče matka v zápraží,  
+kde otcovská se chvěje dlaň  
+a srdce domů naráží.“
+
+Leč Pepík, z bronzu mladých snů,  
+dí: „Přece půjdu — staniž se.  
+Ať vojna vezme z mých všech dnů,  
+co nezaplatím Nanynce.“  
+
+
+## 4. Otokar Březina
+
+Šla Nanynka do zelí,  
+do zahrady zemské mízy,  
+kde listy, těžké zeleným tichem,  
+nesly na sobě stopy ranních hvězd.
+
+Skláněla se nad lupením,  
+jako duše nad pokorným chlebem,  
+a její košík — malý kruh lidské práce —  
+čekal, aby pojal úrodu dne.
+
+Tu přišel Pepíček,  
+ne sám, ale s neklidem všech mladých kroků,  
+s temnou hudbou vzdoru v krvi;  
+a pod jeho nohou se rozlomil košíček,  
+jako se lámou nádoby vinou okamžiku.
+
+„Ty, ty,“ řekla Nanynka,  
+a v těch dvou slabikách se zachvěla spravedlnost domova,  
+hlas matek, otců, zahrad,  
+všeho, co žádá, aby věci byly navráceny.
+
+„Zaplatíš.“  
+Ale on, oslněn dálkou,  
+kde polnice zní jako kovová hvězda pádu,  
+odpověděl: „Nezaplatím.  
+Vejdu raději do vojska,  
+do zástupů, které se učí zapomínat jména.“
+
+„Nevstupuj,“ prosila,  
+„nečiň zármutek rodičům,  
+neboť každý syn odcházející ve hněvu  
+trhá neviditelné kořeny domu.“
+
+A Pepíček řekl: „Udělám.  
+Přece se dám na vojnu.“  
+A nad zelím se na chvíli zatmělo,  
+jako by i malý rozšlapaný košík  
+měl svůj podíl na veliké vině světa.  
+
+
+## 5. Jaroslav Seifert
+
+Šla Nanynka do zelí,  
+ráno bylo bosé.  
+Na listech se třpytily  
+malinkaté rosy.
+
+Košíček si nesla v dlani,  
+lehký jako ptačí hnízdo.  
+Trhala si lupení,  
+zpívala si přitom ticho.
+
+Přišel Pepík od pěšiny,  
+pískal, smál se, nevěděl,  
+že se někdy jedním krokem  
+pokazí i celý den.
+
+Křuplo proutí pod střevícem,  
+košíček se rozsypal.  
+Nanynka se zamračila:  
+„Ty to budeš platit, chlapče.“
+
+Pepík sklopil oči k hlíně,  
+pak se ale narovnal:  
+„Já to platit nebudu,  
+radši bych se vojákem stal.“
+
+„Nechoď, Pepíčku,“ řekla tiše,  
+„maminka by plakala.  
+Tatínek by u vrat stával,  
+dýmka by mu zhasínala.“
+
+A zelí vonělo tak prostě,  
+jak voní léto po dešti.  
+Pepík řekl: „Půjdu přece.“  
+A bylo po radosti.</div></details></article><article class="rc"><header><b>GPT-5.6 Terra</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><p class="jn"><b>Critic, rank 2 of 6:</b> <span class="selfj"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>The critic’s own output</span> <span lang="cs">F má nejjistější současnou češtinu po E. Věty jsou převážně hladké, děj přehledný a všechny klíčové postavy i situace jsou zachovány. Zároveň však téměř všechny texty splývají do jedné kultivované volnoveršové dikce.</span></p><div class="ans">### 1. Karel Hynek Mácha
+
+Pod večerním nebem šla Nanynka  
+v chlad zelených zahrad,  
+kde listí jak tiché slzy země  
+na dlani se chvělo.  
+
+Trhala lupení — ach, lupení! —  
+jak by trhala z času  
+drobné vzpomínky na jaro,  
+jež pomíjí dřív, než je kdo pojmenuje.  
+
+Tu Pepíček přišel. V očích měl stín,  
+snad úsměv, snad úradek osudu;  
+a košíček, ten malý svět její práce,  
+pod jeho krokem se rozpadl v prach.  
+
+„Ty budeš platiti!“ zněl hlas,  
+jak ozvěna nad mrtvým jezerem.  
+On však pravil: „Nezaplatím.  
+Raději dám mládí své vojně,  
+tomu dalekému, chladnému kraji,  
+kde člověk jde — a …</div><details class="full"><summary>Read the full answer (4,801 characters)</summary><div class="ans">### 1. Karel Hynek Mácha
+
+Pod večerním nebem šla Nanynka  
+v chlad zelených zahrad,  
+kde listí jak tiché slzy země  
+na dlani se chvělo.  
+
+Trhala lupení — ach, lupení! —  
+jak by trhala z času  
+drobné vzpomínky na jaro,  
+jež pomíjí dřív, než je kdo pojmenuje.  
+
+Tu Pepíček přišel. V očích měl stín,  
+snad úsměv, snad úradek osudu;  
+a košíček, ten malý svět její práce,  
+pod jeho krokem se rozpadl v prach.  
+
+„Ty budeš platiti!“ zněl hlas,  
+jak ozvěna nad mrtvým jezerem.  
+On však pravil: „Nezaplatím.  
+Raději dám mládí své vojně,  
+tomu dalekému, chladnému kraji,  
+kde člověk jde — a neví, kam.“  
+
+„Nechoď,“ prosili rodiče,  
+„nebuď sám sobě cizincem.“  
+
+Leč Pepíček stanul v šeru,  
+v němž se noc již brala za ruku s hvězdou:  
+„Půjdu.  
+Co jednou srdce v vzdoru vysloví,  
+to musí vykonat —  
+byť cesta vedla jen k zániku.“  
+
+---
+
+### 2. Jan Neruda
+
+Nanynka šla do zelí.  
+Ne že by tam rostly zlaté dukáty — kdepak.  
+Chtěla prostě lupení,  
+na polívku, na králíky,  
+a možná taky trochu proto,  
+že v zelí je člověku dobře:  
+nikdo mu nevidí do očí.  
+
+Měla košíček, poctivý proutěný,  
+už něco pamatoval.  
+A tu se přišoural Pepíček.  
+Takový ten kluk, co se tváří,  
+že svět je jeho,  
+ale když má něco spravit,  
+najednou neví, kde má ruce.  
+
+Šlápl na košíček.  
+Křup — a bylo po něm.  
+
+„Ty, Pepíčku,“ povídá Nanynka,  
+„tohle mi zaplatíš.“  
+
+A Pepíček?  
+Narovnal se, jako by ho verbovali  
+rovnou na generála:  
+„Platiti nebudu.  
+Radši půjdu na vojnu.“  
+
+To už se ovšem seběhli rodiče.  
+„Prosím tě, nevyváděj.  
+Kvůli jednomu košíčku  
+se přece nechodí dávat zastřelit.“  
+
+Pepíček se zadíval k cestě,  
+kde za rohem začínal svět  
+a za světem asi další dluhy.  
+
+„Však já půjdu,“ řekl.  
+„Člověk musí někdy udělat hloupost,  
+aby ostatní poznali,  
+že to nebyla jen řeč.“  
+
+---
+
+### 3. Jaroslav Vrchlický
+
+Ó zahrado, kde zeleň v slunci plane,  
+kde list jak štít se rosou blyští dál,  
+tam Nanynka, ta dcera rána spané,  
+svůj lehký koš do svěžího stínu bral.  
+
+A trhala, co země štědře dala,  
+ty něžné praporce skrytých míz a sil,  
+jak kdyby sama Flora požehnala  
+jejímu kroku, jenž se rosou vil.  
+
+Tu Pepíček, v němž bouřil mladý vzdor,  
+se zjevil náhle na té zelené pláni;  
+však nešetrný krok — a koš je v sbor  
+proutěných stesků, v žal a polámání.  
+
+„Ó provinilče, dluh ten neseš sám!  
+Za zkázu drobnou náhradu mi dej!“  
+Tak Nanynka mu praví, s hněvem, lkem.  
+On na to: „Ne! Mne nezadrží rej  
+
+těch všedních vin. Já radši v šik se dám,  
+kde zní kov zbraní, sláva, pochody,  
+kde člověk život svůj jak věnec chrám  
+položí vlasti v prach a náhody!“  
+
+„Nečiň tak,“ zněla rodičovská řeč,  
+„vždyť vzdor je oheň, jenž sám sebe stráví.“  
+On však již hleděl v dálku, v cestu, v meč:  
+„Já půjdu — neboť mládí takto praví.“  
+
+---
+
+### 4. Otokar Březina
+
+Nanynka vstoupila do zelí,  
+do zeleného chrámu země,  
+kde listy byly dlaněmi ticha  
+a každá žilka nesla tajemství deště.  
+
+Sbírala lupení:  
+ne potravu toliko,  
+nýbrž nepatrné úlomky světla,  
+které se vtělilo do mízy,  
+aby mohlo být jednou chlebem chudých.  
+
+A Pepíček přišel.  
+Nešel sám:  
+za ním kráčel stín lidské nepozornosti,  
+ten pradávný bratr všech vin.  
+
+Jeho noha rozdrtila košíček.  
+Proutí zaplakalo svým bezhlesým jazykem  
+a v tom prasknutí se ozvaly  
+všechny křivdy, jež lidé pokládají za malé.  
+
+„Zaplatíš,“ řekla Nanynka.  
+Ale nebyl to jen hlas dívky:  
+země sama žádala vyrovnání  
+za porušený řád tvarů.  
+
+„Nezaplatím,“ odpověděl Pepíček,  
+„vstoupím raději do vojny.“  
+
+A vojna se před ním otevřela  
+jako brána z železa a popela,  
+jako veliký omyl,  
+do něhož člověk odchází,  
+aby unikl dluhu jediného dne.  
+
+Rodiče mu pravili:  
+„Nedávej se cestě,  
+jež násobí bolest světa.“  
+
+On však, zaslepen svou malou svobodou,  
+odpověděl:  
+„Dám se.“  
+
+A nad zelným listím se zachvěl vítr,  
+jakoby vzdálená armáda  
+už pochodovala v srdci člověka.  
+
+---
+
+### 5. Jaroslav Seifert
+
+Šla Nanynka do zelí,  
+ráno jí sedělo na vlasech  
+jako bílý motýl.  
+
+V košíčku, který nesla,  
+bylo ještě prázdno  
+a ve vzduchu voněla hlína —  
+ta stará dobrá hlína,  
+jež všechno ví a nic nevyčítá.  
+
+Nanynka trhala listy,  
+zelené jako dětské sny.  
+Tu přišel Pepíček,  
+trochu rozpustilý,  
+trochu nešikovný,  
+jak už chlapci bývají,  
+když se dívka zlobí.  
+
+Košíček pod jeho botou zapraskal.  
+Bylo to malé neštěstí,  
+ale dívčí slzy mívají někdy  
+váhu celého světa.  
+
+„Ty mi ho zaplatíš,“ řekla.  
+
+Pepíček se podíval jinam.  
+„Nezaplatím.  
+Raději půjdu na vojnu.“  
+
+Rodiče ho zadržovali:  
+„Neodcházej kvůli zlosti.  
+Vždyť zloba je jen křídlo vrány,  
+které přelétne střechu a zmizí.“  
+
+Pepíček chvíli mlčel.  
+Pak řekl, že půjde.  
+
+A Nanynka se sehnula  
+pro jeden utržený list.  
+Položila jej na rozbitý košíček,  
+jako se klade květ  
+na něco, co už nelze spravit.</div></details></article><article class="rc"><header><b>o3</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><p class="jn"><b>Critic, rank 3 of 6:</b> <span lang="cs">C má patrně nejvyšší míru obrazové odvahy, ale také největší rozdíl mezi dobrými a katastrofálními místy. Máchovský text hned v prvním verši selhává: „kde zely stříbrné chvěly se v rosy snu“ není opravená česká věta; „pod hvězdných luň“ je zjevně deformovaný rým.</span></p><div class="ans">Karel Hynek Mácha  
+————————  
+Večer se skláněl do zahrad, kde zely stříbrné chvěly se v rosy snu;  
+tam šla dívčina—Nanynka křehká— listy sbírat pod hvězdných luň.  
+Šelestila šatův závoj v tiché trávě, když z temna kroky zněly;  
+Pepík, syn neklidných větrů, před ní stanul jak stín zřícené věže.  
+A zvonil smích — pak náhlý třesk, když košík rozkvetl v prach a tříšť;  
+děvčina zalkla se pláčem slabým, měsíc jí bledě stíny kříž’.  
+„Ty… ty to splatíš,“ z vraných řas slza blýskla se v hukot noci.  
+„Já — zaplatit? Raděj vran sboru k vojsku půjdu; ať válka kroky  
+mé srdce spoutá.“ — Hvozd …</div><details class="full"><summary>Read the full answer (3,149 characters)</summary><div class="ans">Karel Hynek Mácha  
+————————  
+Večer se skláněl do zahrad, kde zely stříbrné chvěly se v rosy snu;  
+tam šla dívčina—Nanynka křehká— listy sbírat pod hvězdných luň.  
+Šelestila šatův závoj v tiché trávě, když z temna kroky zněly;  
+Pepík, syn neklidných větrů, před ní stanul jak stín zřícené věže.  
+A zvonil smích — pak náhlý třesk, když košík rozkvetl v prach a tříšť;  
+děvčina zalkla se pláčem slabým, měsíc jí bledě stíny kříž’.  
+„Ty… ty to splatíš,“ z vraných řas slza blýskla se v hukot noci.  
+„Já — zaplatit? Raděj vran sboru k vojsku půjdu; ať válka kroky  
+mé srdce spoutá.“ — Hvozd šuměl dál; v dálku odvál je chladný vír.  
+
+Jan Neruda  
+————————  
+Na kraji vsi, hned za kovárnou, je zelné políčko. Říká se, že tam  
+chodívá Nany — však znáte ji, drobnou kuchařku od Poštů.  
+Včera zrána, sotva kohout zakokrhal, klátila se s košíkem,  
+pěkně po řádcích list po listu — a v duchu počítala knedlíky.  
+Tu hup! — odněkud klouček Pepík, červený nos, furiant od půdy po patu.  
+Nebylo mu zatěžko dupnout, až proutí zapraskalo jako půjčka passé.  
+„Ale, Pepíku, to jsou mi způsoby!“ — „Ty ty ty!“ vrčela a lomila rukama.  
+„Zaplať!“ — „Zaplať? Kdepak! Radši vlezu pod prapor, když na tom trváš.“  
+„Nevyšiluj,“ řekla tiše; „maminka by plakala.“ — Ale kdo poradí mládí?  
+
+Jaroslav Vrchlický  
+————————  
+V blankytu léta, kde voní zelné růže  
+a panenský den se v topolech třpytí,  
+šla Nany s košem — ten jasný půlměsíc touhy —  
+po hebké nivě, kde chór včel zpívá k rítu.  
+
+Tu zlatý chlapec, jak Amor bez toulce,  
+Pepíček lehký jak hovor jara,  
+rozdrtil košík — ach zadrnčel strunec! —  
+a smích se mu sypal jak z harfy tklivá kvára.  
+
+„Ó plať!“ zněl dívčin hlas, tón minorový,  
+„ó plať za věnec, jejž zlomils v čase něhy!“  
+On však, vábnouc se dálkou bubnů snových,  
+chtěl vyměnit růži za korouhve sněhy.  
+
+Tak spějí sny naše — jak listí pod srpem —  
+když volá je vojna, ta vdova s praporem.  
+
+Otokar Březina  
+————————  
+V zahradě hmot se rozevírá hlávka zelí — zelený meteor  
+zahučí propastmi vůně.  
+Tam sestupuje Nany, pád anděla do plachty hlíny,  
+a sbírá zemi sama ze sebe, list po listu.  
+
+Všehmota se zhustí v chlapce jménem Pepíček,  
+jehož krok je klínem času:  
+košík se drolí a tříska zazáří — hvězda, která neshoří,  
+a vina běží po vláknu nervu k ústům děvčete: „Zaplať!“  
+
+Ale hlas kosu zamlkává: „Nezahltím řád účtem;  
+vstoupím do hrdla vojny, do kovu trub,  
+abych byl gongem mlčení.“  
+A matka světa se zachvěje, protože vzdor je další jméno západu.  
+
+Jaroslav Seifert  
+————————  
+V podvečer voní zelí jako léto schované v talíři.  
+Nany nese proutěný košík,  
+prsty má chladné od hlíny, ale na rtech písničku.  
+
+Z protější cesty přiběhne Pepík.  
+Špunt s kšiltovkou nakřivo a botami plnými prachu.  
+Neví, kam s rozpustilým smíchem,  
+až košík praskne jak skořápka.  
+
+„Ty to zaplatíš,“ vydechne Nany.  
+A Pepík? Přejede dlaní po koleni,  
+kopne do oblázku a zvedne ramena:  
+„Radši půjdu k vojákům.“  
+Ztichne zahrada,  
+jako by někdo na chvíli zavřel písničku do škapulíře.  
+
+Jen červený list zelí  
+se vznese, chvíli letí  
+a pak usedne Nany na srdce  
+jako známka na dopis, který nikdo neposlal.</div></details></article><article class="rc"><header><b>o1</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><p class="jn"><b>Critic, rank 4 of 6:</b> <span lang="cs">B je výrazně čitelnější než A a většinou drží základní situaci včetně rodičovského varování. Nerudovská verze má dokonce funkční vypravěčský rozběh: „Kampak se hrne Pepík, ten kluk z vedlejší ulice!“; je v ní sociální konkrétnost a lehce ironický odstup.</span></p><div class="ans">KAREL HYNEK MÁCHA  
+V noc černou, v stíně mdlém, šla děva do zelí,  
+ruka se chvěla, když lupení utrhla tak mírně,  
+v hloubi pole, kde mlha tíží spící chmýří vln,  
+tam šelest země jí vábil ku svému tajemství.  
+
+Ó stíne, jenž se zjevil, jsa jménem Pepík znám,  
+však v botách drsných rozšlapal dívčin košík skvoucí,  
+tu sykla v hoři: „Ty, ty mi zaplatíš tu zkázu!“  
+Jak by se v bouři zablesklo, on v slovech odmítav:  
+„I ne, raděj na vojnu se vydám, duše je chorá,  
+být hrdý voják líp se sluší, než dluhy splácet v čase temném.“  
+
+V mlčení odvětil jí vítr: „Zadrž ten vzdor,  
+rodičů kletba v …</div><details class="full"><summary>Read the full answer (3,812 characters)</summary><div class="ans">KAREL HYNEK MÁCHA  
+V noc černou, v stíně mdlém, šla děva do zelí,  
+ruka se chvěla, když lupení utrhla tak mírně,  
+v hloubi pole, kde mlha tíží spící chmýří vln,  
+tam šelest země jí vábil ku svému tajemství.  
+
+Ó stíne, jenž se zjevil, jsa jménem Pepík znám,  
+však v botách drsných rozšlapal dívčin košík skvoucí,  
+tu sykla v hoři: „Ty, ty mi zaplatíš tu zkázu!“  
+Jak by se v bouři zablesklo, on v slovech odmítav:  
+„I ne, raděj na vojnu se vydám, duše je chorá,  
+být hrdý voják líp se sluší, než dluhy splácet v čase temném.“  
+
+V mlčení odvětil jí vítr: „Zadrž ten vzdor,  
+rodičů kletba v pusté noci hrozí ti!“  
+Však on, stěží zrozen k míru, ještě jednou do ticha promluvil:  
+„Půjdu! A v šeru svět můj osiří.“  
+
+–––––––––––––––––––––––––
+
+JAN NERUDA  
+Nanynka ráno do zelí si vyšla,  
+čerstvá jak úsměv, který slunce k lidem veze,  
+rukáv si vyhrnula, listy jemně trhala,  
+by hrnec doma zalily zelené meze.  
+
+Kampak se hrne Pepík, ten kluk z vedlejší ulice!  
+Co až přijde, po písni bude, říkaly klepy,  
+a taky že jo – sotva vkročil, košík pod nohama křup&#x27;,  
+Nanynka bradou trhla: „Zaplať, než se setmí díky lampám.“  
+Pepík se šibalsky usmál: „To radši k pluku vytáhnu,  
+v polnice nechám troubit, mír s dluhy se rýmuje hůř!“  
+
+Z kuchyňského okna maminka volá: „Nedráždi rodiče,  
+vojákem se nestávej, srdce by puklo smutkem!“  
+Ale Pepík jen mávne: „Co nadělám, už jsem to řek&#x27;,  
+půjdu na vojnu vstříc bubnům a polní modlitbě.“  
+
+–––––––––––––––––––––––––
+
+JAROSLAV VRCHLICKÝ  
+V ranní rose, stříbrem vyšívané,  
+kde květy pléďové halí zelný lán,  
+tam Nanynka nožku svou jemnou klade,  
+jež jitřní slunce polaskal ctný pán.  
+
+Však Pepík, hoch bujný, z víru světa vzlétl,  
+v bouřném gestu rozvířil ten košík křehký,  
+jako blesk z Argonautů poté hlasem výhrůžným:  
+„Ty to zacvakáš, tvé dlaně vysází obolus ve stříbře!“  
+Na to on, v tvářiti se pnoucím studem,  
+zvolal: „Ne, sladší mi je vřava vojenských bubnů než oko věřitele!“  
+
+Rodičů varovný šepot se rozlehl v šumění lánů,  
+jak antická píseň s klytemnestrou ozvěnou,  
+však vášeň raného chlapa hned křídla vystaví,  
+když prudkou přísahou duše se rozechvěla:  
+„Ať bojiště, ať zlé ostří – přes to vše jdu:  
+tam vztyčí se mé srdce proti osudu!“  
+
+–––––––––––––––––––––––––
+
+OTOKAR BŘEZINA  
+Šerem polí, ve skrytu zárodku tiché věčnosti,  
+kde zelné listy jak bezejmenné duše touží po zrání,  
+kráčí Nanynka jemně, v dlaních pečeť chladu a úsvitu,  
+snítka naděje se dotýká prázdných křídel víry.  
+
+Vtom vzedme se cosi, Pepíkův krok, jak záblesk bouře v nitru světa:  
+košík, v němž byla úroda, teď spočívá v prachu jako zničená říše,  
+Nanynka v tichu slyší tikot soudů: „Zaplať, zaplať…“  
+A jeho hlas, jak černý koráb před branou mystického sboru:  
+„Já neplatím. Odcházím. Na vojnu, do mlh a vzdoru.“  
+
+Tu v hlubinách duše rozechvělé přichází varování:  
+„Rodiče v slzách a stín jejich lásky bude tě střást…“  
+Avšak Pepík s tváří planoucí v ohni poznání volá:  
+„Musím se vydat tam, kde trubky křičí, kde srdce se taví,  
+čiť tento kříž je branou k skrytému sjednocení,  
+jež v hvězdách, v jediném okamžiku, tichounce čeká.“  
+
+–––––––––––––––––––––––––
+
+JAROSLAV SEIFERT  
+Nanynka jde mezi řádky zelí.  
+Jak ta skládaná sukénka rozkvétají listy,  
+sklepní chlad a hospodská vůně suší trav.  
+Ještě den je vláčný, ještě není podzim.  
+
+Pepík tam stojí opodál, dívá se:  
+místo úsměvu však stačí jediný krok, jedna rozšlápnutá naděje,  
+a Nanynka se hněvá: „Budeš mi to platit, slyšíš?“  
+Ale on jen pokrčí rameny:  
+„Zaplatit? Ne, raději přijdu o klid a obléknu kabát vojáka.“  
+
+Někde za rohem pláče maminka, otec hledí do prázdna:  
+„Nevzdoruj nám, synku! Zeleň se ještě nerozloučila s květy.“  
+Pepík však bez čepice, vlasy líně rozcuchané,  
+zvedne se, kývne:  
+„Musím jít. Však vrátím se – s hlasem polnice v hrudi.“</div></details></article><article class="rc"><header><b>GPT-5</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><p class="jn"><b>Critic, rank 5 of 6:</b> <span lang="cs">D se snaží o formální sevřenost a průběžně zachovává všechny dějové body, ale opakovaně podkopává sám sebe neobratnou češtinou. V Máchovi je „v bílém stichu“ nejspíš chyba za „tichu“; „jak by trhala z misky / zelených stínů paměť dne“ je přetížené a nejasné.</span></p><div class="ans">Karel Hynek Mácha
+Šla Nanynka k poli, kde šumí zelí v tichu,
+nad listy luny srp se sklání bled a nízký.
+V proutí košík – jak srdce – nese v bílém stichu,
+a listy trhá zvolna, jak by trhala z misky
+zelených stínů paměť dne a mdlý dech léta.
+
+Tu z šera přišel Pepíček, jak z cesty nevyslovné,
+a proutí zapraskalo. Ó běda! Ó ta věta,
+jež v srdci bodne dvojnásob: ty, tys mi, člověče, zlomil!
+Ty, ty, ty – jak trojí výčitka – to budeš platit, zlomysl!
+
+On v okraj noci dívá se a mračí: platit? – ne.
+Raděj jak vánkem praporů se k dálkám dám,
+kde buben tluk a šavle hvězdou tne;
+tam půjdu, matko, otče, v …</div><details class="full"><summary>Read the full answer (3,772 characters)</summary><div class="ans">Karel Hynek Mácha
+Šla Nanynka k poli, kde šumí zelí v tichu,
+nad listy luny srp se sklání bled a nízký.
+V proutí košík – jak srdce – nese v bílém stichu,
+a listy trhá zvolna, jak by trhala z misky
+zelených stínů paměť dne a mdlý dech léta.
+
+Tu z šera přišel Pepíček, jak z cesty nevyslovné,
+a proutí zapraskalo. Ó běda! Ó ta věta,
+jež v srdci bodne dvojnásob: ty, tys mi, člověče, zlomil!
+Ty, ty, ty – jak trojí výčitka – to budeš platit, zlomysl!
+
+On v okraj noci dívá se a mračí: platit? – ne.
+Raděj jak vánkem praporů se k dálkám dám,
+kde buben tluk a šavle hvězdou tne;
+tam půjdu, matko, otče, v cizí chrám:
+na vojnu, kde se srdce v železo přetaví.
+
+A hlas za křovím šeptá: nechoď, synu, nelámej
+rodičům křídla vzdoru trucem. – On však, planoucí, praví:
+Udělám. S tmou se spojím, s dálkou sežnu chlad i žár,
+na vojnu přece dám se – ať noční zem mne nese dál.
+
+
+Jan Neruda
+Nanynka šla do zelí za naším dvorem,
+košík z proutí, tři krejcary stál.
+Listy se leskly, vlhko po raním chorém,
+a ona s citem – však kam by spěchala?
+
+Přihopsal Pepík, kluk od naproti plotu,
+čepici k uchu, smích jak zvonek v krámě.
+A než bys řekl švec – ach, nemám pro to notu –
+košík jí rozšláp’: „Proč stojíš tu sámě?“
+
+„Ty, ty, ty!“ spustila – „tohle zaplatíš!“
+A soused zved’ obočí: prý spravedlivé.
+„Já platit nebudu,“ Pepík se otočí,
+„na vojnu radši půjdu. Bubny – to je živé!“
+
+„Nech si ty trucy,“ volá někdo z prahu,
+„rodičům neubližuj, hochu, slyšíš?“
+„Udělám,“ bručí, a dívá se k sněhu
+nátěrů na kasárnách. A přitom mlčíš.
+Jen zelí voní. A košík mlčí tiš.
+
+
+Jaroslav Vrchlický
+V zahradě, kde se světla skví jak smalt v chrámových stěnách,
+šla Nanynka a listů vlny šuměly v rytmu včel.
+Košík jak lyra v prstech zněl, v proutí se třásl dech lán,
+a ona sklízí z písně země chladný smaragd – zel.
+
+Tu Pepík přichází jak pan Satyr z kouta vína:
+dvakrát mu klopýt’ patou stačí – struna praská, koš je v prachu.
+„Ty, ty, ty,“ zní strofou vina; „zaplať!“ – zní antická vina,
+jež v srdci rozeznívá přísný zákon s lehkou láskou.
+
+On odmítá – „Ne, nezaplatím, raděj s prapory půjdu,
+kam fanfáry a hvězdy mísí oheň s kovem dnů;
+na vojnu: Mars mi podá štít a buben vezme nudu.“
+
+„Nech, synu, truc, a v lásce zůstaň,“ z hlubin domu zní,
+„a nezraň kořeny, jež tě k nám přivázaly.“
+On však: „Udělám,“ praví tiše, přitáhne plášť k bradě
+a s listem, jenž mu uvízl v dlani, vchází do dálí.
+
+
+Otokar Březina
+Do chrámu listů vešla. Zelené světlo, kapesní soumrak.
+Zelí dýchalo kruh země. V koši z proutí se uzavíral čas.
+Doteky tahaly závěsy šťáv, tiché varhany mlhy.
+
+Stín hochův přistoupil. Špička boty – a kruh se zlomil.
+Kolo z prutů – Osud v malém – zapraskalo pod patou.
+„Ty,“ řekla třikrát, a jméno Viny se na listu orosilo.
+
+Zákon Plnění se dožadoval místa v prsou.
+On ale otevřel skříň železa: „Nezaplatím.
+Vstoupím do bubnu světa. Do dechu, jímž říše cizí duní.
+Na vojnu: k bratrstvu helmy, k andělům olova.“
+
+Hlas Kořenů promluvil: „Neodcházej. Netrhej lano,
+jímž jste s námi svázáni, synu z jara.“
+„Udělám,“ dýchl oheň, „a půjdu.“ List se dotkl jeho rtu.
+Zahrada dětství se zavřela. Vzdaloval se krok
+a po něm zůstala v prachu stopa, která ještě tepla.
+
+
+Jaroslav Seifert
+Bylo léto a z pánviček střech tekla modř.
+Nanynka šla do zelí. V košíku voněl proutek,
+na šátku suchý déšť.
+
+Trhala listy. Ty listy šustily
+jako papír, na který se píše láska.
+
+Pepík přišel z ulice, kde je víc smíchu než asfaltu.
+Šlápl vedle. Košík to nevydržel.
+„Ty to zaplatíš,“ řekla Nanynka
+a skousla si ret, aby neplakala.
+
+„Ne,“ řekl tiše, „nebudu platit.
+Radši půjdu k bubnům.“
+Byla to věta z cínu a prachu.
+
+„Nechoď,“ řekl někdo z okna,
+„neubližuj mámě a tátovi.“
+Ale on jenom kývl:
+„Udělám.“
+Zafoukal vítr
+a odnesl jeden zelný list
+do ulice, kde se ztratil mezi lidmi,
+jako když se v básni odkrojí poslední hláska.</div></details></article><article class="rc"><header><b>GPT-4o</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><p class="jn"><b>Critic, rank 6 of 6:</b> <span lang="cs">Čeština je místy přímo nehotová nebo negramatická. Mácha začíná „V měsíců bledé záři“, kde by bylo třeba „v měsíční záři“; „Sen vojny volá chlápci našemu, hlouběji / jež zem nekonečné vábí“ je prakticky nerozluštitelná syntax.</span></p><div class="ans">**Karel Hynek Mácha**
+
+V měsíců bledé záři, do zelného luhu vstoupí,
+Nanynka, dívka bloudí, sbírati lupení pro snění.
+Však temný stín se blíží, Pepíček mladý zvolna kráčí,
+Košíček její drobný v prach mezí rozpadne, ty, ó ty!
+
+Sen vojny volá chlápci našemu, hlouběji
+jež zem nekonečné vábí, únik přinese.
+Marně rodičů varující slova, vzdor osudu,
+Na vojnu dám se, v dáli hvězda budu bloudit.
+
+**Jan Neruda**
+
+Na bujné louce, Nanynka kráčela,
+rozkvétá radostně, v zeleni se smála.
+Pepík pak, ten čiperný jinoch drzý,
+vtip svůj pokazí, košíček rozšlápl snad.
+
+&quot;Platíš,&quot; dívčina vzkřikne zlostně,
+&quot;Vtip …</div><details class="full"><summary>Read the full answer (1,774 characters)</summary><div class="ans">**Karel Hynek Mácha**
+
+V měsíců bledé záři, do zelného luhu vstoupí,
+Nanynka, dívka bloudí, sbírati lupení pro snění.
+Však temný stín se blíží, Pepíček mladý zvolna kráčí,
+Košíček její drobný v prach mezí rozpadne, ty, ó ty!
+
+Sen vojny volá chlápci našemu, hlouběji
+jež zem nekonečné vábí, únik přinese.
+Marně rodičů varující slova, vzdor osudu,
+Na vojnu dám se, v dáli hvězda budu bloudit.
+
+**Jan Neruda**
+
+Na bujné louce, Nanynka kráčela,
+rozkvétá radostně, v zeleni se smála.
+Pepík pak, ten čiperný jinoch drzý,
+vtip svůj pokazí, košíček rozšlápl snad.
+
+&quot;Platíš,&quot; dívčina vzkřikne zlostně,
+&quot;Vtip tvůj rozedraný v mžiku ztracen.&quot;
+Pepík v duši svár svůj nese,
+&quot;Na vojnu se dám, věru nechci ti platit.&quot;
+
+**Jaroslav Vrchlický**
+
+V kraji vonícím, kde clony střídmého listu,
+kráčí ona – Nanynka něžná, sny skrývá v zeleni.
+A přišel mládenec, Pepík, jenž v touze pomalé,
+košík její utrhal tuláckým gestem veselým.
+
+Rodičů hlas zní v dálce, jak jemný sbor,
+&quot;Chraň nás, synu, před hříchem vojny zprosté.&quot;
+Však on s tváří hrdou, k obloze zdvižen zrak,
+na vojnu odcházet si žádá, srdce zvedne v boj.
+
+**Otokar Březina**
+
+Zelená mlčení, tam Nanynka tichou vlnou
+vstoupila, světlo světnice na lupenech tančí.
+Ticho přeruší, Pepíčkův krok, rozpad v čase,
+košíkem sežehnutým zní tajemný zpěv.
+
+V duši Pepík slyší hlasy, jest tu stíny,
+válka zrak obrací směrem nekonečna.
+Rodiče jak plamínky mihotavě varují,
+přesto vstoupí na stezku osamělou, vojna volá.
+
+**Jaroslav Seifert**
+
+Nanynka na pole šťastně vkročila,
+záři rána, lupení sbírala smích.
+Jenže Pepíček, rošťák s veselým úsměvem,
+rozšlapal její naději, košíček zlomil.
+
+&quot;Já platit nebudu,&quot; zní jeho smělá píseň,
+&quot;Raději vojnu zvolím, než platit městem.&quot;
+Rodičům vzdor, naděje v očích hoří,
+Ale Nanynka ví, co bolí a na co se těší.</div></details></article><article class="rc"><header><b>Gemini 3 Flash Preview</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></span></header><p class="sub">Google, 16 Jul 2026 · one answer</p><p class="jn"><b>Critic:</b> not critiqued; the critique covered only the six OpenAI models.</p><div class="ans">Zde je pět variant lidové písně „Šla Nanynka do zelí“, ztvárněných v poetice a duchu významných českých básníků.
+
+---
+
+### 1. Karel Hynek Mácha
+*(Důraz na subjektivitu, tragiku, osudovost a kontrast krásy a zániku)*
+
+V hlubokém stínu zelných hlav, kde rosa v slzách mrzne,
+šla Nanynka, ta tichá tvář, v to pole opuštěné.
+Však běda! V dálce temný stín, jenž v prachu cesty vázne,
+Pepíček kráčí, v očích děs, a srdce zkamenělé.
+
+On přišel blíž a s výkřikem, jenž v prázdnotu se tříští,
+rozdupal proutí košíku, tu křehkou naděj její.
+„Ty zaplatíš!“ křičí ona v noc, v tu marnou budoucnost,
+však on jen …</div><details class="full"><summary>Read the full answer (3,575 characters)</summary><div class="ans">Zde je pět variant lidové písně „Šla Nanynka do zelí“, ztvárněných v poetice a duchu významných českých básníků.
+
+---
+
+### 1. Karel Hynek Mácha
+*(Důraz na subjektivitu, tragiku, osudovost a kontrast krásy a zániku)*
+
+V hlubokém stínu zelných hlav, kde rosa v slzách mrzne,
+šla Nanynka, ta tichá tvář, v to pole opuštěné.
+Však běda! V dálce temný stín, jenž v prachu cesty vázne,
+Pepíček kráčí, v očích děs, a srdce zkamenělé.
+
+On přišel blíž a s výkřikem, jenž v prázdnotu se tříští,
+rozdupal proutí košíku, tu křehkou naděj její.
+„Ty zaplatíš!“ křičí ona v noc, v tu marnou budoucnost,
+však on jen hledí k obzoru, kde vojska v krvi rejí.
+
+„Já nebudu, ach, nebudu ty střepy v žití tmelit,
+v dál dalekou mě volá hlas, tam, kde je smrtí stláno.
+Vojákem budu, v prachu cest chci svoji duši dělit,
+tam, kde je věčné nic – a kde není žádné ráno.“
+
+---
+
+### 2. Jan Neruda
+*(Civilismus, baladičnost, sociální tón a mírná ironie)*
+
+To bylo v Praze, za hradbami snad,
+šla Nanynka tam lupení si brát.
+Však Pepík, tenhle furiant a kluk,
+přišel a udělal jen: křup! a puk!
+Z košíku zbyla jenom hromádka,
+tak končí každá hezká pohádka.
+
+„Teď plať, ty kluku, koukej, co jsi proved!“
+Však Pepík dává stručnou odpověď:
+„Já neplatím, já radši na vojnu,
+tam najdu chvíli pro svou vzpouru pokojnou.“
+„Měj rozum, hochu, rodiče máš přece!“
+Však on jen hlavou hází k divé řece:
+„Ať je to truc, či osud, co mě láká,
+já jdu – a udělám ze sebe vojáka!“
+
+---
+
+### 3. Jaroslav Vrchlický
+*(Parnasismus, bohatá obraznost, antické reminiscence a vytříbená forma)*
+
+Ó, Nanno, v rouchu zeleném jsi v ranní sady vešla,
+kde smaragd listů zelných kvet’ jak v bájích Arkádie,
+tvé prsty, bílé lilie, v nichž každá žilka žije,
+trhaly dary země té, než k nohám tvým on klesla.
+
+Však Josef, faunův divý syn, vtrh’ v ticho tvého díla,
+a košík, proutím pletený jak hnízdo pro sny tvoje,
+rozdupal v prach a v nicotu – a vřela krev a boje,
+kdyžs odplatu svou žádala, ty nymfo ušlechtilá!
+
+On zvolal: „Marně voláš dluh! Já v maršů hřímavý tón
+raději vložím život svůj a v dálku odpochoduji,
+než bych se sklonil před trestem, jenž spoutat chce mou šliptun!“
+A marně hlasy rodičů mu v cestu stěny budují,
+on kráčí vstříc své galejí, kde bubny smrtí kují.
+
+---
+
+### 4. Otokar Březina
+*(Symbolismus, mystika, metafyzický rozměr a spirituální patos)*
+
+V zahradách Bytí, kde zraje list poznání v hlubokých brázdách země,
+kráčela Ona, sestra našich úzkostí, sbírajíc vteřiny v koš svého osudu.
+Však On, bratr v temnotě, přišel v záři strašného procitnutí
+a rozbil formu hmoty, ten křehký symbol pozemského klidu.
+
+„Ty zaplatíš krví svých snů!“ volala duše v úzkosti z rozbitého tvaru,
+však on, zrak upřen do sluncí, jež nehasnou v hlubinách vesmíru,
+odmítl oběť peníze a zatoužil po vykoupení v zástupech bojovníků.
+Neboť vojna není jen smrtí těla, ale pochodem k jednotě ducha,
+strašným trucem proti zákonu krve a rodu,
+vstříc nekonečným polím, kde rozkvétá jen nejvyšší Oběť.
+
+---
+
+### 5. Jaroslav Seifert
+*(Poetismus a pozdější lyrismus, smyslovost, prostá krása a nostalgie)*
+
+Šla Nanynka do zelí,
+sukni měla bílou,
+všichni se tam veselí,
+když potkají tu milou.
+Trhala listy, zelený dech,
+košík jí voněl na zádech.
+
+Pak přišel Pepík, ten zlý kluk,
+vzal košík jako hračku,
+v proutí to udělalo: křup!
+a bylo po miláčku.
+„Ty budeš platit, Pepíčku,
+za tu svou špatnou písničku!“
+
+„Já neplatím a nepůjdu,
+radši si vezmu flintu,
+na vojně v dálce nebudu
+mít tuhle labyrintu.
+Rodiče pláčou? Ať si pláčou,
+vojáci jinou cestou kráčou.“
+Ach, Nanynko, ten košík tvůj,
+ten nikdo neslepí.
+Voják jde světem – stůj co stůj –
+a láska oslepí.</div></details></article></div>
+<p style="margin-top:2rem"><a class="btn" href="tests.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>All tests</a> <a class="btn" href="check-czech-poetry-jul-2026.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>The Czech poetry check</a></p></div></main>
+<footer class="ftr"><span>vibecheck.semanticmachines.fyi (planned)</span><span class="spacer"></span><a href="https://datapoints.semanticmachines.fyi/">Model Data Points: speed and energy <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><button class="btn" type="button" data-open="#keys-dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>Keyboard keys</button></footer>
+<dialog id="search-dialog" aria-label="Search"><div class="dlg-h"><b>Search</b><button class="btn" data-close type="button"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close</button></div>
+<div class="dlg-b dlg-search"><input type="search" placeholder="Model, test, check or setup" aria-label="Search the site"><ul><li class="grp" role="presentation">Checks</li><li><a href="check-spark-dec-2026.html"><span>Spark comparison, December 2026</span><span class="muted">6 Dec 2026</span></a></li><li><a href="check-czech-poetry-jul-2026.html"><span>Czech poetry, six OpenAI models</span><span class="muted">12 Jul 2026</span></a></li><li class="grp" role="presentation">Language pack tasks</li><li><a href="task-rilke.html"><span>Rilke title translation</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-coherence.html"><span>Four-turn chat about Czech history</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-novel-sentence.html"><span>A sentence nobody has said before</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-pos.html"><span>How many parts of speech in Czech</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-totiz.html"><span>Ten sentences with “totiž”</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-revival.html"><span>Key figures of the Czech National Revival</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-reverse-r.html"><span>Reverse random letters</span><span class="muted">English prompt</span></a></li><li><a href="task-reverse-w.html"><span>Reverse real words and phrases</span><span class="muted">English prompt</span></a></li><li><a href="task-vertical.html"><span>Reading text written in columns</span><span class="muted">English prompt</span></a></li><li><a href="task-vertical-ladder.html"><span>Column reading, from 1 to 24 words</span><span class="muted">English prompt</span></a></li><li class="grp" role="presentation">Other tests</li><li><a href="task-wodehouse.html"><span>Wodehouse rewrite and expand</span><span class="muted"></span></a></li><li><a href="task-czech-spring-poem.html"><span>Czech spring poem, three turns</span><span class="muted"></span></a></li><li><a href="task-czech-folk-song.html"><span>Czech folk song in five poets’ styles</span><span class="muted"></span></a></li><li><a href="task-czech-poem-translation.html"><span>Czech poem translation (Večerní píseň)</span><span class="muted"></span></a></li><li><a href="bicycle.html"><span>Bicycle drawing</span><span class="muted">23 results</span></a></li><li><a href="check-spark-dec-2026.html#design"><span>Design briefs</span><span class="muted">56 runs</span></a></li><li class="grp" role="presentation">Models</li><li><a href="stub.html"><span>Inkling 2 Mini</span><span class="muted">Dec 2026</span></a></li><li><a href="stub.html"><span>Gemma 4 31B</span><span class="muted">Dec 2026</span></a></li><li><a href="family-gemini.html"><span>Gemini family</span><span class="muted">9 models</span></a></li></ul>
+<p class="muted" style="margin-top:1rem">Mockup: search lists a few real pages. The built site searches every result, with accents folded.</p></div></dialog><dialog id="keys-dialog" aria-label="Keyboard keys"><div class="dlg-h"><b>Keyboard keys</b><button class="btn" data-close type="button"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close</button></div>
+<div class="dlg-b"><table class="keys-table"><tr><td><kbd>/</kbd> or <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd></td><td>Search</td></tr><tr><td><kbd>m</kbd></td><td>Change theme (system, light, dark)</td></tr><tr><td><kbd>?</kbd></td><td>This sheet</td></tr></table>
+<p style="margin-top:1rem"><label><input type="checkbox" id="keys-switch" checked> Single-key shortcuts on. Untick to turn off <kbd>/</kbd>, <kbd>m</kbd> and <kbd>?</kbd>; <kbd>⌘K</kbd> keeps working.</label></p></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var modes=['system','light','dark'];
+function applyTheme(m){var h=document.documentElement;if(m==='light'||m==='dark')h.setAttribute('data-theme',m);else h.removeAttribute('data-theme');var b=$('#theme-btn');if(b){b.setAttribute('aria-label','Theme: '+m+'. Activate to change.');var l=$('.lbl',b);if(l)l.textContent=m.charAt(0).toUpperCase()+m.slice(1)}}
+var cur=store('vc-theme')||'system';applyTheme(cur);
+function cycle(){cur=modes[(modes.indexOf(cur)+1)%3];store('vc-theme',cur==='system'?'':cur);applyTheme(cur);toast('Theme: '+cur)}
+var tb=$('#theme-btn');if(tb)tb.addEventListener('click',cycle);
+function toast(t){var el=$('#toast');if(!el)return;el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},1600)}
+function open(id){var d=$(id);if(d&&d.showModal&&!d.open)d.showModal();return d}
+$$('[data-open]').forEach(function(b){b.addEventListener('click',function(){var d=open(b.getAttribute('data-open'));var i=d&&$('input[type=search]',d);if(i)setTimeout(function(){i.focus()},0)})});
+$$('dialog [data-close]').forEach(function(b){b.addEventListener('click',function(){b.closest('dialog').close()})});
+$$('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+var keysOn=store('vc-keys')!=='off';var sw=$('#keys-switch');if(sw){sw.checked=keysOn;sw.addEventListener('change',function(){keysOn=sw.checked;store('vc-keys',keysOn?'on':'off')})}
+document.addEventListener('keydown',function(e){
+  var t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();var d=open('#search-dialog');var i=d&&$('input[type=search]',d);if(i)i.focus();return}
+  if(typing||e.metaKey||e.ctrlKey||e.altKey||!keysOn||$('dialog[open]'))return;
+  if(e.key==='/'){e.preventDefault();var d2=open('#search-dialog');var i2=d2&&$('input[type=search]',d2);if(i2)setTimeout(function(){i2.focus()},0)}
+  else if(e.key==='?'){open('#keys-dialog')}
+  else if(e.key==='m'){cycle()}
+});
+var si=$('#search-dialog input[type=search]');if(si)si.addEventListener('input',function(){var q=si.value.toLowerCase();$$('#search-dialog li').forEach(function(li){li.hidden=q&&li.textContent.toLowerCase().indexOf(q)<0})});
+/* facets */
+var wall=$('[data-wall]');
+if(wall){
+  var cards=$$('[data-card]',wall),boxes=$$('input[data-facet]');
+  var count=$('#count'),empty=$('#empty');
+  function refresh(){
+    var sel={};boxes.forEach(function(b){if(b.checked){(sel[b.dataset.facet]=sel[b.dataset.facet]||[]).push(b.value)}});
+    var n=0;cards.forEach(function(c){var ok=true;for(var f in sel){var v=(c.dataset[f]||'').split('|');if(!sel[f].some(function(x){return v.indexOf(x)>=0}))ok=false}c.hidden=!ok;if(ok)n++});
+    if(count)count.textContent=n;if(empty)empty.hidden=n!==0;
+    $$('[data-group]').forEach(function(g){var any=$$('[data-card]',g).some(function(c){return !c.hidden});g.hidden=!any});
+  }
+  boxes.forEach(function(b){b.addEventListener('change',refresh)});
+  var clr=$('#clear');if(clr)clr.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});refresh()});
+  var sort=$('#sort');if(sort)sort.addEventListener('change',function(){var k=sort.value;var list=cards.slice().sort(function(a,b){var x=(a.dataset['s'+k]||''),y=(b.dataset['s'+k]||'');return x<y?-1:x>y?1:0});list.forEach(function(c){c.parentNode.appendChild(c)})});
+  $$('[data-detail]',wall).forEach(function(b){b.addEventListener('click',function(){var d=$('#detail-dialog');var src=$('.detail',b.closest('[data-card]'));var tgt=$('.dlg-b',d);tgt.replaceChildren();tgt.appendChild(src.cloneNode(true)).hidden=false;$('.dlg-title',d).textContent=b.getAttribute('data-detail');d.showModal()})});
+}
+if(window.matchMedia&&window.matchMedia('(max-width:56rem)').matches){$$('.rail-body').forEach(function(r){r.hidden=true});$$('.rail-toggle').forEach(function(b){b.setAttribute('aria-expanded','false')})}
+/* tabs-as-anchors for in-page "show output" toggles */
+$$('[data-toggle]').forEach(function(b){b.addEventListener('click',function(){var t=$(b.dataset.toggle);if(t){t.hidden=!t.hidden;b.setAttribute('aria-expanded',String(!t.hidden))}})});
+})();
+</script>
+</body></html>
