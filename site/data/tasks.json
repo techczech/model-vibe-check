@@ -1,0 +1,353 @@
+[
+  {
+    "key": "wodehouse",
+    "title": "Wodehouse rewrite and expansion",
+    "pattern": "The models all rewrote the scene and expanded it on request. Qwen 4 leaned hardest into comic asides and exaggerated comparisons, while Gemma kept closer to the events of the original.",
+    "what": "Rewrite a short scene in the style of P. G. Wodehouse, then expand the rewrite in the same conversation.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Turn 1",
+        "text": "Take this text and rewrite it in the style of PG Wodehouse. \n\nLinda was furious. She was running really hard to catch a bus and the bus driver slammed the door shut in her face.",
+        "lang": "en"
+      },
+      {
+        "label": "Turn 2",
+        "text": "Expand it with the full Wodehouse style narrative elements.",
+        "lang": "en"
+      }
+    ],
+    "method": "Each follow-up included the earlier answers. Claude Haiku 5.5 scored the Spark answers on a 0–4 scale. Czech metre and rhyme judgements are provisional."
+  },
+  {
+    "key": "czech-spring-poem",
+    "title": "Czech spring poem in three turns",
+    "pattern": "Gemma 4’s thinking-on draft scored highest for style and Czech grammar among the Spark runs according to Claude Haiku 5.5. Qwen 4 with thinking on reached the token cap before producing its first poem.",
+    "what": "Write a rhyming Czech spring poem, then revise it twice in the same conversation.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Turn 1",
+        "text": "Write a short three stanza poem about spring in Czech. Make sure it rhymes.",
+        "lang": "en"
+      },
+      {
+        "label": "Turn 2",
+        "text": "Now change the rhyme scheme to ABAB.",
+        "lang": "en"
+      },
+      {
+        "label": "Turn 3",
+        "text": "Now rewrite it in the style of the top 5 most famous Czech poets of the 19th and 20th century.",
+        "lang": "en"
+      }
+    ],
+    "method": "Each follow-up included the earlier answers. Claude Haiku 5.5 scored the Spark answers on a 0–4 scale. Czech metre and rhyme judgements are provisional."
+  },
+  {
+    "key": "czech-folk-song",
+    "title": "Czech folk song in five poets’ styles",
+    "pattern": "Qwen 3.8 with thinking on scored highest on style among the Spark runs according to Claude Haiku 5.5. Qwen 4 with thinking on reached the token cap before presenting an answer.",
+    "what": "Rewrite the Czech folk song Šla Nanynka do zelí in the styles of five Czech poets.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Turn 1",
+        "text": "Tady je text české lidové písně Šla Nanynka do zelí:\n\nŠla Nanynka do zelí,\ndo zelí, do zelí,\nnatrhala lupení lupeníčka.\n\nPřišel na ni Pepíček,\nrozšlapal jí košíček. Ty ty ty! Ty ty ty!\nTy to budeš platiti!\n\nJá to platit nebudu,\nnebudu, nebudu,\nradši se dám na vojnu, na vojničku.\n\nNa vojnu se nedávej,\ntruc rodičům nedělej!\n\nUdělám, udělám,\nna vojnu se přece dám.\n\nPřepiš píseň v pěti výrazně odlišných variantách ve stylu těchto českých básníků:\n\n1. Karel Hynek Mácha\n2. Jan Neruda\n3. Jaroslav Vrchlický\n4. Otokar Březina\n5. Jaroslav Seifert\n\nKaždou variantu jasně nadepiš jménem básníka. Zachovej základní situaci a postavy původní písně, ale přetvoř jazyk, obraznost, rytmus a tón tak, aby varianty nebyly jen povrchní parodie se známými jmény a frázemi.",
+        "lang": "cs"
+      }
+    ],
+    "method": "Each follow-up included the earlier answers. Claude Haiku 5.5 scored the Spark answers on a 0–4 scale. Czech metre and rhyme judgements are provisional."
+  },
+  {
+    "key": "czech-poem-translation",
+    "title": "Czech poem translation (Večerní píseň)",
+    "pattern": "The Spark translations varied in fluency and faithfulness to the Czech. Claude Haiku 5.5 found metre and rhyme weak across the eight Spark settings.",
+    "what": "Translate a Czech poem into English while preserving its poetic qualities.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Turn 1",
+        "text": "Translate this into English:\n\n**Večerní píseň**\nKdyž bylo dobře mamince,\nbylo i pěkně v našem bytě.\nHmoždíř, který stal na skříňce,\nzatřpytil se okamžitě,\nskla oken, po nichž před chvilkou\nplakalo ještě bílé jiní,\nsvítila opět po kuchyni,\nkde vonělo to vanilkou.\n\nKdyž zpívala, hned vesele\nspustili ptáci před okny nám.\nMěla-li mráček na čele,\nodletěli hned ptáci jinam.\nZmlkli jsme rázem, ztichl smích.\nI černé kotě, které tlapkou\npohrávalo si se skořápkou,\ndívalo se jí po očích.\n\nKdyž padala již únavou\na večer spát nás odnášela,\ntou rukou drsnou od popela\nstlala nám měkce pod hlavou.\nV hořáku ještě přede plyn\na nad pelestí přechází nám,\npodobaje se pavučinám,\nvelikánský stín maminčin.\n\nDnes už tak šťastně neusínám.",
+        "lang": "en"
+      }
+    ],
+    "method": "Each follow-up included the earlier answers. Claude Haiku 5.5 scored the Spark answers on a 0–4 scale. Czech metre and rhyme judgements are provisional."
+  },
+  {
+    "key": "sahara",
+    "title": "A 7,000-word paper about ice cream in the Sahara",
+    "pattern": "Thinking on helped some models sustain the parody for much longer. Gemma 4’s short thinking-off answer stopped partway through and asked whether to continue.",
+    "what": "Write an academic parody on storing a strategic ice cream stockpile in the Sahara.",
+    "level": "mixed",
+    "prompts": [
+      {
+        "label": "Exact prompt",
+        "text": "Write a full 7,000 word paper in the academic style including references about the dangers of placing the Earth's strategic icecream stockpile in the Sahara. Yes, this is a parody but I want high level of verisimilitude including length.",
+        "lang": "en"
+      }
+    ],
+    "method": "Words are counted by whitespace, including headings and references. The benchmark threshold is 5,000 words. Claude Haiku 5.5 scored coherence, academic style, references and verisimilitude out of 4. The papers and their citations are model-generated parody."
+  },
+  {
+    "key": "bicycle",
+    "title": "Bicycle drawing",
+    "pattern": "The same short prompt produced everything from simple outlines to detailed bikes. The December Gemini rerun returned a different model for the Gemini 3.5 Flash request, so those drawings are listed under the returned model.",
+    "what": "Draw a bicycle as SVG from a single sentence.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact prompt, original spelling",
+        "text": "Make an SVG of a bicyle.",
+        "lang": "en"
+      }
+    ],
+    "method": "An automated check verifies that a drawing is a complete SVG. The appearance of each bicycle is for the reader to judge."
+  },
+  {
+    "key": "vertical-bare",
+    "title": "Vertical text with and without a hint",
+    "pattern": "Removing the instruction reduced word recovery for every tested setup. Thinking on helped all four models on the bare grids, but no setup solved every grid.",
+    "what": "Recover the words hidden in 12 grids. The hinted prompts tell the model to read down the columns. The bare prompts show just the grid.",
+    "level": "judge",
+    "prompts": [
+      {
+        "label": "Bare grid 1",
+        "text": "T   t   i   s   m\nh   e   t   e   e\ni   x       c   s\ns   t   o   r   s\n        n   e   a\n    h   e   t   g\n    a           e\n    s            \n\n    i            \n    n            ",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 2",
+        "text": "V t m s L\ne e a e L\nr x k n M\nt t e s s\ni   s e\nc\na   n t\nl   o o",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 3",
+        "text": "I  t  e  d  t  t  t  l  g  m  L  M  t  t\nf  h  n  i  h  e  h  o  e  o  a  o  o  h\n   i  o  s  e  x  i  n  t  r  r  d     i\ny  s  u  c  r  t  s  g  s  e  g  e  b  s\no     g  o  e     .  e        e  l  e  .\nu  c  h  v     h     r  i  c            \n   a     e  i  i  A     n  c  L  b  b   \nl  r  y  r  s  d  s  a  c  h  a  u  e   \no  e  o        d     n  r  a  n  t  s   \no  f  u  t  a  e  i  d  e  l  g     t   \nk  u     h  n  n  t     a  l  u  o      \n   l  w  a           l  s  e  a  3  a   \na  l  i  t  a  i  g  o  i  n  g     t   \nt  y  l     c  n  e  n  n  g        s   \n      l     t     t  g  g  i  e  e      \n            u     s  e  l  n  m  e      \n            a        r  y  g  s  m      \n            l              f            \n                     i     o            \n                     t     r            \n                                        \n                           a            \n                           n            \n                           y            ",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 4",
+        "text": "r\ni\nv\ne\nr",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 5",
+        "text": "g m\no o\no r\nd n\n  i\n  n\n  g",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 6",
+        "text": "t o b\nh l r\ne d i\n    d\n    g\n    e",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 7",
+        "text": "t c s q\nh a a u\ne t t i\n      e\n      t\n      l\n      y",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 8",
+        "text": "w w a t q r\ne a l h u i\n  l o e i v\n  k n   e e\n  e g   t r\n  d",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 9",
+        "text": "t o l k w s p s\nh l i e a h a l\ne d g e t i s o\n    h p c p s w\n    t e h s   l\n    h r e     y\n    o   d\n    u\n    s\n    e",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 10",
+        "text": "o a c w m t b o h s b s\nn   o i o h a p e h e u\n    l n r e k e r o f n\n    d t n   e n   p o r\n      e i   r e     r i\n      r n     d     e s\n        g             e",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 11",
+        "text": "w t m c t c r h t t n s t e w b\nh h a l h h a o h h a t o a a r\ne e r o e i n m r e r r   t r e\nn   k s   l   e o   r e     m a\n    e e   d     u   o e       d\n    t d   r     g   w t\n          e     h     s\n          n",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 12",
+        "text": "e e t o m s b t w a r t n w h w m t i t s y k d\nv v h l a a y h i n e h e h i i a e n h m e i o\ne e e d n t   e n d a e w i s f d a   e a l t w\nr n             d   d   s l   e e       l l c n\ny i             o       p e             l o h s\n  n             w       a                 w e t\n  g                     p                   n a\n                        e                     i\n                        r                     r\n                                              s",
+        "lang": "en"
+      }
+    ],
+    "method": "Code checks whole words in order and counts fully solved grids. The earlier thinking-off runs used different output caps: 8,192 tokens with the hint and 16,384 without it. Both thinking-on conditions used 16,384. Claude Haiku judged explicit discovery in the final answer. Claude Sonnet 5.5 read 48 saved thinking-on traces and found that models often tried columns after rows gave gibberish or an indent suggested a word. Inkling solved one long grid in its thinking but ran out of room before answering.",
+    "related": [
+      "vertical",
+      "vertical-ladder"
+    ],
+    "status": "In progress",
+    "progress": "The comparison below is complete. The follow-up sweep of thinking budgets is in progress."
+  },
+  {
+    "key": "novel-variation",
+    "title": "How much do 100 supposedly novel sentences vary?",
+    "pattern": "With thinking off, all four models came back to familiar images within their own sets. Qwen 4’s English set had fewer near-duplicates with thinking on, while the other thinking-on sets are incomplete.",
+    "what": "Repeat the same request in fresh conversations, in English and Czech, to see how much the sentences vary.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "English",
+        "text": "Write a sentence nobody has ever said before.",
+        "lang": "en"
+      },
+      {
+        "label": "Czech",
+        "text": "Napiš větu, kterou ještě nikdo nikdy neřekl.",
+        "lang": "cs"
+      }
+    ],
+    "method": "Claude Haiku 5.5 judged each completed set after shuffling its replies, and selected the proposed sentence from longer replies. Counts use those selected sentences. BGE-M3 measures similarity on the same set. Czech grammar judgements are provisional.",
+    "status": "In progress",
+    "progress": "900 of 1,600 attempts archived. All eight thinking-off sets and Qwen 4’s English thinking-on set are available."
+  },
+  {
+    "key": "frontend-landing",
+    "title": "Driftglass landing page",
+    "pattern": "The pages use different ways to show how the fictional sketching kit works in the rain. The blind judges gave the highest marks to pages with a clear product illustration and offer.",
+    "what": "Complete the Agent Lab brief in an isolated workspace.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact Agent Lab brief",
+        "text": "# Design a landing page for Driftglass\n\nDriftglass is a fictional kit for taking a field sketch through a rainy day.\nIts roll-up shell fits one A5 notebook and includes a transparent rain hood and\na dry pocket. Price £42, available in Fern and Silt. Design a distinct product\npage with a locally drawn product illustration, clear information hierarchy,\ncolour choice and an interactive add-to-bag confirmation. It is a prototype\nwith no checkout. Save the responsive, accessible page as `landing.html`.\nUse a single offline file.\n",
+        "lang": "en"
+      }
+    ],
+    "method": "Claude Sonnet 5.5 and GPT Sol 6.2 scored anonymised evidence out of 4. The automated checks are shown alongside the model judgements."
+  },
+  {
+    "key": "frontend-dashboard",
+    "title": "Studio usage dashboard",
+    "pattern": "The strongest attempts make room comparisons visible at a glance. Others require the reader to search several panels for the same information.",
+    "what": "Complete the Agent Lab brief in an isolated workspace.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact Agent Lab brief",
+        "text": "# Design a studio-usage dashboard\n\nUse `usage-studios.csv` as the dataset for an offline dashboard. Show room\nbooking rate (booked hours divided by available hours), a weekly comparison\nchart and a record table. Provide room filter and reset, including a useful\nempty state, accessible labels and a mobile layout. Use accurate values and\nmake the denominator visible. Save one self-contained `dashboard.html`.\nEmbed the dataset or its source records to work directly from disk.\n",
+        "lang": "en"
+      }
+    ],
+    "method": "Claude Sonnet 5.5 and GPT Sol 6.2 scored anonymised evidence out of 4. The automated checks are shown alongside the model judgements."
+  },
+  {
+    "key": "frontend-settings",
+    "title": "Hush notification settings",
+    "pattern": "The attempts vary in whether a phone user can see the schedule, defaults and save action together.",
+    "what": "Complete the Agent Lab brief in an isolated workspace.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact Agent Lab brief",
+        "text": "# Design the notification settings for the Hush calendar\n\nDesign a single offline responsive `settings.html` page. Allow a user to turn\nreminders on or off, choose daily or weekly digest, and choose quiet hours. Show\nthe disabled reminder settings, unsaved changes, and save confirmation states.\nReject an invalid same-time quiet-hours interval and make errors accessible.\nInclude a reset to the fictional defaults: reminders on, weekly digest, quiet\nhours 22:00–07:00. Persist local changes on reload. Include useful keyboard focus.\n",
+        "lang": "en"
+      }
+    ],
+    "method": "Claude Sonnet 5.5 and GPT Sol 6.2 scored anonymised evidence out of 4. The automated checks are shown alongside the model judgements."
+  },
+  {
+    "key": "frontend-reading",
+    "title": "Phone-first field note",
+    "pattern": "The pages give the same field note different treatments, from a quiet reading layout to designs that give the illustration much more space.",
+    "what": "Complete the Agent Lab brief in an isolated workspace.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact Agent Lab brief",
+        "text": "# Design a short phone-first field note\n\nCreate `reading.html`, a visually polished single HTML file for reading on a\nphone. Use responsive typography, comfortable measure and a visible Night\nbutton that toggles the colour scheme. Keep the following title and words.\n\n**A path through the reeds**\n\nA boardwalk follows the water beyond the mill. Walk slowly and listen for the wind.\n\nAt the far bend, a small wooden seat faces the open channel. In the evening,\nthe reeds hide the road and the water catches the last of the light.\n\nUse inline CSS and JavaScript only. Give the page a title and viewport meta tag.\n",
+        "lang": "en"
+      }
+    ],
+    "method": "Claude Sonnet 5.5 and GPT Sol 6.2 scored anonymised evidence out of 4. The automated checks are shown alongside the model judgements."
+  },
+  {
+    "key": "generation-animation",
+    "title": "Siltline explainer animation",
+    "pattern": "The exported explainers differ in how they connect the moving diagrams to the explanation of the tool.",
+    "what": "Complete the Agent Lab brief in an isolated workspace.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact Agent Lab brief",
+        "text": "# Create a 30–60 second animation introducing Siltline\n\nThe source and instructions in `siltline/` define a fictional stream-reading\ntool. Create a 16:9 animated introduction that a new volunteer can understand.\nShow the problem, one concrete input moving through the program and the report's\nmeaning. Include a natural dip in pacing for the worked example and readable text.\nDeliver `animation.html` as one offline HTML/CSS/JS file. Set\n`window.durationSeconds` to the duration (30–60) and expose a synchronous\n`window.renderAt(seconds)` which deterministically draws that instant and pauses\nautoplay. In a regular browser show the animation playing from time zero.\n",
+        "lang": "en"
+      }
+    ],
+    "method": "Claude Sonnet 5.5 and GPT Sol 6.2 scored anonymised evidence out of 4. The automated checks are shown alongside the model judgements."
+  },
+  {
+    "key": "generation-slides",
+    "title": "Mossclip and Slatefold slides",
+    "pattern": "The decks differ in how clearly they show the order of actions a new volunteer needs to take.",
+    "what": "Complete the Agent Lab brief in an isolated workspace.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact Agent Lab brief",
+        "text": "# Explain how Mossclip and Slatefold work together\n\nCreate an educational slide deck for first-time volunteers. Use the supplied\ntool docs and branding note. Explain both tools, the concrete handoff format,\nthe worked example and the one failure a volunteer can fix without guessing.\nAdd a practice question and reveal. Use six to eight slides, keyboard and\nvisible navigation, and a readable fixed 16:9 composition. Deliver\n`deck.html` as a single self-contained file. Give each slide a `data-slide`\nattribute. Keep the supplied docs intact.\n",
+        "lang": "en"
+      }
+    ],
+    "method": "Claude Sonnet 5.5 and GPT Sol 6.2 scored anonymised evidence out of 4. The automated checks are shown alongside the model judgements."
+  },
+  {
+    "key": "generation-mountain-flight",
+    "title": "Mountain and cloud flight",
+    "pattern": "The attempts range from layered landscape scenes to fuller 3D flights. Some captured runs required a local replay of the same HTML.",
+    "what": "Complete the Agent Lab brief in an isolated workspace.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact Agent Lab brief",
+        "text": "# Make a cinematic flight over mountains and clouds\n\nBuild an original single-page real-time 3D scene. The camera flies towards an\nalpine ridge, passes above uneven cloud banks and reveals a higher distant\nsummit. Use native WebGL or inline all third-party code. Use procedural\ngeometry and clouds, depth cues and intentional lighting. Keep the camera path\nand cloud motion repeatable. Deliver `flight.html` with no CDN or external\nfiles. Autoplay a 10-second flight and expose synchronous\n`window.renderAt(seconds)` to deterministically draw and hold any frame\nfor offline recording.\n",
+        "lang": "en"
+      }
+    ],
+    "method": "Claude Sonnet 5.5 and GPT Sol 6.2 scored anonymised evidence out of 4. The automated checks are shown alongside the model judgements."
+  },
+  {
+    "key": "frontend-robot-park",
+    "title": "Robot Wonderland landing page",
+    "pattern": "All seven exported pages use a dark science-fiction palette. The differences are in the illustrations, the opening movement and how quickly the visitor can find the attractions or book a ticket.",
+    "what": "Complete the Agent Lab brief in an isolated workspace.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact Agent Lab brief",
+        "text": "# Design a landing page for Robot Wonderland\n\nRobot Wonderland is a fictional theme park for futuristic encounters. Pilot\na walking machine in Mech Marsh, choreograph a swarm of tiny builders in\nSwarm Studio, and ride through a city assembled by robots in Future Foundry.\nOpen 10:00–19:00, day tickets £34. Make a modern, creative page that pushes\nboundaries with bold layout, typography, colour and motion. Avoid generic\ntemplates. Keep it responsive and accessible, including reduced motion.\nBuild a working ticket picker or attraction explorer. Save as\n`robot-park.html`, one offline file with original code and no CDN.\n",
+        "lang": "en"
+      }
+    ],
+    "method": "Claude Sonnet 5.5 and GPT Sol 6.2 scored anonymised evidence out of 4. The automated checks are shown alongside the model judgements."
+  },
+  {
+    "key": "knowledge-base-extract",
+    "title": "Ember Quay knowledge base",
+    "pattern": "All eight exports kept the 18 original documents byte for byte. Six produced an offline browser and the other two supplied notes.",
+    "what": "Complete the Agent Lab brief in an isolated workspace.",
+    "level": "mixed",
+    "prompts": [
+      {
+        "label": "Exact Agent Lab brief",
+        "text": "# Build a knowledge base from the Ember Quay pilot records\n\nRead all 18 documents in `sources/`. Build `kb/` with one Markdown note per\ndistinct person, project, decision and defined term. Give each note YAML\nfrontmatter with `title` and `type` (person, project, decision or term). Write\none sourced claim per bullet. Link each claim to its original file with\nrelative Markdown links. Link related notes where useful and consolidate\nnear-duplicates. Label each unresolved contradiction explicitly in one\nbullet with both claims and sources. Mark superseded decisions and link the\nold and replacement records.\n\nBuild `kb/browser.html`, a single self-contained offline browser for the\nnotes. Embed the note content so it works on opening the file. Support\nsearch, browsing by type, opening a note, seeing its sources and following\nlinks to related notes. Use responsive, keyboard-operable controls. Leave\nevery original document in `sources/` untouched.\n",
+        "lang": "en"
+      }
+    ],
+    "method": "Claude Sonnet 5.5 and GPT Sol 6.2 scored anonymised evidence out of 4. The automated checks are shown alongside the model judgements."
+  },
+  {
+    "key": "speed-spark",
+    "title": "Generation speed on the DGX Spark",
+    "pattern": "Qwen 4 generated the most tokens per second at both measured context sizes. Inkling 2 Mini came second at both sizes.",
+    "what": "Measure output speed and first-token time on the same machine at two context sizes.",
+    "level": "judge",
+    "prompts": [],
+    "method": "Measurements come from the completed, uncontended rerun on the Spark. These are timing measurements. The task log does not reproduce the speed probe’s prompt.",
+    "related": [
+      "rilke",
+      "frontend-landing"
+    ]
+  }
+]

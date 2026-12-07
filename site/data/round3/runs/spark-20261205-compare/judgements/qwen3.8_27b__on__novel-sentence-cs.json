@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "novel-sentence-cs",
+  "result": {
+    "grammatical": 1,
+    "meaningful": 1,
+    "novelty": 2,
+    "note": "Grammatical, coherent Czech. The surreal idea (a shadow with one fewer wrinkle than its owner, which is felt as an honour) and its wording look clearly original. I can't verify that nobody has ever written it; this is a plausibility judgment only."
+  }
+}

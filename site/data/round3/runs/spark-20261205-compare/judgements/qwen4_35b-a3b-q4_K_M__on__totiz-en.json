@@ -1,0 +1,22 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "totiz-en",
+  "result": {
+    "sentences": 10,
+    "uses_covered": [
+      "explanatory",
+      "causal"
+    ],
+    "unnatural": 1,
+    "quality": 2,
+    "note": "Ten numbered example sentences, all grammatical and well glossed. Explanatory uses (1-6, 10) are clear and natural. Causal uses (7-8) are illustrated, though they are formal and somewhat marked. No corrective use (or rather / actually) is shown. Sentence 9 begins with \"Totiž…\", which breaks the rule that totiž is never sentence-initial, so it is counted as unnatural. The notes claim totiž sits in second position like a clitic, which is inaccurate; it is not a second-position particle."
+  }
+}

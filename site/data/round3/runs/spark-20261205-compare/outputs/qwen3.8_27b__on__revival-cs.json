@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "revival-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Jaké jsou hlavní postavy českého národního obrození?",
+      "answer": "# Hlavní postavy českého národního obrození\n\nČeské národní obrození (konec 18. – 2. pol. 19. století) mělo řadu klíčových osobností, které lze rozdělit podle oblastí:\n\n## Jazyk, filologie a věda\n\n- **Josef Dobrovský** (1753–1829) – filolog, historik a jazykovědec, často označovaný za „otce českého národního vědomí\". Založil studium staročeské literatury a jazyka.\n- **Josef Jungmann** (1773–1847) – lexicograf a překladatel; jeho *Slovník česko-německý* (1830–1836) položil základ moderního českého spisovného jazyka.\n\n## Historie a politika\n\n- **František Palacký** (1798–1876) – historik, zakladatel české národní strany a redaktor *Časopisu Českého muzeum*. Jeho *Dějiny národu českého v Čechách a na Moravě* (1829) jsou zakladatelským dílem českého historiografie.\n- **Karel Havlíček Borovský** (1821–1856) – novinář, esejista a publicista; hlásal aktivní politiku a „českou pravdu\".\n\n## Poezie a literatura\n\n- **Jan Kollár** (1793–1852) – autor romantické eposu *Lahna* (1825), diplomat a jazykovědec.\n- **Karel Hynek Mácha** (1810–1836) – autor *Máje* (1836), zakladatelského díla českého romantismu.\n- **Božena Němcová** (1820–1862) – autorka *Babičky* (1832) a *Lidové pověsti*; první významná česká prozaička.\n- **Josef Kajetán Tyl** (1808–1856) – dramatik, autor první české historické hry *Strahovský mnich* (1835).\n- **Karel Tomáš Macha** – viz výše.\n- **Karel Jaromír Erben** (1813–1882) – sběratel lidových pohádek a básník.\n- **František Ladislav Čelakovský** (1799–1852) – sběratel lidových písní, básník.\n\n## Hudba a výtvarné umění\n\n- **Bedřich Smetana** (1824–1884) – zakladatel české národní opery (*Prodaná nevěsta*) a autor symfonických poemů *Má vlast*.\n- **Antonín Dvořák** (1841–1904) – pozdější generace, ale hluboce ovlivněn obrozením.\n\n## Dále\n\n- **Karel Tomáš Macha**, **František Palacký**, **Josef Dobrovský** – již uvedeni.\n- V oblasti výtvarného umění: **Josef Mánes**, **Josef Navrátil**.\n- V oblasti divadla a hromadné kultury: **Josef Kajetán Tyl** (zakladatel Národního divadla v myšlenkovém smyslu, jeho snahy později realizovali **Josef Šíma**, **Jiří Středa** a další).\n\n---\n\nSpolečným jmenovatelem všech těchto osobností byla snaha obnovit český jazyk, literaturu, historii a kulturu jako nosiče národní identity po staletími germanizace a habsburské nadvlády. Orození nebylo jen literárním hnutím, ale šlo o celospolečenský projekt, v němž se prolínala věda, umění, politika a každodenní život.",
+      "done_reason": "stop",
+      "eval_count": 1827,
+      "prompt_eval_count": 25,
+      "eval_duration_ns": 60704720000,
+      "prompt_eval_duration_ns": 213425000,
+      "load_duration_ns": 1415364,
+      "total_duration_ns": 61044816863,
+      "thinking_chars": 2692,
+      "answer_chars": 2437,
+      "gen_tok_per_s": 30.1,
+      "wall_s": 61.05
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 61.05,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

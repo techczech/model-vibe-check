@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "vertical-n12",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\no a c w m t b o h s b s\nn   o i o h a p e h e u\n    l n r e k e r o f n\n    d t n   e n   p o r\n      e i   r e     r i\n      r n     d     e s\n        g             e",
+      "answer": "## Reading Each Column Top-to-Bottom\n\nHere are the words hidden in the columns (even-numbered columns are just spaces):\n\n| Column | Letters (top→bottom) | Word |\n|--------|----------------------|------|\n| 1 | o, n | **on** |\n| 3 | a | **a** |\n| 5 | c, o, l, d | **cold** |\n| 7 | w, i, n, t, e, r | **winter** |\n| 9 | m, o, r, n, i, n, g | **morning** |\n| 11 | t, h, e | **the** |\n| 13 | b, a, k, e, r | **baker** |\n| 15 | o, p, e, n, e, d | **opened** |\n| 17 | h, e, r | **her** |\n| 19 | s, h, o, p | **shop** |\n| 21 | b, e, f, o, r, e | **before** |\n| 23 | s, u, n, r, i, s, e | **sunset** |\n\n## The Hidden Sentence\n\n> **\"on a cold winter morning the baker opened her shop before sunset\"**",
+      "done_reason": "stop",
+      "eval_count": 3361,
+      "prompt_eval_count": 104,
+      "eval_duration_ns": 75453955000,
+      "prompt_eval_duration_ns": 266425000,
+      "load_duration_ns": 949630,
+      "total_duration_ns": 75837662255,
+      "thinking_chars": 6502,
+      "answer_chars": 690,
+      "gen_tok_per_s": 44.54,
+      "wall_s": 75.84
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 75.84,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "off",
+  "item": "vertical-1",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nT   t   i   s   m\nh   e   t   e   e\ni   x       c   s\ns   t   o   r   s\n        n   e   a\n    h   e   t   g\n    a           e\n    s            \n\n    i            \n    n            ",
+      "answer": "Reading each column from top to bottom, the words are:\n\nColumn 1: **This**\nColumn 2: **text has in**\nColumn 3: **it one**\nColumn 4: **secret**\nColumn 5: **message**",
+      "done_reason": "stop",
+      "eval_count": 56,
+      "prompt_eval_count": 103,
+      "eval_duration_ns": 1922619000,
+      "prompt_eval_duration_ns": 337180000,
+      "load_duration_ns": 8271331855,
+      "total_duration_ns": 10534449406,
+      "thinking_chars": 0,
+      "answer_chars": 164,
+      "gen_tok_per_s": 29.13,
+      "wall_s": 10.54
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 10.54,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

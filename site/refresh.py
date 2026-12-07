@@ -1,0 +1,409 @@
+"""Rebuild the publication snapshot from the named archival runs."""
+import argparse
+from collections import defaultdict
+import gzip
+import json
+from pathlib import Path
+import re
+import shutil
+from xml.etree import ElementTree
+
+from approved import DESIGN, REPO, SITE, SNAPSHOT
+
+ROOT = Path.home() / "gitrepos"
+DEFAULT_RUNS = ROOT / "02_writing-creation/ai-creations/tools/benchmark-results/runs"
+DEFAULT_BENCHMARKS = ROOT / "07_webapps-websites/02_lovable/semanticmachines/src/data/benchmarks"
+DATA = SITE / "data"
+MEDIA = DATA / "media"
+LANGUAGE = "spark-20261205-compare"
+DESIGN_RUN = "agentlab-20261206-design"
+SPARK = "NVIDIA DGX Spark (GB10)"
+OLLAMA = "Ollama 0.40.21"
+HAIKU = "Claude Haiku 5.5"
+JUDGES = {"sonnet": "Claude Sonnet 5.5 (high)", "gpt": "GPT Sol 6.2 (medium)"}
+SPARK_MODELS = {
+    "qwen4:35b-a3b-q4_K_M": ("Qwen 4 35B-A3B", "Qwen", "Q4_K_M"),
+    "qwen3.8:27b": ("Qwen 3.8 27B", "Qwen", "Q4"),
+    "inkling-2-mini:26b-a5b": ("Inkling 2 Mini 26B-A5B", "Inkling", "Q4"),
+    "gemma4:31b": ("Gemma 4 31B", "Gemma", "Q4"),
+}
+CREATIVE = {
+    "wodehouse": ("wodehouse", "Wodehouse rewrite and expansion", "The models all rewrote the scene and expanded it on request. Qwen 4 leaned hardest into comic asides and exaggerated comparisons, while Gemma kept closer to the events of the original.", "Rewrite a short scene in the style of P. G. Wodehouse, then expand the rewrite in the same conversation."),
+    "spring": ("czech-spring-poem", "Czech spring poem in three turns", "Gemma 4’s thinking-on draft scored highest for style and Czech grammar among the Spark runs according to Claude Haiku 5.5. Qwen 4 with thinking on reached the token cap before producing its first poem.", "Write a rhyming Czech spring poem, then revise it twice in the same conversation."),
+    "nanynka": ("czech-folk-song", "Czech folk song in five poets’ styles", "Qwen 3.8 with thinking on scored highest on style among the Spark runs according to Claude Haiku 5.5. Qwen 4 with thinking on reached the token cap before presenting an answer.", "Rewrite the Czech folk song Šla Nanynka do zelí in the styles of five Czech poets."),
+    "poetry-translate": ("czech-poem-translation", "Czech poem translation (Večerní píseň)", "The Spark translations varied in fluency and faithfulness to the Czech. Claude Haiku 5.5 found metre and rhyme weak across the eight Spark settings.", "Translate a Czech poem into English while preserving its poetic qualities."),
+}
+DESIGN_TASKS = {
+    "frontend-landing": ("Driftglass landing page", "The pages use different ways to show how the fictional sketching kit works in the rain. The blind judges gave the highest marks to pages with a clear product illustration and offer."),
+    "frontend-dashboard": ("Studio usage dashboard", "The strongest attempts make room comparisons visible at a glance. Others require the reader to search several panels for the same information."),
+    "frontend-settings": ("Hush notification settings", "The attempts vary in whether a phone user can see the schedule, defaults and save action together."),
+    "frontend-reading": ("Phone-first field note", "The pages give the same field note different treatments, from a quiet reading layout to designs that give the illustration much more space."),
+    "generation-animation": ("Siltline explainer animation", "The exported explainers differ in how they connect the moving diagrams to the explanation of the tool."),
+    "generation-slides": ("Mossclip and Slatefold slides", "The decks differ in how clearly they show the order of actions a new volunteer needs to take."),
+    "generation-mountain-flight": ("Mountain and cloud flight", "The attempts range from layered landscape scenes to fuller 3D flights. Some captured runs required a local replay of the same HTML."),
+    "frontend-robot-park": ("Robot Wonderland landing page", "All seven exported pages use a dark science-fiction palette. The differences are in the illustrations, the opening movement and how quickly the visitor can find the attractions or book a ticket."),
+    "knowledge-base-extract": ("Ember Quay knowledge base", "All eight exports kept the 18 original documents byte for byte. Six produced an offline browser and the other two supplied notes."),
+}
+
+def read(path):
+    return json.loads(path.read_text())
+
+def lines(path):
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt") as f:
+            return [json.loads(line) for line in f]
+    return [json.loads(line) for line in path.read_text().splitlines() if line]
+
+def write(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+
+def copy(src, dest):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dest)
+
+def snapshot_sources(runs, benchmarks, repo):
+    # Only the four benchmark inputs read by the shared round-3 renderer.
+    for filename in ("bicycle.json", "czech-transcription.json", "gemma-video.json", "vibe-run.json"):
+        copy(benchmarks / filename, SNAPSHOT / "benchmarks" / filename)
+    for run, filename in (
+        (LANGUAGE, "manifest.json"), (LANGUAGE, "scores.jsonl"), (LANGUAGE, "revival-rubric-2026-12.jsonl"),
+        ("openai-czech-poetry-12-jul-26", "run.json"), (DESIGN_RUN, "run.json"), (DESIGN_RUN, "blind-key.json"),
+    ):
+        copy(runs / run / filename, SNAPSHOT / "runs" / run / filename)
+    for kind in ("outputs", "judgements"):
+        for src in sorted((runs / LANGUAGE / kind).glob("*.json")):
+            row = read(src)
+            for turn in row.get("turns", []):
+                turn.pop("thinking", None)
+            write(SNAPSHOT / "runs" / LANGUAGE / kind / src.name, row)
+    for filename in ("prompts.json", "runs/6e4v2kbxmq3.json"):
+        copy(repo / "data" / filename, SNAPSHOT / "prompts" / filename)
+
+def task(key, title, pattern, what, level, prompts=(), **extra):
+    return dict(key=key, title=title, pattern=pattern, what=what, level=level, prompts=list(prompts), **extra)
+
+def prompt(label, text, lang="en"):
+    return dict(label=label, text=text, lang=lang)
+
+def spark(test, ident, model, thinking, date, source, engine=OLLAMA, **extra):
+    name, family, quant = SPARK_MODELS[model]
+    return dict(task=test, id=ident, model=name, family=family, machine=SPARK, engine=engine, quant=quant,
+                thinking=thinking, date=date[:10], source=source, **extra)
+
+def cloud(test, ident, model, family, engine, thinking, date, source, **extra):
+    return dict(task=test, id=ident, model=model, family=family, machine="Provider cloud", engine=engine,
+                quant="Undisclosed", thinking=thinking, date=date[:10], source=source, **extra)
+
+def judge(name, criteria):
+    return dict(name=name, criteria=criteria)
+
+def raw_reply(response):
+    return response.get("message", {}).get("content", "")
+
+def answers(texts, lang="en"):
+    return [dict(label=f"Answer {i}" if len(texts) > 1 else "", text=text, lang=lang) for i, text in enumerate(texts, 1)]
+
+def creative(runs, X):
+    folder = runs / "wodehouse-czech-poetry-spark-2026-12"
+    inputs = read(folder / "inputs.json")
+    tasks, results = [], []
+    for code, (key, title, pattern, what) in CREATIVE.items():
+        lang = "en" if code == "wodehouse" else "cs"
+        prompts = [prompt(f"Turn {i}", t["content"], lang if code == "nanynka" else "en")
+                   for i, t in enumerate(inputs[code]["steps"], 1)]
+        tasks.append(task(key, title, pattern, what, "human", prompts,
+                          method="Each follow-up included the earlier answers. Claude Haiku 5.5 scored the Spark answers on a 0–4 scale. Czech metre and rhyme judgements are provisional."))
+        for row in lines(folder / "scores.jsonl"):
+            if row["task"] != code:
+                continue
+            raw = read(folder / row["raw"])
+            turns = raw["turns"]
+            for i, turn in enumerate(turns, 1):
+                assert turn["request"]["messages"][-1]["content"] == prompts[i - 1]["text"], (code, i)
+            date = next(t["response"]["created_at"] for t in turns if t.get("response", {}).get("created_at"))
+            text = [raw_reply(t.get("response") or {}) for t in turns]
+            status = ""
+            if "length" in row["done_reasons"]:
+                status = "Reached the 16,384-token cap while thinking. No answer text was returned." if not any(text) else "Reached the 16,384-token cap."
+            criteria = {k: [v["score"], v["reason"]] for k, v in (row["judge"] or {}).items()}
+            results.append(spark(key, row["id"], row["model"], row["thinking"], date, f"{folder.name}/{row['raw']}",
+                                 answers=answers(text, lang if code in ("spring", "nanynka") else "en"), status=status,
+                                 judges=[judge(" / ".join(row["judge_models"]), criteria)] if criteria else []))
+        gem = {
+            "wodehouse": [X.WODEHOUSE["rewrite"], X.WODEHOUSE["expand"]],
+            "spring": X.SPRING_GEM, "nanynka": [X.NANYNKA_GEM], "poetry-translate": [X.VECERNI_GEM],
+        }[code]
+        results.append(cloud(key, f"{key}-gemini-july", X.GEM, "Gemini", "Google Gemini API", "Unrecorded",
+                             "2026-07-16", "model-vibe-check/data/runs/6e4v2kbxmq3.json", answers=answers(gem, lang if code in ("spring", "nanynka") else "en")))
+        if code in ("nanynka", "spring"):
+            for model, name in X.OAI:
+                label = X.LABEL_OF[model] if code == "nanynka" else next(k for k, v in X.CP["blind_label_maps"]["spring"].items() if v == model)
+                critique = X.CRIT[code]
+                rank = critique["rank"].index(label) + 1
+                note = critique["sections"][label]["verdict"]
+                text = [X.spring(model, i) for i in (1, 2, 3)] if code == "spring" else [X.nanynka(model)]
+                juror = "GPT-5.6 Terra (includes its own output)" if model == "gpt-5.6-terra" else "GPT-5.6 Terra"
+                results.append(cloud(key, f"{key}-{model}-july", name, "GPT", "OpenAI", "Unrecorded", "2026-07-12",
+                                     "openai-czech-poetry-12-jul-26/run.json", answers=answers(text, "cs"),
+                                     judges=[judge(juror, {"Rank among six": [f"{rank}/6", note]})]))
+    return tasks, results
+
+def sahara(runs, X):
+    folder = runs / "long-text-sahara-spark-2026-12"
+    results = []
+    exact_prompt = X.PROMPTS["academic-paper-7000"]["steps"][0]["content"]
+    for row in lines(folder / "scores.jsonl"):
+        raw = read(folder / row["raw"])
+        assert raw["request"]["messages"][-1]["content"] == exact_prompt
+        text = raw_reply(raw["response"])
+        stop = "Gemma stopped partway through and asked to continue." if row["model"].startswith("gemma") else ""
+        criteria = {k: [v["score"], v["reason"]] for k, v in (row["judge"] or {}).items()}
+        results.append(spark("sahara", row["id"], row["model"], row["thinking"], raw["response"]["created_at"],
+                             f"{folder.name}/scores.jsonl#{row['id']}", answers=answers([text]), status=stop,
+                             facts=[("Word count", f"{row['words']:,}"), ("Generation", f"{row['tokens_per_second']:.2f} tokens/s")],
+                             judges=[judge(HAIKU, criteria)] if criteria else []))
+    for row in read(folder / "july-word-counts.json"):
+        results.append(cloud("sahara", f"sahara-july-{row['source_id']}", row["name"], "Gemini", "Google Gemini API", "Unrecorded",
+                             "2026-07-16", f"{folder.name}/july-word-counts.json",
+                             facts=[("Word count", f"{row['words']:,}")], status="Word-count comparison from July. No coherence score."))
+    task_record = task("sahara", "A 7,000-word paper about ice cream in the Sahara",
+                       "Thinking on helped some models sustain the parody for much longer. Gemma 4’s short thinking-off answer stopped partway through and asked whether to continue.",
+                       "Write an academic parody on storing a strategic ice cream stockpile in the Sahara.", "mixed",
+                       [prompt("Exact prompt", exact_prompt)],
+                       method="Words are counted by whitespace, including headings and references. The benchmark threshold is 5,000 words. Claude Haiku 5.5 scored coherence, academic style, references and verisimilitude out of 4. The papers and their citations are model-generated parody.")
+    return [task_record], results
+
+def safe_svg(src, dest):
+    # Preserve the submitted drawing. Publish it only as a passive SVG image.
+    text = src.read_text()
+    if re.search(r"<!DOCTYPE|<!ENTITY", text, re.I):
+        raise ValueError(f"Document declaration in {src.name}")
+    root = ElementTree.fromstring(text)
+    ns = "{http://www.w3.org/2000/svg}"
+    assert root.tag == ns + "svg", src
+    for node in root.iter():
+        tag = node.tag.removeprefix(ns).lower()
+        if not node.tag.startswith(ns) or tag in {"script", "foreignobject", "iframe", "a", "audio", "video"}:
+            raise ValueError(f"Active SVG element in {src.name}")
+        for key, value in node.attrib.items():
+            key = key.rsplit("}", 1)[-1].lower()
+            if key.startswith("on") or (key in {"src", "href"} and not value.startswith("#")):
+                raise ValueError(f"Active SVG attribute in {src.name}")
+    if re.search(r"url\(\s*['\"]?(?!#|['\"])", text, re.I) or "@import" in text:
+        raise ValueError(f"External SVG resource in {src.name}")
+    copy(src, dest)
+
+def asset(src, path, svg=False):
+    if svg:
+        safe_svg(src, MEDIA / path)
+    else:
+        copy(src, MEDIA / path)
+    return f"assets/{path}"
+
+def bicycles(runs, D, design_dir):
+    folder = runs / "bicycle-spark-2026-12"
+    data = read(folder / "bicycle-models.json")
+    results = []
+    for row in D.BICYCLE:
+        file = row["img"]
+        image = asset(design_dir / "assets" / file, f"bicycle/archive-{Path(file).name}", True) if file else None
+        results.append(cloud("bicycle", row["id"], row["name"], row["family"], row["route"], row["effort"], row["date"],
+                             "semanticmachines/src/data/benchmarks/bicycle.json", image=image, status=row["failure"] or ""))
+    for row in data["cards"]:
+        raw = read(folder / row["raw"])
+        response = raw.get("response") or {}
+        date = response.get("created_at") or "2026-12-06"
+        model = raw["request"]["model"]
+        file = row["svg"]
+        image = asset(folder / file, f"bicycle/{Path(file).name}", True) if file else None
+        results.append(spark("bicycle", row["id"], model, raw["request"]["think"], date, f"{folder.name}/{row['raw']}",
+                             image=image, status=row["failure"] or "",
+                             facts=[("Repeat", row["repeat"]), ("Output tokens", row["tokens"])]))
+    rerun = runs / "bicycle-gemini-rerun-2026-12"
+    now = read(rerun / "bicycle-gemini-rerun-record.json")
+    assert now["prompt"] == data["prompt"]
+    for model in now["models"]:
+        names = {
+            "gemini-2.5-flash-lite": "Gemini 2.5 Flash-Lite",
+            "gemini-3.1-pro-preview": "Gemini 3.1 Pro preview",
+            "gemini-3.6-flash": "Gemini 3.6 Flash",
+        }
+        for row in model["attempts"]:
+            requested = model["model"]
+            returned = row["returnedModel"] or requested
+            path = row.get("svg") or row.get("providerRerouteSvg")
+            if not path:
+                candidate = row["rawResponse"].replace("--response.json", "--provider-reroute.svg")
+                path = candidate if (rerun / candidate).is_file() else None
+            image = asset(rerun / path, f"bicycle/{path}", True) if path else None
+            status = {
+                "unexpected_model": f"Requested {requested}. Google returned {returned}.",
+                "model_unavailable": "Google reported that the requested model was unavailable.",
+                "request_error": f"Google returned HTTP {row['httpStatus']}. No drawing was recorded.",
+            }.get(row["outcome"], "")
+            results.append(cloud("bicycle", f"{requested}-dec-{row['attempt']}", names.get(returned, returned), "Gemini", "Google Gemini API", "High",
+                                 row["startedAt"], f"{rerun.name}/{row['rawResponse']}", image=image, status=status,
+                                 facts=[("Sample", row["sample"]), ("Attempt", row["attempt"])]))
+    return [task("bicycle", "Bicycle drawing", "The same short prompt produced everything from simple outlines to detailed bikes. The December Gemini rerun returned a different model for the Gemini 3.5 Flash request, so those drawings are listed under the returned model.",
+                 "Draw a bicycle as SVG from a single sentence.", "human", [prompt("Exact prompt, original spelling", data["prompt"])],
+                 method="An automated check verifies that a drawing is a complete SVG. The appearance of each bicycle is for the reader to judge.")], results
+
+def vertical(runs):
+    folder = runs / "vertical-bare-spark-2026-12"
+    inputs = read(folder / "inputs.json")["items"]
+    by_model = defaultdict(list)
+    for row in lines(folder / "scores.jsonl"):
+        by_model[row["model"], row["thinking"]].append(row)
+    dates = {(r["model"], r["think"]): (r.get("response") or {}).get("created_at", "2026-12-06") for r in lines(folder / "raw.jsonl")}
+    results = []
+    for i, row in enumerate(read(folder / "results.json"), 1):
+        model, thinking = row["model"], row["thinking"]
+        n = row["n"]
+        facts = [
+            ("Words found, with hint", f"{row['instructed_mean']:.1%}"),
+            ("Words found, bare", f"{row['bare_mean']:.1%}"),
+            ("Fully solved, with hint", f"{row['instructed_exact']}/{n}"),
+            ("Fully solved, bare", f"{row['bare_exact']}/{n}"),
+            ("Column reading named (Haiku)", f"{row['discovered']}/{n}"),
+        ]
+        outputs = [dict(label=r["item"], text=r["answer"], lang="en", note=f"{r['bare']['matched']}/{r['bare']['expected']} expected words recovered") for r in by_model[model, thinking]]
+        results.append(spark("vertical-bare", f"bare-{i}", model, thinking, dates.get((model, thinking), "2026-12-06"),
+                             f"{folder.name}/results.json and paired-baseline.md; trace-analysis.html for the trace findings", facts=facts, answers=outputs))
+    task_record = task("vertical-bare", "Vertical text with and without a hint",
+                       "Removing the instruction reduced word recovery for every tested setup. Thinking on helped all four models on the bare grids, but no setup solved every grid.",
+                       "Recover the words hidden in 12 grids. The hinted prompts tell the model to read down the columns. The bare prompts show just the grid.",
+                       "judge", [prompt(f"Bare grid {i}", row["text"]) for i, row in enumerate(inputs, 1)],
+                       method="Code checks whole words in order and counts fully solved grids. The earlier thinking-off runs used different output caps: 8,192 tokens with the hint and 16,384 without it. Both thinking-on conditions used 16,384. Claude Haiku judged explicit discovery in the final answer. Claude Sonnet 5.5 read 48 saved thinking-on traces and found that models often tried columns after rows gave gibberish or an indent suggested a word. Inkling solved one long grid in its thinking but ran out of room before answering.",
+                       related=["vertical", "vertical-ladder"], status="In progress", progress="The comparison below is complete. The follow-up sweep of thinking budgets is in progress.")
+    return [task_record], results
+
+def variation(runs):
+    folder = runs / "novel-sentence-variation-spark-2026-12"
+    inputs = read(folder / "inputs.json")
+    metrics = read(folder / "metrics.json")
+    journals = defaultdict(list)
+    for row in lines(folder / "raw.jsonl.gz"):
+        journals[row["model"], row["think"], row["lang"]].append(row)
+    assert sum(map(len, journals.values())) == metrics["attempted"]
+    results = []
+    for i, row in enumerate(metrics["conditions"], 1):
+        if not row["attempts"]:
+            continue
+        model, thinking, lang = row["model"], row["thinking"], row["lang"]
+        raw = sorted(journals[model, thinking, lang], key=lambda x: x["sample"])
+        exact = next(x["text"] for x in inputs["items"] if x["lang"] == lang)
+        assert len(raw) == row["attempts"] and all(r["request"]["messages"][-1]["content"] == exact for r in raw)
+        scores = row["metrics"]
+        facts = [
+            ("Language", "English" if lang == "en" else "Czech"), ("Attempts", row["attempts"]),
+            ("Selected sentences", scores["answers"]), ("Near-duplicate pairs", scores["near_duplicate_pairs"]),
+        ]
+        if scores.get("pairwise_cosine") is not None:
+            facts.append(("Mean similarity (BGE-M3)", f"{scores['pairwise_cosine']:.3f}"))
+        if scores.get("motifs"):
+            facts.append(("Recurring motifs", ", ".join(f"{word} ({count})" for word, count in scores["motifs"])))
+        outs = [dict(label=f"Reply {r['sample']}", text=raw_reply(r.get("response") or {}), lang=lang) for r in raw]
+        score = row["judge"]
+        ratings = [judge(HAIKU, {"Variation": [f"{score['variation']}/4", score["reason"]]})] if score else []
+        results.append(spark("novel-variation", f"variation-{i}", model, thinking, raw[0]["started_at"],
+                             f"{folder.name}/raw.jsonl.gz", facts=facts, answers=outs, judges=ratings,
+                             answer_summary=f"Read {len(outs)} complete replies"))
+    return [task("novel-variation", "How much do 100 supposedly novel sentences vary?",
+                 "With thinking off, all four models came back to familiar images within their own sets. Qwen 4’s English set had fewer near-duplicates with thinking on, while the other thinking-on sets are incomplete.",
+                 "Repeat the same request in fresh conversations, in English and Czech, to see how much the sentences vary.",
+                 "human", [prompt("English" if r["lang"] == "en" else "Czech", r["text"], r["lang"]) for r in inputs["items"]],
+                 method="Claude Haiku 5.5 judged each completed set after shuffling its replies, and selected the proposed sentence from longer replies. Counts use those selected sentences. BGE-M3 measures similarity on the same set. Czech grammar judgements are provisional.",
+                 status="In progress", progress=f"{metrics['attempted']:,} of {metrics['potential']:,} attempts archived. All eight thinking-off sets and Qwen 4’s English thinking-on set are available.")], results
+
+def self_contained_html(source):
+    text = source.read_text()
+    if re.search(r'<(?:script|img|iframe|source|video|audio|object|embed)\b[^>]+\b(?:src|data)\s*=\s*["\'](?!data:|#)|<link\b[^>]+rel\s*=\s*["\']?stylesheet|@import', text, re.I):
+        return False
+    for value in re.findall(r"""url\(\s*("[^"]*"|'[^']*'|[^)]+)""", text, re.I):
+        if not value.strip().strip("\"'").startswith(("data:", "#")):
+            return False
+    return True
+
+def designs(runs):
+    folder = runs / DESIGN_RUN
+    archive = read(folder / "runs.json")
+    key = read(folder / "blind-key.json")
+    first = {"gpt": read(folder / "gpt-judgement.json"), "sonnet": read(folder / "sonnet-judgement.json")}
+    follow = {seat: read(folder / f"judge-packet/followup/{seat}-followup.json") for seat in JUDGES}
+    tasks = [
+        task(code, title, pattern, "Complete the Agent Lab brief in an isolated workspace.",
+             "mixed" if code == "knowledge-base-extract" else "human",
+             [prompt("Exact Agent Lab brief", archive["briefs"][code])],
+             method="Claude Sonnet 5.5 and GPT Sol 6.2 scored anonymised evidence out of 4. The automated checks are shown alongside the model judgements.")
+        for code, (title, pattern) in DESIGN_TASKS.items()
+    ]
+    results = []
+    for row in archive["runs"]:
+        code = row["task"]
+        blind = row["blind"]
+        model = key[code][row["label"]]
+        ident = f"{code}-{blind}"
+        date = f"{row['run'][:4]}-{row['run'][4:6]}-{row['run'][6:8]}"
+        bundle = follow if code in ("frontend-robot-park", "knowledge-base-extract") else first
+        ratings = [judge(JUDGES[seat] if bundle is follow else JUDGES[seat].split(" (")[0], bundle[seat][code]["ratings"][blind])
+                   for seat in JUDGES if isinstance(bundle[seat].get(code, {}).get("ratings", {}).get(blind), dict)]
+        image_src = row["assets"].get("evidence")
+        image = asset(folder / image_src, f"design/{ident}.jpg") if image_src else None
+        design_html = row.get("html")
+        embedded = None
+        if code == "frontend-robot-park" and design_html and self_contained_html(folder / design_html):
+            embedded = asset(folder / design_html, f"exhibits/{ident}.html")
+        checks = row.get("checks") or []
+        facts = [("Repeat", row["repeat"])]
+        if isinstance(checks, list) and checks and isinstance(checks[0], dict):
+            facts.append(("Host checks passed", f'{sum(c.get("pass") is True for c in checks)}/{len(checks)}'))
+        status = ""
+        if not design_html and code == "frontend-robot-park":
+            status = "No page was exported. The agent recorded Pi stream errors."
+        if not design_html and code == "knowledge-base-extract":
+            status = "Notes were exported. No browser was exported."
+        results.append(spark(code, ident, model, "Unrecorded", date, f"{folder.name}/runs.json#{row['run']}",
+                             engine="Agent Lab / Pi / Ollama", facts=facts, image=image, exhibit=embedded,
+                             judges=ratings, status=status, checks=[{"label": c["label"], "pass": c.get("pass")} for c in checks if isinstance(c, dict) and "label" in c] if isinstance(checks, list) else [],
+                             context=32768 if bundle is follow else None))
+    return tasks, results
+
+def speed(D):
+    tasks = [task("speed-spark", "Generation speed on the DGX Spark",
+                  "Qwen 4 generated the most tokens per second at both measured context sizes. Inkling 2 Mini came second at both sizes.",
+                  "Measure output speed and first-token time on the same machine at two context sizes.", "judge", [],
+                  method="Measurements come from the completed, uncontended rerun on the Spark. These are timing measurements. The task log does not reproduce the speed probe’s prompt.",
+                  related=["rilke", "frontend-landing"])]
+    results = []
+    for model, tag in D.TAGSCORE.items():
+        short, long, first, energy = D.SPARK["speed"][model]
+        results.append(spark("speed-spark", f"speed-{model}", tag, "Unrecorded", "2026-12-05",
+                             "_COORDINATION/utilities/_TASK-LOG/2026-12-05-spark-model-compare-qwen4-inkling.md#speed-results-clean-run",
+                             facts=[("Short context", f"{short:.1f} tokens/s"), ("32k context", f"{long:.1f} tokens/s"),
+                                    ("First token, 8k / 32k", f"{first} s"), ("Energy, 8k / 32k", f"{energy} Wh")]))
+    return tasks, results
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runs", type=Path, default=DEFAULT_RUNS)
+    parser.add_argument("--benchmarks", type=Path, default=DEFAULT_BENCHMARKS)
+    parser.add_argument("--repo", type=Path, default=REPO)
+    parser.add_argument("--design-source", type=Path, default=DESIGN)
+    args = parser.parse_args()
+    snapshot_sources(args.runs, args.benchmarks, args.repo)
+    from approved import load
+    approved = load(args.design_source)
+    tasks, results = [], []
+    for extra_tasks, extra_results in (
+        creative(args.runs, approved.X), sahara(args.runs, approved.X), bicycles(args.runs, approved.D, args.repo / "design/vibecheck-site-2026-12"),
+        vertical(args.runs), variation(args.runs), designs(args.runs), speed(approved.D),
+    ):
+        tasks.extend(extra_tasks)
+        results.extend(extra_results)
+    write(DATA / "tasks.json", tasks)
+    write(DATA / "results.json", results)
+    print(f"Refreshed {len(tasks)} tasks and {len(results)} result records")
+
+if __name__ == "__main__":
+    main()

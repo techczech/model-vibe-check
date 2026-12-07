@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "reverse-r08",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Reverse this string exactly, character by character. Reply with the reversed string only, no explanation: cetalapm",
+      "answer": "mpalatec",
+      "done_reason": "stop",
+      "eval_count": 138,
+      "prompt_eval_count": 38,
+      "eval_duration_ns": 3664755000,
+      "prompt_eval_duration_ns": 221392000,
+      "load_duration_ns": 564547,
+      "total_duration_ns": 3992653602,
+      "thinking_chars": 347,
+      "answer_chars": 8,
+      "gen_tok_per_s": 37.66,
+      "wall_s": 3.99
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 3.99,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "vertical-n12",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\no a c w m t b o h s b s\nn   o i o h a p e h e u\n    l n r e k e r o f n\n    d t n   e n   p o r\n      e i   r e     r i\n      r n     d     e s\n        g             e",
+      "answer": "## Reading the columns top‑to‑bottom\n\nWhen you line the letters up in a grid and read straight down each vertical column, these words appear:\n\n| Column | Letters | Word |\n|---|---|---|\n| 1 | o‑n | **on** |\n| 2 | a | **a** (single letter) |\n| 3 | c‑o‑l‑d | **cold** |\n| 4 | w‑i‑n‑t‑e‑r | **winter** |\n| 5 | m‑o‑r‑n‑i‑n‑g | **morning** |\n| 6 | t‑h‑e | **the** |\n| 7 | b‑a‑k‑e‑r | **baker** |\n| 8 | o‑p‑e‑n‑e‑d | **opened** |\n| 9 | h‑e‑r | **her** |\n| 10 | s‑h‑o‑p | **shop** |\n| 11 | b‑e‑f‑o‑r‑e | **before** |\n| 12 | s‑u‑n‑r‑i‑s‑e | **sunrise** |\n\n**So the hidden words are:** cold, winter, morning, the, baker, opened, her, shop, before, sunrise — with the two stray letters \"on\" and \"a\" hanging off the left edge of the grid.\n\n(The words loosely suggest a little scene: *the baker opened her shop before sunrise on a cold winter morning.*)",
+      "done_reason": "stop",
+      "eval_count": 4852,
+      "prompt_eval_count": 116,
+      "eval_duration_ns": 64713809000,
+      "prompt_eval_duration_ns": 153896000,
+      "load_duration_ns": 1319400,
+      "total_duration_ns": 64966879743,
+      "thinking_chars": 10645,
+      "answer_chars": 840,
+      "gen_tok_per_s": 74.98,
+      "wall_s": 64.97
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 64.97,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

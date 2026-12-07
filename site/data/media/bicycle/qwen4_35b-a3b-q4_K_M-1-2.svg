@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" width="420" height="280">
+  <!-- Background -->
+  <rect width="420" height="280" fill="#f0f4f8"/>
+
+  <!-- Ground line -->
+  <line x1="10" y1="243" x2="410" y2="243" stroke="#b0bec5" stroke-width="3"/>
+
+  <!-- ===== WHEELS ===== -->
+  <g stroke="#263238" fill="none">
+    <!-- Rear tire -->
+    <circle cx="95" cy="185" r="58" stroke-width="8"/>
+    <!-- Front tire -->
+    <circle cx="325" cy="185" r="58" stroke-width="8"/>
+  </g>
+  <g stroke="#90a4ae" stroke-width="1.5">
+    <!-- Rims -->
+    <circle cx="95" cy="185" r="50" fill="none" stroke="#546e7a" stroke-width="2"/>
+    <circle cx="325" cy="185" r="50" fill="none" stroke="#546e7a" stroke-width="2"/>
+    <!-- Rear spokes -->
+    <line x1="47" y1="185" x2="143" y2="185"/>
+    <line x1="95" y1="137" x2="95" y2="233"/>
+    <line x1="61" y1="151" x2="129" y2="219"/>
+    <line x1="61" y1="219" x2="129" y2="151"/>
+    <!-- Front spokes -->
+    <line x1="277" y1="185" x2="373" y2="185"/>
+    <line x1="325" y1="137" x2="325" y2="233"/>
+    <line x1="291" y1="151" x2="359" y2="219"/>
+    <line x1="291" y1="219" x2="359" y2="151"/>
+  </g>
+
+  <!-- ===== CHAIN ===== -->
+  <g stroke="#455a64" stroke-width="2">
+    <line x1="95" y1="178" x2="200" y2="175"/>
+    <line x1="95" y1="192" x2="200" y2="205"/>
+  </g>
+  <circle cx="95" cy="185" r="7" fill="#455a64"/>
+
+  <!-- ===== FRAME ===== -->
+  <g stroke="#d90429" stroke-width="7" stroke-linecap="round" fill="none">
+    <!-- Chain stays -->
+    <line x1="95" y1="185" x2="200" y2="190"/>
+    <!-- Seat tube -->
+    <line x1="200" y1="190" x2="158" y2="90"/>
+    <!-- Seat stays -->
+    <line x1="95" y1="185" x2="158" y2="90"/>
+    <!-- Down tube -->
+    <line x1="200" y1="190" x2="286" y2="118"/>
+    <!-- Top tube -->
+    <line x1="158" y1="95" x2="284" y2="100"/>
+    <!-- Head tube -->
+    <line x1="281" y1="88" x2="291" y2="122"/>
+    <!-- Fork -->
+    <line x1="289" y1="115" x2="325" y2="185"/>
+  </g>
+
+  <!-- ===== HUBS ===== -->
+  <circle cx="95" cy="185" r="6" fill="#37474f"/>
+  <circle cx="325" cy="185" r="6" fill="#37474f"/>
+
+  <!-- ===== CRANK & PEDALS ===== -->
+  <circle cx="200" cy="190" r="15" fill="none" stroke="#37474f" stroke-width="3"/>
+  <circle cx="200" cy="190" r="4" fill="#37474f"/>
+  <g stroke="#37474f" stroke-width="6" stroke-linecap="round">
+    <line x1="200" y1="190" x2="220" y2="218"/>
+    <line x1="200" y1="190" x2="180" y2="162"/>
+  </g>
+  <rect x="208" y="215" width="26" height="7" rx="2" fill="#212121"/>
+  <rect x="166" y="158" width="26" height="7" rx="2" fill="#212121"/>
+
+  <!-- ===== SEAT ===== -->
+  <line x1="158" y1="90" x2="150" y2="68" stroke="#37474f" stroke-width="5"/>
+  <path d="M122,62 Q150,50 180,62 Q150,74 122,62 Z" fill="#212121"/>
+
+  <!-- ===== HANDLEBARS ===== -->
+  <path d="M281,88 L284,64 C284,50 268,44 250,50"
+        fill="none" stroke="#212121" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="250" cy="50" r="5" fill="#212121"/>
+</svg>

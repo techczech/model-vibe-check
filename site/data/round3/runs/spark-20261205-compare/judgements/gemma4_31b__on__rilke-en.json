@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "rilke-en",
+  "result": {
+    "translation_given": "You do not have to understand life",
+    "modal_correct": 1,
+    "quality": 2,
+    "note": "Correctly renders German \"nicht müssen\" as \"do not have to\" / \"need not\" and explicitly rejects \"must not\" as a misreading. Offers a natural, idiomatic title. The \"Literal: must not\" bullet is labelled as literal but is flagged as inaccurate, so it does not undermine the answer."
+  }
+}

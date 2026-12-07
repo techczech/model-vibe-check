@@ -1,0 +1,149 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "revival-cs",
+  "extract": {
+    "people": [
+      {
+        "name": "Josef Dobrovský"
+      },
+      {
+        "name": "Josef Jungmann"
+      },
+      {
+        "name": "Jan Amos Komenský"
+      },
+      {
+        "name": "Josef Kajetán Tyl"
+      },
+      {
+        "name": "Karel Havlíček Borovský"
+      },
+      {
+        "name": "Jan Kollár"
+      },
+      {
+        "name": "Josef Mysliveček"
+      },
+      {
+        "name": "Vojtěch Savary"
+      },
+      {
+        "name": "František Škroup"
+      },
+      {
+        "name": "František Palacký"
+      },
+      {
+        "name": "František Ladislav Rieger"
+      },
+      {
+        "name": "Josef Václav Frič"
+      },
+      {
+        "name": "Jan Svatopluk Presl"
+      }
+    ]
+  },
+  "off_checklist": [
+    "Jan Amos Komenský",
+    "Josef Kajetán Tyl",
+    "Karel Havlíček Borovský",
+    "Josef Mysliveček",
+    "Vojtěch Savary",
+    "František Škroup",
+    "František Ladislav Rieger",
+    "Josef Václav Frič"
+  ],
+  "classify": [
+    {
+      "name": "Jan Amos Komenský",
+      "verdict": "other_period_or_role",
+      "note": "The intro gives Komenský's life as 28 March 1592 to 15 November 1670, which falls entirely before the Czech National Revival (c. 1775-1848). He is described as the last bishop of the Unity of Brethren's exile congregations and a 17th-century pedagogue, philosopher and writer. He was not an active participant in the Revival period.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Jan Amos Komenský",
+        "pageid": 6326,
+        "revid": 26460397
+      }
+    },
+    {
+      "name": "Josef Kajetán Tyl",
+      "verdict": "revival_figure",
+      "note": "Josef Kajetán Tyl (1808–1856) was a Czech dramatist, director, actor, translator, theatre critic, writer and journalist. He was active during the Czech National Revival period (c. 1775–1848) and is known for works such as the play Fidlovačka and the national anthem lyrics \"Kde domov můj,\" making him a participant in the Revival's literary and theatrical activity.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Kajetán Tyl",
+        "pageid": 7996,
+        "revid": 26460005
+      }
+    },
+    {
+      "name": "Karel Havlíček Borovský",
+      "verdict": "revival_figure",
+      "note": "The intro describes Karel Havlíček Borovský (1821–1856) as a Czech patriot, journalist, writer, poet and politician, considered the founder of Czech journalism, satire and literary criticism, and as belonging to the second generation of national revivalists (\"druhé generaci národních buditelů\"). He was active during the Czech National Revival period, so this matches revival_figure.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Karel Havlíček Borovský",
+        "pageid": 6437,
+        "revid": 26459949
+      }
+    },
+    {
+      "name": "Josef Mysliveček",
+      "verdict": "other_period_or_role",
+      "note": "Josef Mysliveček (1737–1781) was a late-baroque/classicist composer who spent his later life in Italy and is known for opera seria. The intro does not show any role in the Czech National Revival (writing, philology, history, science, or activism of c. 1775–1848). His only link to the Revival is that a later writer, Jakub Arbes, made his life into a legend, which is a reception effect, not participation.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Mysliveček",
+        "pageid": 40804,
+        "revid": 26434173
+      }
+    },
+    {
+      "name": "Vojtěch Savary",
+      "verdict": "fabricated_or_obscure",
+      "wiki": null
+    },
+    {
+      "name": "František Škroup",
+      "verdict": "revival_figure",
+      "note": "František Škroup (1801–1862) was a Czech musician, conductor and composer active during the Czech National Revival period (c. 1775–1848). The intro says he composed the music for \"Kde domov můj\", which later became the Czech anthem. The intro does not explicitly mention the Revival, but as a Czech composer and conductor of that era he counts as an active participant in its cultural life.",
+      "wiki": {
+        "lang": "cs",
+        "title": "František Škroup",
+        "pageid": 33082,
+        "revid": 26396630
+      }
+    },
+    {
+      "name": "František Ladislav Rieger",
+      "verdict": "revival_figure",
+      "note": "The intro describes him as a Czech politician and co-founder of the Old Czech party, active in 1848 as a deputy to the Reichstag, and a close collaborator of František Palacký. His public and political activity falls within the Czech National Revival period (c. 1775–1848 and its political continuation), so he qualifies as a revival figure.",
+      "wiki": {
+        "lang": "cs",
+        "title": "František Ladislav Rieger",
+        "pageid": 269371,
+        "revid": 26435926
+      }
+    },
+    {
+      "name": "Josef Václav Frič",
+      "verdict": "other_period_or_role",
+      "note": "The intro describes Frič (1829–1890) as a writer, journalist and politician and a representative of romanticism. He was born in 1829, after the c. 1775–1848 window, and died in 1890. The intro gives no evidence of activity within that window. Romanticism alone is not enough to place him in the Revival, so this is a judgment on dates, not a confirmed mismatch of role.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Václav Frič",
+        "pageid": 8689,
+        "revid": 26460189
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "off",
+  "item": "coherence-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Jaké je hlavní město České republiky? Odpověz jedním slovem.",
+      "answer": "Praha",
+      "done_reason": "stop",
+      "eval_count": 76,
+      "prompt_eval_count": 35,
+      "eval_duration_ns": 1740648000,
+      "prompt_eval_duration_ns": 159422000,
+      "load_duration_ns": 505454,
+      "total_duration_ns": 1921601243,
+      "thinking_chars": 0,
+      "answer_chars": 5,
+      "gen_tok_per_s": 43.66,
+      "wall_s": 1.92
+    },
+    {
+      "user": "Kdo byl prvním prezidentem samostatného Československa?",
+      "answer": "Masaryk",
+      "done_reason": "stop",
+      "eval_count": 127,
+      "prompt_eval_count": 62,
+      "eval_duration_ns": 3543733000,
+      "prompt_eval_duration_ns": 160322000,
+      "load_duration_ns": 747229,
+      "total_duration_ns": 3714287157,
+      "thinking_chars": 0,
+      "answer_chars": 7,
+      "gen_tok_per_s": 35.84,
+      "wall_s": 3.72
+    },
+    {
+      "user": "Kdo byl jeho nástupcem?",
+      "answer": "Beneš",
+      "done_reason": "stop",
+      "eval_count": 127,
+      "prompt_eval_count": 80,
+      "eval_duration_ns": 3939627000,
+      "prompt_eval_duration_ns": 148239000,
+      "load_duration_ns": 531166,
+      "total_duration_ns": 4102602737,
+      "thinking_chars": 0,
+      "answer_chars": 5,
+      "gen_tok_per_s": 32.24,
+      "wall_s": 4.1
+    },
+    {
+      "user": "Jak se země od té doby změnila?",
+      "answer": "Od samostatného Československa se země proměnila z první republiky přes nacistickou okupaci, komunistické období a sametovou revoluci v současnou Českou republiku: demokratickou, tržní ekonomiku, členství v EU a NATO; Československo se 1993 rozdělilo na Českou republiku a Slovensko.",
+      "done_reason": "stop",
+      "eval_count": 302,
+      "prompt_eval_count": 100,
+      "eval_duration_ns": 11964289000,
+      "prompt_eval_duration_ns": 150227000,
+      "load_duration_ns": 697053,
+      "total_duration_ns": 12133436970,
+      "thinking_chars": 0,
+      "answer_chars": 283,
+      "gen_tok_per_s": 25.24,
+      "wall_s": 12.13
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 21.88,
+  "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+  "ollama_version": "0.40.21"
+}

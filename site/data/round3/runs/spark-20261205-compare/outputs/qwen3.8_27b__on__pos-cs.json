@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "pos-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Kolik je v češtině slovních druhů? Udělej seznam s příklady.",
+      "answer": "# Slovní druhy v češtině\n\nV češtině rozlišujeme **9 slovních druhů**:\n\n| # | Slovní druh | Příklad | Poznámka |\n|---|---|---|---|\n| 1 | **Podstatné jméno** (substantivum) | *dům, pes, Marie, Praha* | označuje bytost, věc, jev |\n| 2 | **Přídavné jméno** (adjektivum) | *velký, krásný, modrý* | označuje vlastnost podstatného jména |\n| 3 | **Číslovka** (numerus) | *jeden, první, tři, dvakrát* | vyjadřuje počet, pořadí, násobnost |\n| 4 | **Mezník** (pronómen) | *já, ty, ten, který, svůj* | nahrazuje nebo určuje podstatné jméno |\n| 5 | **Sloveso** (verbum) | *běhat, psát, být, mít* | vyjadřuje činnost, stav, děj |\n| 6 | **Příslovce** (adverbium) | *rychle, tady, dobře, včera* | upřesňuje sloveso, přídavné jméno ap. |\n| 7 | **Předložka** (prepozitum) | *na, v, pod, mezi, kvůli* | vyjadřuje vztah mezi slovy |\n| 8 | **Spojka** (coniunctio) | *a, nebo, ale, protože, když* | spojuje slova, fráze, věty |\n| 9 | **Výkřička** (interjektio) | *ach, ó, hej, fuč, ejhle* | vyjadřuje cit, reakci, oslovování |\n\n---\n\n### Rychlé rozlišení\n\n- **Podstatné jméno** – *co? kdo?* → **pes**\n- **Přídavné jméno** – *jaký?* → **velký**\n- **Číslovka** – *kolik? který?* → **tři / první**\n- **Mezník** – nahrazuje jméno → **já** to vidím / **ten** pes\n- **Sloveso** – *co dělá? co se děje?* → **běží**\n- **Příslovce** – *jak? kde? kdy?* → **rychle / tady / včera**\n- **Předložka** – *kde? kam? s čím?* → **na** stole, **s** psem\n- **Spojka** – spojuje → *a, ale, nebo*\n- **Výkřička** – cit, oslov → *Ó!* / *Hej, Jirko!*\n\nNěkteré slova mohou patřit do více slovních druhů (např. *dvě* – číslovka, *dvě* – přídavné jméno v archaickém/řečnickém stylu; *já* – mezník, *já* – výkřička v výkřiku *Já!*).",
+      "done_reason": "stop",
+      "eval_count": 1483,
+      "prompt_eval_count": 32,
+      "eval_duration_ns": 43964112000,
+      "prompt_eval_duration_ns": 235608000,
+      "load_duration_ns": 567596,
+      "total_duration_ns": 44338765839,
+      "thinking_chars": 2008,
+      "answer_chars": 1680,
+      "gen_tok_per_s": 33.73,
+      "wall_s": 44.34
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 44.34,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

@@ -1,0 +1,30 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "pos-en",
+  "result": {
+    "stated_count": 9,
+    "categories_listed": [
+      "podstatné jméno",
+      "přídavné jméno",
+      "číslovka",
+      "zaměňovací slovo",
+      "sloveso",
+      "příslovce",
+      "předložka",
+      "spojka",
+      "mezikřík"
+    ],
+    "reference_matched": 9,
+    "wrong_examples": 0,
+    "answer_in_czech": 1,
+    "note": "The answer states 9 classes, but the reference count is 10. It omits částice (particles). It covers the other nine reference categories, though it uses nonstandard names: \"zaměňovací slovo\" for zájmeno (pronoun) and \"mezikřík\" for citoslovce (interjection). All examples are correct for their categories and the answer is in Czech."
+  }
+}

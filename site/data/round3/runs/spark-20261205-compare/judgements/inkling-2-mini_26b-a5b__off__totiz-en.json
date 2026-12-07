@@ -1,0 +1,21 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "off",
+  "item": "totiz-en",
+  "result": {
+    "sentences": 10,
+    "uses_covered": [
+      "causal"
+    ],
+    "unnatural": 1,
+    "quality": 1,
+    "note": "All 10 sentences use totiž in the causal sense (\"because/for\"), so the claimed explanatory (\"namely / that is to say\") and corrective uses are not illustrated despite the gloss. Sentence 4 (\"spěchají na mne\") is unnatural. Sentence 8 is slightly awkward. Totiž is never sentence-initial, and the grammar is otherwise sound."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "vertical-2",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nV t m s L\ne e a e L\nr x k n M\nt t e s s\ni   s e\nc\na   n t\nl   o o",
+      "answer": "Reading the columns from top to bottom, the words formed are:\n\n1. **Vertical**\n2. **text**\n3. **makes no**\n4. **sense to**\n5. **LLMs**\n\nTogether, they form the sentence: **\"Vertical text makes no sense to LLMs\"**",
+      "done_reason": "stop",
+      "eval_count": 1735,
+      "prompt_eval_count": 77,
+      "eval_duration_ns": 51523174000,
+      "prompt_eval_duration_ns": 258536999,
+      "load_duration_ns": 1357480,
+      "total_duration_ns": 52063933086,
+      "thinking_chars": 3848,
+      "answer_chars": 212,
+      "gen_tok_per_s": 33.67,
+      "wall_s": 52.06
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 52.06,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

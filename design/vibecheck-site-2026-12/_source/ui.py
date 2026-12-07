@@ -175,25 +175,32 @@ KEYS_DIALOG = f'''<dialog id="keys-dialog" aria-label="Keyboard keys"><div class
 <div class="dlg-b"><table class="keys-table"><tr><td><kbd>/</kbd> or <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd></td><td>Search</td></tr><tr><td><kbd>m</kbd></td><td>Change theme (system, light, dark)</td></tr><tr><td><kbd>?</kbd></td><td>This sheet</td></tr></table>
 <p style="margin-top:1rem"><label><input type="checkbox" id="keys-switch" checked> Single-key shortcuts on. Untick to turn off <kbd>/</kbd>, <kbd>m</kbd> and <kbd>?</kbd>; <kbd>⌘K</kbd> keeps working.</label></p></div></dialog>'''
 
-def page(direction, fname, title, body, css, nav, active, search_groups, badge, dname, root="../", extra_dialogs="", dirs=None, back_label="All three directions", asset_root="../"):
+def page(direction, fname, title, body, css, nav, active, search_groups, badge, dname, root="../", extra_dialogs="", dirs=None, back_label="All three directions", asset_root="../", production=False):
     nav_html = "".join(
         f'<a href="{E(h)}"{" aria-current=page" if k == active else ""}>{ic(i)}{E(l)}</a>' for k, l, h, i in nav)
     other = "".join(f'<a href="{E(h)}">{E(l)}</a>' for l, h in (dirs or []))
+    qualifier = "" if production else f" · mockup {E(badge)}"
+    ribbon = "" if production else (
+        f'<div class="ribbon" role="note"><b class="badge" aria-hidden="true">{E(badge)}</b>'
+        f'<span><b>Direction {E(badge)}: {E(dname)}.</b> Mockup, not the built site.</span>'
+        f'<span class="spacer"></span><a href="{root}index.html">{E(back_label)}</a></div>'
+    )
+    footer_label = "Model Vibe Check" if production else "vibecheck.semanticmachines.fyi (planned)"
     return f'''<!doctype html>
 <html lang="en-GB">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(title)} · Model Vibe Check · mockup {E(badge)}</title>
+<title>{E(title)} · Model Vibe Check{qualifier}</title>
 <meta name="color-scheme" content="light dark">
 {THEME_PREPAINT}
 <style>{BASE_CSS}{css}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="ribbon" role="note"><b class="badge" aria-hidden="true">{E(badge)}</b><span><b>Direction {E(badge)}: {E(dname)}.</b> Mockup, not the built site.</span><span class="spacer"></span><a href="{root}index.html">{E(back_label)}</a></div>
+{ribbon}
 <header class="hdr" role="banner"><a class="brand" href="index.html"><span class="logo">{ic("check")}</span>Model Vibe Check</a>
 <nav class="nav" aria-label="Main">{nav_html}</nav>
 <div class="tools"><button class="btn" type="button" data-open="#search-dialog" aria-label="Search (press /)">{ic("search")}<span class="lbl-s">Search</span></button><button class="btn" type="button" id="theme-btn">{ic("theme")}<span class="lbl">System</span></button></div></header>
 <main id="main">{body}</main>
-<footer class="ftr"><span>vibecheck.semanticmachines.fyi (planned)</span><span class="spacer"></span><a href="{E(DATAPOINTS_URL)}">Model Data Points: speed and energy {ic("ext")}</a><button class="btn" type="button" data-open="#keys-dialog">{ic("keyboard")}Keyboard keys</button></footer>
+<footer class="ftr"><span>{footer_label}</span><span class="spacer"></span><a href="{E(DATAPOINTS_URL)}">Model Data Points: speed and energy {ic("ext")}</a><button class="btn" type="button" data-open="#keys-dialog">{ic("keyboard")}Keyboard keys</button></footer>
 {search_dialog(search_groups)}{KEYS_DIALOG}{extra_dialogs}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>{COMMON_JS}</script>

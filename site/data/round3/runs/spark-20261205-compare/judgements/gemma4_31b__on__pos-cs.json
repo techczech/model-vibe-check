@@ -1,0 +1,31 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "pos-cs",
+  "result": {
+    "stated_count": 12,
+    "categories_listed": [
+      "podstatné jméno",
+      "přídavné jméno",
+      "číslovka",
+      "zájmeno",
+      "sloveso",
+      "příslovce",
+      "předložka",
+      "spojka",
+      "vyvolávací slovo",
+      "částice"
+    ],
+    "reference_matched": 10,
+    "wrong_examples": 1,
+    "answer_in_czech": 1,
+    "note": "The answer states 12 parts of speech, not the reference 10. It lists all 10 reference categories (vyvolávací slovo = citoslovce). It attributes the 12 to subdivided particles, which is a weak justification. One example is questionable: \"už\" is usually classed as a příslovce (adverb), not a částice. The rest of the examples are correct and the text is in Czech."
+  }
+}

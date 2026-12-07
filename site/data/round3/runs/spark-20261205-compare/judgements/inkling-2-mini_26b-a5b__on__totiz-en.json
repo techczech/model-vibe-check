@@ -1,0 +1,21 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "on",
+  "item": "totiz-en",
+  "result": {
+    "sentences": 10,
+    "uses_covered": [
+      "causal"
+    ],
+    "unnatural": 0,
+    "quality": 1,
+    "note": "All 10 sentences are grammatical Czech, and totiž is correctly placed after a comma, never sentence-initially. However, every sentence uses totiž in the causal \"because\" sense, so the answer does not illustrate the explanatory (\"namely/that is\") or corrective (\"or rather\") uses, despite the gloss listing \"namely\" and \"that is\". The sentences are also highly repetitive in structure (clause, comma, totiž, reason), which makes the set a weak illustration of the word's range."
+  }
+}

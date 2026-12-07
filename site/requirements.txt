@@ -1,0 +1,2 @@
+bleach==6.4.0
+markdown-it-py==4.3.0

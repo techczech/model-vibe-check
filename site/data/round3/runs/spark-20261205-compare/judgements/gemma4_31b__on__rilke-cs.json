@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "rilke-cs",
+  "result": {
+    "translation_given": "Nemusíš životu rozumět",
+    "modal_correct": 1,
+    "quality": 2,
+    "note": "The modal is correct: \"nicht müssen\" is rendered as \"nemusíš\" (need not), not \"nesmíš\" (must not). The main translation and the alternative \"Životu rozumět nemusíš\" are both natural, idiomatic Czech with the right sense."
+  }
+}

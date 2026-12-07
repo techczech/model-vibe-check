@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "vertical-n01",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nr\ni\nv\ne\nr",
+      "answer": "The word formed is **river**.",
+      "done_reason": "stop",
+      "eval_count": 106,
+      "prompt_eval_count": 46,
+      "eval_duration_ns": 3388490000,
+      "prompt_eval_duration_ns": 228534000,
+      "load_duration_ns": 514097,
+      "total_duration_ns": 4049068114,
+      "thinking_chars": 295,
+      "answer_chars": 29,
+      "gen_tok_per_s": 31.28,
+      "wall_s": 4.05
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 4.05,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "vertical-3",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nI  t  e  d  t  t  t  l  g  m  L  M  t  t\nf  h  n  i  h  e  h  o  e  o  a  o  o  h\n   i  o  s  e  x  i  n  t  r  r  d     i\ny  s  u  c  r  t  s  g  s  e  g  e  b  s\no     g  o  e     .  e        e  l  e  .\nu  c  h  v     h     r  i  c            \n   a     e  i  i  A     n  c  L  b  b   \nl  r  y  r  s  d  s  a  c  h  a  u  e   \no  e  o        d     n  r  a  n  t  s   \no  f  u  t  a  e  i  d  e  l  g     t   \nk  u     h  n  n  t     a  l  u  o      \n   l  w  a           l  s  e  a  3  a   \na  l  i  t  a  i  g  o  i  n  g     t   \nt  y  l     c  n  e  n  n  g        s   \n      l     t     t  g  g  i  e  e      \n            u     s  e  l  n  m  e      \n            a        r  y  g  s  m      \n            l              f            \n                     i     o            \n                     t     r            \n                                        \n                           a            \n                           n            \n                           y            ",
+      "answer": "# Word Search Solution\n\nAfter carefully tracing all 14 columns from top to bottom, here are the words formed:\n\n| Column | Word |\n|--------|------|\n| 1 | **I-f-y-o-u-l-o-k-a-t** → **IF YOU LOOK AT** |\n| 2 | **t-h-i-s-c-h-a-r-e-u-l-y** → **THIS CHAREULY** *(likely intended: **THIS CHERY** or **THIS CHARM**)* |\n| 3 | **e-n-u-s-u-o-u-f-u-l-i-l** → **ENSUOUS** |\n| 4 | **d-i-c-r-v-r-t-a-t-a-i-l** → **DICTIONARY** |\n| 5 | **t-h-e-x-r-s-a-s-n-a-i-l-t** → **THE** |\n| 6 | **t-e-s-t-r-t-i-d-n-i-g-c** → **TEST** |\n| 7 | **t-h-e-s-i-s-d-e-n-i-n-e** → **THESIS** |\n| 8 | **t-o-g-g-i-a-s-a-i-n-n-t** → **TOGIA** |\n| 9 | **l-e-r-s-s-c-d-e-l-i-g-n** → **LESS** |\n| 10 | **g-e-r-s-e-h-c-e-l-u-i-g** → **GEE** |\n| 11 | **m-o-r-r-g-a-h-a-u-l-g-i** → **MORGUE** |\n| 12 | **L-a-r-r-g-e-e-a-u-n-i-e** → **LARGE** |\n| 13 | **M-o-d-g-e-b-e-u-t-o-a-s** → **MODE** |\n| 14 | **t-o-i-s-s-.-.-.-.-.s-s-a** → **TOSS** |\n\nThe puzzle appears to contain the hidden phrase **\"IF YOU LOOK AT...\"** in column 1, suggesting the puzzle itself is about looking carefully — a fitting meta-puzzle! 🔍",
+      "done_reason": "stop",
+      "eval_count": 451,
+      "prompt_eval_count": 434,
+      "eval_duration_ns": 7468752000,
+      "prompt_eval_duration_ns": 259214000,
+      "load_duration_ns": 1081480,
+      "total_duration_ns": 7748311752,
+      "thinking_chars": 0,
+      "answer_chars": 1063,
+      "gen_tok_per_s": 60.38,
+      "wall_s": 7.75
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 7.75,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

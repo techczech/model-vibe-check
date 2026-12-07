@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "vertical-n02",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\ng m\no o\no r\nd n\n  i\n  n\n  g",
+      "answer": "The words are:\n\nColumn 1: **good**\nColumn 2: **morning**",
+      "done_reason": "stop",
+      "eval_count": 225,
+      "prompt_eval_count": 57,
+      "eval_duration_ns": 6290914000,
+      "prompt_eval_duration_ns": 242644000,
+      "load_duration_ns": 768657,
+      "total_duration_ns": 6571483231,
+      "thinking_chars": 571,
+      "answer_chars": 56,
+      "gen_tok_per_s": 35.77,
+      "wall_s": 6.57
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 6.57,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

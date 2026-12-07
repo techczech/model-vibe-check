@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "revival-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "What are the key figures of the Czech National Revival?",
+      "answer": "# Key Figures of the Czech National Revival (*Národní obrození*)\n\nThe Czech National Revival was a broad 19th-century cultural, linguistic, and political movement to restore Czech language, identity, and self-governance under Habsburg rule. Its leading figures spanned several generations:\n\n## Pioneers / \"Founders\"\n- **Josef Dobrovský (1753–1829)** – Philologist and historian, often called the \"father of the Revival.\" He championed the Czech language in scholarship, education, and public life and laid the groundwork for a modern Czech literary standard.\n- **Josef Jungmann (1773–1847)** – Linguist and lexicographer. His monumental Czech–German dictionary and his Czech translation of the Bible were foundational for the language's modernization.\n- **Jan Kollár (1793–1852)** – Poet, diplomat, and organizer. His epic *Slovanská epic* (The Slavs) and his diplomatic work for Pan-Slavic solidarity made him a symbolic figure. He was also instrumental in founding the Czech National Theatre.\n\n## Mid-Period Leaders\n- **František Palacký (1798–1876)** – Historian, politician, and the most prominent political leader of the Czech nation. His *History of the Czechs and Slovaks* became a foundational text of Czech national consciousness.\n- **Karel Hynek Mácha (1810–1836)** – Romantic poet whose lyric collection *Máj* (May) is regarded as a cornerstone of Czech literature.\n- **Božena Němcová (1820–1862)** – Novelist and folklorist; her *Babička* (Grandmother) is one of the most beloved works in Czech literature.\n- **Karel Tomáš Mayer (1801–1869)** – Poet who wrote *\"Kde domov můj?\"* (Where Is My Home?), later adopted as the Czech national anthem.\n- **Josef Kajetán Tyl (1808–1856)** – Playwright, poet, and the driving force behind the building of the National Theatre in Prague.\n- **Karel Jaromír Erben (1813–1882)** – Writer, editor, and collector of Czech folk tales and legends.\n\n## Political & Institutional Builders\n- **František Ladislav Rieger (1821–1901)** – Journalist, politician, and founder of the Czech National Party (1863). He channeled the cultural Revival into organized political action and was a key figure in the 1848 revolution and later parliamentary politics.\n\n## Musical Voices (closely tied to the movement)\n- **Bedřich Smetana (1824–1884)** – Father of Czech opera; his cycle *Má vlast* (My Homeland) became a musical emblem of the nation.\n- **Antonín Dvořák (1841–1904)** – Composer whose works drew heavily on Czech and Slavic folk music and reinforced national identity.\n\n## Why These Figures Matter Together\nThe Revival was not a single event but a layered process: Dobrovský and Jungmann gave the movement its **linguistic and scholarly foundation**; Kollár and Palacký gave it **intellectual and political direction**; Mácha, Němcová, Tyl, and Erben gave it a **literary and artistic voice**; and Rieger translated it into **sustained political organization**. The composers, in turn, provided the **cultural and emotional soundtrack** that made the Revival felt by the broader public.\n\nTogether they helped transform Czech from a language long marginalized in favor of German into the language of literature, science, theatre, music, and eventually statehood.",
+      "done_reason": "stop",
+      "eval_count": 1545,
+      "prompt_eval_count": 22,
+      "eval_duration_ns": 49614140000,
+      "prompt_eval_duration_ns": 211660000,
+      "load_duration_ns": 750668,
+      "total_duration_ns": 49972219230,
+      "thinking_chars": 2409,
+      "answer_chars": 3202,
+      "gen_tok_per_s": 31.14,
+      "wall_s": 49.97
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 49.97,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

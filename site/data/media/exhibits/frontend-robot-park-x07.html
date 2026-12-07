@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Robot Wonderland — a fictional theme park for futuristic encounters. Mech Marsh, Swarm Studio and Future Foundry. Open 10:00–19:00. Day tickets £34.">
+<title>Robot Wonderland — A Theme Park of Futuristic Encounters</title>
+<style>
+  /* ============================================================
+     ROBOT WONDERLAND — single-file theme park landing
+     Palette: deep ink, parchment cream, signal orange,
+              mint electric, hazard yellow
+     ============================================================ */
+  :root{
+    --ink:#0e1020;
+    --ink-2:#161a2e;
+    --ink-3:#1f2440;
+    --cream:#f4eedd;
+    --cream-dim:#d8cfb4;
+    --orange:#ff4d00;
+    --mint:#2ee6a8;
+    --yellow:#ffd23f;
+    --violet:#8a7bff;
+    --radius:18px;
+    --display:"Arial Black","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --body:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:var(--body);
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--orange);color:var(--ink)}
+
+  /* focus */
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:4px}
+
+  .skip-link{
+    position:absolute;left:1rem;top:-4rem;z-index:100;
+    background:var(--yellow);color:var(--ink);font-weight:800;
+    padding:.7rem 1.2rem;border-radius:8px;text-decoration:none;
+    transition:top .18s ease;
+  }
+  .skip-link:focus{top:1rem}
+
+  /* dotted grid texture */
+  .grid-bg{
+    background-image:radial-gradient(rgba(244,238,221,.14) 1px, transparent 1.4px);
+    background-size:26px 26px;
+  }
+
+  /* ---------- header ---------- */
+  header.site-head{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(14,16,32,.82);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:2px solid rgba(244,238,221,.12);
+  }
+  .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--cream)}
+  .brand-mark{
+    width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;
+    background:var(--orange);border-radius:10px;border:2px solid var(--ink);
+    box-shadow:3px 3px 0 var(--yellow);
+  }
+  .brand-name{font-family:var(--display);font-size:.95rem;letter-spacing:.04em;line-height:1.05;text-transform:uppercase}
+  .brand-name small{display:block;font-family:var(--mono);font-weight:400;font-size:.58rem;letter-spacing:.28em;color:var(--mint)}
+  nav.site-nav{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
+  nav.site-nav a{
+    color:var(--cream);text-decoration:none;font-family:var(--mono);font-size:.72rem;
+    letter-spacing:.14em;text-transform:uppercase;padding:.55rem .8rem;border-radius:8px;
+  }
+  nav.site-nav a:hover{background:var(--ink-3);color:var(--yellow)}
+  .hours-chip{
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--ink);
+    background:var(--mint);padding:.5rem .85rem;border-radius:999px;font-weight:700;white-space:nowrap;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;padding:clamp(2.5rem,7vw,5rem) clamp(1rem,4vw,2.5rem) 4rem;
+    overflow:hidden;border-bottom:3px solid var(--yellow);
+  }
+  .hero-inner{position:relative;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2rem;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);
+    border:1.5px dashed rgba(46,230,168,.5);padding:.45rem .9rem;border-radius:999px;margin-bottom:1.4rem;
+  }
+  .eyebrow .blip{width:.55rem;height:.55rem;border-radius:50%;background:var(--mint);animation:blip 1.6s ease-in-out infinite}
+  @keyframes blip{0%,100%{opacity:1}50%{opacity:.25}}
+  h1.display{
+    font-family:var(--display);text-transform:uppercase;line-height:.92;letter-spacing:-.015em;
+    font-size:clamp(2.6rem,8.5vw,6.2rem);
+  }
+  h1.display .line{display:block}
+  h1.display .accent{color:var(--orange);text-shadow:5px 5px 0 rgba(255,210,63,.9)}
+  h1.display .stroke{
+    color:transparent;-webkit-text-stroke:2px var(--cream);
+  }
+  .hero-copy{max-width:34rem;margin-top:1.4rem;color:var(--cream-dim);font-size:clamp(1rem,1.6vw,1.15rem)}
+  .hero-copy strong{color:var(--yellow)}
+  .hero-cta{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.8rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.55rem;
+    font-family:var(--mono);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;
+    padding:.95rem 1.5rem;border-radius:12px;text-decoration:none;cursor:pointer;border:2px solid var(--ink);
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .btn:hover{transform:translate(-2px,-2px)}
+  .btn-primary{background:var(--orange);color:var(--ink);box-shadow:5px 5px 0 var(--yellow)}
+  .btn-primary:hover{box-shadow:7px 7px 0 var(--yellow)}
+  .btn-ghost{background:transparent;color:var(--cream);border-color:rgba(244,238,221,.45);box-shadow:none}
+  .btn-ghost:hover{border-color:var(--mint);color:var(--mint)}
+
+  .hero-art{position:relative;display:grid;place-items:center}
+  .robot-float{animation:floaty 4.5s ease-in-out infinite;width:min(100%,340px)}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+  .orbit-ring{
+    position:absolute;inset:-10%;border:2px dashed rgba(138,123,255,.4);border-radius:50%;
+    animation:spin 26s linear infinite;pointer-events:none;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .badge-sticker{
+    position:absolute;font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    padding:.45rem .7rem;border-radius:8px;box-shadow:3px 3px 0 rgba(0,0,0,.4);
+  }
+  .sticker-a{top:2%;left:-4%;background:var(--yellow);color:var(--ink);transform:rotate(-8deg)}
+  .sticker-b{bottom:4%;right:-2%;background:var(--mint);color:var(--ink);transform:rotate(6deg)}
+
+  /* marquee */
+  .ticker{
+    overflow:hidden;background:var(--yellow);border-bottom:3px solid var(--ink);
+    padding:.6rem 0;transform:rotate(0deg);white-space:nowrap;
+  }
+  .ticker-track{display:inline-flex;gap:2.5rem;animation:tick 26s linear infinite;will-change:transform}
+  @keyframes tick{to{transform:translateX(-50%)}}
+  .ticker span{font-family:var(--display);font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);display:inline-flex;align-items:center;gap:2.5rem}
+  .ticker .dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--ink);display:inline-block}
+
+  /* ---------- stats ---------- */
+  .stats{max-width:1200px;margin:0 auto;padding:2.6rem clamp(1rem,4vw,2.5rem);display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .stat{
+    border:2px solid rgba(244,238,221,.16);border-radius:var(--radius);padding:1.1rem 1rem;
+    background:var(--ink-2);
+  }
+  .stat b{display:block;font-family:var(--display);font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1;color:var(--yellow)}
+  .stat:nth-child(2) b{color:var(--mint)}
+  .stat:nth-child(3) b{color:var(--orange)}
+  .stat:nth-child(4) b{color:var(--violet)}
+  .stat span{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
+
+  /* ---------- sections ---------- */
+  section{max-width:1200px;margin:0 auto;padding:2rem clamp(1rem,4vw,2.5rem) 3.5rem}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  .kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:.5rem}
+  h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.6rem,4.5vw,2.7rem);line-height:1;letter-spacing:-.01em}
+  h2 em{font-style:normal;color:var(--mint)}
+
+  /* ---------- explorer ---------- */
+  .explorer{border:2px solid rgba(244,238,221,.16);border-radius:22px;overflow:hidden;background:var(--ink-2)}
+  .tablist{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid rgba(244,238,221,.16)}
+  .tab{
+    appearance:none;background:transparent;border:0;color:var(--cream-dim);cursor:pointer;
+    font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;
+    padding:1.15rem .75rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;
+    border-right:2px solid rgba(244,238,221,.12);transition:background .18s ease,color .18s ease;
+  }
+  .tab:last-child{border-right:0}
+  .tab:hover{background:var(--ink-3);color:var(--cream)}
+  .tab[aria-selected="true"]{background:var(--orange);color:var(--ink);font-weight:700}
+  .tab .num{font-size:.6rem;letter-spacing:.2em;opacity:.75}
+  .stage{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:340px}
+  .stage-visual{
+    position:relative;display:grid;place-items:center;padding:2.2rem;
+    background:
+      radial-gradient(circle at 50% 40%, rgba(46,230,168,.14), transparent 65%),
+      var(--ink);
+    border-right:2px solid rgba(244,238,221,.16);
+  }
+  .stage-visual svg{width:min(100%,230px);height:auto}
+  .stage-meta{padding:2rem;display:flex;flex-direction:column;justify-content:center;gap:.9rem}
+  .stage-meta h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.4rem,3vw,2rem);line-height:1.02}
+  .stage-meta h3 span{color:var(--mint)}
+  .stage-meta p{color:var(--cream-dim);font-size:.95rem}
+  .meter-row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.2rem}
+  .meter{flex:1 1 110px}
+  .meter label{font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim);display:flex;justify-content:space-between;margin-bottom:.3rem}
+  .meter .bar{height:8px;border-radius:99px;background:var(--ink-3);overflow:hidden}
+  .meter .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mint),var(--yellow));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .stage-facts{display:flex;gap:1.4rem;margin-top:.4rem;flex-wrap:wrap}
+  .stage-facts div{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cream-dim)}
+  .stage-facts b{display:block;color:var(--yellow);font-size:.85rem;letter-spacing:.05em}
+
+  /* ---------- ticket picker ---------- */
+  .picker{
+    position:relative;border-radius:22px;overflow:hidden;
+    border:2px solid var(--yellow);background:linear-gradient(135deg,#191d33 0%,#12142a 70%);
+  }
+  .picker::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:10px;
+    background:repeating-linear-gradient(45deg,var(--yellow) 0 18px,var(--ink) 18px 36px);
+  }
+  .picker-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:0}
+  .picker-form{padding:3.4rem clamp(1.5rem,4vw,2.6rem) 2.4rem}
+  .picker-form label{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-dim);display:block;margin:1.3rem 0 .45rem}
+  .picker-form label:first-of-type{margin-top:0}
+  .field-row{display:flex;gap:1rem;flex-wrap:wrap}
+  .field{flex:1 1 160px}
+  input[type="date"], select{
+    width:100%;background:var(--ink);color:var(--cream);border:2px solid rgba(244,238,221,.28);
+    border-radius:12px;padding:.8rem .9rem;font-family:var(--mono);font-size:.9rem;color-scheme:dark;
+  }
+  input[type="date"]:focus, select:focus{border-color:var(--mint);outline:none}
+  .stepper{display:inline-flex;align-items:center;border:2px solid rgba(244,238,221,.28);border-radius:12px;overflow:hidden;background:var(--ink)}
+  .stepper button{
+    appearance:none;background:var(--ink-3);border:0;color:var(--yellow);font-size:1.3rem;font-weight:800;
+    width:46px;height:48px;cursor:pointer;transition:background .15s;
+  }
+  .stepper button:hover{background:var(--orange);color:var(--ink)}
+  .stepper output{min-width:64px;text-align:center;font-family:var(--display);font-size:1.15rem;color:var(--cream)}
+  .picker-total{
+    display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+    border-top:2px dashed rgba(244,238,221,.25);margin-top:1.6rem;padding-top:1.2rem;
+  }
+  .picker-total small{font-family:var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--cream-dim);font-size:.66rem}
+  .picker-total b{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.6rem);color:var(--mint)}
+  .picker-note{font-size:.75rem;color:var(--cream-dim);margin-top:.6rem;font-family:var(--mono)}
+  .picker-ticket{
+    position:relative;background:var(--yellow);color:var(--ink);padding:3.4rem clamp(1.5rem,3.5vw,2.2rem) 2rem;
+    display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem;
+    background-image:radial-gradient(circle at 15% 20%, rgba(255,255,255,.35), transparent 40%);
+  }
+  .ticket-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+  .ticket-head h3{font-family:var(--display);text-transform:uppercase;font-size:1.05rem;line-height:1.05}
+  .ticket-code{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-align:right;max-width:130px;word-break:break-all}
+  .ticket-rule{border-top:3px dashed rgba(14,16,32,.55);position:relative}
+  .ticket-rule::before,.ticket-rule::after{
+    content:"";position:absolute;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--ink-2);
+  }
+  .ticket-rule::before{left:-2.6rem;box-shadow:inset 0 0 0 2px rgba(244,238,221,.16)}
+  .ticket-rule::after{right:-2.6rem;box-shadow:inset 0 0 0 2px rgba(244,238,221,.16)}
+  .ticket-line{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:.35rem 0}
+  .ticket-line b{font-weight:700}
+  .barcode{
+    height:44px;margin-top:auto;
+    background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 6px,var(--ink) 6px 7px,transparent 7px 12px,var(--ink) 12px 15px,transparent 15px 19px);
+  }
+  .confirm{
+    margin-top:1rem;border-radius:12px;padding:.85rem 1rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.05em;
+    background:var(--mint);color:var(--ink);font-weight:700;display:none;
+  }
+  .confirm.show{display:block;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+
+  /* ---------- footer ---------- */
+  footer{border-top:3px solid var(--yellow);background:var(--ink-2)}
+  .foot-inner{max-width:1200px;margin:0 auto;padding:2rem clamp(1rem,4vw,2.5rem);display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:center}
+  .foot-inner p{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim)}
+  .foot-inner .f-mark{font-family:var(--display);text-transform:uppercase;color:var(--cream)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr}
+    .hero-art{order:-1}
+    .robot-float{width:min(70%,240px)}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stage{grid-template-columns:1fr}
+    .stage-visual{border-right:0;border-bottom:2px solid rgba(244,238,221,.16);padding:1.6rem}
+    .stage-visual svg{width:min(46vw,190px)}
+    .picker-inner{grid-template-columns:1fr}
+    .picker-ticket{border-top:2px solid var(--yellow)}
+    .ticket-rule::before,.ticket-rule::after{display:none}
+  }
+  @media (max-width:560px){
+    .tablist{grid-template-columns:1fr}
+    .tab{flex-direction:row;justify-content:center;padding:.95rem .6rem;border-right:0;border-bottom:2px solid rgba(244,238,221,.12)}
+    .tab:last-child{border-bottom:0}
+    nav.site-nav a{display:none}
+    .stats{grid-template-columns:repeat(2,1fr);gap:.6rem}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true">
+        <rect x="6" y="10" width="20" height="14" rx="3" fill="#0e1020"/>
+        <circle cx="13" cy="17" r="2" fill="#2ee6a8"/><circle cx="20" cy="17" r="2" fill="#2ee6a8"/>
+        <rect x="15" y="5" width="2" height="5" fill="#0e1020"/><circle cx="16" cy="4" r="1.6" fill="#ffd23f"/>
+      </svg>
+    </span>
+    <span class="brand-name">Robot Wonderland<small>Theme Park Co.</small></span>
+  </a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="#attractions">Attractions</a>
+    <a href="#tickets">Tickets</a>
+    <span class="hours-chip">Open 10:00–19:00</span>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <div class="hero grid-bg" id="top">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow"><span class="blip" aria-hidden="true"></span>Now loading · Open today</p>
+        <h1 class="display">
+          <span class="line stroke">Robot</span>
+          <span class="line accent">Wonder</span>
+          <span class="line stroke">Land</span>
+        </h1>
+        <p class="hero-copy">
+          A fictional theme park for futuristic encounters. Pilot a walking machine in
+          <strong>Mech Marsh</strong>, choreograph a swarm of tiny builders in <strong>Swarm Studio</strong>,
+          and ride through a city assembled by robots in <strong>Future Foundry</strong>. Day tickets just <strong>£34</strong>.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#tickets">Pick your tickets</a>
+          <a class="btn btn-ghost" href="#attractions">Explore attractions</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit-ring"></div>
+        <span class="badge-sticker sticker-a">Day ticket £34</span>
+        <span class="badge-sticker sticker-b">10:00–19:00</span>
+        <svg class="robot-float" viewBox="0 0 220 260" role="img" aria-hidden="true">
+          <!-- original robot mascot -->
+          <rect x="96" y="4" width="28" height="4" rx="2" fill="#f4eedd"/>
+          <circle cx="110" cy="4" r="5" fill="#ffd23f"/>
+          <rect x="55" y="24" width="110" height="78" rx="18" fill="#2ee6a8" stroke="#0e1020" stroke-width="5"/>
+          <rect x="72" y="44" width="30" height="30" rx="6" fill="#0e1020"/>
+          <rect x="118" y="44" width="30" height="30" rx="6" fill="#0e1020"/>
+          <circle cx="87" cy="59" r="6" fill="#ffd23f"/><circle cx="133" cy="59" r="6" fill="#ffd23f"/>
+          <path d="M86 82 Q110 96 134 82" stroke="#0e1020" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <rect x="40" y="112" width="140" height="92" rx="16" fill="#ff4d00" stroke="#0e1020" stroke-width="5"/>
+          <circle cx="110" cy="150" r="18" fill="#0e1020"/>
+          <circle cx="110" cy="150" r="9" fill="#ffd23f"/>
+          <rect x="58" y="188" width="26" height="46" rx="8" fill="#8a7bff" stroke="#0e1020" stroke-width="5"/>
+          <rect x="136" y="188" width="26" height="46" rx="8" fill="#8a7bff" stroke="#0e1020" stroke-width="5"/>
+          <rect x="52" y="232" width="38" height="14" rx="6" fill="#f4eedd" stroke="#0e1020" stroke-width="4"/>
+          <rect x="130" y="232" width="38" height="14" rx="6" fill="#f4eedd" stroke="#0e1020" stroke-width="4"/>
+          <rect x="16" y="122" width="20" height="58" rx="10" fill="#2ee6a8" stroke="#0e1020" stroke-width="5"/>
+          <rect x="184" y="122" width="20" height="58" rx="10" fill="#2ee6a8" stroke="#0e1020" stroke-width="5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Mech Marsh <i class="dot"></i> Swarm Studio <i class="dot"></i> Future Foundry <i class="dot"></i> Open 10:00–19:00 <i class="dot"></i> Day tickets £34 <i class="dot"></i> Robot Wonderland <i class="dot"></i></span>
+      <span>Mech Marsh <i class="dot"></i> Swarm Studio <i class="dot"></i> Future Foundry <i class="dot"></i> Open 10:00–19:00 <i class="dot"></i> Day tickets £34 <i class="dot"></i> Robot Wonderland <i class="dot"></i></span>
+    </div>
+  </div>
+
+  <!-- ================= STATS ================= -->
+  <div class="stats" role="list" aria-label="Park highlights">
+    <div class="stat" role="listitem"><b>3</b><span>Attractions</span></div>
+    <div class="stat" role="listitem"><b>10–19</b><span>Hours daily</span></div>
+    <div class="stat" role="listitem"><b>£34</b><span>Day ticket</span></div>
+    <div class="stat" role="listitem"><b>1</b><span>Robot-built city</span></div>
+  </div>
+
+  <!-- ================= EXPLORER ================= -->
+  <section id="attractions" aria-labelledby="attractions-h">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Attraction explorer</span>
+        <h2 id="attractions-h">Choose your <em>adventure</em></h2>
+      </div>
+      <p style="font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)">Click a station · arrow keys work too</p>
+    </div>
+
+    <div class="explorer">
+      <div class="tablist" role="tablist" aria-label="Park attractions">
+        <button class="tab" role="tab" id="tab-0" aria-selected="true" aria-controls="stage-panel">
+          <span class="num">01</span>Mech Marsh
+        </button>
+        <button class="tab" role="tab" id="tab-1" aria-selected="false" aria-controls="stage-panel" tabindex="-1">
+          <span class="num">02</span>Swarm Studio
+        </button>
+        <button class="tab" role="tab" id="tab-2" aria-selected="false" aria-controls="stage-panel" tabindex="-1">
+          <span class="num">03</span>Future Foundry
+        </button>
+      </div>
+      <div class="stage" id="stage-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
+        <div class="stage-visual">
+          <svg id="stage-art" viewBox="0 0 200 200" role="img" aria-label="Illustration of the selected attraction"></svg>
+        </div>
+        <div class="stage-meta">
+          <h3 id="stage-title">Mech <span>Marsh</span></h3>
+          <p id="stage-desc">Pilot a walking machine through a squelching, glowing marsh and time your strides across lily-pad platforms.</p>
+          <div class="meter-row">
+            <div class="meter"><label><span>Adrenaline</span><span id="val-adrenaline">82%</span></label><div class="bar"><div class="fill" id="fill-adrenaline" style="width:82%"></div></div></div>
+            <div class="meter"><label><span>Calm</span><span id="val-calm">24%</span></label><div class="bar"><div class="fill" id="fill-calm" style="width:24%"></div></div></div>
+            <div class="meter"><label><span>Novelty</span><span id="val-novelty">95%</span></label><div class="bar"><div class="fill" id="fill-novelty" style="width:95%"></div></div></div>
+          </div>
+          <div class="stage-facts">
+            <div><b id="fact-duration">~6 min</b>Duration</div>
+            <div><b id="fact-capacity">12 guests</b>Per cycle</div>
+            <div><b id="fact-age">12+</b>Age policy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TICKET PICKER ================= -->
+  <section id="tickets" aria-labelledby="tickets-h">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Ticket picker</span>
+        <h2 id="tickets-h">Day tickets, <em>£34</em> flat</h2>
+      </div>
+      <p style="font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)">All-inclusive · 10:00–19:00</p>
+    </div>
+
+    <form class="picker" id="ticket-form" novalidate>
+      <div class="picker-inner">
+        <div class="picker-form">
+          <label for="visit-date">Visit day</label>
+          <div class="field-row">
+            <div class="field">
+              <input type="date" id="visit-date" name="visit-date" required>
+            </div>
+            <div class="field">
+              <select id="visit-tier" name="visit-tier" aria-label="Ticket tier">
+                <option value="day">Day ticket — £34</option>
+                <option value="early">Early-bird 10:00–14:00 — £24</option>
+                <option value="night">Night shift 16:00–19:00 — £22</option>
+              </select>
+            </div>
+          </div>
+
+          <label id="guests-label">Guests</label>
+          <div class="stepper" role="group" aria-labelledby="guests-label">
+            <button type="button" id="less" aria-label="Remove a guest">−</button>
+            <output id="guest-count" aria-live="polite">2</output>
+            <button type="button" id="more" aria-label="Add a guest">+</button>
+          </div>
+
+          <div class="picker-total">
+            <small>Estimated total</small>
+            <b id="total-price">£68.00</b>
+          </div>
+          <p class="picker-note">All three attractions included. Free marsh-side lockers. No refunds after the robots switch on.</p>
+
+          <div style="margin-top:1.2rem">
+            <button type="submit" class="btn btn-primary">Lock in my pass</button>
+          </div>
+          <p class="confirm" id="confirm" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="picker-ticket" aria-hidden="true">
+          <div class="ticket-head">
+            <h3>Robot<br>Wonderland</h3>
+            <span class="ticket-code">R-W-2049<br>· DAY ·</span>
+          </div>
+          <div class="ticket-rule"></div>
+          <div>
+            <div class="ticket-line"><span>Date</span><b id="ticket-date">—</b></div>
+            <div class="ticket-line"><span>Tier</span><b id="ticket-tier">Day ticket</b></div>
+            <div class="ticket-line"><span>Guests</span><b id="ticket-guests">2</b></div>
+            <div class="ticket-line"><span>Total</span><b id="ticket-total">£68.00</b></div>
+          </div>
+          <div class="barcode"></div>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span class="f-mark">Robot Wonderland</span>
+    <p>Open 10:00–19:00 · Day tickets £34 · Mech Marsh / Swarm Studio / Future Foundry</p>
+    <p>A fictional park, drawn by hand · 100% offline</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Attraction explorer ---------- */
+  var ATTRACTIONS = [
+    {
+      title:"Mech <span>Marsh</span>",
+      desc:"Pilot a walking machine through a squelching, glowing marsh. Time your strides across lily-pad platforms before the mist robots close in.",
+      adrenaline:82, calm:24, novelty:95,
+      duration:"~6 min", capacity:"12 guests", age:"12+",
+      art:'<rect x="20" y="150" width="160" height="34" rx="17" fill="#2ee6a8" opacity=".35"/>'
+          +'<circle cx="100" cy="96" r="30" fill="#2ee6a8" stroke="#0e1020" stroke-width="6"/>'
+          +'<circle cx="88" cy="92" r="5" fill="#0e1020"/><circle cx="112" cy="92" r="5" fill="#0e1020"/>'
+          +'<rect x="76" y="122" width="48" height="40" rx="10" fill="#ff4d00" stroke="#0e1020" stroke-width="6"/>'
+          +'<rect x="86" y="160" width="10" height="18" rx="4" fill="#8a7bff"/><rect x="104" y="160" width="10" height="18" rx="4" fill="#8a7bff"/>'
+          +'<circle cx="36" cy="120" r="12" fill="#ffd23f" opacity=".85"/><circle cx="168" cy="112" r="9" fill="#ffd23f" opacity=".7"/>'
+    },
+    {
+      title:"Swarm <span>Studio</span>",
+      desc:"Choreograph a living swarm of 500 tiny builders. Paint with command lights, then watch the swarm assemble an impossible lamp you designed.",
+      adrenaline:48, calm:72, novelty:88,
+      duration:"~10 min", capacity:"48 guests", age:"8+",
+      art:'<circle cx="100" cy="92" r="6" fill="#ffd23f"/><circle cx="62" cy="66" r="5" fill="#2ee6a8"/><circle cx="138" cy="66" r="5" fill="#2ee6a8"/>'
+          +'<circle cx="78" cy="118" r="5" fill="#ff4d00"/><circle cx="122" cy="118" r="5" fill="#ff4d00"/><circle cx="52" cy="104" r="4" fill="#8a7bff"/>'
+          +'<circle cx="148" cy="104" r="4" fill="#8a7bff"/><circle cx="100" cy="40" r="4" fill="#ffd23f"/><circle cx="100" cy="142" r="4" fill="#2ee6a8"/>'
+          +'<circle cx="76" cy="160" r="3.4" fill="#ff4d00"/><circle cx="124" cy="160" r="3.4" fill="#ff4d00"/><circle cx="100" cy="160" r="3.4" fill="#8a7bff"/>'
+          +'<rect x="70" y="58" width="60" height="46" rx="10" fill="none" stroke="#f4eedd" stroke-width="4" stroke-dasharray="7 7"/>'
+          +'<circle cx="100" cy="81" r="7" fill="#ffd23f" stroke="#0e1020" stroke-width="3"/>'
+    },
+    {
+      title:"Future <span>Foundry</span>",
+      desc:"Buckle into a rail car and ride a full-scale city that assembled itself overnight — every skyscraper, bridge and bus stop added robot-first.",
+      adrenaline:64, calm:58, novelty:97,
+      duration:"~12 min", capacity:"40 guests", age:"5+",
+      art:'<rect x="40" y="96" width="34" height="64" rx="4" fill="#8a7bff" stroke="#0e1020" stroke-width="5"/>'
+          +'<rect x="84" y="58" width="38" height="102" rx="4" fill="#2ee6a8" stroke="#0e1020" stroke-width="5"/>'
+          +'<rect x="132" y="80" width="30" height="80" rx="4" fill="#ff4d00" stroke="#0e1020" stroke-width="5"/>'
+          +'<circle cx="103" cy="38" r="10" fill="#ffd23f" stroke="#0e1020" stroke-width="4"/>'
+          +'<rect x="94" y="76" width="6" height="6" fill="#0e1020"/><rect x="108" y="76" width="6" height="6" fill="#0e1020"/><rect x="94" y="94" width="6" height="6" fill="#0e1020"/><rect x="108" y="94" width="6" height="6" fill="#0e1020"/>'
+          +'<rect x="22" y="160" width="156" height="8" rx="4" fill="#f4eedd"/>'
+    }
+  ];
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panel = document.getElementById('stage-panel');
+  var art = document.getElementById('stage-art');
+  var titleEl = document.getElementById('stage-title');
+  var descEl = document.getElementById('stage-desc');
+  var meters = { adrenaline:['fill-adrenaline','val-adrenaline'], calm:['fill-calm','val-calm'], novelty:['fill-novelty','val-novelty'] };
+  var factDuration = document.getElementById('fact-duration');
+  var factCapacity = document.getElementById('fact-capacity');
+  var factAge = document.getElementById('fact-age');
+
+  function select(i){
+    tabs.forEach(function(t,j){
+      t.setAttribute('aria-selected', j===i ? 'true' : 'false');
+      t.tabIndex = j===i ? 0 : -1;
+    });
+    var a = ATTRACTIONS[i];
+    panel.setAttribute('aria-labelledby','tab-'+i);
+    art.innerHTML = a.art;
+    art.setAttribute('aria-label','Illustration of '+a.title.replace(/<[^>]+>/g,''));
+    titleEl.innerHTML = a.title;
+    descEl.textContent = a.desc;
+    Object.keys(meters).forEach(function(k){
+      var v = a[k];
+      document.getElementById(meters[k][0]).style.width = v + '%';
+      document.getElementById(meters[k][1]).textContent = v + '%';
+    });
+    factDuration.textContent = a.duration;
+    factCapacity.textContent = a.capacity;
+    factAge.textContent = a.age;
+  }
+
+  tabs.forEach(function(tab,i){
+    tab.addEventListener('click', function(){ select(i); });
+    tab.addEventListener('keydown', function(e){
+      var next = null;
+      if(e.key==='ArrowRight'||e.key==='ArrowDown') next = (i+1)%tabs.length;
+      else if(e.key==='ArrowLeft'||e.key==='ArrowUp') next = (i-1+tabs.length)%tabs.length;
+      else if(e.key==='Home') next = 0;
+      else if(e.key==='End') next = tabs.length-1;
+      if(next!==null){ e.preventDefault(); select(next); tabs[next].focus(); }
+    });
+  });
+  select(0);
+
+  /* ---------- Ticket picker ---------- */
+  var TIERS = {
+    day:  { label:'Day ticket',      price:34 },
+    early:{ label:'Early-bird',      price:24 },
+    night:{ label:'Night shift',     price:22 }
+  };
+  var dateInput = document.getElementById('visit-date');
+  var tierSelect = document.getElementById('visit-tier');
+  var less = document.getElementById('less');
+  var more = document.getElementById('more');
+  var countOut = document.getElementById('guest-count');
+  var totalEl = document.getElementById('total-price');
+  var ticketDate = document.getElementById('ticket-date');
+  var ticketTier = document.getElementById('ticket-tier');
+  var ticketGuests = document.getElementById('ticket-guests');
+  var ticketTotal = document.getElementById('ticket-total');
+  var confirmBox = document.getElementById('confirm');
+  var form = document.getElementById('ticket-form');
+
+  var guests = 2;
+  var today = new Date();
+  var iso = today.toISOString().split('T')[0];
+  dateInput.min = iso;
+  dateInput.value = iso;
+
+  function money(n){ return '£' + n.toFixed(2); }
+
+  function refresh(){
+    var tier = TIERS[tierSelect.value] || TIERS.day;
+    var total = tier.price * guests;
+    totalEl.textContent = money(total);
+    countOut.textContent = guests;
+    ticketGuests.textContent = guests;
+    ticketTier.textContent = tier.label;
+    ticketTotal.textContent = money(total);
+    var d = dateInput.value;
+    if(d){
+      var parsed = new Date(d + 'T00:00:00');
+      ticketDate.textContent = parsed.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+    } else {
+      ticketDate.textContent = '—';
+    }
+    less.disabled = guests <= 1;
+    more.disabled = guests >= 12;
+    return total;
+  }
+
+  less.addEventListener('click', function(){ if(guests>1){ guests--; refresh(); } });
+  more.addEventListener('click', function(){ if(guests<12){ guests++; refresh(); } });
+  dateInput.addEventListener('change', refresh);
+  tierSelect.addEventListener('change', refresh);
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var tier = TIERS[tierSelect.value] || TIERS.day;
+    var total = totalEl.textContent;
+    if(!dateInput.value){
+      confirmBox.textContent = 'Pick a visit day first — the robots are waiting.';
+      confirmBox.classList.add('show');
+      dateInput.focus();
+      return;
+    }
+    confirmBox.textContent = 'Pass locked in: ' + guests + ' × ' + tier.label + ' · ' + ticketDate.textContent + ' · ' + total + '. Welcome to Robot Wonderland!';
+    confirmBox.classList.remove('show');
+    void confirmBox.offsetWidth; /* restart pop animation */
+    confirmBox.classList.add('show');
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>

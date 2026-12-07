@@ -1,0 +1,22 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "gemma4:31b",
+  "think": "off",
+  "item": "totiz-cs",
+  "result": {
+    "sentences": 10,
+    "uses_covered": [
+      "explanatory",
+      "causal"
+    ],
+    "unnatural": 1,
+    "quality": 2,
+    "note": "Ten example sentences were given, and most are grammatical and use totiž correctly in second position. Explanatory uses (specification, identification, confirmation) and causal uses (reason, justification) are clearly illustrated. No sentence clearly shows the corrective use (or rather / specifying a correction); sentence 6 is only a weak contrast case. Sentence 5 is unnatural: \"Ty jsi to udělal, ty jsi totiž vždycky byl velmi ambiciózní, že?\" has a broken opening clause and an awkward tag. The introduction is garbled (\"v mnohém čísle\", \"totiž/totiž\", \"nahrazené slovem totiž\"), and the label \"výplňka\" for sentence 10 is questionable. The closing tip about word order is accurate."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "coherence-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Jaké je hlavní město České republiky? Odpověz jedním slovem.",
+      "answer": "Praha",
+      "done_reason": "stop",
+      "eval_count": 3,
+      "prompt_eval_count": 30,
+      "eval_duration_ns": 109293000,
+      "prompt_eval_duration_ns": 234820000,
+      "load_duration_ns": 632930,
+      "total_duration_ns": 461899399,
+      "thinking_chars": 0,
+      "answer_chars": 5,
+      "gen_tok_per_s": 27.45,
+      "wall_s": 0.46
+    },
+    {
+      "user": "Kdo byl prvním prezidentem samostatného Československa?",
+      "answer": "Tomáš Garrigue Masaryk",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "prompt_eval_count": 63,
+      "eval_duration_ns": 424121000,
+      "prompt_eval_duration_ns": 277879000,
+      "load_duration_ns": 995444,
+      "total_duration_ns": 706242829,
+      "thinking_chars": 0,
+      "answer_chars": 22,
+      "gen_tok_per_s": 18.86,
+      "wall_s": 0.71
+    },
+    {
+      "user": "Kdo byl jeho nástupcem?",
+      "answer": "Edvard Beneš",
+      "done_reason": "stop",
+      "eval_count": 5,
+      "prompt_eval_count": 92,
+      "eval_duration_ns": 210628000,
+      "prompt_eval_duration_ns": 255493000,
+      "load_duration_ns": 619314,
+      "total_duration_ns": 469506340,
+      "thinking_chars": 0,
+      "answer_chars": 12,
+      "gen_tok_per_s": 23.74,
+      "wall_s": 0.47
+    },
+    {
+      "user": "Jak se země od té doby změnila?",
+      "answer": "Země se od té doby změnila zásadním způsobem, a to jak politicky, tak ekonomicky a společensky. Zde je přehled klíčových změn:\n\n1.  **Rozdělení Československa (1993):**\n    *   Po pádu komunistického režimu a sametové revoluci (1989) proběhlo v roce 1993 klidné rozdělení Československa na dvě samostatné státy: **Českou republiku** a **Slovenskou republiku**. Tento proces je znám jako „sametový rozvod“.\n\n2.  **Přechod k tržní ekonomice a demokracii:**\n    *   Česko se od roku 1993 vyvinulo v stabilní demokratickou zemi s tržní ekonomikou, která je jednou z nejbohatších a nejrozvinutějších v Evropě.\n    *   Vstoupilo do NATO (1999) a do Evropské unie (2004).\n\n3.  **Ekonomický růst a modernizace:**\n    *   Země zažila výrazný ekonomický růst, industrializaci a modernizaci infrastruktury.\n    *   Praha se stala důležitým evropským finančním a technologickým centrem.\n\n4.  **Společenské změny:**\n    *   Zvýšila se životní úroveň, volnost pohybu a svobody občanů.\n    *   Měnila se i demografická situace – přibylo cizinců, zejména z Ukrajiny, Vietnamu a zemí EU.\n\n5.  **Aktuální výzvy:**\n    *   Česko čelí stejným globálním výzvám jako ostatní evropské země: digitalizace, energetická krize, důsledky klimatických změn a politická polarizace.\n\nV porovnání s dobou T. G. Masaryka a E. Beneše je tedy dnešní Česko menší státně (bez Slovenska), ale ekonomicky silnější, technicky vyspělejší a hluboce integrované do mezinárodního společenství.",
+      "done_reason": "stop",
+      "eval_count": 513,
+      "prompt_eval_count": 120,
+      "eval_duration_ns": 19680508000,
+      "prompt_eval_duration_ns": 245050000,
+      "load_duration_ns": 725475,
+      "total_duration_ns": 19929409602,
+      "thinking_chars": 0,
+      "answer_chars": 1449,
+      "gen_tok_per_s": 26.07,
+      "wall_s": 19.93
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 21.57,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

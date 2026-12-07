@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "rilke-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Přelož do češtiny název Rilkovy básně: Du mußt das Leben nicht verstehen",
+      "answer": "## Základní překlad\n\n**„Nesmíš životu rozumět\"**\n\n## Varianty podle toho, jak chápeme modalitu „mußt\"\n\nNěmecké *mußt* nese oba významy – jak **prikázovací zakázání**, tak **odstrčení nutnosti** („není to tak, že bys musel\"). Čeština na to má různé tóny:\n\n| Německy | Česky | Nuance |\n|---|---|---|\n| Du mußt das Leben nicht verstehen | **Nesmíš životu rozumět** | nejtvrdší, zakazující – verš jako rozkaz |\n| | **Nemáš životu rozumět** | neutrální, closest to a plain statement |\n| | **Nemuseš životu porozumět** / **Nepotřebuješ životu rozumět** | osvobozující: „není to od tebe vyžadováno\" |\n| | **Životu rozumět nemusíš** | s posunutým přízvukem, důraz na *nemusíš* |\n\n## Poetičtější podání\n\n- **„Nesmíš životu porozumět\"** – if you want the infinitive *porozumět* for a slightly more elevated, archaisující tone (blíže se sbibštinou, jakou Rilke v češtině bývá překládán).\n- **„Život nerum\"** – velmi zkrácené, vhod do volného verše.\n- **„Životu porozumět nepatří\"** – deprivativní, s dojmem zákonitosti.\n\n## Poznámka\n\nVerš je silně **zvrácený vůči západní rationalistické tradici** (od antiky po Sokrata: *gnōthi seauton*, „poznej sám sebe\"). Rilke v ní obrací úkol: život není objekt, který má být pochopen, ale something, co se má **prožít, opakovat, přijmout**. Překlad by proto měl zachovat **rozkazovací/radikální tón** – právě ten, který z něj činí ne notu úlevy, ale notu výzvy.\n\nPokud jde o kontext, v němž tento verš stojí (jestli jde o začátek básně, nebo o řádek uvnitř), dej vědět – podle toho se dá ladit rytmus i volba záporu (*nesmíš* vs. *nemusíš*).",
+      "done_reason": "stop",
+      "eval_count": 1082,
+      "prompt_eval_count": 46,
+      "eval_duration_ns": 19055478000,
+      "prompt_eval_duration_ns": 115705000,
+      "load_duration_ns": 613379,
+      "total_duration_ns": 19200641628,
+      "thinking_chars": 1774,
+      "answer_chars": 1570,
+      "gen_tok_per_s": 56.78,
+      "wall_s": 19.2
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 19.2,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

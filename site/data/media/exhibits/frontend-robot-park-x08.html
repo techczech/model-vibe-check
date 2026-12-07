@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robot Wonderland — a theme park assembled by machines</title>
+<meta name="description" content="Robot Wonderland: pilot a walking machine in Mech Marsh, choreograph a swarm of tiny builders in Swarm Studio, and ride through Future Foundry. Open 10:00–19:00, day tickets £34.">
+<style>
+/* ============================================================
+   ROBOT WONDERLAND — one file, no CDN, original code
+   Palette: ink black / acid lime / hot signal / cyan / paper
+   ============================================================ */
+:root{
+  --ink:#0b0b10;
+  --paper:#f4f1e8;
+  --lime:#c6ff00;
+  --signal:#ff2d6f;
+  --cyan:#00e5ff;
+  --violet:#7b61ff;
+  --grid:rgba(244,241,232,.08);
+  --font-display:"Arial Black","Helvetica Neue",Arial,sans-serif;
+  --font-body:Verdana,Geneva,system-ui,sans-serif;
+  --font-mono:"Courier New",Courier,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--font-body);
+  line-height:1.55;
+  overflow-x:hidden;
+}
+::selection{background:var(--lime);color:var(--ink)}
+
+/* ---------- utilities ---------- */
+.skip-link{
+  position:absolute;left:-999px;top:0;z-index:999;
+  background:var(--lime);color:var(--ink);
+  font-family:var(--font-mono);font-weight:bold;
+  padding:.75rem 1.25rem;text-decoration:none;
+}
+.skip-link:focus{left:0}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.visually-hidden{
+  position:absolute;width:1px;height:1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;
+}
+
+/* ---------- blueprint grid background ---------- */
+.blueprint{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:1rem;
+  padding:.6rem clamp(1rem,4vw,2.5rem);
+  background:rgba(11,11,16,.88);
+  backdrop-filter:blur(6px);
+  border-bottom:2px solid var(--lime);
+}
+.topbar .logo{
+  font-family:var(--font-display);
+  font-size:1rem;letter-spacing:.06em;text-transform:uppercase;
+  text-decoration:none;color:var(--paper);white-space:nowrap;
+}
+.topbar .logo b{color:var(--lime)}
+.topbar nav{margin-left:auto;display:flex;gap:.25rem;overflow-x:auto}
+.topbar nav a{
+  color:var(--paper);text-decoration:none;
+  font-family:var(--font-mono);font-size:.85rem;
+  padding:.4rem .8rem;border:1px solid transparent;white-space:nowrap;
+}
+.topbar nav a:hover{border-color:var(--lime);color:var(--lime)}
+.topbar .open-pill{
+  font-family:var(--font-mono);font-size:.78rem;
+  border:1px solid var(--signal);color:var(--signal);
+  padding:.3rem .7rem;border-radius:999px;white-space:nowrap;
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  min-height:92svh;
+  display:grid;
+  place-items:center;
+  padding:clamp(2rem,6vw,5rem) clamp(1rem,4vw,2.5rem) 6rem;
+  isolation:isolate;
+}
+.hero-title{
+  font-family:var(--font-display);
+  text-transform:uppercase;
+  text-align:center;
+  line-height:.86;
+  position:relative;z-index:2;
+}
+.hero-title .line{display:block;overflow:hidden}
+.hero-title .l1{
+  font-size:clamp(3.4rem,14vw,11rem);
+  letter-spacing:-.02em;
+  color:var(--paper);
+}
+.hero-title .l2{
+  font-size:clamp(3.4rem,14vw,11rem);
+  letter-spacing:.02em;
+  color:transparent;
+  -webkit-text-stroke:2px var(--lime);
+}
+.hero-title .l3{
+  font-size:clamp(1.1rem,3.4vw,2rem);
+  font-family:var(--font-mono);
+  letter-spacing:.55em;text-indent:.55em;
+  color:var(--signal);
+  margin-top:1.2rem;
+}
+/* rising letters for the hero */
+@keyframes rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
+.hero-title .line > span{
+  display:inline-block;
+  animation:rise .9s cubic-bezier(.2,.9,.2,1) both;
+}
+.hero-title .l2 > span{animation-delay:.12s}
+.hero-title .l3 > span{animation-delay:.24s}
+
+/* orbiting robot dots around the title */
+.orbit{
+  position:absolute;z-index:1;inset:0;pointer-events:none;
+}
+.orbit .bot{
+  position:absolute;width:14px;height:14px;
+  background:var(--cyan);border-radius:2px;
+  animation:float 7s ease-in-out infinite;
+}
+.orbit .bot::after{
+  content:"";position:absolute;left:3px;top:4px;width:3px;height:3px;
+  background:var(--ink);box-shadow:5px 0 0 var(--ink);
+}
+.orbit .bot:nth-child(1){top:18%;left:12%;animation-delay:0s}
+.orbit .bot:nth-child(2){top:30%;right:14%;background:var(--signal);animation-delay:-2s}
+.orbit .bot:nth-child(3){bottom:26%;left:22%;background:var(--lime);animation-delay:-4s}
+.orbit .bot:nth-child(4){bottom:16%;right:20%;animation-delay:-1s}
+.orbit .bot:nth-child(5){top:52%;left:48%;background:var(--violet);animation-delay:-3s}
+@keyframes float{
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  25%{transform:translate(14px,-20px) rotate(90deg)}
+  50%{transform:translate(-10px,-34px) rotate(180deg)}
+  75%{transform:translate(18px,-12px) rotate(270deg)}
+}
+.hero-meta{
+  position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);
+  display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+  font-family:var(--font-mono);font-size:.85rem;z-index:2;
+}
+.hero-meta span{
+  border:1px solid var(--paper);padding:.4rem .9rem;
+  background:rgba(11,11,16,.7);
+}
+.hero-meta strong{color:var(--lime)}
+
+/* ---------- marquee ---------- */
+.marquee{
+  border-top:2px solid var(--lime);
+  border-bottom:2px solid var(--lime);
+  background:var(--lime);color:var(--ink);
+  overflow:hidden;white-space:nowrap;
+  transform:rotate(-1.2deg) scale(1.02);
+  margin:1rem 0;
+}
+.marquee-track{
+  display:inline-block;padding:.7rem 0;
+  font-family:var(--font-display);
+  font-size:clamp(1rem,2.6vw,1.5rem);
+  text-transform:uppercase;letter-spacing:.08em;
+  animation:scroll 22s linear infinite;
+}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-track .dot{color:var(--signal)}
+
+/* ---------- section scaffolding ---------- */
+section{padding:clamp(3.5rem,9vw,7rem) clamp(1rem,4vw,2.5rem);position:relative}
+.kicker{
+  font-family:var(--font-mono);color:var(--cyan);
+  letter-spacing:.4em;text-transform:uppercase;font-size:.8rem;
+  margin-bottom:.8rem;
+}
+.h2{
+  font-family:var(--font-display);text-transform:uppercase;
+  font-size:clamp(2.2rem,7vw,5rem);line-height:.92;
+  margin-bottom:2.5rem;max-width:20ch;
+}
+.h2 .outline{color:transparent;-webkit-text-stroke:1.5px var(--paper)}
+.h2 .hl{color:var(--lime)}
+
+/* reveal-on-scroll */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.9,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ---------- attraction explorer ---------- */
+.explorer{max-width:1200px;margin:0 auto}
+.explorer-grid{display:grid;gap:1.25rem}
+@media(min-width:900px){
+  .explorer-grid{grid-template-columns:repeat(3,1fr)}
+}
+.attraction{
+  display:flex;flex-direction:column;text-align:left;
+  background:var(--ink);
+  border:2px solid var(--paper);
+  color:var(--paper);
+  font-family:var(--font-body);
+  cursor:pointer;
+  padding:1.5rem 1.5rem 1.25rem;
+  position:relative;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.attraction:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--paper)}
+.attraction[aria-pressed="true"]{
+  border-color:var(--lime);
+  box-shadow:8px 8px 0 var(--lime);
+  transform:translate(-4px,-4px);
+}
+.attraction .num{
+  font-family:var(--font-display);font-size:4.5rem;line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px var(--cyan);
+  position:absolute;top:.6rem;right:1rem;pointer-events:none;
+}
+.attraction[aria-pressed="true"] .num{-webkit-text-stroke-color:var(--lime)}
+.attraction h3{
+  font-family:var(--font-display);text-transform:uppercase;
+  font-size:clamp(1.5rem,3vw,2rem);margin:3.2rem 0 .5rem;
+}
+.attraction .tag{
+  font-family:var(--font-mono);font-size:.78rem;color:var(--signal);
+  letter-spacing:.2em;text-transform:uppercase;
+}
+.attraction p{margin-top:.9rem;font-size:.95rem;color:rgba(244,241,232,.85)}
+.attraction .hint{
+  margin-top:1.2rem;font-family:var(--font-mono);font-size:.8rem;color:var(--cyan);
+}
+/* pixel-art-ish icons drawn with gradients */
+.attraction .icon{
+  width:64px;height:64px;margin-top:1rem;
+  image-rendering:pixelated;
+}
+
+.detail-panel{
+  margin-top:1.5rem;
+  border:2px dashed var(--cyan);
+  padding:clamp(1.25rem,3vw,2rem);
+  display:grid;gap:1.5rem;
+  grid-template-columns:1fr;
+  min-height:180px;
+}
+@media(min-width:760px){.detail-panel{grid-template-columns:1.2fr 1fr;align-items:start}}
+.detail-panel h4{
+  font-family:var(--font-display);text-transform:uppercase;
+  font-size:clamp(1.4rem,3.4vw,2.2rem);color:var(--lime);
+}
+.detail-panel .stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.75rem;
+}
+.detail-panel .stat{
+  border:1px solid rgba(244,241,232,.35);padding:.7rem .8rem;
+  font-family:var(--font-mono);font-size:.8rem;
+}
+.detail-panel .stat b{display:block;font-size:1.15rem;color:var(--cyan);margin-top:.2rem}
+.detail-panel p{font-size:.98rem;max-width:56ch}
+.detail-panel .thrill{display:flex;gap:.35rem;align-items:center;margin-top:.9rem}
+.detail-panel .thrill i{
+  width:26px;height:10px;background:rgba(244,241,232,.2);display:inline-block;
+}
+.detail-panel .thrill i.on{background:var(--signal)}
+.detail-panel.swap{animation:panelIn .35s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- ticket picker ---------- */
+.tickets-wrap{
+  max-width:1100px;margin:0 auto;
+  display:grid;gap:2rem;grid-template-columns:1fr;
+}
+@media(min-width:860px){
+  .tickets-wrap{grid-template-columns:1fr 1fr;align-items:start}
+}
+.fare-list{display:grid;gap:1rem}
+.fare{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem;
+  border:2px solid var(--paper);padding:1.1rem 1.25rem;
+  background:rgba(244,241,232,.03);
+}
+.fare .name{font-family:var(--font-display);text-transform:uppercase;font-size:1.1rem}
+.fare .desc{font-family:var(--font-mono);font-size:.8rem;color:rgba(244,241,232,.7);margin-top:.15rem}
+.fare .price{color:var(--lime);font-family:var(--font-mono);font-size:.85rem}
+.stepper{display:flex;align-items:center;gap:.6rem}
+.stepper button{
+  width:44px;height:44px;
+  font-family:var(--font-display);font-size:1.4rem;line-height:1;
+  background:transparent;color:var(--paper);
+  border:2px solid var(--paper);cursor:pointer;
+  transition:background .15s,color .15s,transform .1s;
+}
+.stepper button:hover:not(:disabled){background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.stepper button:active:not(:disabled){transform:scale(.92)}
+.stepper button:disabled{opacity:.3;cursor:not-allowed}
+.stepper output{
+  min-width:2.2ch;text-align:center;font-family:var(--font-display);
+  font-size:1.5rem;color:var(--cyan);
+}
+
+.receipt{
+  border:2px solid var(--lime);
+  padding:1.5rem;
+  position:sticky;top:5.5rem;
+  background:
+    repeating-linear-gradient(45deg,transparent 0 14px,rgba(198,255,0,.045) 14px 28px),
+    var(--ink);
+}
+.receipt h3{
+  font-family:var(--font-display);text-transform:uppercase;
+  font-size:1.4rem;color:var(--lime);margin-bottom:1rem;
+}
+.receipt dl{display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;font-family:var(--font-mono);font-size:.95rem}
+.receipt dt{color:rgba(244,241,232,.8)}
+.receipt dd{text-align:right}
+.receipt .total{
+  margin-top:1.1rem;padding-top:1rem;border-top:2px dashed var(--lime);
+  display:flex;justify-content:space-between;align-items:baseline;
+}
+.receipt .total .amount{
+  font-family:var(--font-display);font-size:clamp(2.2rem,6vw,3.4rem);
+  color:var(--lime);
+}
+@keyframes pulse-total{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+.receipt .total .amount.bump{animation:pulse-total .3s ease;display:inline-block}
+.receipt .book{
+  display:block;width:100%;margin-top:1.25rem;
+  font-family:var(--font-display);text-transform:uppercase;font-size:1.15rem;
+  letter-spacing:.05em;
+  background:var(--lime);color:var(--ink);
+  border:2px solid var(--lime);padding:.9rem 1rem;cursor:pointer;
+  transition:background .15s,color .15s,transform .1s;
+}
+.receipt .book:hover{background:transparent;color:var(--lime)}
+.receipt .book:active{transform:scale(.98)}
+.receipt .note{margin-top:.8rem;font-family:var(--font-mono);font-size:.78rem;color:rgba(244,241,232,.6);text-align:center}
+
+/* ---------- visit band ---------- */
+.visit{
+  background:var(--signal);color:var(--ink);
+  transform:rotate(1deg) scale(1.03);
+  margin:2rem 0;
+}
+.visit .inner{max-width:1100px;margin:0 auto;display:grid;gap:1.5rem}
+@media(min-width:760px){.visit .inner{grid-template-columns:repeat(3,1fr)}}
+.visit .block{border:2px solid var(--ink);padding:1.25rem;background:rgba(244,241,232,.12)}
+.visit .block h3{font-family:var(--font-display);text-transform:uppercase;font-size:1.15rem;margin-bottom:.4rem}
+.visit .block p{font-family:var(--font-mono);font-size:.9rem}
+.visit .big{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.6rem);text-transform:uppercase}
+
+/* ---------- footer ---------- */
+footer{
+  padding:3rem clamp(1rem,4vw,2.5rem) 4rem;
+  text-align:center;
+  font-family:var(--font-mono);font-size:.85rem;
+  color:rgba(244,241,232,.65);
+  border-top:2px solid rgba(244,241,232,.2);
+}
+footer .beep{color:var(--lime)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="blueprint" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="logo" href="#top"><b>◉</b> ROBOT / WONDERLAND</a>
+  <span class="open-pill">OPEN 10:00–19:00 · £34</span>
+  <nav aria-label="Page sections">
+    <a href="#attractions">Attractions</a>
+    <a href="#tickets">Tickets</a>
+    <a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="orbit" aria-hidden="true">
+      <span class="bot"></span><span class="bot"></span><span class="bot"></span>
+      <span class="bot"></span><span class="bot"></span>
+    </div>
+    <h1 class="hero-title">
+      <span class="line l1"><span>ROBOT</span></span>
+      <span class="line l2"><span>WONDERLAND</span></span>
+      <span class="line l3"><span>ASSEMBLED&nbsp;BY&nbsp;MACHINES</span></span>
+    </h1>
+    <p class="hero-meta">
+      <span>OPEN <strong>10:00–19:00</strong></span>
+      <span>DAY TICKET <strong>£34</strong></span>
+      <span>3 WORLDS · 0 HUMANS HARMED</span>
+    </p>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="dot">◉</span> MECH MARSH <span class="dot">◉</span> SWARM STUDIO <span class="dot">◉</span> FUTURE FOUNDRY <span class="dot">◉</span> OPEN 10:00–19:00 <span class="dot">◉</span> DAY TICKET £34 <span class="dot">◉</span>&nbsp;
+    </div>
+  </div>
+
+  <!-- ================= ATTRACTION EXPLORER ================= -->
+  <section id="attractions" aria-labelledby="attractions-h">
+    <div class="explorer">
+      <p class="kicker reveal">// sector map</p>
+      <h2 class="h2 reveal" id="attractions-h">PICK A <span class="hl">WORLD.</span><br><span class="outline">PICK A ROLE.</span></h2>
+
+      <div class="explorer-grid reveal" role="group" aria-label="Attractions">
+        <button class="attraction" type="button" aria-pressed="true" data-attr="mech">
+          <span class="num" aria-hidden="true">01</span>
+          <span class="tag">Full-body · Outdoor</span>
+          <h3>Mech Marsh</h3>
+          <p>Strap into a two-metre walking machine and stomp a neon wetland. Balance is optional. Mud is simulated.</p>
+          <span class="hint">SELECT ▸</span>
+        </button>
+        <button class="attraction" type="button" aria-pressed="false" data-attr="swarm">
+          <span class="num" aria-hidden="true">02</span>
+          <span class="tag">Hands-on · Indoor</span>
+          <h3>Swarm Studio</h3>
+          <p>Command 500 tiny builder-bots with light wands and choreograph living mosaics that redraw around you.</p>
+          <span class="hint">SELECT ▸</span>
+        </button>
+        <button class="attraction" type="button" aria-pressed="false" data-attr="foundry">
+          <span class="num" aria-hidden="true">03</span>
+          <span class="tag">Ride-through · Seated</span>
+          <h3>Future Foundry</h3>
+          <p>Ride the rail spine of a city that its robots assemble around you at speed — towers rising in real time.</p>
+          <span class="hint">SELECT ▸</span>
+        </button>
+      </div>
+
+      <div class="detail-panel reveal" id="detailPanel" aria-live="polite">
+        <div>
+          <h4 id="detailTitle">Mech Marsh</h4>
+          <p id="detailBody">Every visitor pilots their own biped walker. Feel gyro-assisted stomps, splash through the coolant bogs and line up a synchronized march with your pod of up to six pilots.</p>
+          <div class="thrill" role="img" aria-label="Thrill level: 3 out of 5" id="detailThrill">
+            <span class="visually-hidden">Thrill level</span>
+            <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="stats" id="detailStats">
+          <div class="stat">MIN HEIGHT<b>1.2 m</b></div>
+          <div class="stat">RIDE TIME<b>~8 min</b></div>
+          <div class="stat">QUEUE<b>LOW</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TICKET PICKER ================= -->
+  <section id="tickets" aria-labelledby="tickets-h">
+    <p class="kicker reveal">// gate protocol</p>
+    <h2 class="h2 reveal" id="tickets-h">BUILD YOUR <span class="hl">CREW.</span></h2>
+
+    <div class="tickets-wrap">
+      <div class="fare-list reveal" role="group" aria-label="Ticket types">
+        <div class="fare">
+          <div>
+            <div class="name">Human (Adult)</div>
+            <div class="desc">Ages 18+ · full park access</div>
+            <div class="price">£34 / ticket</div>
+          </div>
+          <div class="stepper">
+            <button type="button" data-ticket="adult" data-delta="-1" aria-label="Remove one adult ticket" disabled>−</button>
+            <output id="out-adult" aria-label="Adult tickets">0</output>
+            <button type="button" data-ticket="adult" data-delta="1" aria-label="Add one adult ticket">+</button>
+          </div>
+        </div>
+        <div class="fare">
+          <div>
+            <div class="name">Human (Under 17)</div>
+            <div class="desc">Supervising adult required</div>
+            <div class="price">£21 / ticket</div>
+          </div>
+          <div class="stepper">
+            <button type="button" data-ticket="child" data-delta="-1" aria-label="Remove one child ticket" disabled>−</button>
+            <output id="out-child" aria-label="Child tickets">0</output>
+            <button type="button" data-ticket="child" data-delta="1" aria-label="Add one child ticket">+</button>
+          </div>
+        </div>
+        <div class="fare">
+          <div>
+            <div class="name">Bot Buddy</div>
+            <div class="desc">For your loyal assistant unit · includes charger</div>
+            <div class="price">£12 / buddy</div>
+          </div>
+          <div class="stepper">
+            <button type="button" data-ticket="bot" data-delta="-1" aria-label="Remove one bot buddy" disabled>−</button>
+            <output id="out-bot" aria-label="Bot buddies">0</output>
+            <button type="button" data-ticket="bot" data-delta="1" aria-label="Add one bot buddy">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="receipt reveal" role="group" aria-label="Order summary">
+        <h3>◉ Order receipt</h3>
+        <dl>
+          <dt>Adult × <span id="sum-adult-count">0</span></dt><dd>£<span id="sum-adult">0</span></dd>
+          <dt>Under-17 × <span id="sum-child-count">0</span></dt><dd>£<span id="sum-child">0</span></dd>
+          <dt>Bot buddy × <span id="sum-bot-count">0</span></dt><dd>£<span id="sum-bot">0</span></dd>
+        </dl>
+        <div class="total">
+          <span>Total</span>
+          <span class="amount" id="grandTotal">£0</span>
+        </div>
+        <button class="book" type="button" id="bookBtn">Book gate entry</button>
+        <p class="note" id="bookNote" aria-live="polite">Gate opens at 10:00. Last entry 18:00.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISIT BAND ================= -->
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <h2 id="visit-h" class="visually-hidden">Plan your visit</h2>
+    <div class="inner">
+      <div class="block reveal">
+        <h3>Hours</h3>
+        <p class="big">10:00 – 19:00</p>
+        <p>Open daily. Last gate entry 18:00. Robots do not sleep; neither will we.</p>
+      </div>
+      <div class="block reveal">
+        <h3>Price</h3>
+        <p class="big">£34 / day</p>
+        <p>One ticket, all three worlds. Under-17 £21. Bot buddies £12. No hidden fees, no upsell laser.</p>
+      </div>
+      <div class="block reveal">
+        <h3>Getting here</h3>
+        <p class="big">Line 7 → Terminus</p>
+        <p>Metro Line 7 terminates 200 m from our gate. Shuttle pods from the station run 09:30–19:30.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><span class="beep">◉ BOOP ◉</span> Robot Wonderland is a fictional theme park. This page is a design demo — no tickets were harmed.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- duplicate marquee content for a seamless loop ---- */
+  var track = document.getElementById("marqueeTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* ---- attraction explorer ---- */
+  var ATTRACTIONS = {
+    mech: {
+      title: "Mech Marsh",
+      body: "Every visitor pilots their own biped walker. Feel gyro-assisted stomps, splash through the coolant bogs and line up a synchronized march with your pod of up to six pilots. Gyro stabilization means toddlers can stomp safely.",
+      stats: [["MIN HEIGHT","1.2 m"],["RIDE TIME","~8 min"],["QUEUE","LOW"],["INTENSITY","PHYSICAL"]],
+      thrill: 3
+    },
+    swarm: {
+      title: "Swarm Studio",
+      body: "Command 500 tiny builder-bots with light wands. Point, sweep and hold to choreograph living mosaics that crawl across floor and wall — then watch the swarm assemble your face at closing time.",
+      stats: [["MIN HEIGHT","None"],["RIDE TIME","~20 min"],["QUEUE","MEDIUM"],["INTENSITY","CALM"]],
+      thrill: 1
+    },
+    foundry: {
+      title: "Future Foundry",
+      body: "Ride the rail spine of a city that its robots assemble around you at speed. Towers rise in real time outside the window; every ride builds a slightly different skyline, archived in the Foundry ledger.",
+      stats: [["MIN HEIGHT","1.0 m"],["RIDE TIME","~6 min"],["QUEUE","HIGH"],["INTENSITY","MILD THRILL"]],
+      thrill: 4
+    }
+  };
+
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".attraction"));
+  var panel = document.getElementById("detailPanel");
+  var detailTitle = document.getElementById("detailTitle");
+  var detailBody = document.getElementById("detailBody");
+  var detailStats = document.getElementById("detailStats");
+  var detailThrill = document.getElementById("detailThrill");
+
+  function selectAttraction(key){
+    var a = ATTRACTIONS[key];
+    if(!a) return;
+    buttons.forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.dataset.attr === key));
+    });
+    detailTitle.textContent = a.title;
+    detailBody.textContent = a.body;
+    detailStats.innerHTML = a.stats.map(function(s){
+      return '<div class="stat">' + s[0] + '<b>' + s[1] + '</b></div>';
+    }).join("");
+    var bars = "";
+    for(var i=0;i<5;i++){ bars += '<i class="' + (i < a.thrill ? "on" : "") + '"></i>'; }
+    detailThrill.innerHTML = '<span class="visually-hidden">Thrill level: ' + a.thrill + ' out of 5</span>' + bars;
+    detailThrill.setAttribute("aria-label","Thrill level: " + a.thrill + " out of 5");
+    if(!reducedMotion){
+      panel.classList.remove("swap");
+      void panel.offsetWidth; /* restart animation */
+      panel.classList.add("swap");
+    }
+  }
+  buttons.forEach(function(b){
+    b.addEventListener("click", function(){ selectAttraction(b.dataset.attr); });
+  });
+
+  /* ---- ticket picker ---- */
+  var PRICES = { adult: 34, child: 21, bot: 12 };
+  var LIMITS = { adult: 20, child: 20, bot: 10 };
+  var counts = { adult: 0, child: 0, bot: 0 };
+  var lastTotal = 0;
+  var totalEl = document.getElementById("grandTotal");
+  var bookBtn = document.getElementById("bookBtn");
+  var bookNote = document.getElementById("bookNote");
+
+  function fmt(n){ return n.toLocaleString("en-GB"); }
+
+  function updateTickets(changedType){
+    var total = 0;
+    Object.keys(PRICES).forEach(function(t){
+      var sub = counts[t] * PRICES[t];
+      total += sub;
+      document.getElementById("out-" + t).textContent = counts[t];
+      document.getElementById("sum-" + t + "-count").textContent = counts[t];
+      document.getElementById("sum-" + t).textContent = fmt(sub);
+      var minus = document.querySelector('[data-ticket="' + t + '"][data-delta="-1"]');
+      var plus  = document.querySelector('[data-ticket="' + t + '"][data-delta="1"]');
+      minus.disabled = counts[t] === 0;
+      plus.disabled = counts[t] >= LIMITS[t];
+    });
+    totalEl.textContent = "£" + fmt(total);
+    if(total !== lastTotal && !reducedMotion){
+      totalEl.classList.remove("bump");
+      void totalEl.offsetWidth;
+      totalEl.classList.add("bump");
+    }
+    lastTotal = total;
+    bookNote.textContent = total > 0
+      ? "Order ready: " + total + (total === 1 ? " ticket" : " tickets") + ". Gate opens 10:00."
+      : "Gate opens at 10:00. Last entry 18:00.";
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".stepper button"), function(btn){
+    btn.addEventListener("click", function(){
+      var t = btn.dataset.ticket;
+      var next = counts[t] + parseInt(btn.dataset.delta, 10);
+      counts[t] = Math.max(0, Math.min(LIMITS[t], next));
+      updateTickets(t);
+    });
+  });
+
+  bookBtn.addEventListener("click", function(){
+    var total = 0;
+    Object.keys(counts).forEach(function(t){ total += counts[t]; });
+    if(total === 0){
+      bookNote.textContent = "Add at least one traveller, human or bot, first.";
+      return;
+    }
+    bookNote.textContent = "◉ Confirmed. " + total + (total === 1 ? " traveller" : " travellers") + " queued for gate 01. Beep!";
+  });
+
+  updateTickets();
+
+  /* ---- scroll reveal (skipped when reduced motion) ---- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if(reducedMotion || !("IntersectionObserver" in window)){
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

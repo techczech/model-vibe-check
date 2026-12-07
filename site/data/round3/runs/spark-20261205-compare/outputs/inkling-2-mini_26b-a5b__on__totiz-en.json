@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "on",
+  "item": "totiz-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Write 10 sentences illustrating the use of the word totiž.",
+      "answer": "Here are 10 Czech sentences using **totiž** (“namely”, “that is”, “because”):\n\n1. Nemůže přijít, totiž má dnes schůzku.  \n2. Musíme si to vyřídit hned, totiž zítra je termín.  \n3. Šel jsem domů, totiž mě začalo bolět hlava.  \n4. Nemůže se zúčastnit, totiž má nemocného syna.  \n5. Nevím, proč to udělal, totiž se mi to zdá nelogické.  \n6. Nemohl se přihlásit, totiž byl v zahraničí.  \n7. Musíme čekat, totiž ještě nedorazila poštovní zásilka.  \n8. Neměla čas na odpověď, totiž měla hodně práce.  \n9. Nešel na výlet, totiž pršelo.  \n10. Musíme to udělat opatrně, totiž by to mohlo způsobit problémy.",
+      "done_reason": "stop",
+      "eval_count": 2040,
+      "prompt_eval_count": 29,
+      "eval_duration_ns": 54561494000,
+      "prompt_eval_duration_ns": 145481000,
+      "load_duration_ns": 792398,
+      "total_duration_ns": 54810514521,
+      "thinking_chars": 5742,
+      "answer_chars": 597,
+      "gen_tok_per_s": 37.39,
+      "wall_s": 54.81
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 54.81,
+  "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+  "ollama_version": "0.40.21"
+}

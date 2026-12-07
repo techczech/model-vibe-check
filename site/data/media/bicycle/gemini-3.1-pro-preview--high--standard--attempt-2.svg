@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <g id="wheel">
+      <!-- Tire -->
+      <circle cx="0" cy="0" r="105" fill="none" stroke="#212529" stroke-width="16"/>
+      <!-- Tire Inner Edge Highlight -->
+      <circle cx="0" cy="0" r="97" fill="none" stroke="#343a40" stroke-width="2"/>
+      <!-- Rim -->
+      <circle cx="0" cy="0" r="94" fill="none" stroke="#ced4da" stroke-width="6"/>
+      <!-- Inner Rim -->
+      <circle cx="0" cy="0" r="91" fill="none" stroke="#adb5bd" stroke-width="1"/>
+      <!-- Spokes -->
+      <g stroke="#adb5bd" stroke-width="1.5">
+        <line x1="0" y1="-94" x2="0" y2="94"/>
+        <line x1="-94" y1="0" x2="94" y2="0"/>
+        <line x1="-66.5" y1="-66.5" x2="66.5" y2="66.5"/>
+        <line x1="-66.5" y1="66.5" x2="66.5" y2="-66.5"/>
+        <line x1="-36" y1="-87.3" x2="36" y2="87.3"/>
+        <line x1="36" y1="-87.3" x2="-36" y2="87.3"/>
+        <line x1="-87.3" y1="-36" x2="87.3" y2="36"/>
+        <line x1="87.3" y1="-36" x2="-87.3" y2="36"/>
+      </g>
+      <!-- Valve -->
+      <line x1="0" y1="91" x2="0" y2="83" stroke="#212529" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- Chainring Arm Base -->
+    <line id="c-arm" x1="330" y1="350" x2="330" y2="318" stroke="#212529" stroke-width="5" stroke-linecap="round"/>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="400" cy="460" rx="320" ry="8" fill="#000000" opacity="0.12"/>
+
+  <!-- Left Pedal & Crank (Background) -->
+  <line x1="330" y1="350" x2="310" y2="305" stroke="#6c757d" stroke-width="10" stroke-linecap="round"/>
+  <rect x="295" y="300" width="30" height="10" rx="3" fill="#c1121f"/>
+
+  <!-- Wheels -->
+  <use href="#wheel" x="200" y="350"/>
+  <use href="#wheel" x="600" y="350"/>
+
+  <!-- Rear Cassette -->
+  <circle cx="200" cy="350" r="14" fill="#e9ecef" stroke="#212529" stroke-width="2"/>
+  <circle cx="200" cy="350" r="6" fill="#212529"/>
+
+  <!-- Bicycle Frame -->
+  <!-- Chain Stays & Seat Stays -->
+  <path d="M330,350 L200,350 L270,150" fill="none" stroke="#E63946" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main Triangle (Down Tube, Seat Tube, Top Tube) -->
+  <path d="M550,200 L330,350 L270,150 L530,140" fill="none" stroke="#E63946" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head Tube -->
+  <line x1="530" y1="140" x2="550" y2="200" stroke="#E63946" stroke-width="22" stroke-linecap="round"/>
+  <!-- Seatpost Clamp Accent -->
+  <circle cx="270" cy="150" r="8" fill="#ced4da" stroke="#212529" stroke-width="2"/>
+
+  <!-- Fork -->
+  <polygon points="539,200 595,350 605,350 561,200" fill="#212529"/>
+  <!-- Front Hub -->
+  <circle cx="600" cy="350" r="12" fill="#e9ecef" stroke="#212529" stroke-width="2"/>
+  <circle cx="600" cy="350" r="5" fill="#212529"/>
+
+  <!-- Seatpost & Saddle -->
+  <line x1="270" y1="150" x2="255" y2="115" stroke="#ced4da" stroke-width="8" stroke-linecap="round"/>
+  <path d="M245,115 L255,125 L270,117" fill="none" stroke="#6c757d" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="255" cy="125" r="5" fill="#212529"/>
+  <!-- Saddle Body -->
+  <path d="M230,105 Q230,95 250,95 L280,98 C290,99 295,102 295,105 C295,108 285,112 270,112 L245,110 Q230,110 230,105 Z" fill="#212529"/>
+
+  <!-- Cockpit (Stem, Spacers & Handlebars) -->
+  <!-- Steerer Tube / Spacers -->
+  <line x1="528" y1="134" x2="520" y2="110" stroke="#212529" stroke-width="10" stroke-linecap="round"/>
+  <!-- Stem -->
+  <line x1="518" y1="110" x2="545" y2="110" stroke="#212529" stroke-width="8" stroke-linecap="round"/>
+  <!-- Drop Bar -->
+  <path d="M545,110 L570,110 A22,22 0 0,1 592,132 A22,22 0 0,1 570,154 L550,154" fill="none" stroke="#212529" stroke-width="10" stroke-linecap="round"/>
+  <!-- Brake Hood -->
+  <path d="M578,114 L586,100 L593,103 L584,124 Z" fill="#212529" stroke="#212529" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Drivetrain -->
+  <!-- Chain -->
+  <path d="M200,336 L330,315 A35,35 0 0,1 330,385 L200,364 A14,14 0 0,1 200,336 Z" fill="none" stroke="#495057" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Chainring Outer & Inner -->
+  <circle cx="330" cy="350" r="35" fill="#f8f9fa" stroke="#212529" stroke-width="5"/>
+  <circle cx="330" cy="350" r="26" fill="none" stroke="#212529" stroke-width="2"/>
+  <!-- Chainring Arms (5-Point) -->
+  <use href="#c-arm"/>
+  <use href="#c-arm" transform="rotate(72 330 350)"/>
+  <use href="#c-arm" transform="rotate(144 330 350)"/>
+  <use href="#c-arm" transform="rotate(216 330 350)"/>
+  <use href="#c-arm" transform="rotate(288 330 350)"/>
+  
+  <!-- Bottom Bracket Cap -->
+  <circle cx="330" cy="350" r="10" fill="#212529"/>
+  <circle cx="330" cy="350" r="4" fill="#e9ecef"/>
+
+  <!-- Right Pedal & Crank (Foreground) -->
+  <line x1="330" y1="350" x2="350" y2="395" stroke="#212529" stroke-width="10" stroke-linecap="round"/>
+  <rect x="335" y="390" width="30" height="10" rx="3" fill="#E63946"/>
+</svg>

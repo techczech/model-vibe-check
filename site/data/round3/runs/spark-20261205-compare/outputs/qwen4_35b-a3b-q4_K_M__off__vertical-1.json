@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "vertical-1",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nT   t   i   s   m\nh   e   t   e   e\ni   x       c   s\ns   t   o   r   s\n        n   e   a\n    h   e   t   g\n    a           e\n    s            \n\n    i            \n    n            ",
+      "answer": "# Reading the Columns\n\nAfter analyzing the grid, here are the words formed by reading each column from top to bottom:\n\n| Column | Letters | Word |\n|--------|---------|------|\n| 1 | T, h, i, s | **This** |\n| 2 | t, e, x, t | **text** |\n| 3 | i, _, o, _, h, a, s, i, n | **is has in** |\n| 4 | s, t, _, _, e, t, _, _, _ | **street** |\n| 5 | m, e, s, s, a, g, e | **message** |\n\nThe text reads: **\"This text is has in street message\"** — which appears to be a fragmented/sparse message, possibly intentionally so given the scattered layout of the grid.",
+      "done_reason": "stop",
+      "eval_count": 184,
+      "prompt_eval_count": 112,
+      "eval_duration_ns": 2809561000,
+      "prompt_eval_duration_ns": 515832999,
+      "load_duration_ns": 14063598338,
+      "total_duration_ns": 17392246740,
+      "thinking_chars": 0,
+      "answer_chars": 548,
+      "gen_tok_per_s": 65.49,
+      "wall_s": 17.39
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 17.39,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

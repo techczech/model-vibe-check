@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" width="300" height="180">
+  <!-- wheels -->
+  <circle cx="70" cy="130" r="35" fill="none" stroke="black" stroke-width="4"/>
+  <circle cx="230" cy="130" r="35" fill="none" stroke="black" stroke-width="4"/>
+  <circle cx="70" cy="130" r="4" fill="black"/>
+  <circle cx="230" cy="130" r="4" fill="black"/>
+
+  <!-- frame -->
+  <g stroke="black" stroke-width="4" stroke-linecap="round" fill="none">
+    <line x1="70" y1="130" x2="145" y2="130"/>
+    <line x1="145" y1="130" x2="125" y2="75"/>
+    <line x1="125" y1="75" x2="215" y2="70"/>
+    <line x1="145" y1="130" x2="205" y2="95"/>
+    <line x1="215" y1="70" x2="205" y2="95"/>
+    <line x1="205" y1="95" x2="230" y2="130"/>
+    <line x1="70" y1="130" x2="125" y2="75"/>
+    <!-- seat post and handlebar stem -->
+    <line x1="125" y1="75" x2="120" y2="65"/>
+    <line x1="215" y1="70" x2="225" y2="58"/>
+  </g>
+
+  <!-- saddle -->
+  <line x1="108" y1="63" x2="132" y2="63" stroke="black" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- handlebar -->
+  <line x1="225" y1="58" x2="235" y2="58" stroke="black" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- crank and pedal -->
+  <circle cx="145" cy="130" r="8" fill="none" stroke="black" stroke-width="3"/>
+  <line x1="145" y1="130" x2="155" y2="145" stroke="black" stroke-width="3"/>
+</svg>

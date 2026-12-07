@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "off",
+  "item": "reverse-r64",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Reverse this string exactly, character by character. Reply with the reversed string only, no explanation: ceuprluuruzwidrdxmhczhjtpuafgbexbpmlfbpimznaizqbqkjuxbffxlssuqtd",
+      "answer": "",
+      "done_reason": "length",
+      "eval_count": 8192,
+      "prompt_eval_count": 63,
+      "eval_duration_ns": 144595583000,
+      "prompt_eval_duration_ns": 121790000,
+      "load_duration_ns": 805354,
+      "total_duration_ns": 144790248239,
+      "thinking_chars": 0,
+      "answer_chars": 0,
+      "gen_tok_per_s": 56.65,
+      "wall_s": 144.79
+    }
+  ],
+  "truncated": true,
+  "error": null,
+  "wall_s": 144.79,
+  "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+  "ollama_version": "0.40.21"
+}

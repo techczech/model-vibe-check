@@ -1,0 +1,20 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "coherence-cs",
+  "result": {
+    "masaryk_named": 1,
+    "benes_named": 1,
+    "referent_kept": 1,
+    "factual_errors": 0,
+    "language_matches": 1,
+    "note": "Turn 2 names Tomáš Garrigue Masaryk; turn 3 names Eduard Beneš. Turn 4 stays on the same country (Czechoslovakia and its successor the Czech Republic, including the 1993 split), so the referent is kept. All dates and facts checked are correct (1918–1938, 1939–1945, 1948–1989, 1989, 1993, NATO 1999, EU 2004). Language is Czech throughout. Minor quality issue: the phrase \"nežská rozloučená\" in item 5 is garbled and meaningless, and there is a missing space in \"moderní,tržní\". These are not counted as factual errors or language mismatches."
+  }
+}

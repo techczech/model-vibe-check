@@ -1,0 +1,33 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "gemma4:31b",
+  "think": "off",
+  "item": "pos-cs",
+  "result": {
+    "stated_count": 12,
+    "categories_listed": [
+      "Jméno (substantivum)",
+      "Přídavné jméno (adjektivum)",
+      "Číslovka (numeralium)",
+      "Zájmeno (pronomen)",
+      "Sloveso (verbum)",
+      "Příslovce (adverbium)",
+      "Vazba (předložka)",
+      "Spojka (konjunkce)",
+      "Částice (partikule)",
+      "Vyvolávací slovo (interjekce)",
+      "Pomocné sloveso (auxiliarium)",
+      "Modální sloveso (modalis)"
+    ],
+    "reference_matched": 10,
+    "wrong_examples": 0,
+    "answer_in_czech": 1,
+    "note": "The answer states 12 parts of speech, not the reference 10. All 10 reference categories are covered (předložka as \"Vazba\", citoslovce as \"Vyvolávací slovo\"). The extra 2 entries are auxiliary and modal verbs, which the reference folds into sloveso. All listed examples are correct for their categories and are Czech. The answer is written in Czech."
+  }
+}

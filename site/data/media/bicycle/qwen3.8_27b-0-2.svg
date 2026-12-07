@@ -1,0 +1,143 @@
+<svg viewBox="0 0 860 600" xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-labelledby="bikeTitle bikeDesc"
+     style="max-width:640px;width:100%;height:auto;display:block">
+  <title id="bikeTitle">Bicycle</title>
+  <desc id="bikeDesc">A side view of a road bicycle with two spoked wheels, a diamond frame, drivetrain, drop handlebars and a saddle.</desc>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1fafc"/>
+      <stop offset="1" stop-color="#d9edf3"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef2f6"/>
+      <stop offset="0.5" stop-color="#cfd6dd"/>
+      <stop offset="1" stop-color="#a7b0b9"/>
+    </linearGradient>
+    <radialGradient id="hub" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#f6f8fa"/>
+      <stop offset="1" stop-color="#9aa4ad"/>
+    </radialGradient>
+    <clipPath id="skyClip">
+      <rect x="0" y="0" width="860" height="498" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect x="0" y="0" width="860" height="600" rx="22" fill="url(#sky)"/>
+  <g clip-path="url(#skyClip)">
+    <circle cx="742" cy="104" r="120" fill="#ffffff" opacity="0.35"/>
+    <circle cx="742" cy="104" r="78"  fill="#ffffff" opacity="0.55"/>
+    <circle cx="120" cy="470" r="66" fill="#7fc9a2" opacity="0.12"/>
+  </g>
+  <line x1="42" y1="498" x2="818" y2="498" stroke="#b3c9d0" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Ground shadow (pulses) -->
+  <ellipse cx="425" cy="502" rx="300" ry="15" fill="#22323a" opacity="0.12">
+    <animate attributeName="opacity" values="0.12;0.08;0.12" dur="3.4s"
+             repeatCount="indefinite" calcMode="spline"
+             keyTimes="0;0.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+    <animate attributeName="rx" values="300;288;300" dur="3.4s"
+             repeatCount="indefinite" calcMode="spline"
+             keyTimes="0;0.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+  </ellipse>
+
+  <!-- Bicycle -->
+  <g id="bike">
+    <animateTransform attributeName="transform" type="translate"
+                       values="0 0;0 2.6;0 0" dur="3.4s" repeatCount="indefinite"
+                       calcMode="spline" keyTimes="0;0.5;1"
+                       keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+
+    <!-- Rear wheel -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 250 400" to="360 250 400" dur="12s" repeatCount="indefinite"/>
+      <circle cx="250" cy="400" r="99" fill="none" stroke="#2c3338" stroke-width="11"/>
+      <circle cx="250" cy="400" r="88" fill="none" stroke="#cfd6dd" stroke-width="8"/>
+      <g stroke="#a9b2bb" stroke-width="2.4">
+        <line x1="166" y1="400" x2="334" y2="400"/><line x1="250" y1="316" x2="250" y2="484"/>
+        <line x1="190.4" y1="340.4" x2="309.6" y2="459.6"/><line x1="190.4" y1="459.6" x2="309.6" y2="340.4"/>
+        <line x1="174" y1="356" x2="326" y2="444"/><line x1="174" y1="444" x2="326" y2="356"/>
+        <line x1="206" y1="324" x2="294" y2="476"/><line x1="206" y1="476" x2="294" y2="324"/>
+      </g>
+      <circle cx="250" cy="400" r="22" fill="none" stroke="url(#metal)" stroke-width="4"/>
+      <circle cx="250" cy="400" r="11" fill="url(#hub)" stroke="#5b6670" stroke-width="1.5"/>
+    </g>
+
+    <!-- Front wheel -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 600 400" to="360 600 400" dur="12s" repeatCount="indefinite"/>
+      <circle cx="600" cy="400" r="99" fill="none" stroke="#2c3338" stroke-width="11"/>
+      <circle cx="600" cy="400" r="88" fill="none" stroke="#cfd6dd" stroke-width="8"/>
+      <g stroke="#a9b2bb" stroke-width="2.4">
+        <line x1="516" y1="400" x2="684" y2="400"/><line x1="600" y1="316" x2="600" y2="484"/>
+        <line x1="540.4" y1="340.4" x2="659.6" y2="459.6"/><line x1="540.4" y1="459.6" x2="659.6" y2="340.4"/>
+        <line x1="524" y1="356" x2="676" y2="444"/><line x1="524" y1="444" x2="676" y2="356"/>
+        <line x1="556" y1="324" x2="644" y2="476"/><line x1="556" y1="476" x2="644" y2="324"/>
+      </g>
+      <circle cx="600" cy="400" r="18" fill="none" stroke="url(#metal)" stroke-width="4"/>
+      <circle cx="600" cy="400" r="9"  fill="url(#hub)" stroke="#5b6670" stroke-width="1.5"/>
+    </g>
+
+    <!-- Front fork -->
+    <line x1="600" y1="200" x2="600" y2="400" stroke="#c2cad1" stroke-width="9" stroke-linecap="round"/>
+
+    <!-- Chain -->
+    <g stroke="#3a4046" stroke-width="6" fill="none" stroke-linejoin="round">
+      <animate attributeName="stroke-dashoffset" from="136" to="0" dur="1.2s" repeatCount="indefinite"/>
+      <path d="M409 340 L259 405 M409 340 L409 405 A55 55 0 0 1 300 405 L409 340 Z"
+            stroke-dasharray="1 9"/>
+    </g>
+
+    <!-- Frame -->
+    <g stroke="#26a5c9" stroke-width="11" stroke-linecap="round">
+      <line x1="400" y1="405" x2="250" y2="400"/>
+      <line x1="400" y1="405" x2="455" y2="205"/>
+      <line x1="455" y1="205" x2="255" y2="215"/>
+      <line x1="255" y1="215" x2="250" y2="400"/>
+      <line x1="255" y1="215" x2="400" y2="405"/>
+    </g>
+    <g stroke="#26a5c9" stroke-width="8" stroke-linecap="round" opacity="0.85">
+      <line x1="455" y1="205" x2="600" y2="200"/>
+      <line x1="455" y1="205" x2="455" y2="188"/>
+    </g>
+
+    <!-- Crankset -->
+    <circle cx="400" cy="405" r="30" fill="none" stroke="url(#metal)" stroke-width="6"/>
+    <circle cx="400" cy="405" r="14" fill="url(#hub)" stroke="#5b6670" stroke-width="2"/>
+    <circle cx="400" cy="405" r="13" fill="#2f353b"/>
+    <circle cx="400" cy="405" r="5"  fill="#4a525a"/>
+    <g fill="#d7dde2" stroke="#9aa4ad" stroke-width="1.5">
+      <circle cx="378" cy="405" r="4"/><circle cx="389" cy="386" r="4"/><circle cx="411" cy="386" r="4"/><circle cx="422" cy="405" r="4"/>
+    </g>
+
+    <!-- Pedals + crank (rotates) -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 400 405" to="360 400 405" dur="3s" repeatCount="indefinite"/>
+      <line x1="400" y1="405" x2="430" y2="448" stroke="#2b3238" stroke-width="8" stroke-linecap="round"/>
+      <line x1="400" y1="405" x2="370" y2="362" stroke="#2b3238" stroke-width="8" stroke-linecap="round"/>
+      <rect x="418" y="441" width="26" height="15" rx="3" fill="#20262b"/>
+      <rect x="418" y="447" width="26" height="3"  fill="#3a424a"/>
+      <rect x="354" y="352" width="26" height="15" rx="3" fill="#20262b"/>
+      <rect x="354" y="358" width="26" height="3"  fill="#3a424a"/>
+    </g>
+
+    <!-- Seatpost + saddle -->
+    <line x1="255" y1="215" x2="252" y2="190" stroke="#4b5560" stroke-width="9" stroke-linecap="round"/>
+    <path d="M220 183 C228 175 262 175 276 181 C280 184 278 190 272 190 C250 189 234 192 224 191 C218 190 216 186 220 183 Z"
+          fill="#22282d" stroke="#14181c" stroke-width="1.5"/>
+    <line x1="232" y1="182" x2="264" y2="182" stroke="#5c666f" stroke-width="1.5" opacity="0.5"/>
+
+    <!-- Head tube + stem + drop bar -->
+    <line x1="600" y1="200" x2="600" y2="184" stroke="#4b5560" stroke-width="8" stroke-linecap="round"/>
+    <path d="M600 184 L560 172 L540 186" fill="none" stroke="#4b5560" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="540" cy="186" r="13" fill="none" stroke="#262c33" stroke-width="7"/>
+    <circle cx="540" cy="186" r="4"  fill="#1b2025"/>
+
+    <!-- Small accents -->
+    <line x1="244" y1="212" x2="241" y2="196" stroke="#4b5560" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="600" cy="385" r="3" fill="#26a5c9"/>
+    <circle cx="250" cy="385" r="3" fill="#26a5c9"/>
+    <circle cx="455" cy="205" r="3.5" fill="#1f8fae"/>
+  </g>
+</svg>

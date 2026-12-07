@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "on",
+  "item": "pos-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "How many parts of speech are there in Czech? Answer in Czech. Make a list with examples.",
+      "answer": "V češtině je běžně **10 slovních druhů** (částí řeči):\n\n1. **podstatné jméno** – pes, kniha, město  \n2. **přídavné jméno** – krásný, malá, velké  \n3. **zájmeno** – já, ty, on, ten, můj  \n4. **číslovka** – jeden, dva, deset, první  \n5. **sloveso** – chodit, číst, psát  \n6. **příslovce** – rychle, dobře, dnes, tam  \n7. **předložka** – v, na, do, o  \n8. **spojka** – a, ale, protože, nebo  \n9. **částice** – ne, už, jen, přece  \n10. **citoslovce** – ach, joj, hurá, brr",
+      "done_reason": "stop",
+      "eval_count": 979,
+      "prompt_eval_count": 35,
+      "eval_duration_ns": 25357338000,
+      "prompt_eval_duration_ns": 156748000,
+      "load_duration_ns": 1148813,
+      "total_duration_ns": 25582008949,
+      "thinking_chars": 2177,
+      "answer_chars": 468,
+      "gen_tok_per_s": 38.61,
+      "wall_s": 25.58
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 25.58,
+  "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+  "ollama_version": "0.40.21"
+}

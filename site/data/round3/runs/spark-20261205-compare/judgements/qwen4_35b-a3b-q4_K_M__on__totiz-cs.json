@@ -1,0 +1,23 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "totiz-cs",
+  "result": {
+    "sentences": 10,
+    "uses_covered": [
+      "explanatory",
+      "causal",
+      "corrective"
+    ],
+    "unnatural": 3,
+    "quality": 2,
+    "note": "Ten numbered examples, each with a labelled use. Explanatory (items 2, 4, 8), causal (items 1, 7) and corrective/self-repair (item 6) are all illustrated. Item 9 places totiž sentence-initially, which is ungrammatical use. Item 8 (\"nemovitost č. p. 12, totiž dům č. orient. 341\") and item 10 (totiž in brackets, placed teprve v úterý) are unnatural. The heading \"s variousmi\" is ungrammatical, and the note's \"nesmitelné\" should be \"nesklonné\". Otherwise the examples are clear and varied, and the note on second-position placement is accurate."
+  }
+}

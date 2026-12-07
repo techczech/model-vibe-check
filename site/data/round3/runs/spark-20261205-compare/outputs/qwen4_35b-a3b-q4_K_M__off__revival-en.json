@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "revival-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "What are the key figures of the Czech National Revival?",
+      "answer": "# Key Figures of the Czech National Revival\n\nThe Czech National Revival (*Národní obrození*) was primarily a 19th-century movement to revive Czech language, culture, and national identity after periods of suppression following the Battle of White Mountain (1620).\n\n## Foundational Figures\n\n- **Josef Dobrovský** (1753–1829) — Pioneer of Slavic linguistics; argued for the antiquity and sophistication of Czech\n- **Josef Jungmann** (1773–1847) — Codified Modern Czech; compiled the first comprehensive Czech dictionary and grammar\n- **Dobrovský and Jungmann** are often paired as the intellectual fathers of the revival\n\n## Literature and Poetry\n\n- **Josef Kajetán Tyl** (1800–1856) — Popularized Czech theatre; wrote *Strakonický dudák*\n- **Karel Havlíček Borovský** (1821–1856) — Satirical poet and journalist who championed Czech political rights\n- **Jan Neruda** (1834–1891) — Poet and prose writer of early Prague realism\n\n## Music\n\n- **Bedřich Smetana** (1824–1884) — \"Composer of the Czech nation\"; wrote *Má vlast* and operas like *The Bartered Bride*\n- **Antonín Dvořák** (1841–1904) — Brought Czech music to international prominence\n\n## Politics and scholarship\n\n- **František Palacký** (1798–1876) — Historian who shaped Czech national consciousness through his multi-volume *History of the Czech Nation*\n- **Václav Hanka** (1791–1861) — Controversial figure involved in the Manuscript Court controversy (forged \"medieval\" manuscripts)\n\n## Visual Arts\n\n- **Josef Manes** and **Mikoláš Aleš** (1852–1913) — Illustrated national history and folk themes\n\nWould you like me to elaborate on any of these figures or aspects of the movement?",
+      "done_reason": "stop",
+      "eval_count": 480,
+      "prompt_eval_count": 35,
+      "eval_duration_ns": 6959542000,
+      "prompt_eval_duration_ns": 100891000,
+      "load_duration_ns": 582564,
+      "total_duration_ns": 7085561332,
+      "thinking_chars": 0,
+      "answer_chars": 1644,
+      "gen_tok_per_s": 68.97,
+      "wall_s": 7.09
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 7.09,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

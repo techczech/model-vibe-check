@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "on",
+  "item": "vertical-n01",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nr\ni\nv\ne\nr",
+      "answer": "The only column shown spells **“river”** (r → i → v → e → r). No other columns are included.",
+      "done_reason": "stop",
+      "eval_count": 463,
+      "prompt_eval_count": 45,
+      "eval_duration_ns": 10692966000,
+      "prompt_eval_duration_ns": 173973000,
+      "load_duration_ns": 953365,
+      "total_duration_ns": 11121816708,
+      "thinking_chars": 1671,
+      "answer_chars": 92,
+      "gen_tok_per_s": 43.3,
+      "wall_s": 11.12
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 11.12,
+  "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+  "ollama_version": "0.40.21"
+}

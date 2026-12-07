@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "totiz-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Write 10 sentences illustrating the use of the word totiž.",
+      "answer": "## The word **totiž**\n\nIt mainly has three functions: (1) \"namely / that is\" — introducing a specification, (2) \"because / as a matter of fact\" — giving a reason (somewhat formal or literary), and (3) as a hesitant filler, \"well, I mean…\".\n\n---\n\n**1.** Přinesl jsem tři věci, **totiž** knihu, sešit a pero.\n*I brought three things, namely a book, a notebook and a pen.*\n\n**2.** Naši návštěvu tvořili tři lidé, **totiž** jeho sestra, syn a dobrý přítel.\n*Our visitors were three people, namely his sister, his son and a good friend.*\n\n**3.** Veškeré příjmy, **totiž** plat, prémie a odměny, podléhají dani.\n*All income, that is, salary, bonuses and fees, is subject to tax.*\n\n**4.** Termín konání sjezdu je 12. května, **totiž** v pátek odpoledne.\n*The date of the conference is 12 May, that is, on Friday afternoon.*\n\n**5.** Chodí do posilovny třikrát týdně, **totiž** v pondělí, ve středu a v pátek.\n*She goes to the gym three times a week, namely on Mondays, Wednesdays and Fridays.*\n\n**6.** Bydlíme velmi skromně, **totiž** v jednom pokoji a v předsíni.\n*We live very modestly, that is, in one room and a hallway.*\n\n**7.** Zavolal jsem mu večer, **totiž** věděl, že je doma.\n*I called him in the evening, since/as I knew he was at home.*\n\n**8.** Museli jsme odjet dřív, **totiž** čekal nás ještě dvě hodiny cesty.\n*We had to leave earlier, as we still had two hours of travel ahead of us.*\n\n**9.** „Proč jsi nevyšel s námi?“ „**Totiž**… měl jsem hodně práce.“\n*“Why didn’t you come out with us?” “Well… I had a lot of work.”*\n\n**10.** Má to jednu výhodu, **totiž**, že je to levné.\n*It has one advantage, namely that it’s cheap.*\n\n---\n\n### Notes on usage\n- **Comma:** *totiž* introducing an explanation is normally set off by a comma; the clause it introduces usually explains or names something just mentioned.\n- **Word order:** In the causal sense (7–8) it behaves like a conjunction and typically sits in the second position of its clause — it cannot start a sentence in standard written Czech (*vždyť* or *protože* would be used instead).\n- **Register:** The explanatory/causal use sounds formal or bookish; in everyday speech Czechs prefer *vždyť*, *protože* or *vždyť přece*.\n- **Synonyms:** *jmenovitě* (namely), *to jest / tj.* (that is), *konkrétně* (specifically), *vždyť* (after all, because).",
+      "done_reason": "stop",
+      "eval_count": 3232,
+      "prompt_eval_count": 35,
+      "eval_duration_ns": 52286616000,
+      "prompt_eval_duration_ns": 111017000,
+      "load_duration_ns": 626867,
+      "total_duration_ns": 52494086569,
+      "thinking_chars": 7840,
+      "answer_chars": 2307,
+      "gen_tok_per_s": 61.81,
+      "wall_s": 52.5
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 52.5,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

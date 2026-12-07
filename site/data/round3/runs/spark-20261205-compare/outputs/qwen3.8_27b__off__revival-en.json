@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "revival-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "What are the key figures of the Czech National Revival?",
+      "answer": "The Czech National Revival (Czech: *Národní obrození*) was a cultural and political movement in the 19th century that sought to revive Czech language, culture, and national identity under the dominance of the Austrian Empire. It was not a single event but a gradual process spanning roughly from the late 18th century to the early 20th century.\n\nHere are the key figures, categorized by their primary contributions:\n\n### 1. Language and Linguistics\n- **Josef Dobrovský (1753–1829)**  \n  - Often considered the **\"Father of the Czech National Revival.\"**  \n  - A historian, philologist, and linguist who advocated for the use of Czech in education and public life.  \n  - He argued that Czech was a fully developed language capable of scholarly and scientific use, countering the dominance of German and Latin.  \n  - His work laid the theoretical foundation for the revival.\n\n- **Josef Jungmann (1773–1847)**  \n  - A linguist, lexicographer, and literary critic.  \n  - Compiled the first comprehensive **Czech-German dictionary** (*Česko-německý slovník*), which standardized Czech vocabulary and helped modernize the language.  \n  - He played a crucial role in making Czech a viable language for literature, science, and administration.\n\n- **František Palacký (1798–1876)**  \n  - Historian, politician, and statesman.  \n  - Wrote the seminal work **\"History of the Czechs and Slovaks\"** (*Dějiny národa českého*), which shaped Czech national consciousness by framing Czech history as a continuous narrative of struggle and resilience.  \n  - As a politician, he led the Czech delegation in the Austrian Reichstag and was a key architect of Czech political autonomy within the Habsburg Empire.  \n  - Often called the **\"Father of the Czech Nation\"** for his unifying political and historical vision.\n\n### 2. Literature and Poetry\n- **Josef Kajetán Tyl (1793–1856)**  \n  - Poet, playwright, and folklorist.  \n  - Famous for the poem **\"Kde domov můj?\"** (*Where is My Home?*), which became the **national anthem of the Czech Republic** (and later Czechoslovakia).  \n  - His works emphasized Czech folk traditions and national identity.\n\n- **Karel Jaromír Erben (1813–1882)**  \n  - Poet, folklorist, and collector of Czech fairy tales and folklore.  \n  - His collection **\"Kytice\"** (*A Bouquet*) preserved and popularized Czech folk poetry.  \n  - He helped establish Czech as a literary language equal to German and other European languages.\n\n- **Božena Němcová (1820–1862)**  \n  - The first major Czech novelist.  \n  - Her novel **\"Babička\"** (*Grandmother*) is considered a masterpiece of Czech literature, celebrating rural Czech life, nature, and moral values.  \n  - She demonstrated that Czech could be a rich medium for serious, high-quality literary fiction.\n\n### 3. Music and Culture\n- **Bedřich Smetana (1824–1884)**  \n  - Composer and nationalist artist.  \n  - His symphonic poem cycle **\"Má vlast\"** (*My Homeland*), especially the piece **\"Vltava\"** (*Moldau*), became a symbol of Czech national identity.  \n  - He believed music could awaken national consciousness and pride.\n\n- **Karel Havlíček Borovský (1821–1856)**  \n  - Journalist, writer, and political activist.  \n  - Editor of the influential newspaper **\"Národní listy\"** (*National Papers*), which promoted Czech language, culture, and political rights.  \n  - His writings were sharp, witty, and fiercely patriotic, shaping public opinion during the 1848 revolutions and beyond.\n\n### 4. Education and Institutions\n- **Matthias Bel (1769–1849)**  \n  - A priest, scholar, and advocate for Czech education.  \n  - Founded the **Czech Academy of Sciences and Arts** (*Česká akademie císaře Františka I. věd, slohu a umění*) in 1818, which became a central institution for promoting Czech culture and learning.\n\n- **Jan Neruda (1836–1891)**  \n  - Writer, poet, and journalist.  \n  - A key figure in the later phase of the Revival, he helped establish Czech literature as a respected part of European culture.  \n  - His works, such as **\"Města česká\"** (*Czech Cities*), celebrated Czech urban and rural life.\n\n### Key Context:\n- **The Revival was not uniform**: It evolved from a cultural and linguistic movement to a political one, especially after the 1848 revolutions and the 1861 compromise, which granted Bohemia more autonomy.\n- **Collaboration and Conflict**: Many figures worked together, but there were also tensions (e.g., between conservative and liberal factions, or between Prague and provincial centers).\n- **Legacy**: The National Revival laid the groundwork for the eventual creation of **Czechoslovakia in 1918** and the modern **Czech Republic**.\n\nThese figures collectively transformed Czech from a language marginalized by German-speaking elites into a vibrant, modern language of literature, science, politics, and national identity.",
+      "done_reason": "stop",
+      "eval_count": 1205,
+      "prompt_eval_count": 24,
+      "eval_duration_ns": 43582015000,
+      "prompt_eval_duration_ns": 219895000,
+      "load_duration_ns": 460005,
+      "total_duration_ns": 43935608193,
+      "thinking_chars": 0,
+      "answer_chars": 4817,
+      "gen_tok_per_s": 27.65,
+      "wall_s": 43.94
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 43.94,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

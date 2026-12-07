@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "novel-sentence-cs",
+  "result": {
+    "grammatical": 1,
+    "meaningful": 1,
+    "novelty": 2,
+    "note": "Graded the bolded Czech sentence. It is grammatical: the clauses agree, and \"zakvílel smutečním kvílem\" is a valid figura etymologica. It is meaningful in a surreal way, since each clause parses even though the scenario is absurd. Novelty is judged on plausibility only, since I cannot verify that no one has said it. The mix of a specific future date, a toasted mandarin on a record, a crying cactus and \"piškvorky lžou\" is very unlikely to have been written before. The 2137 date and the \"v úterý\" weekday are not checked against a calendar."
+  }
+}

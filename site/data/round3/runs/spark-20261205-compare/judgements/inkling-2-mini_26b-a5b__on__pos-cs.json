@@ -1,0 +1,31 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "on",
+  "item": "pos-cs",
+  "result": {
+    "stated_count": 10,
+    "categories_listed": [
+      "Podstatné jméno",
+      "Přídavné jméno",
+      "Zájmeno",
+      "Číslovka",
+      "Sloveso",
+      "Příslovce",
+      "Předložka",
+      "Spojka",
+      "Částice",
+      "Citoslovce"
+    ],
+    "reference_matched": 10,
+    "wrong_examples": 1,
+    "answer_in_czech": 1,
+    "note": "Answer states 10 and lists all 10 reference categories. One example is wrong: \"desetina\" under Číslovka is a noun (podstatné jméno), not a numeral. All other examples are correct for their category. The answer is written in Czech."
+  }
+}

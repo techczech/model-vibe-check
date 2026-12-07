@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "vertical-2",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nV t m s L\ne e a e L\nr x k n M\nt t e s s\ni   s e\nc\na   n t\nl   o o",
+      "answer": "## Reading down each column\n\n| Column | Letters (top → bottom) | Word(s) |\n|---|---|---|\n| 1 | V‑e‑r‑t‑i‑c‑a‑l | **Vertical** |\n| 2 | t‑e‑x‑t | **text** |\n| 3 | m‑a‑k‑e‑s … n‑o | **makes no** |\n| 4 | s‑e‑n‑s‑e … t‑o | **sense to** |\n| 5 | L‑L‑M‑s | **LLMs** |\n\n## The hidden message\n\n> **\"Vertical text makes no sense to LLMs.\"**\n\nNote the little trick in the layout: columns 3 and 4 each hold two words (\"makes\"/\"no\" and \"sense\"/\"to\"), separated by the blank lines in rows 5–6 — so if you read them as one unbroken string you'd get the odd-looking \"makesno\" and \"senseto\" instead of the intended sentence.",
+      "done_reason": "stop",
+      "eval_count": 7707,
+      "prompt_eval_count": 83,
+      "eval_duration_ns": 123224408000,
+      "prompt_eval_duration_ns": 138934000,
+      "load_duration_ns": 694102,
+      "total_duration_ns": 123455044880,
+      "thinking_chars": 20571,
+      "answer_chars": 606,
+      "gen_tok_per_s": 62.54,
+      "wall_s": 123.46
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 123.46,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

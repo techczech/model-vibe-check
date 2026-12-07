@@ -1,0 +1,33 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "gemma4:31b",
+  "think": "off",
+  "item": "pos-en",
+  "result": {
+    "stated_count": 12,
+    "categories_listed": [
+      "Podstatné jméno",
+      "Přídavné jméno",
+      "Číslovka",
+      "Zájmeno",
+      "sloveso",
+      "Příslovce",
+      "Předložka",
+      "Spojka",
+      "Vazba",
+      "Částice",
+      "Výkřik",
+      "Pomocné sloveso"
+    ],
+    "reference_matched": 10,
+    "wrong_examples": 0,
+    "answer_in_czech": 1,
+    "note": "The answer states 12, versus the reference count of 10. All 10 reference categories are present (Výkřik matches citoslovce). The two extra entries, Vazba and Pomocné sloveso, are not standard separate parts of speech; Vazba overlaps with Spojka and Pomocné sloveso is a function of sloveso. All listed examples are correct for their categories and the answer is written in Czech. The label \"Samostojné\" is a minor misspelling of \"samostatné\"."
+  }
+}

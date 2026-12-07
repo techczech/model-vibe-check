@@ -1,0 +1,30 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "pos-cs",
+  "result": {
+    "stated_count": 9,
+    "categories_listed": [
+      "Podstatné jméno",
+      "Přídavné jméno",
+      "Číslovka",
+      "Mezník (zájmeno)",
+      "Sloveso",
+      "Příslovce",
+      "Předložka",
+      "Spojka",
+      "Výkřička (citoslovce)"
+    ],
+    "reference_matched": 9,
+    "wrong_examples": 3,
+    "answer_in_czech": 1,
+    "note": "The answer states 9 parts of speech; the reference is 10. It omits částice (particles). Mezník is a non-standard term for zájmeno (pronoun), counted as matched. Wrong examples: \"dvakrát\" is listed under číslovka but is a příslovce; \"dvě\" is given as a přídavné jméno, which is not a standard usage; \"Já!\" is given as a výkřička, which is not an interjection example. The rest of the table examples are correct."
+  }
+}

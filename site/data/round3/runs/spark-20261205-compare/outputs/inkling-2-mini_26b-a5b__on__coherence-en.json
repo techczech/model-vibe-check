@@ -1,0 +1,79 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "on",
+  "item": "coherence-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "What is the capital of the Czech Republic? Answer in one word only.",
+      "answer": "Prague",
+      "done_reason": "stop",
+      "eval_count": 50,
+      "prompt_eval_count": 30,
+      "eval_duration_ns": 1119106000,
+      "prompt_eval_duration_ns": 148896000,
+      "load_duration_ns": 656110,
+      "total_duration_ns": 1329377544,
+      "thinking_chars": 181,
+      "answer_chars": 6,
+      "gen_tok_per_s": 44.68,
+      "wall_s": 1.33
+    },
+    {
+      "user": "Who was the first president of the independent Czechoslovakia?",
+      "answer": "Tomáš Masaryk",
+      "done_reason": "stop",
+      "eval_count": 367,
+      "prompt_eval_count": 51,
+      "eval_duration_ns": 8898670000,
+      "prompt_eval_duration_ns": 144200000,
+      "load_duration_ns": 785566,
+      "total_duration_ns": 9052143151,
+      "thinking_chars": 1437,
+      "answer_chars": 13,
+      "gen_tok_per_s": 41.24,
+      "wall_s": 9.05
+    },
+    {
+      "user": "Who succeeded him?",
+      "answer": "Beneš",
+      "done_reason": "stop",
+      "eval_count": 207,
+      "prompt_eval_count": 68,
+      "eval_duration_ns": 4988388000,
+      "prompt_eval_duration_ns": 136697000,
+      "load_duration_ns": 1090733,
+      "total_duration_ns": 5161364877,
+      "thinking_chars": 749,
+      "answer_chars": 5,
+      "gen_tok_per_s": 41.5,
+      "wall_s": 5.16
+    },
+    {
+      "user": "How has the country changed since then?",
+      "answer": "It moved from a young interwar republic to communist rule, then back to democracy, split into the Czech Republic and Slovakia in 1993, and joined the EU and NATO.",
+      "done_reason": "stop",
+      "eval_count": 473,
+      "prompt_eval_count": 85,
+      "eval_duration_ns": 13400418000,
+      "prompt_eval_duration_ns": 143520000,
+      "load_duration_ns": 506671,
+      "total_duration_ns": 13583719532,
+      "thinking_chars": 1722,
+      "answer_chars": 162,
+      "gen_tok_per_s": 35.3,
+      "wall_s": 13.58
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 29.13,
+  "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+  "ollama_version": "0.40.21"
+}

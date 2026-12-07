@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "pos-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "How many parts of speech are there in Czech? Answer in Czech. Make a list with examples.",
+      "answer": "# Slovní druhy v češtině\n\nV češtině rozlišujeme **8 slovních druhů**:\n\n1. **Substantivum** (podstatné jméno) — *pes, město, radost, student*\n2. **Adjective** (přídavné jméno) — *velký, hezký, český, modrý*\n3. **Numeralia** (číslovka) — *jeden, dva, první, sto, pět*\n4. **Pronomen** (zájmeno) — *já, ty, on, tento, nikdo, který*\n5. **Verbum** (sloveso) — *běží, psát, být, mít, udělat*\n6. **Adverbium** (příslovce) — *rychle, doma, velmi, dnes, krásně*\n7. **Prepozice** (předložka) — *v, na, za, pod, před, k, s, o*\n8. **Konjunkce** (spojka) — *a, ale, nebo, i, ani, protože*\n\n> **Poznámka:** Některé gramatiky přidávají ještě **interjekci** (citoslovce) — *ale, no, halo!* — a **partikulu** — *by, bys, bysme, -li, snad*. V takovém případě se udává 10 slovních druhů. Základní however školní gramatika pracuje s osmi.",
+      "done_reason": "stop",
+      "eval_count": 355,
+      "prompt_eval_count": 43,
+      "eval_duration_ns": 5485830000,
+      "prompt_eval_duration_ns": 111177000,
+      "load_duration_ns": 704724,
+      "total_duration_ns": 5620719569,
+      "thinking_chars": 0,
+      "answer_chars": 817,
+      "gen_tok_per_s": 64.71,
+      "wall_s": 5.62
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 5.62,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

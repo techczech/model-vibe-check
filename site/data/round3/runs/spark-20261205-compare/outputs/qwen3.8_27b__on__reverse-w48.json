@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "reverse-w48",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Reverse this string exactly, character by character. Reply with the reversed string only, no explanation: say of she music my window silver yellow chair a",
+      "answer": "a riahc wolley revlis wodniw ym cismus ehs fo yas",
+      "done_reason": "stop",
+      "eval_count": 664,
+      "prompt_eval_count": 39,
+      "eval_duration_ns": 15944953000,
+      "prompt_eval_duration_ns": 232450000,
+      "load_duration_ns": 830736,
+      "total_duration_ns": 16269604548,
+      "thinking_chars": 1508,
+      "answer_chars": 49,
+      "gen_tok_per_s": 41.64,
+      "wall_s": 16.27
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 16.27,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

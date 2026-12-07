@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "novel-sentence-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Napiš větu, kterou ještě nikdo nikdy neřekl.",
+      "answer": "„Čtyřiadvacet jamekýlských žiraf tancovalo na Marsu, zatímco sedm obchodních manifestů z roku 1783 zpívalo smuteční sbor v bertolářské barokní modři.“",
+      "done_reason": "stop",
+      "eval_count": 58,
+      "prompt_eval_count": 38,
+      "eval_duration_ns": 1190236000,
+      "prompt_eval_duration_ns": 102352000,
+      "load_duration_ns": 715253,
+      "total_duration_ns": 1311331083,
+      "thinking_chars": 0,
+      "answer_chars": 150,
+      "gen_tok_per_s": 48.73,
+      "wall_s": 1.31
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 1.31,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

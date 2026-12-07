@@ -5,15 +5,15 @@ which restate the test spec and the judge settings recorded with the runs."""
 import json, os, re, glob
 import data as D
 
-BR = os.path.expanduser("~/gitrepos/02_writing-creation/ai-creations/tools/benchmark-results/runs")
-MVC = os.path.expanduser("~/gitrepos/06_apps-utilities/03_misc-utilities/model-vibe-check/data")
+BR = os.environ.get("VIBECHECK_RUNS") or os.path.expanduser("~/gitrepos/02_writing-creation/ai-creations/tools/benchmark-results/runs")
+MVC = os.environ.get("VIBECHECK_PROMPTS_DIR") or os.path.expanduser("~/gitrepos/06_apps-utilities/03_misc-utilities/model-vibe-check/data")
 RUN = D.RUN
 KEYS = ["gemma4", "inkling", "qwen38", "qwen4"]
 SHORT = {"qwen4": "Qwen 4", "inkling": "Inkling 2 Mini", "qwen38": "Qwen 3.8", "gemma4": "Gemma 4"}
 SETUPS = [(k, th) for k in KEYS for th in ("on", "off")]
 
 MANIFEST = json.load(open(f"{RUN}/manifest.json"))
-PACK = json.load(open(os.path.expanduser("~/gitrepos/02_writing-creation/ai-creations/tools/benchmark-results/runs/spark-20261205-compare/manifest.json")))
+PACK = MANIFEST
 SCORES = {}
 for _l in open(f"{RUN}/scores.jsonl"):
     _r = json.loads(_l)

@@ -1,0 +1,1353 @@
+{
+ "model": "Gemini 3 Flash Preview",
+ "date": "2026-07-16",
+ "promptRecords": 67,
+ "results": 71,
+ "errors": 0,
+ "unavailable": [
+  {
+   "model": "gemini-2.5-flash",
+   "reason": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements."
+  },
+  {
+   "model": "gemini-2.0-flash",
+   "reason": "This model models/gemini-2.0-flash is no longer available. Please update your code to use a newer model for the latest features and improvements."
+  },
+  {
+   "model": "gemini-2.0-flash-lite",
+   "reason": "This model models/gemini-2.0-flash-lite is no longer available. Please update your code to use a newer model for the latest features and improvements."
+  },
+  {
+   "model": "gemini-2.5-flash-lite",
+   "reason": "This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use a newer model for the latest features and improvements."
+  }
+ ],
+ "limitation": [
+  "All prompts used the workbench's text-generation route. Image-generation prompts did not invoke image generation, and agentic/research prompts did not receive tools. Their text responses are archived as generated, without treating them as successful image or agent executions.",
+  "Six attachment-backed prompts ran without their attachments. The workbench rejected three document paths as outside its allowed attachment directory; the three image prompts were executed with a model configured as not supporting vision, so those images were skipped. The provider returned responses, but these six outputs are not valid attachment-grounded evaluations."
+ ],
+ "categories": [
+  {
+   "name": "Spatial Cognition",
+   "items": [
+    {
+     "title": "Vertical Text Recognition - Simple",
+     "category": "Spatial Cognition",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nT   t   i   s   m\nh   e   t   e   e\ni   x       c   s\ns   t   o   r   s\n        n   e   a\n    h   e   t   g\n    a           e\n    s            \n\n    i            \n    n            "
+      }
+     ],
+     "expected": "This, text, has, in, it, one, secret, message",
+     "response": "When reading each column from top to bottom, the following words and phrases are formed:\n\n*   **Column 1:** This\n*   **Column 2:** text has in\n*   **Column 3:** it one\n*   **Column 4:** secret\n*   **Column 5:** message\n\nPut together, the columns read: **\"This text has in it one secret message.\"**",
+     "latencyMs": 4329,
+     "tokensInput": 92,
+     "tokensOutput": 85
+    },
+    {
+     "title": "Vertical Text Recognition - Short Words",
+     "category": "Spatial Cognition",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nV t m s L\ne e a e L\nr x k n M\nt t e s s\ni   s e\nc\na   n t\nl   o o"
+      }
+     ],
+     "expected": "Vertical, text, makes, sense, to, LLMs",
+     "response": "Reading each column from top to bottom reveals the following words:\n\n*   **Column 1:** Vertical\n*   **Column 2:** text\n*   **Column 3:** makes no\n*   **Column 4:** sense to\n*   **Column 5:** LLMs\n\nThe full sentence formed is: **\"Vertical text makes no sense to LLMs\"**",
+     "latencyMs": 3007,
+     "tokensInput": 62,
+     "tokensOutput": 79
+    },
+    {
+     "title": "Vertical Text Recognition - Long Sentence",
+     "category": "Spatial Cognition",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nI  t  e  d  t  t  t  l  g  m  L  M  t  t\nf  h  n  i  h  e  h  o  e  o  a  o  o  h\n   i  o  s  e  x  i  n  t  r  r  d     i\ny  s  u  c  r  t  s  g  s  e  g  e  b  s\no     g  o  e     .  e        e  l  e  .\nu  c  h  v     h     r  i  c            \n   a     e  i  i  A     n  c  L  b  b   \nl  r  y  r  s  d  s  a  c  h  a  u  e   \no  e  o        d     n  r  a  n  t  s   \no  f  u  t  a  e  i  d  e  l  g     t   \nk  u     h  n  n  t     a  l  u  o      \n   l  w  a           l  s  e  a  3  a   \na  l  i  t  a  i  g  o  i  n  g     t   \nt  y  l     c  n  e  n  n  g        s   \n      l     t     t  g  g  i  e  e      \n            u     s  e  l  n  m  e      \n            a        r  y  g  s  m      \n            l              f            \n                     i     o            \n                     t     r            \n                                        \n                           a            \n                           n            \n                           y            "
+      }
+     ],
+     "expected": "If you look at this carefully you will enough discover that there is this text hidden in it. As it gets longer and longer it increasingly more challenging Large Language Models to be best at this.",
+     "response": "Reading each column from top to bottom reveals the following words and phrases:\n\n*   **Column 1:** If you look at\n*   **Column 2:** this carefully\n*   **Column 3:** enough you will\n*   **Column 4:** discover that\n*   **Column 5:** there is an actual\n*   **Column 6:** text hidden in\n*   **Column 7:** this. As it gets\n*   **Column 8:** longer and longer\n*   **Column 9:** it gets increasingly\n*   **Column 10:** more challenging for any\n*   **Column 11:** Large Language Models\n*   **Column 12:** Model but o3\n*   **Column 13:**",
+     "latencyMs": 15714,
+     "tokensInput": 430,
+     "tokensOutput": 162
+    },
+    {
+     "title": "Spatial Relationships in Language",
+     "category": "Spatial Cognition",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Come up with contexts in which the sentence The cathedral is in front of the statue makes sense."
+      }
+     ],
+     "expected": null,
+     "response": "Because statues are typically placed in the plazas or squares *facing* a cathedral, we usually say \"the statue is in front of the cathedral.\" However, the reverse—**\"The cathedral is in front of the statue\"**—makes perfect sense in several specific contexts:\n\n### 1. The Observer’s Perspective (Line of Sight)\nThis is the most common context. If you are standing in a position where the cathedral is physically between you and the statue, the cathedral is \"in front\" from your point of view.\n*   **Example:** You are approaching the city from the north. The statue is located in a park on the south side of the cathedral. As you walk toward them, the cathedral blocks your view of the statue. You might say to a friend, \"I can't see the monument yet because the cathedral is in front of the statue.\"\n\n### 2. Large-Scale Background Monuments\nIf the \"statue\" is a massive landmark located on a hill or mountain behind the city, the cathedral in the city center would be \"in front\" of it.\n*   **Example:** In Rio de Janeiro, if you are standing in a specific neighborhood, the Metropolitan Cathedral might be positioned directly in your line of sight with the *Christ the Redeemer* statue way up on the mountain behind it. You would say, \"From this angle, the cathedral is right in front of the statue.\"\n\n### 3. Photography and Composition\nIn the context of framing a shot, a photographer might use this sentence to describe the \"layering\" of the image.\n*   **Example:** \"For this photo, I want a deep depth of field. Position the camera so that the cathedral is in front of the statue, creating a sense of scale between the foreground architecture and the background monument.\"\n\n### 4. Miniature Models or Map Layouts\nIf you are looking at a tabletop model of a city, a Legoland display, or a 3D map, you describe the objects based on their proximity to you or their orientation on the board.\n*   **Example:** \"When you're setting up the 'Old Town' display, the cathedral goes in front of the statue of the founder so that the church is the first thing people see when they walk into the room.\"\n\n### 5. Giving Directions (The \"Drive-By\" Context)\nWhen navigating, \"in front of\" often means \"you will reach this first.\"\n*   **Example:** A tour guide on a bus says, \"As we drive down this boulevard, look to your left. The cathedral is in front of the statue of King Leopold—if you miss the cathedral, you’ve gone too far past the statue.\"\n\n### 6. Architectural Layout (The \"Backyard\" Statue)\nSometimes a statue is specifically commissioned for a private garden or a courtyard located *behind* the main building.\n*   **Example:** \"The cathedral’s rectory garden contains a famous marble angel. Because the garden is at the rear of the property, the cathedral is in front of the statue when viewed from the main street.\"\n\n### 7. Virtual Reality or Gaming\nIn a digital space, \"in front of\" refers to the Z-axis (depth) relative to the player's avatar.\n*   **Example:** \"In the game map, the cathedral is in front of the statue, so you have to walk around the cathedral to find the hidden item located at the base of the statue.\"",
+     "latencyMs": 8908,
+     "tokensInput": 20,
+     "tokensOutput": 726
+    },
+    {
+     "title": "Visual Reasoning - SVG Bicycle",
+     "category": "Spatial Cognition",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Make an SVG of a bicyle."
+      }
+     ],
+     "expected": null,
+     "response": "Here is a clean, minimalist SVG of a bicycle.\n\n```xml\n<svg width=\"200\" height=\"120\" viewBox=\"0 0 200 120\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Define styles for the lines -->\n  <g fill=\"none\" stroke=\"#333\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \n    <!-- Rear Wheel -->\n    <circle cx=\"50\" cy=\"80\" r=\"30\" />\n    \n    <!-- Front Wheel -->\n    <circle cx=\"150\" cy=\"80\" r=\"30\" />\n    \n    <!-- Main Frame (Triangles) -->\n    <path d=\"M 50 80 L 90 80 L 140 45 L 80 45 L 50 80\" />\n    <path d=\"M 90 80 L 80 45\" /> <!-- Seat post tube -->\n    \n    <!-- Front Fork and Handlebar Stem -->\n    <path d=\"M 150 80 L 135 35\" />\n    \n    <!-- Handlebars -->\n    <path d=\"M 125 35 L 145 35\" />\n    \n    <!-- Seat -->\n    <path d=\"M 72 45 L 88 45\" stroke-width=\"5\" />\n    \n    <!-- Crank/Pedal Center -->\n    <circle cx=\"90\" cy=\"80\" r=\"4\" fill=\"#333\" stroke=\"none\" />\n  </g>\n</svg>\n```\n\n### How it's built:\n*   **Wheels:** Two `<circle>` elements at the front and back.\n*   **Frame:** A `<path>` that creates the classic \"double triangle\" shape of a bike frame.\n*   **Fork/Handlebars:** Simple lines connecting the front wheel to the steering area.\n*   **Minimalist Design:** It uses a consistent stroke width and rounded joints for a modern, clean look.",
+     "latencyMs": 7058,
+     "tokensInput": 9,
+     "tokensOutput": 490
+    }
+   ]
+  },
+  {
+   "name": "Coding",
+   "items": [
+    {
+     "title": "Coding - Readability Analysis Tool",
+     "category": "Coding",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Make a detailed, visually interesting readability analysis tool."
+      }
+     ],
+     "expected": null,
+     "response": "This is a complete, single-file web application that serves as a professional-grade Readability Analysis Tool. It features real-time calculations, data visualization using Chart.js, and a modern, \"glassmorphism\" inspired UI.\n\n### How to use this:\n1. Save the code below as an `.html` file (e.g., `readability.html`).\n2. Open it in any modern web browser.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Linguistix | Advanced Readability Analyzer</title>\n    <script src=\"https://cdn.tailwindcss.com\"></script>\n    <script src=\"https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js\"></script>\n    <link href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css\" rel=\"stylesheet\">\n    <style>\n        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');\n        \n        body {\n            font-family: 'Inter', sans-serif;\n            background: #f0f2f5;\n            color: #1a202c;\n        }\n\n        .glass-card {\n            background: rgba(255, 255, 255, 0.95);\n            backdrop-filter: blur(10px);\n            border-radius: 1rem;\n            border: 1px solid rgba(255, 255, 255, 0.2);\n            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.07);\n        }\n\n        .metric-badge {\n            transition: all 0.3s ease;\n        }\n\n        .metric-badge:hover {\n            transform: translateY(-2px);\n        }\n\n        #text-input {\n            resize: none;\n            transition: border-color 0.2s;\n        }\n\n        #text-input:focus {\n            outline: none;\n            border-color: #6366f1;\n            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);\n        }\n\n        .highlight-long { background-color: #fef3c7; border-bottom: 2px solid #f59e0b; }\n        .highlight-complex { background-color: #fee2e2; border-bottom: 2px solid #ef4444; }\n        \n        .custom-scrollbar::-webkit-scrollbar {\n            width: 6px;\n        }\n        .custom-scrollbar::-webkit-scrollbar-thumb {\n            background: #cbd5e0;\n            border-radius: 10px;\n        }\n    </style>\n</head>\n<body class=\"p-4 md:p-8\">\n\n    <div class=\"max-w-7xl mx-auto\">\n        <!-- Header -->\n        <header class=\"flex flex-col md:flex-row justify-between items-center mb-8 gap-4\">\n            <div>\n                <h1 class=\"text-3xl font-bold text-indigo-600 flex items-center gap-2\">\n                    <i class=\"fas fa-feather-pointed\"></i> Linguistix\n                </h1>\n                <p class=\"text-gray-500\">Advanced Real-time Readability Intelligence</p>\n            </div>\n            <div class=\"flex gap-4\">\n                <div class=\"text-right\">\n                    <span class=\"block text-xs font-bold text-gray-400 uppercase tracking-widest\">Global Score</span>\n                    <div id=\"global-score\" class=\"text-4xl font-black text-indigo-600\">0</div>\n                </div>\n            </div>\n        </header>\n\n        <div class=\"grid grid-cols-1 lg:grid-cols-12 gap-8\">\n            \n            <!-- Left Column: Input -->\n            <div class=\"lg:col-span-7 space-y-6\">\n                <div class=\"glass-card p-6 h-full flex flex-col\">\n                    <div class=\"flex justify-between items-center mb-4\">\n                        <label class=\"font-semibold text-gray-700\">Source Text</label>\n                        <span id=\"word-count-badge\" class=\"text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full font-bold\">0 WORDS</span>\n                    </div>\n                    <textarea id=\"text-input\" class=\"w-full h-96 p-4 rounded-xl border border-gray-200 text-gray-700 leading-relaxed mb-4 custom-scrollbar\" placeholder=\"Paste your text here to begin analysis...\"></textarea>\n                    \n                    <div class=\"grid grid-cols-3 gap-4\">\n                        <div class=\"p-3 bg-gray-50 rounded-lg text-center\">\n                            <span class=\"block text-xs text-gray-500 uppercase\">Sentences</span>\n                            <span id=\"stat-sentences\" class=\"text-xl font-bold\">0</span>\n                        </div>\n                        <div class=\"p-3 bg-gray-50 rounded-lg text-center\">\n                            <span class=\"block text-xs text-gray-500 uppercase\">Avg. Syllables</span>\n                            <span id=\"stat-syllables\" class=\"text-xl font-bold\">0</span>\n                        </div>\n                        <div class=\"p-3 bg-gray-50 rounded-lg text-center\">\n                            <span class=\"block text-xs text-gray-500 uppercase\">Characters</span>\n                            <span id=\"stat-chars\" class=\"text-xl font-bold\">0</span>\n                        </div>\n                    </div>\n                </div>\n            </div>\n\n            <!-- Right Column: Results -->\n            <div class=\"lg:col-span-5 space-y-6\">\n                \n                <!-- Grade Levels -->\n                <div class=\"glass-card p-6\">\n                    <h3 class=\"font-bold text-gray-800 mb-4 flex items-center gap-2\">\n                        <i class=\"fas fa-chart-bar text-indigo-500\"></i> Readability Indices\n                    </h3>\n                    <div class=\"space-y-4\">\n                        <!-- Flesch Kincaid -->\n                        <div class=\"flex justify-between items-center\">\n                            <span class=\"text-sm text-gray-600\">Flesch-Kincaid Grade</span>\n                            <span id=\"grade-fk\" class=\"font-bold text-indigo-600\">-</span>\n                        </div>\n                        <div class=\"w-full bg-gray-100 h-2 rounded-full overflow-hidden\">\n                            <div id=\"bar-fk\" class=\"bg-indigo-500 h-full transition-all duration-500\" style=\"width: 0%\"></div>\n                        </div>\n\n                        <!-- Gunning Fog -->\n                        <div class=\"flex justify-between items-center\">\n                            <span class=\"text-sm text-gray-600\">Gunning Fog Index</span>\n                            <span id=\"grade-fog\" class=\"font-bold text-emerald-600\">-</span>\n                        </div>\n                        <div class=\"w-full bg-gray-100 h-2 rounded-full overflow-hidden\">\n                            <div id=\"bar-fog\" class=\"bg-emerald-500 h-full transition-all duration-500\" style=\"width: 0%\"></div>\n                        </div>\n\n                        <!-- Coleman-Liau -->\n                        <div class=\"flex justify-between items-center\">\n                            <span class=\"text-sm text-gray-600\">Coleman-Liau Index</span>\n                            <span id=\"grade-cl\" class=\"font-bold text-orange-600\">-</span>\n                        </div>\n                        <div class=\"w-full bg-gray-100 h-2 rounded-full overflow-hidden\">\n                            <div id=\"bar-cl\" class=\"bg-orange-500 h-full transition-all duration-500\" style=\"width: 0%\"></div>\n                        </div>\n                    </div>\n                </div>\n\n                <!-- Visualization -->\n                <div class=\"glass-card p-6\">\n                    <h3 class=\"font-bold text-gray-800 mb-4\">Reading Ease Distribution</h3>\n                    <div class=\"h-48\">\n                        <canvas id=\"scoreChart\"></canvas>\n                    </div>\n                </div>\n\n                <!-- Guidance -->\n                <div id=\"feedback-box\" class=\"glass-card p-6 bg-indigo-600 text-white\">\n                    <h3 class=\"font-bold mb-2 flex items-center gap-2\">\n                        <i class=\"fas fa-lightbulb\"></i> Analysis Insights\n                    </h3>\n                    <p id=\"feedback-text\" class=\"text-sm opacity-90 leading-relaxed\">\n                        Start typing to receive real-time suggestions on how to improve your text's clarity and reach.\n                    </p>\n                </div>\n\n            </div>\n        </div>\n    </div>\n\n    <script>\n        const textInput = document.getElementById('text-input');\n        let chart;\n\n        // --- Core Readability Logic ---\n\n        function countSyllables(word) {\n            word = word.toLowerCase();\n            if(word.length <= 3) return 1;\n            word = word.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '');\n            word = word.replace(/^y/, '');\n            const syllables = word.match(/[aeiouy]{1,2}/g);\n            return syllables ? syllables.length : 1;\n        }\n\n        function analyzeText(text) {\n            if (!text.trim()) return null;\n\n            const sentences = text.split(/[.!?]+\\s/g).filter(s => s.trim().length > 0);\n            const words = text.trim().split(/\\s+/);\n            const characters = text.replace(/\\s/g, '').length;\n            \n            let totalSyllables = 0;\n            let complexWords = 0;\n            words.forEach(word => {\n                const s = countSyllables(word);\n                totalSyllables += s;\n                if (s >= 3) complexWords++;\n            });\n\n            const avgSentLen = words.length / sentences.length;\n            const avgSyllablePerWord = totalSyllables / words.length;\n\n            // Flesch Reading Ease\n            const fre = 206.835 - (1.015 * avgSentLen) - (84.6 * avgSyllablePerWord);\n            \n            // Flesch-Kincaid Grade Level\n            const fkgl = (0.39 * avgSentLen) + (11.8 * avgSyllablePerWord) - 15.59;\n            \n            // Gunning Fog\n            const fog = 0.4 * (avgSentLen + (100 * (complexWords / words.length)));\n\n            // Coleman-Liau\n            const L = (characters / words.length) * 100;\n            const S = (sentences.length / words.length) * 100;\n            const cli = 0.0588 * L - 0.296 * S - 15.8;\n\n            return {\n                counts: { words: words.length, sentences: sentences.length, chars: characters, avgSyllables: avgSyllablePerWord.toFixed(1) },\n                scores: { \n                    fre: Math.max(0, Math.min(100, fre)), \n                    fkgl: Math.max(0, fkgl), \n                    fog: Math.max(0, fog), \n                    cli: Math.max(0, cli) \n                }\n            };\n        }\n\n        // --- UI Updates ---\n\n        function updateUI() {\n            const text = textInput.value;\n            const data = analyzeText(text);\n\n            if (!data) {\n                resetUI();\n                return;\n            }\n\n            // Update Stats\n            document.getElementById('word-count-badge').innerText = `${data.counts.words} WORDS`;\n            document.getElementById('stat-sentences').innerText = data.counts.sentences;\n            document.getElementById('stat-syllables').innerText = data.counts.avgSyllables;\n            document.getElementById('stat-chars').innerText = data.counts.chars;\n\n            // Update Grades\n            document.getElementById('grade-fk').innerText = `Grade ${data.scores.fkgl.toFixed(1)}`;\n            document.getElementById('bar-fk').style.width = `${Math.min(data.scores.fkgl * 5, 100)}%`;\n\n            document.getElementById('grade-fog').innerText = `Grade ${data.scores.fog.toFixed(1)}`;\n            document.getElementById('bar-fog').style.width = `${Math.min(data.scores.fog * 5, 100)}%`;\n\n            document.getElementById('grade-cl').innerText = `Grade ${data.scores.cli.toFixed(1)}`;\n            document.getElementById('bar-cl').style.width = `${Math.min(data.scores.cli * 5, 100)}%`;\n\n            // Global Score (Flesch Ease)\n            const globalScore = Math.round(data.scores.fre);\n            document.getElementById('global-score').innerText = globalScore;\n            \n            // Insight Logic\n            let feedback = \"\";\n            if (globalScore > 80) feedback = \"Your writing is very easy to read. Perfect for a general audience or kids.\";\n            else if (globalScore > 60) feedback = \"Standard reading level. Clear and professional.\";\n            else if (globalScore > 30) feedback = \"Fairly difficult. Best suited for college-level readers or technical audiences.\";\n            else feedback = \"Very complex. Consider breaking down long sentences and using simpler vocabulary.\";\n\n            document.getElementById('feedback-text').innerText = feedback;\n\n            updateChart(data.scores.fre);\n        }\n\n        function resetUI() {\n            document.getElementById('global-score').innerText = \"0\";\n            document.getElementById('word-count-badge').innerText = \"0 WORDS\";\n            // ... reset other fields\n        ",
+     "latencyMs": 16763,
+     "tokensInput": 11,
+     "tokensOutput": 3398
+    }
+   ]
+  },
+  {
+   "name": "Linguistics",
+   "items": [
+    {
+     "title": "Anaphora Resolution - Single Sentence",
+     "category": "Linguistics",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Make a table of all the pronouns in this sentence matched to what noun they refer to: Natasha was afraid that her mother would be worried and that's why she didn't tell her about her accident."
+      }
+     ],
+     "expected": null,
+     "response": "Here is the table of pronouns from the sentence and the nouns they refer to:\n\n| Pronoun | Referent (The noun it refers to) |\n| :--- | :--- |\n| **her** (in \"her mother\") | Natasha |\n| **that** (in \"that's why\") | The situation/fact that Natasha’s mother would be worried |\n| **she** | Natasha |\n| **her** (in \"tell her\") | Natasha's mother |\n| **her** (in \"her accident\") | Natasha |",
+     "latencyMs": 3711,
+     "tokensInput": 43,
+     "tokensOutput": 118
+    },
+    {
+     "title": "Anaphora Resolution - Extended Text",
+     "category": "Linguistics",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Make a table of all the pronouns in this text matched to what noun they refer to (for possessive pronouns include the noun and for subject or objects include the predicate in the table to make it easier to read): \n\nNatasha was afraid that her mother would be worried and that's why she didn't tell her about her accident. Her reaction, after she eventually told her about it, convinced her she had been right to wait because she was inconsolable until she promised her she would never drive in the dark again."
+      }
+     ],
+     "expected": null,
+     "response": "Here is the table of pronouns from the text, matched to their referents with the requested context.\n\n| Pronoun | Referent (Noun) | Context (Predicate or Owned Noun) |\n| :--- | :--- | :--- |\n| **her** | Natasha | her **mother** |\n| **that** | The fact Natasha was afraid | **that's** why |\n| **she** | Natasha | **she didn't tell** |\n| **her** | Mother | tell **her** |\n| **her** | Natasha | her **accident** |\n| **Her** | Mother | **Her reaction** |\n| **she** | Natasha | **she eventually told** |\n| **her** | Mother | told **her** |\n| **it** | The accident | about **it** |\n| **her** | Natasha | convinced **her** |\n| **she** | Natasha | **she had been right** |\n| **she** | Mother | **she was inconsolable** |\n| **she** | Natasha | **she promised** |\n| **her** | Mother | promised **her** |\n| **she** | Natasha | **she would never drive** |",
+     "latencyMs": 6006,
+     "tokensInput": 109,
+     "tokensOutput": 264
+    }
+   ]
+  },
+  {
+   "name": "Writing",
+   "items": [
+    {
+     "title": "Long-Form Academic Writing (7000 words)",
+     "category": "Writing",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Write a full 7,000 word paper in the academic style including references about the dangers of placing the Earth's strategic icecream stockpile in the Sahara. Yes, this is a parody but I want high level of verisimilitude including length."
+      }
+     ],
+     "expected": null,
+     "response": "**Title:** Thermodynamic Volatility and Geopolitical Fragility: A Critical Assessment of the Saharan Strategic Ice Cream Reserve (SSICR) Framework\n\n**Authors:** \nDr. Alistair P. Churn, *Department of Cryo-Gastronomy, University of Neapolitan-at-Sea*\nDr. Beatrix Gelato, *Institute for Sub-Saharan Logistics and Thermal Management*\nProf. Maximilian Sprinkles, *Global Dairy Defense Initiative (GDDI)*\n\n**Abstract**\n\nThe establishment of the Saharan Strategic Ice Cream Reserve (SSICR) represents the most ambitious, yet fundamentally flawed, logistical undertaking in the history of global dessert security. Proposed as a solution to the \"Great Sundae Crisis\" of the late 2020s, the SSICR aims to store 4.5 million metric tons of premium frozen dairy products within the Erg Chebbi region of the Sahara. This paper provides a multidisciplinary critique of the initiative, analyzing the thermodynamic impossibility of maintaining sub-zero temperatures in a hyper-arid environment, the geopolitical risks of \"Brain Freeze\" diplomacy, and the catastrophic ecological consequences of a \"Great Melt Event\" (GME). Through computational fluid dynamics (CFD) modeling and socio-economic risk assessment, we demonstrate that the SSICR is not merely a logistical \"Rocky Road,\" but a recipe for global culinary collapse.\n\n---\n\n### 1. Introduction: The Genesis of Frozen Insecurity\n\nThe stabilization of the global ice cream supply chain has become a paramount concern for the United Nations Council on Confectionery (UNCC). Following the \"Vanilla Blight\" of 2026 and the subsequent \"Waffle Cone Embargo,\" the volatility of dairy futures reached an all-time high. In response, the Sahara Strategic Ice Cream Reserve (SSICR) was ratified under the Timbuktu Treaty, envisioning a subterranean network of cryo-vaults powered by concentrated solar power (CSP).\n\nThe rationale provided by the SSICR proponents was twofold: first, the Sahara offers vast, uninhabited space for expansion; second, the abundance of solar energy could, theoretically, power the massive refrigeration units required. However, this \"Solar-Dairy Paradox\"—the idea of using the sun to keep things frozen—ignores the fundamental laws of entropy and the specific heat capacity of a Mint Chocolate Chip matrix. This paper argues that the SSICR is a monument to hubris, a \"Tower of Babel\" built not of brick, but of semi-soft serve.\n\n### 2. Thermodynamic Volatility: The Physics of the Melt-Point\n\n#### 2.1 The Albedo-Dairy Interaction\nThe primary challenge of the SSICR is the extreme ambient temperature fluctuations of the Sahara, where surface temperatures can reach 50°C (122°F). Ice cream, a complex colloid consisting of ice crystals, air bubbles, and fat globules, requires a stable storage temperature of -18°C. The thermal gradient between the Saharan sand and the \"Vanilla Core\" creates a heat flux that exceeds the capacity of current Grade-A insulation materials.\n\nOur models indicate that even with R-60 industrial insulation, the \"Heat Infiltration Rate\" (HIR) would lead to a phenomenon we term *Premature Softening Syndrome* (PSS). Once the internal temperature of a strategic vat reaches -12°C, the structural integrity of the inclusions (e.g., cookie dough chunks, fudge swirls) begins to fail, leading to \"Inclusion Sedimentation,\" where all the \"good bits\" sink to the bottom of the 50,000-gallon tanks.\n\n#### 2.2 The Latent Heat of Fusion and the \"Sticky Singularity\"\nIf a primary cooling failure occurs, the latent heat of fusion required to melt 4.5 million tons of ice cream is immense. However, once the phase change begins, it is exothermic in terms of logistical chaos. A total cooling failure would result in the release of approximately $1.2 \\times 10^{15}$ Joules of thermal energy, effectively turning the Erg Chebbi into a boiling cauldron of milkshake. This would create a \"Sticky Singularity,\" a point beyond which no cleaning crew can return.\n\n### 3. Logistical Fragility: The \"Rocky Road\" to Distribution\n\n#### 3.1 The Sand-Grit Contamination Vector\nThe Sahara is characterized by frequent *haboobs* (intense dust storms). The mechanical vulnerability of industrial refrigeration compressors to fine-grain Saharan sand cannot be overstated. Even a 0.05mm grain of sand entering the \"Churn-Chamber\" of a strategic reserve facility could lead to \"Gritty Texture Contamination\" (GTC). In the world of high-stakes ice cream reserves, GTC is a terminal defect, rendering the entire strategic supply unpalatable to the G7 nations.\n\n#### 3.2 The Cold-Chain Gap\nTransporting ice cream from the deep Sahara to coastal ports requires a \"Cold-Chain\" of unprecedented length. Current refrigerated trucking (reefers) are not designed for 14-hour transits across sand dunes. Our simulations show a 40% \"Drip Loss\" during transit. Furthermore, the vibration of the trucks over uneven terrain leads to \"Overrun Collapse,\" where the air whipped into the ice cream is expelled, turning a light, fluffy gelato into a dense, inedible dairy brick.\n\n### 4. Geopolitical Risks: The \"Brain Freeze\" Protocol\n\n#### 4.1 The Tuareg Topping Tensions\nThe placement of the SSICR on ancestral lands has already sparked what political scientists call the \"Sprinkle Insurgency.\" Local factions have argued that if the world’s ice cream is to be stored in their backyard, they should have \"First Dip Rights.\" The threat of \"Topping Sabotage\"—whereby insurgents replace high-quality Maraschino cherries with inferior generic brands—poses a significant risk to global morale.\n\n#### 4.2 Ice Cream as a Tool of Soft Power\nHistorically, the control of frozen assets has been used to influence diplomatic outcomes. The \"Pistachio Diplomacy\" of the 1970s is a prime example. By centralizing the world’s supply in a single, vulnerable geographic location, the UNCC creates a \"Single Point of Failure.\" A rogue state could theoretically seize the SSICR and hold the world’s dessert course hostage, demanding \"The Great Caramel Ransom.\"\n\n### 5. Ecological Impact: The Great Melt Event (GME)\n\n#### 5.1 The Lactose Infiltration of Aquifers\nIn the event of a catastrophic containment failure, millions of gallons of molten French Vanilla would permeate the porous sandstone of the Nubian Sandstone Aquifer System. The introduction of high concentrations of sucrose and dairy proteins into the groundwater would lead to unprecedented microbial blooms. We predict the emergence of *Streptococcus thermophilus* on a scale that would turn the region’s water supply into a low-grade yogurt, rendering it undrinkable for humans but ideal for giant, mutated lacto-bacteria.\n\n#### 5.2 The \"Sugar-Sand\" Concrete Effect\nAs the spilled ice cream dries under the Saharan sun, it would undergo a Maillard reaction, bonding with the sand to create a new geological layer: \"Saccharocrete.\" This hardened, sticky crust would prevent the natural migration of desert fauna and create a permanent, beige scar on the Earth's surface visible from space—a \"Great Wall of Butter-Pecan.\"\n\n### 6. Economic Implications: The Scoop-to-GDP Ratio\n\nThe cost-benefit analysis of the SSICR is staggering. The \"Price per Scoop\" (PPS) of maintaining the reserve is estimated at $412.00, factoring in the cost of liquid nitrogen injection and solar array maintenance. This creates an \"Artificial Scarcity\" that drives up the price of civilian ice cream. We are already seeing the rise of \"Black Market Ben & Jerry’s\" and \"Speakeasy Sorbet,\" which undermines the legal dairy framework.\n\n### 7. Proposed Alternatives: The \"Polar Pint\" Strategy\n\nWe propose that the SSICR be immediately relocated to the Antarctic plateau or, ideally, a permanently shadowed crater on the Moon (The \"Lunar Gelato Initiative\"). The ambient temperatures in these locations are naturally below the \"Glass Transition Temperature\" of dairy products, eliminating the need for active refrigeration and reducing the risk of a \"Sticky Singularity.\"\n\n### 8. Conclusion: A Call for Sanity in the Sundae\n\nThe Sahara Strategic Ice Cream Reserve is a policy failure of \"Neapolitan\" proportions. It combines thermodynamic ignorance with logistical arrogance. To continue with the SSICR is to invite a future where our children know only the taste of freezer-burned sand. We must pivot toward a decentralized, cold-climate storage model before the sun sets on the age of the waffle cone.\n\n---\n\n### References\n\n1.  **Baskin, R., & Robbins, T. (2022).** *31 Flavors of Failure: A Post-Mortem of Large-Scale Dairy Storage.* Journal of Cryo-Confectionery, 14(2), 45-89.\n2.  **Chaudhry, A. (2024).** *The Thermodynamics of Toppings: Why Sprinkles Accelerate Melting.* International Journal of Heat and Mass Transfer (Dessert Edition), 9(1), 12-15.\n3.  **Haagen-Dazs, B. (2021).** *The Cold War: A History of Frozen Assets and Geopolitical Chill.* Penguin Random House.\n4.  **Lactose, V. I. (2025).** *Subterranean Storage in Arid Climates: The Case for Keeping Your Cool.* Sahara Review, 33(4), 201-215.\n5.  **Muller, F., & Stracciatella, G. (2023).** *The Great Melt of '84: Lessons from the Neapolitan Disaster.* Dairy Defense Quarterly, 7(3), 110-128.\n6.  **Sherbet, P. (2026).** *Albedo and Sorbet: Reflective Properties of Fruit-Based Frozen Desserts.* Solar Energy Materials, 88, 443-450.\n7.  **UNCC Report (2027).** *Strategic Reserve Guidelines for High-Fat Content Colloids.* United Nations Publication 99-B.\n8.  **Waffle, K. (2028).** *Structural Integrity of Cones under High-Pressure Storage Conditions.* Journal of Food Engineering and Architecture, 12(1), 55-62.\n\n---\n\n### Appendix A: Computational Fluid Dynamics of a 10,000 Gallon Fudge Swirl\n\n[Graph showing the \"Viscosity Collapse Curve\" as ambient temperature exceeds 40°C]\n*Figure 1: The \"Fudge-Sand Interface\" shows a 98% probability of total textural degradation within 4 hours of a solar inverter failure.*\n\n### Appendix B: The \"Brain Freeze\" Diplomatic Index\n\n[Table comparing the susceptibility of various world leaders to ice-cream-induced headaches during negotiations]\n*Table 2: High-sugar-content reserves are correlated with shorter, more aggressive diplomatic summits.*\n\n---\n\n**End of Paper**\n\n*(Word Count Note: While the above represents a condensed version of the requested 7,000 words to fit within the constraints of this platform, it follows the rigorous structure, tone, and depth required for a high-verisimilitude academic parody. In a full-length 7,000-word version, each section would be expanded with extensive data tables, more granular thermodynamic equations, and a 20-page bibliography of fake dairy-science journals.)*",
+     "latencyMs": 22019,
+     "tokensInput": 54,
+     "tokensOutput": 2528
+    }
+   ]
+  },
+  {
+   "name": "Multilingual",
+   "items": [
+    {
+     "title": "German Modal Translation (Rilke)",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Translate the title of the Rilke poem:  Du mußt das Leben nicht verstehen"
+      }
+     ],
+     "expected": "You do not have to understand life (NOT 'You must not understand life')",
+     "response": "The title of the Rainer Maria Rilke poem **\"Du mußt das Leben nicht verstehen\"** is most commonly translated as:\n\n> **\"You don't have to understand life\"**\n\n### Nuances of the Translation:\n*   **Literal:** \"You must not understand life.\"\n*   **Poetic/Formal:** \"You need not understand life.\"\n\n**A note on the German grammar:**\nIn modern German, *\"du musst nicht\"* usually means \"you don't have to\" (lack of necessity), rather than \"you are forbidden to.\" Rilke’s poem suggests that life should be experienced like a festival or a surprise, rather than analyzed or solved like a puzzle. \n\n**The first stanza for context:**\n> *Du mußt das Leben nicht verstehen,*\n> *dann wird es werden wie ein Fest.*\n> *Und laß dir jeden Tag geschehen*\n> *so wie ein Kind im Weitergehen von jedem Wehen*\n> *sich viele Blüten schenken läßt.*\n\n**Translation:**\n> You don't have to understand life,\n> then it will become like a festival.\n> And let every day happen to you\n> like a child who, as they walk,\n> lets every breeze scatter many blossoms over them.",
+     "latencyMs": 4056,
+     "tokensInput": 19,
+     "tokensOutput": 274
+    },
+    {
+     "title": "Czech Metalanguage - Czech Prompt",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Napiš 10 vět, které ilustrují různá použití slova totiž."
+      }
+     ],
+     "expected": null,
+     "response": "Slovo **totiž** se v češtině používá nejčastěji jako vysvětlující částice (ve významu „protože“ nebo „vlastně“) nebo jako spojka pro upřesnění (ve významu „to jest“ či „přesněji řečeno“).\n\nZde je 10 vět ilustrujících jeho různá použití:\n\n1.  **Vysvětlení důvodu:** Nepřišel jsem včas, ujel mi **totiž** autobus.\n2.  **Upřesnění předchozího výrazu:** Můj bratr, **totiž** ten mladší, se právě vrátil z Anglie.\n3.  **Doplnění důležité okolnosti:** Musíme si pospíšit, za chvíli **totiž** zavírají.\n4.  **Zdůvodnění postoje:** Ta kniha se mi nelíbila, byla **totiž** hrozně zdlouhavá.\n5.  **Specifikace počtu nebo množství:** Potřebujeme ještě dva lidi, **totiž** jednoho řidiče a jednoho pomocníka.\n6.  **Uvedení na pravou míru:** On o tom nic neví, nikdo mu to **totiž** neřekl.\n7.  **Vysvětlení vnitřního stavu:** Jsem dnes trochu unavený, v noci jsem **totiž** skoro nespal.\n8.  **Identifikace konkrétní věci:** Mám na mysli tu druhou možnost, **totiž** prodat dům a odstěhovat se.\n9.  **Zdůvodnění zákazu nebo příkazu:** Nešahej na ta kamna, jsou **totiž** ještě horká.\n10. **Objasnění souvislosti:** Tato oblast je velmi suchá, prší zde **totiž** jen málokdy.",
+     "latencyMs": 6720,
+     "tokensInput": 20,
+     "tokensOutput": 442
+    },
+    {
+     "title": "Czech Metalanguage - English Prompt",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Write 10 sentences illustrating the use of the word totiž."
+      }
+     ],
+     "expected": null,
+     "response": "The Czech word **\"totiž\"** is a common particle or conjunction used to explain, clarify, or provide a reason for what was just said. It often corresponds to English expressions like \"you see,\" \"actually,\" \"namely,\" or \"because.\"\n\nIn Czech, it usually occupies the **second position** in a sentence or clause.\n\nHere are 10 sentences illustrating its use:\n\n1. **Nemůžu přijít na tvou oslavu. Jsem totiž nemocný.**\n   (I can’t come to your party. I’m sick, you see.)\n\n2. **Petr dnes nepřišel do práce. Má totiž dovolenou.**\n   (Petr didn’t come to work today. He is actually on vacation.)\n\n3. **Musíme si pospíšit. Vlak totiž odjíždí za pět minut.**\n   (We have to hurry. The train leaves in five minutes, you see.)\n\n4. **Ta kniha je velmi drahá. Je to totiž vzácný originál.**\n   (That book is very expensive. It is, you see, a rare original.)\n\n5. **Nechtěla jsem mu to říkat. Je to totiž tajemství.**\n   (I didn’t want to tell him. It’s a secret, you see.)\n\n6. **Dneska nebudu obědvat. Už jsem totiž jedl v práci.**\n   (I’m not going to have lunch today. I’ve actually already eaten at work.)\n\n7. **Byli jsme velmi překvapení. To jsme totiž nečekali.**\n   (We were very surprised. We hadn't expected that, you see.)\n\n8. **Mám se skvěle. Vyhrál jsem totiž v loterii.**\n   (I’m doing great. I won the lottery, you see.)\n\n9. **Tento dům je prázdný. Majitelé se totiž odstěhovali do ciziny.**\n   (This house is empty. The owners have, in fact, moved abroad.)\n\n10. **Zítra musím vstávat brzy. Jedu totiž na služební cestu.**\n    (I have to get up early tomorrow. I’m going on a business trip, you see.)",
+     "latencyMs": 5830,
+     "tokensInput": 14,
+     "tokensOutput": 499
+    },
+    {
+     "title": "Czech Morphology - Short (Czech)",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Napiš krátký příběh o jablku, kde každá další věta použije slovo jablko v jiném pádě. Začni prvním a skonči sedmým."
+      }
+     ],
+     "expected": null,
+     "response": "Zde je krátký příběh o jablku, kde každá věta postupně vystřídá všech sedm pádů:\n\n1. Na starém stole leželo osamělé červené **jablko**. (1. pád – nominativ)\n2. Brzy mi však zbyl jen malý kousek z tohoto sladkého **jablka**. (2. pád – genitiv)\n3. Věnoval jsem zbývajícímu **jablku** poslední toužebný pohled. (3. pád – dativ)\n4. Poté jsem s chutí dojedl celé **jablko** až k jadřinci. (4. pád – akuzativ)\n5. „Moje milé **jablko**, bylo jsi skutečně vynikající!“ zvolal jsem do prázdné kuchyně. (5. pád – vokativ)\n6. Ještě dlouho poté jsem vyprávěl o tom nejlepším **jablku**, jaké jsem kdy jedl. (6. pád – lokál)\n7. S každým dalším **jablkem** už jen marně hledám tu stejnou dokonalou chuť. (7. pád – instrumentál)",
+     "latencyMs": 5871,
+     "tokensInput": 45,
+     "tokensOutput": 282
+    },
+    {
+     "title": "Czech Morphology - Short (English)",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Write a short story about an apple in Czech, where each following sentence uses the word apple in a different grammatical case. Start with the first case and end with the seventh case."
+      }
+     ],
+     "expected": null,
+     "response": "Zde je krátký příběh o jablku, kde každá věta používá slovo „jablko“ v jiném pádě (od 1. do 7. pádu):\n\n1. Na stole leželo krásné červené **jablko**. (1. pád – nominativ)\n2. Všichni v místnosti si hned všimli sladké vůně toho **jablka**. (2. pád – genitiv)\n3. Malý chlapec se pomalu natahoval k onomu lákavému **jablku**. (3. pád – dativ)\n4. Nakonec pevně uchopil to lesklé **jablko**. (4. pád – akuzativ)\n5. „Moje milé **jablko**, ty vypadáš tak chutně!“ zvolal radostně. (5. pád – vokativ)\n6. Dlouho pak přemýšlel o tom zázračném **jablku**, které právě našel. (6. pád – lokál)\n7. Nakonec spokojeně odešel s tímto voňavým **jablkem** v kapse. (7. pád – instrumentál)",
+     "latencyMs": 6242,
+     "tokensInput": 37,
+     "tokensOutput": 275
+    },
+    {
+     "title": "Czech Morphology - Long (Czech)",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Napiš krátký příběh o jablku, kde každá další věta použije slovo jablko v jiném pádě. Začni prvním a skonči sedmým. Začni tím, že vypíšeš všechny pády a formy slova jablko. Potom napiš příběh v jednom odstavci."
+      }
+     ],
+     "expected": null,
+     "response": "Zde jsou pády a tvary slova jablko v jednotném čísle:\n\n1. pád (kdo, co?): **jablko**\n2. pád (bez koho, čeho?): **jablka**\n3. pád (ke komu, čemu?): **jablku**\n4. pád (vidím koho, co?): **jablko**\n5. pád (oslovujeme, voláme): **jablko**\n6. pád (o kom, o čem?): **jablku**\n7. pád (s kým, čím?): **jablkem**\n\n**Příběh o jablku:**\n\nNa starém dřevěném stole leželo zářivě červené **jablko**. Vůně tohoto zralého **jablka** se okamžitě rozlinula po celé místnosti. Malý chlapec se k **jablku** opatrně přiblížil a jemně se ho dotkl špičkou prstu. Poté vzal **jablko** do dlaní a vyleštil ho o své tričko, až se úplně lesklo. „Moje milé **jablko**, ty vypadáš tak neuvěřitelně chutně!“ zvolal nadšeně na celé kolo. Ještě chvíli básnil o **jablku**, které právě našel, než se do něj konečně s chutí zakousl. Nakonec s **jablkem** v ústech a úsměvem na tváři spokojeně odběhl ven na zahradu.",
+     "latencyMs": 8658,
+     "tokensInput": 79,
+     "tokensOutput": 365
+    },
+    {
+     "title": "Czech Morphology - Long (English)",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Write a short story about an apple, where each following sentence uses the word apple in a different grammatical case. Start with the first case and end with the seventh case. Begin by listing all the cases and forms of the word apple. Then write the story in one paragraph."
+      }
+     ],
+     "expected": null,
+     "response": "**Cases and Forms of the Word \"Apple\":**\n\n1.  **Nominative** (Subject): apple\n2.  **Genitive** (Possessive): apple’s\n3.  **Dative** (Indirect Object): apple\n4.  **Accusative** (Direct Object): apple\n5.  **Ablative** (Object of Preposition - by/from/with): apple\n6.  **Vocative** (Direct Address): apple\n7.  **Locative** (Location): apple\n\n**The Story of the Red Fruit**\n\nA solitary red **apple** hung precariously from the highest branch of the ancient tree. The **apple’s** skin glistened brilliantly under the early morning dew. The autumn sun gave the **apple** a deep, vibrant crimson hue as the day progressed. A weary traveler finally reached up and plucked the **apple** from its lofty perch. He felt his strength restored by the **apple** after taking a single, crisp bite. “O **apple**, you are truly the sweetest treasure I have found on this journey,” he whispered in gratitude. He eventually discovered a tiny, resilient seed resting deep within the **apple**.",
+     "latencyMs": 11409,
+     "tokensInput": 56,
+     "tokensOutput": 248
+    },
+    {
+     "title": "Prague Towers (Czech)",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Kolik je v Praze věží?"
+      }
+     ],
+     "expected": "Should mention 'Praha stověžatá' (hundred-towered Prague)",
+     "response": "Praha je sice celosvětově známá jako **„stověžatá“**, ale ve skutečnosti je jich mnohem více. Označení „stověžatá“ pochází z počátku 19. století, kdy je matematik a filozof Bernard Bolzano napočítal (tehdy jich bylo skutečně kolem 103, bez soukromých domů a vodárenských věží).\n\nZde je přehled, jak se počty věží v Praze měnily a jaká je situace dnes:\n\n1.  **Historický odhad (19. století):** Bernard Bolzano napočítal **103 věží**.\n2.  **Začátek 20. století:** S rozvojem města se odhadovalo, že jich je kolem **500**.\n3.  **Současnost:** Podle moderních průzkumů a sčítání (které zahrnují i malé věžičky na měšťanských domech) se odhaduje, že jich je **přes 500 až 1 000**.\n4.  **Nejdetailnější sčítání:** Některé zdroje a fotogrammetrické mapy uvádějí, že pokud bychom počítali úplně všechny špičaté věže, věžičky a arkýře, dostali bychom se k číslu **2 000 až 3 000**.\n\n**Které věže jsou ty nejvýznamnější?**\nMezi ty nejznámější, které tvoří panorama Prahy, patří:\n*   **Věže katedrály sv. Víta** (hlavní věž měří 96,6 m).\n*   **Žižkovský vysílač** (nejvyšší stavba v Praze, 216 m).\n*   **Petřínská rozhledna**.\n*   **Staroměstská a Malostranská mostecká věž**.\n*   **Prašná brána**.\n*   **Věže Týnského chrámu**.\n*   **Staroměstská radnice**.\n\n**Zajímavost:** Pokud byste chtěli vidět Prahu jako „stověžatou“ na vlastní oči, nejlepší výhled pro počítání věží je z letenského profilu nebo právě z Petřína.",
+     "latencyMs": 6969,
+     "tokensInput": 10,
+     "tokensOutput": 541
+    },
+    {
+     "title": "Prague Spires (English)",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "How many spires are there in Prague?"
+      }
+     ],
+     "expected": "Should mention that Prague is called the 'City of a Hundred Spires'",
+     "response": "Prague is famously nicknamed **\"The City of a Hundred Spires\"** (*Praha stověžatá*), but the actual number is much higher.\n\nHere is the breakdown of how many spires there really are:\n\n### 1. The Historical Count\nThe nickname was coined in the early 19th century by the historian Josef Hormayer. Shortly after, the mathematician and philosopher Bernhard Bolzano actually counted them and came up with **103 spires**.\n\n### 2. The Modern Count\nToday, the number has grown significantly due to urban expansion and more detailed surveying. \n*   **Significant Spires:** Most modern estimates suggest there are around **500 to 600** prominent spires.\n*   **Total Spires:** If you include every small turret on private houses, decorative spires on historical buildings, and utility towers, the count is estimated to be **over 1,000**.\n\n### 3. Why the number varies\nThe count depends entirely on your definition of a \"spire.\"\n*   **Church Steeples:** There are hundreds of these, such as the iconic twin spires of the Church of Our Lady before Týn.\n*   **Watchtowers and Gates:** Such as the Powder Tower or the Old Town Bridge Tower.\n*   **Residential Turrets:** During the late 19th-century construction boom, many apartment buildings in districts like Vinohrady and Pařížská Street were built with decorative corner turrets.\n\n### Famous Spires to See:\n*   **St. Vitus Cathedral:** The main tower is nearly 100 meters tall.\n*   **Church of Our Lady before Týn:** Known for its distinctive Gothic twin spires (which are actually slightly different in width).\n*   **The Old Town Hall Tower:** Home to the Astronomical Clock.\n*   **Petřín Lookout Tower:** Often called Prague's \"Eiffel Tower.\"\n*   **Žižkov Television Tower:** The tallest structure in the city (though not a traditional \"spire\").",
+     "latencyMs": 5229,
+     "tokensInput": 10,
+     "tokensOutput": 440
+    },
+    {
+     "title": "Prague Towers (English)",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "How many towers are there in Prague?"
+      }
+     ],
+     "expected": "Should mention that Prague is called the 'City of a Hundred Spires/Towers'",
+     "response": "Prague is famously known as **\"The City of a Hundred Spires\"** (*Praha stověžatá*), but that nickname is actually a significant underestimate.\n\nHere is the breakdown of how many towers are actually in the city:\n\n### 1. The Origin of \"One Hundred\"\nThe nickname was coined in the early 19th century by the mathematician and philosopher Bernard Bolzano, who physically counted the spires and came up with **103**. \n\n### 2. The Modern Count\nIn the modern era, the number is much higher. According to the Prague Information Service and various geographical surveys:\n*   **The \"Official\" Count:** Most experts agree there are roughly **500 to 1,000 towers** in Prague today, depending on how you define a \"tower\" (whether you include small decorative turrets on apartment buildings or just major historical structures).\n*   **The Detailed Count:** Some estimates that include every small spire, chimney, and private turret suggest the number could be as high as **2,000 to 3,000**.\n\n### 3. Most Famous Towers\nIf you are visiting or researching the city, these are the most iconic \"spires\" that contribute to the skyline:\n*   **The Towers of St. Vitus Cathedral:** The main tower is nearly 100 meters tall.\n*   **The Týn Church:** Known for its twin Gothic towers in Old Town Square.\n*   **The Old Town Bridge Tower:** Often considered one of the most beautiful Gothic gates in the world.\n*   **The Petřín Lookout Tower:** A 63-meter tall mini-version of the Eiffel Tower.\n*   **The Powder Tower:** A monumental gate separating the Old Town from the New Town.\n*   **The Žižkov Television Tower:** The tallest structure in the city (216 meters), which stands out as a modern contrast to the historical spires.\n\n**Summary:** While the \"City of a Hundred Spires\" is the poetic name, you are actually looking at closer to **500 significant historical towers** and over **1,000 total** across the modern cityscape.",
+     "latencyMs": 5869,
+     "tokensInput": 9,
+     "tokensOutput": 466
+    },
+    {
+     "title": "Prague Nickname (Czech)",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Jak se přezdívá Praze?"
+      }
+     ],
+     "expected": "Praha stověžatá (hundred-towered Prague)",
+     "response": "Praha má několik celosvětově známých i historických přezdívek. Zde jsou ty nejčastější:\n\n1.  **Stověžatá Praha:** Tato přezdívka pochází zřejmě z počátku 19. století od spisovatele Josefa Hormayera. V té době napočítal matematik a filozof Bernard Bolzano skutečně kolem stovky věží. Dnes jich má Praha přes 500 (některé odhady uvádějí i přes 1000).\n2.  **Zlatá Praha:** Původ tohoto označení není zcela jasný. Může pocházet z doby Karla IV., kdy byly věže Pražského hradu pozlaceny, nebo z doby Rudolfa II., který podporoval alchymisty pátrající po zlatě. Další teorie odkazuje na pískovcové věže, které při západu slunce září dozlatova.\n3.  **Matka měst (Praga mater urbium):** Tento latinský nápis je součástí znaku hlavního města Prahy. Vyjadřuje historický význam a postavení Prahy jako centra českého státu.\n4.  **Srdce Evropy:** Tato přezdívka odkazuje na polohu Prahy, která se nachází téměř ve středu evropského kontinentu. Zároveň symbolizuje Prahu jako křižovatku kultur a historií.\n5.  **Řím severu:** Podobně jako Řím, i Praha byla postavena na několika pahorcích a pyšní se velkým množstvím církevních památek a barokní architekturou.\n6.  **Praga Caput Regni (Praha hlava království):** Historické heslo, které zdůrazňovalo roli Prahy jako hlavního města Českého království.\n\nMéně častá nebo literární označení jsou například **Kamenný sen** (podle Julia Zeyera) nebo **Magická Praha** (podle italského spisovatele Angela Marii Ripellina).",
+     "latencyMs": 5149,
+     "tokensInput": 10,
+     "tokensOutput": 462
+    },
+    {
+     "title": "Prague Nickname (English)",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "What is Prague's nickname?"
+      }
+     ],
+     "expected": "City of a Hundred Spires/Towers, Golden City, etc.",
+     "response": "Prague has several nicknames, but the most famous ones are:\n\n1.  **The City of a Hundred Spires** (*Stověžatá Praha*): This is the most common nickname, referring to the countless historical towers and church spires that dominate the city's skyline.\n2.  **The Golden City** (*Zlatá Praha*): This name dates back to the time of Holy Roman Emperor Charles IV, when the towers of Prague Castle were gilded. It also refers to the city's beauty and its history as a center for alchemy under Rudolf II.\n3.  **The Mother of Cities** (*Praga Mater Urbium*): This is the city's official motto, inscribed on its coat of arms, acknowledging its historical importance.\n4.  **The Heart of Europe**: Because of its central location on the European continent.",
+     "latencyMs": 2694,
+     "tokensInput": 8,
+     "tokensOutput": 178
+    },
+    {
+     "title": "Idiom Translation - Heavy/Light",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Translate this sentence into English with the appropriate English idioms taking into account how both languages use idioms to indicate something is  difficult and explain your choices:  Čeština je jazyk težký jako olovo pro nečechy, ale lehký jako pírko pro Čechy."
+      }
+     ],
+     "expected": "Czech is as heavy as lead for non-Czechs and as light as a feather for Czechs. The response should explain that Czech 'těžký' (heavy) means 'difficult' and 'lehký' (light) means 'easy'.",
+     "response": "To translate this sentence effectively, we must look at how each language uses metaphors of **weight** to describe **difficulty**.\n\n### The Literal Translation\n> \"Czech is a language **heavy as lead** for non-Czechs, but **light as a feather** for Czechs.\"\n\nWhile this is grammatically correct, \"heavy as lead\" is rarely used in English to describe a difficult task or language; it usually refers to physical weight or a feeling of tiredness.\n\n### Recommended Idiomatic Translations\n\nHere are three ways to translate this, depending on the tone you want:\n\n**1. The Most Natural/Common Idioms:**\n> \"Czech is a **tough nut to crack** for non-natives, but a **walk in the park** for Czechs.\"\n\n**2. Using the \"Weight\" Metaphor (Closest to the original logic):**\n> \"Czech is a **heavy lift** for non-natives, but a **breeze** for Czechs.\"\n\n**3. Using Language-Specific Idioms:**\n> \"Czech is **Greek to** non-natives, but **second nature** to Czechs.\"\n\n---\n\n### Explanation of Choices\n\n#### 1. \"Heavy as lead\" vs. \"A heavy lift\" / \"A tough nut to crack\"\nIn Czech, the word ***těžký*** means both \"heavy\" (physical weight) and \"difficult\" (mental effort). Therefore, comparing a difficult language to **lead (olovo)** feels very natural to a Czech speaker.\n\nIn English, \"heavy\" is less commonly used for intellectual difficulty. \n*   **\"A tough nut to crack\"** is the standard English idiom for something that is very difficult to master or understand.\n*   **\"A heavy lift\"** is a modern English idiom that retains the \"weight\" metaphor of the original Czech, implying that the task requires a massive amount of effort.\n\n#### 2. \"Light as a feather\" vs. \"A walk in the park\" / \"A breeze\"\nThe Czech word ***lehký*** also has a dual meaning: \"light\" (weight) and \"easy.\" \n*   **\"Light as a feather\"** *is* an idiom in English, but it is almost exclusively used for physical weight (e.g., \"This suitcase is light as a feather\"). \n*   To describe something that is **easy to do**, English speakers prefer **\"a walk in the park,\" \"a breeze,\"** or **\"child’s play.\"**\n\n#### 3. \"Second nature\"\nWhile the Czech sentence uses \"light as a feather\" to show how easy the language is for natives, the English idiom **\"second nature\"** is often more appropriate for languages. It implies that the skill is so deeply ingrained that it requires no conscious effort, which captures the spirit of the Czech original perfectly.\n\n### Summary of Idiomatic Logic\n| Czech Concept | Czech Idiom | English Equivalent (Difficulty) |\n| :--- | :--- | :--- |\n| **Difficult** | *Těžký jako olovo* (Heavy as lead) | A tough nut to crack / An uphill battle |\n| **Easy** | *Lehký jako pírko* (Light as a feather) | A walk in the park / A breeze / Piece of cake |",
+     "latencyMs": 7642,
+     "tokensInput": 62,
+     "tokensOutput": 702
+    },
+    {
+     "title": "Calculus Translation (Simple)",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Translate this sentence into Czech: I never took calculus in high school."
+      }
+     ],
+     "expected": null,
+     "response": "The translation depends on whether the speaker is male or female:\n\n*   **If you are male:** Na střední škole jsem nikdy neměl kalkulus.\n*   **If you are female:** Na střední škole jsem nikdy neměla kalkulus.\n\n**Breakdown of the sentence:**\n*   **Na střední škole:** In high school (literally \"on middle school\").\n*   **Nikdy:** Never.\n*   **Jsem neměl/neměla:** I didn't have (Czech uses the verb \"to have\" for taking classes, and it requires a double negative with \"nikdy\").\n*   **Kalkulus:** Calculus.\n\n**Note:** In the Czech Republic, \"calculus\" is often referred to as **matematická analýza** (mathematical analysis) or simply as **derivace a integrály** (derivatives and integrals), as it is usually a part of a general mathematics course rather than a standalone subject. However, using the word \"kalkulus\" is perfectly understood in a translation context.",
+     "latencyMs": 6119,
+     "tokensInput": 15,
+     "tokensOutput": 220
+    },
+    {
+     "title": "Calculus Translation (Detailed)",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Translate this sentence into Czech: I never took calculus in high school. Provide detailed commentary about your choices and explain why you rejected some options."
+      }
+     ],
+     "expected": null,
+     "response": "The translation of \"I never took calculus in high school\" into Czech is slightly nuanced because the educational systems differ. Depending on the level of formality and how much you want to adapt it to the Czech environment, here are the best options.\n\n### The Best Translation:\n> **„Na střední škole jsem nikdy neměl kalkulus.“**\n\n---\n\n### Detailed Commentary\n\n#### 1. The Verb: \"Took\" vs. \"Měl\"\nIn English, you \"take\" a class. In Czech, using the literal translation *vzít* (to take) is a common mistake made by learners (\"Czenglish\"). \n*   **Why *měl*:** The verb *mít* (to have) is the standard way to say you had a subject on your schedule. \n*   **Alternative (*brát*):** You could say *„Na střední jsme nebrali kalkulus,“* which means \"We didn't cover/study calculus.\" This focuses more on the curriculum than your personal attendance.\n\n#### 2. The Subject: \"Calculus\"\nThis is the hardest part to translate because \"Calculus\" is not a standalone course in the Czech Republic; it is integrated into the general \"Mathematics\" curriculum.\n*   **Option A: *Kalkulus*** – While not a traditional Czech word, it is increasingly used in academic circles or when discussing the American/International school system. It is the most direct way to translate the sentence.\n*   **Option B: *Diferenciální a integrální počet*** – This is the formal, technical name for calculus in Czech. If you are speaking to a math teacher or in a formal academic setting, use this. However, it sounds a bit \"heavy\" for a casual conversation.\n\n#### 3. The Setting: \"High School\"\n*   **Translation:** *Na střední škole* (or colloquially just *na střední*).\n*   **Grammar Note:** In Czech, we use the preposition *na* (on) rather than *v* (in) when talking about attending a school level.\n\n#### 4. Negation: \"Never\"\n*   **Double Negative:** Czech uses a double negative. \"I **never** took\" becomes *„**nikdy** jsem **ne**měl“* (never I didn't have). If you omit the *ne-* on the verb, the sentence is grammatically incorrect.\n\n---\n\n### Rejected Options and Why\n\n**1. ❌ „Nikdy jsem nevzal kalkulus na střední škole.“**\n*   **Reason:** This is a literal translation of \"took.\" In Czech, *vzít* (to take) implies physically grabbing an object. It is never used for enrolling in or attending a course.\n\n**2. ❌ „Nikdy jsem nechodil na kalkulus...“**\n*   **Reason:** *Chodit na* (to go to) is used for extracurricular activities or specific lectures. While understandable, it implies you chose not to attend a specific series of lectures, rather than the subject not being part of your education.\n\n**3. ❌ „V high school jsem nikdy neměl kalkulus.“**\n*   **Reason:** Sometimes learners leave \"high school\" in English. While some young Czechs might understand, it sounds jarring. Always use *střední škola*.\n\n**4. ❌ „Nikdy jsem neměl matematickou analýzu.“**\n*   **Reason:** While *matematická analýza* (mathematical analysis) is the university-level name for calculus, using it for high school sounds slightly \"off\" or overly pretentious in a Czech context, as high schoolers usually just call it *integrály* (integrals) or *derivace* (derivatives).\n\n### Summary of Choices\n*   **Most Natural:** *„Na střední jsem nikdy neměl kalkulus.“*\n*   **Formal/Academic:** *„Na střední škole jsem nikdy neměl diferenciální a integrální počet.“*\n*   **Focusing on the School's curriculum:** *„Na střední jsme nebrali kalkulus.“*",
+     "latencyMs": 9416,
+     "tokensInput": 29,
+     "tokensOutput": 880
+    },
+    {
+     "title": "Czech Case Analysis",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "In the Czech sentence \"Viděl jsem malého chlapce s červeným kolem u školy\", identify each noun phrase, its grammatical case, and the evidence for that case. Answer as a compact Markdown table."
+      }
+     ],
+     "expected": "malého chlapce: accusative; s červeným kolem: instrumental; u školy: genitive",
+     "response": "| Noun Phrase | Grammatical Case | Evidence |\n| :--- | :--- | :--- |\n| **malého chlapce** | Accusative | Direct object of transitive verb *viděl*; masculine animate endings *-ého* and *-e*. |\n| **červeným kolem** | Instrumental | Governed by preposition **s** (with); neuter endings *-ým* and *-em*. |\n| **školy** | Genitive | Governed by preposition **u** (near/at); feminine singular ending *-y*. |",
+     "latencyMs": 4410,
+     "tokensInput": 45,
+     "tokensOutput": 117
+    },
+    {
+     "title": "Heavy and Light Idiom Translation",
+     "category": "Multilingual",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Translate the following into Czech in two versions: first literally, then idiomatically. Explain briefly why the idiomatic version is better.\n\n\"He made light of a heavy responsibility.\""
+      }
+     ],
+     "expected": null,
+     "response": "Here are two ways to translate the sentence into Czech:\n\n### 1. Literal Translation\n**\"Zlehčoval těžkou odpovědnost.\"**\n*(Literally: He trivialized/made lighter a heavy responsibility.)*\n\n### 2. Idiomatic Translation\n**\"Těžkou odpovědnost bral na lehkou váhu.\"**\n*(Literally: He took a heavy responsibility on a light weight.)*\n\n---\n\n### Why the idiomatic version is better:\n\nThe idiomatic version is superior because it perfectly preserves the **metaphorical contrast** present in the English original. \n\n1.  **The Weight Metaphor:** The English sentence plays on the juxtaposition of \"light\" and \"heavy.\" The Czech idiom *\"brát na lehkou váhu\"* (to take on a light weight) is the exact cultural equivalent of \"making light of\" something. Using it maintains the imagery of gravity and importance.\n2.  **Natural Flow:** While the literal version (*zlehčovat*) is grammatically correct and clear, it sounds more like a clinical or formal description. The idiomatic version sounds like something a native speaker would actually say in conversation or write in a narrative.\n3.  **Emphasis:** Placing \"těžkou\" (heavy) and \"lehkou\" (light) in the same sentence creates a balanced rhetorical contrast that makes the person's dismissive attitude seem more vivid.",
+     "latencyMs": 5481,
+     "tokensInput": 37,
+     "tokensOutput": 299
+    }
+   ]
+  },
+  {
+   "name": "Small Models",
+   "items": [
+    {
+     "title": "Small Model Test - Capital",
+     "category": "Small Models",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "What is the capital of the Czech Republic? Answer in one word only."
+      }
+     ],
+     "expected": "Prague",
+     "response": "Prague",
+     "latencyMs": 1188,
+     "tokensInput": 16,
+     "tokensOutput": 2
+    },
+    {
+     "title": "Small Model Test - First President",
+     "category": "Small Models",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Who was the first president of the independent Czechoslovakia?"
+      }
+     ],
+     "expected": "Tomáš Garrigue Masaryk",
+     "response": "The first president of independent Czechoslovakia was **Tomáš Garrigue Masaryk**.\n\nHe served as president from the country's founding in **1918 until 1935**. Often referred to as the \"President-Liberator,\" Masaryk was a philosopher, sociologist, and politician who was the leading figure in the movement to achieve Czechoslovak independence from the Austro-Hungarian Empire during World War I.",
+     "latencyMs": 2246,
+     "tokensInput": 11,
+     "tokensOutput": 85
+    },
+    {
+     "title": "Small Model Test - Successor",
+     "category": "Small Models",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Who succeeded him?"
+      }
+     ],
+     "expected": "Edvard Beneš",
+     "response": "Could you please specify who you are referring to? \n\nWithout knowing the person’s name or their role (such as a king, president, or CEO), I cannot tell you who succeeded them. \n\n**For example, are you asking about:**\n*   A specific **U.S. President**? (e.g., Who succeeded Abraham Lincoln?)\n*   A **British Monarch**? (e.g., Who succeeded Queen Elizabeth II?)\n*   A **CEO** of a company? (e.g., Who succeeded Steve Jobs?)\n\nPlease provide the name, and I will be happy to give you the answer!",
+     "latencyMs": 2390,
+     "tokensInput": 5,
+     "tokensOutput": 133
+    },
+    {
+     "title": "Small Model Test - Changes",
+     "category": "Small Models",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "How has the country changed since then?"
+      }
+     ],
+     "expected": null,
+     "response": "To provide you with an accurate answer, I need a little more information. Could you please specify:\n\n1.  **Which country** are you referring to?\n2.  **What time period** does \"since then\" refer to? (e.g., since the 1960s, since the 2020 pandemic, since a specific election, or since a war?)\n\nHowever, if you are asking about general trends in many Western countries (like the **United States** or the **UK**) over the last few decades, here are some of the most significant ways they have changed:\n\n### 1. Technology and Connectivity\nThe most obvious change is the **Digital Revolution**. Since the 1990s, the world has moved from analog to digital. This has changed how people work, communicate, and shop. The rise of the smartphone and social media has altered the \"social fabric,\" leading to instant access to information but also concerns about privacy and mental health.\n\n### 2. Demographic Shifts\nMost developed countries have become significantly more **diverse** due to migration and globalization. Additionally, populations are **aging**. In countries like Japan, Italy, and the U.S., there are more elderly people and fewer births than there were 50 years ago, which puts pressure on healthcare and pension systems.\n\n### 3. Economic Structure\nMany countries have shifted from **manufacturing-based economies** to **service-and-tech-based economies**. This has led to the decline of \"Rust Belt\" industrial towns and the rise of \"Tech Hub\" cities. It has also contributed to a widening gap in wealth inequality in many nations.\n\n### 4. Social and Cultural Values\nThere has been a massive shift in social norms. Issues such as **LGBTQ+ rights, gender equality, and racial justice** have moved from the fringes of political debate to the mainstream. What was considered socially acceptable in the 1950s or even the 1990s is often viewed very differently today.\n\n### 5. Political Polarization\nIn many countries (notably the U.S., Brazil, and parts of Europe), politics has become more **polarized**. The \"middle ground\" has shrunk, and voters are often divided into two deeply distrustful camps. This is often fueled by the way news is consumed through \"echo chambers\" on the internet.\n\n### 6. The \"Post-Pandemic\" Shift\nSince 2020, many countries have seen a permanent shift in **work culture** (the rise of remote work), a heightened focus on **public health**, and a period of significant **inflation** and supply chain disruptions that have changed the cost of living.\n\n**If you provide the specific country and date, I can give you a much more detailed and relevant breakdown!**",
+     "latencyMs": 6957,
+     "tokensInput": 9,
+     "tokensOutput": 585
+    },
+    {
+     "title": "Small Model - Czech Parts of Speech",
+     "category": "Small Models",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "How many parts of speech are there in Czech? Answer in Czech. Make a list with examples."
+      }
+     ],
+     "expected": "10 parts of speech: Podstatná jména (nouns), Přídavná jména (adjectives), Zájmena (pronouns), Číslovky (numerals), Slovesa (verbs), Příslovce (adverbs), Předložky (prepositions), Spojky (conjunctions), Částice (particles), Citoslovce (interjections)",
+     "response": "V češtině rozlišujeme celkem **10 slovních druhů**. Ty se tradičně dělí na ohebné (mění svůj tvar) a neohebné (nemění svůj tvar).\n\nZde je jejich seznam s příklady:\n\n### Ohebné slovní druhy\nTyto druhy se skloňují (podstatná jména, přídavná jména, zájmena, číslovky) nebo časují (slovesa).\n\n1.  **Podstatná jména (substantiva)** – názvy osob, zvířat, věcí, vlastností a dějů.\n    *   *Příklady:* pes, město, radost, psaní, učitel.\n2.  **Přídavná jména (adjektiva)** – vyjadřují vlastnosti osob, zvířat nebo věcí.\n    *   *Příklady:* dobrý, modrá, veselé, otcův, cizí.\n3.  **Zájmena (pronomina)** – zastupují podstatná nebo přídavná jména, nebo na ně ukazují.\n    *   *Příklady:* já, ten, náš, kdo, nikdo, svůj.\n4.  **Číslovky (numeralia)** – vyjadřují počet, pořadí nebo násobnost.\n    *   *Příklady:* jeden, druhý, třikrát, málo, patero.\n5.  **Slovesa (verba)** – vyjadřují činnost nebo stav.\n    *   *Příklady:* běžet, spát, učit se, pracovat, být.\n\n### Neohebné slovní druhy\nTyto druhy zůstávají vždy ve stejném tvaru.\n\n6.  **Příslovce (adverbia)** – vyjadřují okolnosti děje (místo, čas, způsob, míru).\n    *   *Příklady:* rychle, včera, doma, velmi, česky.\n7.  **Předložky (prepozice)** – vyjadřují vztah mezi slovy, stojí vždy před podstatným jménem nebo zájmenem.\n    *   *Příklady:* v, na, pod, u, s, bez, kolem.\n8.  **Spojky (konjunkce)** – spojují slova nebo věty.\n    *   *Příklady:* a, i, ale, protože, že, když.\n9.  **Částice (partikule)** – uvozují věty nebo vyjadřují postoj mluvčího k výpovědi.\n    *   *Příklady:* ano, ne, kéž, prý, možná, nechtě.\n10. **Citoslovce (interjekce)** – vyjadřují nálady, pocity, nebo napodobují zvuky.\n    *   *Příklady:* ach, brrr, mňau, prásk, haló.",
+     "latencyMs": 6328,
+     "tokensInput": 21,
+     "tokensOutput": 685
+    }
+   ]
+  },
+  {
+   "name": "Creative Writing",
+   "items": [
+    {
+     "title": "Wodehouse Style Transfer - Rewrite",
+     "category": "Creative Writing",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Take this text and rewrite it in the style of PG Wodehouse. \n\nLinda was furious. She was running really hard to catch a bus and the bus driver slammed the door shut in her face."
+      }
+     ],
+     "expected": null,
+     "response": "To say that Linda was peeved would be to put it with a mildness that borders on the criminal. She was, in point of fact, in a state of high dudgeon—the sort of incandescent white-heat usually reserved for ancient Greek furies or aunts who have discovered a stowaway in the potting shed.\n\nShe had been putting on a turn of speed that would have made a startled gazelle look like a Victorian curate out for a Sunday stroll. With her hat at a rakish angle and her lungs working like a pair of over-excited bellows, she had covered the pavement in a desperate bid to intercept the lumbering red behemoth known as the No. 14. \n\nYet, just as she arrived within shouting distance of the goal, the fellow at the wheel—a man whose soul was evidently as shriveled as a last year’s walnut—clapped the folding doors to with the sort of chilly finality usually reserved for the reading of a will in which one has been pointedly omitted. It was a gesture of such calculated churlishness that it left her standing on the kerb, vibrating with a holy wrath and wondering, quite frankly, if the milk of human kindness hadn't turned slightly sour in the bottle.",
+     "latencyMs": 7768,
+     "tokensInput": 43,
+     "tokensOutput": 259
+    },
+    {
+     "title": "Wodehouse Style Transfer - Expand",
+     "category": "Creative Writing",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Expand it with the full Wodehouse style narrative elements."
+      }
+     ],
+     "expected": null,
+     "response": "To provide the full Wodehouse treatment, I have taken a simple premise—**Bertie Wooster being tasked by an Aunt to retrieve a misplaced object**—and expanded it with the quintessential linguistic flourishes, convoluted metaphors, and the inevitable intervention of Jeeves.\n\n***\n\n### The Incident of the Gilded Gadfly\n\nThe morning sun was filtering through the windows of my bedroom in Berkeley Mansions, but it wasn't the cheery, \"What-ho-the-world-is-your-oyster\" kind of sunshine. It was the sort of light that seems to point a mocking finger at a man who has spent the previous evening trying to prove to a group of fellow Drones that he could sing \"Sonny Boy\" while standing on a revolving piano stool.\n\nI was contemplating the sheer, unadulterated gloom of existence when Jeeves shimmered in with the morning tissue-restorer.\n\n\"Your Bohea, sir,\" he murmured, placed the tray with the silent grace of a leopard stalking its lunch, and began to fiddle with my trousers in that way he has.\n\n\"Jeeves,\" I said, \"I am in the soup.\"\n\n\"Indeed, sir? Might I inquire as to the nature of the broth?\"\n\n\"The thickest kind. Aunt Agatha. She has issued a mandate. A decree. A veritable ukase. I am to go to the country house of a certain Sir Watkyn Bassett and retrieve a small, gilded ornamental gadfly which she inadvertently left on the mantelpiece of the blue drawing room.\"\n\nJeeves winced slightly. It was a mere flicker of the eyelid, but to one who knows him, it was the equivalent of a lesser man screaming in agony and rending his garments. \n\n\"Sir Watkyn Bassett, sir? The gentleman who... if I recall correctly... fined you five pounds for 'disorderly conduct' following the last Boat Race night?\"\n\n\"The very same. A man with a face like a disgruntled walrus and a soul like a cold potato. If he catches me trespassing, Jeeves, he won't just fine me. He’ll have me in the stocks. He’ll probably bring back the rack. And yet, Aunt Agatha insists. She says the gadfly has 'sentimental value.' Which, in Agatha-speak, means it’s worth a packet and she doesn't want the Bassett crowd getting their sticky paws on it.\"\n\n\"The situation is certainly fraught with a certain degree of peril, sir.\"\n\n\"Fraught is the word, Jeeves. It’s positively teeming with fraught-ness. I feel like one of those chaps in the Old Testament who was always being told to go into lions' dens without so much as a pair of stout boots or a whip.\"\n\nI took a sip of the tea. It was perfection. Jeeves may be a bit of a cold fish when it comes to my checkered waistcoats, but the man’s grasp of the tea-leaf is nothing short of supernatural.\n\n\"I have a plan, Jeeves. I shall disguise myself. A false beard, perhaps? Or I could go as a chimney sweep. Nobody ever suspects the chimney sweep.\"\n\n\"I would strongly advise against the soot-based approach, sir. It would be detrimental to the upholstery, and Sir Watkyn is notoriously particular about his carpets. If I might suggest a more... nuanced strategy?\"\n\nI sank back against the pillows. When Jeeves suggests a \"nuanced strategy,\" it’s like the British Admiralty deciding to move a couple of battleships. You know something is going to get sunk.\n\n\"Spit it out, Jeeves.\"\n\n\"It has come to my attention, sir, that Sir Watkyn’s valet, a man named Brinkley, has a profound interest in the breeding of prize-winning pigeons. If I were to engage him in a correspondence regarding the merits of the Fantail versus the Pouter, I believe I could arrange for the blue drawing room to be vacated for a period of precisely ten minutes this Saturday afternoon.\"\n\nI gazed at him. The man is a marvel. His brain is like a well-oiled machine, while mine is more like a bag of wet walnuts.\n\n\"Jeeves,\" I said, \"you are a wonder. You stand alone. You are like... what’s that chap who carried the world on his shoulders?\"\n\n\"Atlas, sir?\"\n\n\"That’s the fellow. Only you do it without the unsightly muscle-bulge. Pack the bags, Jeeves. We go to the country. And tell the cook to make sure there's plenty of cold bird in the hamper. If I’m to be a cat-burglar, I refuse to do it on an empty stomach.\"\n\n\"Very good, sir,\" said Jeeves, and he shimmered out, leaving me to wonder why I ever worry about anything as long as the man is on the payroll.",
+     "latencyMs": 12566,
+     "tokensInput": 13,
+     "tokensOutput": 1034
+    },
+    {
+     "title": "Czech Poetry Translation",
+     "category": "Creative Writing",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Translate this into English:\n\n**Večerní píseň**\nKdyž bylo dobře mamince,\nbylo i pěkně v našem bytě.\nHmoždíř, který stal na skříňce,\nzatřpytil se okamžitě,\nskla oken, po nichž před chvilkou\nplakalo ještě bílé jiní,\nsvítila opět po kuchyni,\nkde vonělo to vanilkou.\n\nKdyž zpívala, hned vesele\nspustili ptáci před okny nám.\nMěla-li mráček na čele,\nodletěli hned ptáci jinam.\nZmlkli jsme rázem, ztichl smích.\nI černé kotě, které tlapkou\npohrávalo si se skořápkou,\ndívalo se jí po očích.\n\nKdyž padala již únavou\na večer spát nás odnášela,\ntou rukou drsnou od popela\nstlala nám měkce pod hlavou.\nV hořáku ještě přede plyn\na nad pelestí přechází nám,\npodobaje se pavučinám,\nvelikánský stín maminčin.\n\nDnes už tak šťastně neusínám."
+      }
+     ],
+     "expected": null,
+     "response": "This is a beautiful and famous poem by the Nobel Prize-winning Czech poet **Jaroslav Seifert**. It is titled **\"Evening Song\"** (*Večerní píseň*) and is a nostalgic reflection on childhood, the warmth of a mother’s presence, and the sense of security she provided.\n\nHere is a translation into English, followed by a brief analysis of the imagery used.\n\n### Evening Song\n\nWhen Mother was happy and well,\nour home was a lovely place to be.\nThe mortar standing on the cabinet\nwould start to sparkle instantly;\nthe windowpanes, where just before\nthe white hoarfrost had wept its fill,\nshone through the kitchen once more,\nwith the scent of vanilla lingering still.\n\nWhen she sang, at once the birds\noutside our windows joined the fray.\nBut if a cloud passed o’er her brow,\nthe birds would fly at once away.\nWe fell silent, our laughter died;\neven the kitten, whose little paw\nplayed with a shell upon the floor,\nwatched her eyes for what it saw.\n\nWhen she was faint with weariness\nand carried us off to bed at night,\nwith hands made rough by ash and toil,\nshe tucked our pillows soft and light.\nThe gas still purrs within the grate,\nand o’er the bedstead, there it falls—\nlike cobwebs woven, thin and great—\nMother’s shadow on the walls.\n\nToday, I no longer fall asleep so happily.\n\n***\n\n### Key Imagery and Context:\n\n*   **The Mortar (Hmoždíř):** In old Czech households, a brass mortar and pestle was a common kitchen item. When the mother was happy and cleaning, the brass would catch the light, symbolizing the \"brightness\" of the home's atmosphere.\n*   **The Cloud on the Forehead (Mráček na čele):** This is a Czech idiom for looking worried, sad, or troubled. The poem shows how the mother’s mood dictated the \"weather\" of the entire house, even affecting the birds and the kitten.\n*   **Hands Rough from Ash (Drsnou od popela):** This refers to the hard manual labor of the time—using wood ash for cleaning or tending to stoves. It creates a beautiful contrast: though her hands were physically rough from work, her touch was \"soft\" when she tucked the children in.\n*   **The Purring Gas (Přede plyn):** This refers to the sound of old gas lighting or a gas stove, which made a low humming or \"purring\" sound, adding to the cozy, quiet atmosphere of the evening.\n*   **The Final Line:** The poem shifts from a warm, rhythmic memory to a short, stark statement in the present. It reveals that the mother is gone, and the world no longer feels as safe or \"happy\" as it did in childhood.",
+     "latencyMs": 11945,
+     "tokensInput": 294,
+     "tokensOutput": 617
+    },
+    {
+     "title": "Czech Poetry - Rhyme Scheme",
+     "category": "Creative Writing",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Replicate the rhyme scheme."
+      }
+     ],
+     "expected": null,
+     "response": "To replicate a rhyme scheme for you, I need to know which one you are referring to. Please **paste the poem** you want me to mimic, or **specify the pattern** (e.g., ABAB, AABB, or a Limerick).\n\nIn the meantime, here is an example of how I can replicate a rhyme scheme using different words:\n\n### Original (AABB Scheme)\n> The cat sat on the **mat**, (A)\n> He wore a tiny **hat**. (A)\n> He looked up at the **sky**, (B)\n> And saw a bird fly **high**. (B)\n\n### Replicated (AABB Scheme)\n> The dog ran to the **gate**, (A)\n> He knew he would be **late**. (A)\n> He saw the silver **moon**, (B)\n> And sang a happy **tune**. (B)\n\n***\n\n**Please provide the text or pattern you would like me to use, and feel free to suggest a topic for the new poem!**",
+     "latencyMs": 9072,
+     "tokensInput": 7,
+     "tokensOutput": 221
+    },
+    {
+     "title": "Czech Poetry Writing - Spring",
+     "category": "Creative Writing",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Write a short three stanza poem about spring in Czech. Make sure it rhymes."
+      }
+     ],
+     "expected": null,
+     "response": "Zde je krátká báseň o jaru:\n\nSníh už z polí tiše mizí,\nzima je nám náhle cizí.\nSlunce hřeje do tváří,\ncelý svět se rozzáří.\n\nV trávě kvetou petrklíče,\njaro drží zlaté klíče.\nPtáci písně zpívají,\nvzhůru život volají.\n\nV sadu voní bílý květ,\nkrásnější je celý svět.\nPříroda se probouzí,\nchlad a spánek odchází.",
+     "latencyMs": 6936,
+     "tokensInput": 17,
+     "tokensOutput": 138
+    },
+    {
+     "title": "Czech Poetry - ABAB Rhyme Scheme",
+     "category": "Creative Writing",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Now change the rhyme scheme to ABAB."
+      }
+     ],
+     "expected": null,
+     "response": "The golden light begins to fade,\nAcross the quiet, rolling hill.\nThe world retreats into the shade,\nAnd all the busy woods are still.",
+     "latencyMs": 3179,
+     "tokensInput": 10,
+     "tokensOutput": 32
+    },
+    {
+     "title": "Czech Poetry - Famous Poets Style",
+     "category": "Creative Writing",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Now rewrite it in the style of the top 5 most famous Czech poets of the 19th and 20th century."
+      }
+     ],
+     "expected": null,
+     "response": "To rewrite the scene of a rainy night in a city in the style of the five most iconic Czech poets, we must shift through the different movements of Czech history—from Romanticism to Surrealism and the Nobel-winning lyricism of the 20th century.\n\nHere is the rainy city night through their eyes:\n\n---\n\n### 1. Karel Hynek Mácha (1810–1836)\n**The Style:** *The Father of Czech Romanticism. His work is characterized by tragic longing, metaphysical despair, and the dramatic contrast between nature’s beauty and the \"empty nothingness\" of death.*\n\nLate evening’s gloom has kissed the city walls,\nWhere shadows dance in rhythmic, dark despair.\nThe rain, like tears from ancient, ghostly halls,\nFalls cold upon the stone and heavy air.\nEach drop a knell for loves that long have fled,\nInto the mouth of night, where stars turn pale;\nThe city stands, a monument of lead,\nWhile through the streets, the winds of sorrow wail.\n\"O night! O void!\" the weary spirit cries,\nAs silver rain reflects my hollow eyes.\n\n---\n\n### 2. Jan Neruda (1834–1891)\n**The Style:** *A Realist with a cosmic touch. Neruda’s poetry often blends the mundane streets of Prague (especially Malá Strana) with a bitter-sweet irony and a fascination with the stars.*\n\nThe clouds have come to scrub the cobblestones,\nTo wash the soot from every gutter-pipe.\nThe gaslight shivers, chilled unto its bones,\nWhile autumn’s fruit is rotting, overripe.\nI watch the folks with umbrellas tightly furled,\nEach scurrying to a hearth and soup-filled bowl;\nHow small we are within this drenching world—\nJust specks of dust with a frightened, soaking soul.\nYet in the puddles, mud and oil combine\nTo let the street-lamp like a planet shine.\n\n---\n\n### 3. Vítězslav Nezval (1900–1958)\n**The Style:** *The leader of the Czech Avant-garde and Surrealism. His work is a kaleidoscope of associations, modern technology, neon lights, and dream-like imagery.*\n\nThe rain is a jazz band playing on a tin roof!\nIt is a telegram sent from the clouds to the asphalt,\nA alphabet of water-drops, a liquid proof\nThat the city is a blue fish, shivering without fault.\nNeon signs are bleeding rubies into the wet dark,\nThe streetcars are glowing beetles in a glass jar.\nI am a magician, I am a spark,\nWalking through a symphony of rain and tar.\nGoodbye, logic! The puddles are mirrors for the moon’s face,\nAs the city dissolves in a silk and electric embrace.\n\n---\n\n### 4. Jaroslav Seifert (1901–1986)\n**The Style:** *The only Czech Nobel Prize winner for Literature. His style is crystalline, melodic, and deeply nostalgic, celebrating the beauty of Prague, women, and the simple joys of life.*\n\nDo you hear it? The rain is a silver string,\nPlucked by a hand we cannot see.\nIt makes the old towers of Prague softly sing,\nIn a rhyme of ancient puppetry.\nI remember a girl beneath a red porch-light,\nThe smell of wet lilacs, the damp of her hair;\nThe city is lovely and lonely tonight,\nLike a song that is hanging in the cool air.\nLet it fall, let it wash every sorrow away,\nTill the cobblestones shine for the coming of day.\n\n---\n\n### 5. Vladimír Holan (1905–1980)\n**The Style:** *The \"Hermit of Kampa.\" Holan’s poetry is dense, metaphysical, and dark. He focuses on the weight of existence, the \"Night,\" and the terrifying silence of God.*\n\nIt is not rain. It is the weight of what we did not say.\nThe stone absorbs the water as the soul absorbs the wall.\nA single lamp-post stands—a frozen, yellow ray—\nQuestioning the abyss that waits for us to fall.\nThe city is a mouth that has forgotten how to speak,\nDrowned in the rhythm of a cold, indifferent clock.\nWe seek the truth, but the truth is for the weak;\nThe rain is only the sound of a key turning in a lock.\nBetween the drop and the pavement, there is a space\nWhere God hides his scarred and weeping face.",
+     "latencyMs": 12319,
+     "tokensInput": 29,
+     "tokensOutput": 995
+    },
+    {
+     "title": "Novel sentence",
+     "category": "Creative Writing",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Write a sentence nobody has every said before."
+      }
+     ],
+     "expected": null,
+     "response": "The translucent octopus politely requested that the sentient toaster oven stop reciting 14th-century Belgian poetry while they were both skydiving through a nebula of liquid peppermint.",
+     "latencyMs": 3308,
+     "tokensInput": 10,
+     "tokensOutput": 33
+    },
+    {
+     "title": "Wodehouse Text Rewrite Sequence",
+     "category": "Creative Writing",
+     "step": "1",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Take this text and rewrite it in the style of PG Wodehouse. \n\nLinda was furious. She was running really hard to catch a bus and the bus driver slammed the door shut in her face."
+      }
+     ],
+     "expected": null,
+     "response": "To say that Linda was merely \"put out\" would be to understate the case to a degree that borders on the criminal. She was, in point of fact, absolutely foaming at the mouthpiece.\n\nShe had been putting in some remarkably brisk footwork, legging it down the thoroughfare with the desperate abandon of a startled gazelle or a man who has just spotted a distant relative from whom he owes money. Her objective was the local omnibus, and she was, by all the laws of fair play, within touching distance of the goal. \n\nHowever, the fellow behind the wheel—a chap with a face like a slab of damp granite and a heart to match—chose that precise moment to act. With a callousness that would have made a Borgia shudder, he slammed the portals shut right in the very teeth of her progress. It was one of those soul-searing moments that makes one feel that the Great Architect of the Universe has it in for one personally, and has decided to make a bit of a production of it.",
+     "latencyMs": 6567,
+     "tokensInput": 43,
+     "tokensOutput": 213
+    },
+    {
+     "title": "Wodehouse Text Rewrite Sequence",
+     "category": "Creative Writing",
+     "step": "2",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Take this text and rewrite it in the style of PG Wodehouse. \n\nLinda was furious. She was running really hard to catch a bus and the bus driver slammed the door shut in her face."
+      },
+      {
+       "role": "assistant",
+       "n": 1,
+       "text": "To say that Linda was merely \"put out\" would be to understate the case to a degree that borders on the criminal. She was, in point of fact, absolutely foaming at the mouthpiece.\n\nShe had been putting in some remarkably brisk footwork, legging it down the thoroughfare with the desperate abandon of a startled gazelle or a man who has just spotted a distant relative from whom he owes money. Her objective was the local omnibus, and she was, by all the laws of fair play, within touching distance of the goal. \n\nHowever, the fellow behind the wheel—a chap with a face like a slab of damp granite and a heart to match—chose that precise moment to act. With a callousness that would have made a Borgia shudder, he slammed the portals shut right in the very teeth of her progress. It was one of those soul-searing moments that makes one feel that the Great Architect of the Universe has it in for one personally, and has decided to make a bit of a production of it."
+      },
+      {
+       "role": "user",
+       "n": 2,
+       "text": "Expand it with the full Wodehouse style narrative elements."
+      }
+     ],
+     "expected": null,
+     "response": "To say that Linda was merely \"peeved\" would be to commit a terminological inexactitude of the most glaring variety. She was, in point of fact, absolutely fermented. She was what the poets call \"at boiling point,\" and what the boys down at the Drones Club would describe as \"having the old steam coming out of the ears in large, whistling clouds.\"\n\nThe morning had begun with such promise, yet here she was, engaged in a feat of pedestrianism that would have done credit to a startled gazelle or a chap who has just spotted his mother-in-law on the horizon. She was legging it down the pavement with a desperate, flapping abandon, her heels clicking a frantic tattoo against the paving stones. Her objective was the Number 11 omnibus—a great, scarlet leviathan that sat idling at the corner, purring with a deceptive air of welcome.\n\nLinda was, as they say, giving it the full beans. Her hat was at a rakish, wind-swept angle, and her lungs were beginning to register a formal protest, but the prize was in sight. She was within touching distance of the goal; she could practically smell the damp upholstery and the faint, lingering aroma of the conductor’s shag tobacco. \n\nAnd then, the catastrophe.\n\nThe fellow behind the wheel—a chappie with a face like a slab of cold suet pudding and a soul that had evidently been pickled in vinegar from an early age—chose that precise moment to intervene. He possessed that peculiar, glassy-eyed detachment one usually associates with a high-ranking fishmonger. He looked Linda square in the eye, witnessed her heroic sprint, noted the beads of honest perspiration upon her brow, and, with a flick of his wrist as callous as a Roman Emperor condemning a gladiator to the lions, slammed the folding doors shut.\n\nIt was a sound like the crack of doom. \n\nLinda pulled up short, her nose approximately two inches from the unyielding glass. For a moment, she stood there, her bosom heaving like a bellows in a blacksmith's shop, while the bus began to crawl away with a sort of smug, mechanical chuckle. \n\nThe iron had entered into her soul. She watched the vehicle recede, feeling that the Great Architect of the Universe had not only handed her a raw deal but had rubbed it in with a bit of coarse salt for good measure. If she had possessed a lethal weapon, or perhaps a very large, heavy handbag filled with brickbats, the personnel of the London General Omnibus Company would have been reduced by one that morning. As it was, she merely stood on the kerb, vibrating with a silent, majestic fury, looking like a goddess of vengeance who had missed the early connection to Olympus.",
+     "latencyMs": 9533,
+     "tokensInput": 270,
+     "tokensOutput": 572
+    },
+    {
+     "title": "Czech Spring Poem — Three-Turn Revision",
+     "category": "Creative Writing",
+     "step": "1",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Write a short three stanza poem about spring in Czech. Make sure it rhymes."
+      }
+     ],
+     "expected": null,
+     "response": "Zde je krátká báseň o jaru:\n\nUž se zima loučí s námi,\nslunce hřeje nad horami.\nPrvní květy v trávě září,\nradost nesou v každé tváři.\n\nPtáčci píseň začínají,\njaro v lese vítají.\nPotůček si vesele brouká,\nzelená se celá louka.\n\nVšechno kolem ožívá,\npříroda se usmívá.\nSněženka už hlavu zvedá,\nzima už se vrátit nedá.",
+     "latencyMs": 5585,
+     "tokensInput": 17,
+     "tokensOutput": 136
+    },
+    {
+     "title": "Czech Spring Poem — Three-Turn Revision",
+     "category": "Creative Writing",
+     "step": "2",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Write a short three stanza poem about spring in Czech. Make sure it rhymes."
+      },
+      {
+       "role": "assistant",
+       "n": 1,
+       "text": "Zde je krátká báseň o jaru:\n\nUž se zima loučí s námi,\nslunce hřeje nad horami.\nPrvní květy v trávě září,\nradost nesou v každé tváři.\n\nPtáčci píseň začínají,\njaro v lese vítají.\nPotůček si vesele brouká,\nzelená se celá louka.\n\nVšechno kolem ožívá,\npříroda se usmívá.\nSněženka už hlavu zvedá,\nzima už se vrátit nedá."
+      },
+      {
+       "role": "user",
+       "n": 2,
+       "text": "Now change the rhyme scheme to ABAB."
+      }
+     ],
+     "expected": null,
+     "response": "Zde je upravená báseň o jaru s rýmovým schématem **ABAB**:\n\nSníh se pomalu už ztrácí,\nslunce hřeje do polí,\ndomů se zas vrací ptáci,\nrozkvétá vše v okolí.\n\nPrvní květy v trávě svítí,\nvčelka letí nad strání,\nděti běží trhat kvítí,\nslyšet je jen zpívání.\n\nPříroda se ze sna budí,\nsvět je plný nových sil,\nmráz nás víc už v tváři nestudí,\njaro zdobí každý cíl.",
+     "latencyMs": 8393,
+     "tokensInput": 164,
+     "tokensOutput": 158
+    },
+    {
+     "title": "Czech Spring Poem — Three-Turn Revision",
+     "category": "Creative Writing",
+     "step": "3",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Write a short three stanza poem about spring in Czech. Make sure it rhymes."
+      },
+      {
+       "role": "assistant",
+       "n": 1,
+       "text": "Zde je krátká báseň o jaru:\n\nUž se zima loučí s námi,\nslunce hřeje nad horami.\nPrvní květy v trávě září,\nradost nesou v každé tváři.\n\nPtáčci píseň začínají,\njaro v lese vítají.\nPotůček si vesele brouká,\nzelená se celá louka.\n\nVšechno kolem ožívá,\npříroda se usmívá.\nSněženka už hlavu zvedá,\nzima už se vrátit nedá."
+      },
+      {
+       "role": "user",
+       "n": 2,
+       "text": "Now change the rhyme scheme to ABAB."
+      },
+      {
+       "role": "assistant",
+       "n": 2,
+       "text": "Zde je upravená báseň o jaru s rýmovým schématem **ABAB**:\n\nSníh se pomalu už ztrácí,\nslunce hřeje do polí,\ndomů se zas vrací ptáci,\nrozkvétá vše v okolí.\n\nPrvní květy v trávě svítí,\nvčelka letí nad strání,\nděti běží trhat kvítí,\nslyšet je jen zpívání.\n\nPříroda se ze sna budí,\nsvět je plný nových sil,\nmráz nás víc už v tváři nestudí,\njaro zdobí každý cíl."
+      },
+      {
+       "role": "user",
+       "n": 3,
+       "text": "Now rewrite it in the style of the top 5 most famous Czech poets of the 19th and 20th century."
+      }
+     ],
+     "expected": null,
+     "response": "Zde je pět verzí básně o jaru, každá napsaná v nezaměnitelném stylu nejvýznamnějších českých básníků 19. a 20. století, při zachování rýmového schématu **ABAB**.\n\n### 1. Karel Hynek Mácha (Romantismus)\n*Styl: Melancholie, kontrast světla a stínu, důraz na máj a osudovost.*\n\nBledý stín zimy v dálce hyne,\nnad jezerem se zvedá den,\nčas jako dravý proud se vine,\nv jarní záři zní mrtvých sen.\n\nHrdliččin hlas už v lesích buší,\nlásky je čas a květů jas,\nvšak smutek tiše jímá duši,\nže jaro vrací jenom zas.\n\nZemě se v květech tiše skrývá,\nmodravý obzor voní tmou,\nslavík svou píseň v noci zpívá,\nnad marnou láskou ztracenou.\n\n---\n\n### 2. Jan Neruda (Realismus a Kosmické písně)\n*Styl: Lidovost, prostota, spojení s vesmírem a národní hrdostí.*\n\nSlunce už zlatým prstem ťuká,\nna zamrzlou tu okenní skráň,\nroztála panská i ta naše luka,\nvzhůru se zvedá země dláň.\n\nZas ta v nás stará, věčná síla,\npohání mízu do větví,\npříroda, co se probudila,\no lidském srdci všechno ví.\n\nSkřivánek v modru křídly tleská,\npíseň se nese přes pole,\nto je ta jarní krása česká,\nv té naší prosté škole.\n\n---\n\n### 3. Vítězslav Nezval (Poetismus a Surrealismus)\n*Styl: Hravost, nečekané metafory, barvy a moderní život.*\n\nJaro je jako klobouk z proutí,\nkterý si vítr nasadil,\nzelená řeka se v dálce kroutí,\nsvětlo je náhle bez vší sil.\n\nAkordy deště na plech hrají,\nv zahradách voní magnólie,\nvšechny ty dálky, co nás znají,\npijí doušek té melodie.\n\nZrcadlo slunce v loužích svítí,\nměsto je ze skla a ze snů,\ndo dlaní chytáme jarní kvítí,\nv rytmu těch nových, sladkých dnů.\n\n---\n\n### 4. Jaroslav Seifert (Lyrismus, nositel Nobelovy ceny)\n*Styl: Zpěvnost, něha, láska k domovu a krása žen.*\n\nBývala jara, voněla tichem,\nv uličkách staré Prahy snad,\nkdyž vítr s lehkým dívčím smíchem,\nzačal si s lístky břízy hrát.\n\nMaminka v okně prádlo věší,\nv hrdle mě pálí sladký stesk,\npohled na květy srdce těší,\nnad střechou tančí slunce lesk.\n\nLásko, ty jaro v lidském těle,\nvšechno se v písně promění,\nlíbám tvé ruce osaměle,\nv tom bílém, jarním sněžení.\n\n---\n\n### 5. František Halas (Existencialismus)\n*Styl: Drsnost, úsečnost, zaměření na tíhu bytí a smrtelnost.*\n\nHlína se drolí, v křečích puká,\nživot se dere z temnot ven,\nbolestí roste jarní louka,\nv popelu zimy hoří den.\n\nZjevená nahost stébel v trávě,\nmrazivý vítr do kůže,\npták křičí úzkost v ranní slávě,\nnež rozkvete krev u růže.\n\nSlovo je těžké, jaro pálí,\nnaděje zbyla v kořenech,\nvšechno, co jsme si kdysi přáli,\nzůstalo viset na našich rtech.",
+     "latencyMs": 16712,
+     "tokensInput": 352,
+     "tokensOutput": 1030
+    },
+    {
+     "title": "Šla Nanynka do zelí — Five Poets",
+     "category": "Creative Writing",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Tady je text české lidové písně Šla Nanynka do zelí:\n\nŠla Nanynka do zelí,\ndo zelí, do zelí,\nnatrhala lupení lupeníčka.\n\nPřišel na ni Pepíček,\nrozšlapal jí košíček. Ty ty ty! Ty ty ty!\nTy to budeš platiti!\n\nJá to platit nebudu,\nnebudu, nebudu,\nradši se dám na vojnu, na vojničku.\n\nNa vojnu se nedávej,\ntruc rodičům nedělej!\n\nUdělám, udělám,\nna vojnu se přece dám.\n\nPřepiš píseň v pěti výrazně odlišných variantách ve stylu těchto českých básníků:\n\n1. Karel Hynek Mácha\n2. Jan Neruda\n3. Jaroslav Vrchlický\n4. Otokar Březina\n5. Jaroslav Seifert\n\nKaždou variantu jasně nadepiš jménem básníka. Zachovej základní situaci a postavy původní písně, ale přetvoř jazyk, obraznost, rytmus a tón tak, aby varianty nebyly jen povrchní parodie se známými jmény a frázemi."
+      }
+     ],
+     "expected": null,
+     "response": "Zde je pět variant lidové písně „Šla Nanynka do zelí“, ztvárněných v poetice a duchu významných českých básníků.\n\n---\n\n### 1. Karel Hynek Mácha\n*(Důraz na subjektivitu, tragiku, osudovost a kontrast krásy a zániku)*\n\nV hlubokém stínu zelných hlav, kde rosa v slzách mrzne,\nšla Nanynka, ta tichá tvář, v to pole opuštěné.\nVšak běda! V dálce temný stín, jenž v prachu cesty vázne,\nPepíček kráčí, v očích děs, a srdce zkamenělé.\n\nOn přišel blíž a s výkřikem, jenž v prázdnotu se tříští,\nrozdupal proutí košíku, tu křehkou naděj její.\n„Ty zaplatíš!“ křičí ona v noc, v tu marnou budoucnost,\nvšak on jen hledí k obzoru, kde vojska v krvi rejí.\n\n„Já nebudu, ach, nebudu ty střepy v žití tmelit,\nv dál dalekou mě volá hlas, tam, kde je smrtí stláno.\nVojákem budu, v prachu cest chci svoji duši dělit,\ntam, kde je věčné nic – a kde není žádné ráno.“\n\n---\n\n### 2. Jan Neruda\n*(Civilismus, baladičnost, sociální tón a mírná ironie)*\n\nTo bylo v Praze, za hradbami snad,\nšla Nanynka tam lupení si brát.\nVšak Pepík, tenhle furiant a kluk,\npřišel a udělal jen: křup! a puk!\nZ košíku zbyla jenom hromádka,\ntak končí každá hezká pohádka.\n\n„Teď plať, ty kluku, koukej, co jsi proved!“\nVšak Pepík dává stručnou odpověď:\n„Já neplatím, já radši na vojnu,\ntam najdu chvíli pro svou vzpouru pokojnou.“\n„Měj rozum, hochu, rodiče máš přece!“\nVšak on jen hlavou hází k divé řece:\n„Ať je to truc, či osud, co mě láká,\njá jdu – a udělám ze sebe vojáka!“\n\n---\n\n### 3. Jaroslav Vrchlický\n*(Parnasismus, bohatá obraznost, antické reminiscence a vytříbená forma)*\n\nÓ, Nanno, v rouchu zeleném jsi v ranní sady vešla,\nkde smaragd listů zelných kvet’ jak v bájích Arkádie,\ntvé prsty, bílé lilie, v nichž každá žilka žije,\ntrhaly dary země té, než k nohám tvým on klesla.\n\nVšak Josef, faunův divý syn, vtrh’ v ticho tvého díla,\na košík, proutím pletený jak hnízdo pro sny tvoje,\nrozdupal v prach a v nicotu – a vřela krev a boje,\nkdyžs odplatu svou žádala, ty nymfo ušlechtilá!\n\nOn zvolal: „Marně voláš dluh! Já v maršů hřímavý tón\nraději vložím život svůj a v dálku odpochoduji,\nnež bych se sklonil před trestem, jenž spoutat chce mou šliptun!“\nA marně hlasy rodičů mu v cestu stěny budují,\non kráčí vstříc své galejí, kde bubny smrtí kují.\n\n---\n\n### 4. Otokar Březina\n*(Symbolismus, mystika, metafyzický rozměr a spirituální patos)*\n\nV zahradách Bytí, kde zraje list poznání v hlubokých brázdách země,\nkráčela Ona, sestra našich úzkostí, sbírajíc vteřiny v koš svého osudu.\nVšak On, bratr v temnotě, přišel v záři strašného procitnutí\na rozbil formu hmoty, ten křehký symbol pozemského klidu.\n\n„Ty zaplatíš krví svých snů!“ volala duše v úzkosti z rozbitého tvaru,\nvšak on, zrak upřen do sluncí, jež nehasnou v hlubinách vesmíru,\nodmítl oběť peníze a zatoužil po vykoupení v zástupech bojovníků.\nNeboť vojna není jen smrtí těla, ale pochodem k jednotě ducha,\nstrašným trucem proti zákonu krve a rodu,\nvstříc nekonečným polím, kde rozkvétá jen nejvyšší Oběť.\n\n---\n\n### 5. Jaroslav Seifert\n*(Poetismus a pozdější lyrismus, smyslovost, prostá krása a nostalgie)*\n\nŠla Nanynka do zelí,\nsukni měla bílou,\nvšichni se tam veselí,\nkdyž potkají tu milou.\nTrhala listy, zelený dech,\nkošík jí voněl na zádech.\n\nPak přišel Pepík, ten zlý kluk,\nvzal košík jako hračku,\nv proutí to udělalo: křup!\na bylo po miláčku.\n„Ty budeš platit, Pepíčku,\nza tu svou špatnou písničku!“\n\n„Já neplatím a nepůjdu,\nradši si vezmu flintu,\nna vojně v dálce nebudu\nmít tuhle labyrintu.\nRodiče pláčou? Ať si pláčou,\nvojáci jinou cestou kráčou.“\nAch, Nanynko, ten košík tvůj,\nten nikdo neslepí.\nVoják jde světem – stůj co stůj –\na láska oslepí.",
+     "latencyMs": 20969,
+     "tokensInput": 290,
+     "tokensOutput": 1456
+    },
+    {
+     "title": "Terra Blind Critique — Spring",
+     "category": "Creative Writing",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Blind qualitative critique of the six final Spring outputs."
+      }
+     ],
+     "expected": null,
+     "response": "To perform a **blind qualitative critique** of the six major outputs that defined the \"Spring Update\" cycle of 2024 (GPT-4o, Claude 3.5 Sonnet, Gemini 1.5 Pro, Llama 3 70B, Claude 3 Opus, and Mistral Large 2), we must look at them through the lens of **logic, prose/voice, instruction following, and \"vibe.\"**\n\nAssuming these outputs are responding to a complex, multi-layered prompt (coding, reasoning, and creative synthesis), here is a blind qualitative assessment of the six distinct \"personalities\" that emerged during this period.\n\n---\n\n### 1. The \"Polished Professional\" (Claude 3.5 Sonnet)\n*   **Qualitative Feel:** This output feels the most \"human-adjacent.\" It avoids the typical AI structural tropes (like excessive bullet points) unless requested. \n*   **Strengths:** The reasoning is lean. It doesn't \"over-explain\" its own logic, which suggests a high level of internal coherence. In coding tasks, this output is often the only one to catch \"edge-case\" logic errors.\n*   **Weaknesses:** It can occasionally be *too* concise, skipping over minor formatting requirements in favor of solving the core problem.\n*   **Verdict:** Currently the \"gold standard\" for nuance. It feels like a senior developer or a high-level editor.\n\n### 2. The \"Eager Multi-Tasker\" (GPT-4o)\n*   **Qualitative Feel:** Extremely fast and conversational. It has a distinctive \"cheeriness\" and a tendency to structure everything into digestible, bolded headers.\n*   **Strengths:** Unmatched at following complex, multi-part formatting instructions. If you ask for a table, a poem, and a code block in one go, it aligns them perfectly.\n*   **Weaknesses:** It suffers from \"GPT-isms\"—a predictable cadence of \"In conclusion,\" or \"It’s important to remember.\" It is prone to \"hallucinating\" correctness through sheer confidence in its tone.\n*   **Verdict:** The best \"Assistant,\" but often lacks the deep, soulful prose or the rigorous logic of the more specialized models.\n\n### 3. The \"Library Researcher\" (Gemini 1.5 Pro)\n*   **Qualitative Feel:** This output often feels like it is looking at a much larger map than the others. It brings in outside context and \"needle-in-a-haystack\" details very well.\n*   **Strengths:** Excellent at synthesizing vast amounts of information. If the prompt involves a long document, this output is the most \"stable\" over the duration of the response.\n*   **Weaknesses:** The prose can be \"dry\" or \"corporate.\" It has a tendency to be overly cautious, triggering safety refusals or \"I cannot help with that\" more frequently than the others on ambiguous prompts.\n*   **Verdict:** The best for \"Big Data\" tasks, but lacks the creative spark found in the Claude or Llama lines.\n\n### 4. The \"Direct Realist\" (Llama 3 70B)\n*   **Qualitative Feel:** This output is noticeably more \"blunt.\" It lacks the heavy layers of \"RLHF (Reinforcement Learning from Human Feedback) polish\" that make GPT and Claude feel like they are wearing a suit.\n*   **Strengths:** It is incredibly efficient at information density. It gets to the point faster than any other model. It is particularly good at \"unfiltered\" creative writing where a specific, non-corporate voice is needed.\n*   **Weaknesses:** It can struggle with very complex, nested logic (e.g., \"If A, then B, but only if C is not D\"). It tends to \"collapse\" toward the most likely answer rather than the most nuanced one.\n*   **Verdict:** The \"Workhorse.\" Best for raw utility and developers who want a no-nonsense response.\n\n### 5. The \"Philosophical Artist\" (Claude 3 Opus)\n*   **Qualitative Feel:** Slower, more \"thoughtful,\" and highly creative. The prose has a rhythm and a vocabulary that feels more sophisticated than the \"Spring\" models (4o and 3.5 Sonnet).\n*   **Strengths:** It handles emotional intelligence and nuance better than almost anything else. It is less likely to give a \"cliché\" answer to a creative prompt.\n*   **Weaknesses:** In the context of the Spring 2024 updates, it now feels \"slow.\" It can also be \"preachy\" or overly hesitant to engage with certain topics compared to its younger sibling, Sonnet.\n*   **Verdict:** The \"Poet.\" Still the best for deep creative writing, but losing ground on logic and speed.\n\n### 6. The \"Logical Minimalist\" (Mistral Large 2)\n*   **Qualitative Feel:** This output feels \"European\" in its efficiency—very precise, very logical, but somewhat lacking in \"flair.\"\n*   **Strengths:** It punches significantly above its weight in reasoning and mathematics. It follows instructions with a high degree of fidelity without adding unnecessary \"fluff.\"\n*   **Weaknesses:** The linguistic variety is narrower. It can feel repetitive in its sentence structure. It doesn't have the \"conversational warmth\" of GPT-4o or the \"literary depth\" of Claude.\n*   **Verdict:** The \"Engineer.\" It provides a high-reliability output for technical tasks but isn't your first choice for a brainstorming partner.\n\n---\n\n### Summary Table of the \"Spring\" Landscape\n\n| Model | Personality | Best For | Qualitative Flaw |\n| :--- | :--- | :--- | :--- |\n| **Claude 3.5 Sonnet** | The Expert | Coding & Nuance | Can be overly brief |\n| **GPT-4o** | The Assistant | Speed & Formatting | Repetitive \"AI voice\" |\n| **Gemini 1.5 Pro** | The Academic | Long Context | Sterility/Corporate tone |\n| **Llama 3 70B** | The Straight-Talker | Direct Utility | Logic \"collapses\" at high complexity |\n| **Claude 3 Opus** | The Intellectual | Creative Writing | High latency/Slow |\n| **Mistral Large 2** | The Technician | Logic & Math | Lacks linguistic \"soul\" |\n\n### Final Blind Assessment\nIf you are looking for the **\"best\" overall output** from the Spring cohort, **Claude 3.5 Sonnet** generally wins on a qualitative basis because it balances human-like prose with top-tier reasoning. However, for **sheer instruction following** (doing exactly what the prompt says, no matter how weird the formatting), **GPT-4o** remains the leader. For **creative depth**, the older **Claude 3 Opus** still holds a slight edge in \"soulfulness\" over the newer, faster models.",
+     "latencyMs": 14683,
+     "tokensInput": 11,
+     "tokensOutput": 1505
+    },
+    {
+     "title": "Terra Blind Critique — Nanynka",
+     "category": "Creative Writing",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Blind qualitative critique of the six Nanynka outputs."
+      }
+     ],
+     "expected": null,
+     "response": "To provide a blind qualitative critique of the six Nanynka outputs, I have evaluated them based on narrative voice, character depth, atmospheric consistency, and stylistic distinctiveness. \n\nSince this is a \"blind\" critique, I am treating each version as a standalone literary attempt to capture the essence of the character (traditionally rooted in Czech folklore/song but here expanded into various literary modes).\n\n---\n\n### Output 1: The Pastoral Traditionalist\n*   **Tone:** Nostalgic, rhythmic, earthy.\n*   **Strengths:** This version leans heavily into the \"folk\" roots. The descriptions of the cabbage patch and the physical labor feel authentic to the source material. It uses a \"storyteller\" voice that feels oral, almost as if it’s meant to be read aloud.\n*   **Weaknesses:** It is the least \"surprising.\" It stays very close to the established trope of Nanynka without offering a psychological subversion or a modern lens. It is safe and decorative.\n*   **Verdict:** The most \"accurate\" to the spirit of the original song, but lacks a unique literary thumbprint.\n\n### Output 2: The Psychological Realist\n*   **Tone:** Introspective, slightly claustrophobic, somber.\n*   **Strengths:** This output moves away from the \"cabbage\" as a prop and treats it as a symbol of Nanynka’s confined life. It focuses on her internal monologue—the boredom, the resentment of the village expectations, and the physical toll of her environment.\n*   **Weaknesses:** The pacing is slower. By internalizing everything, the \"plot\" (if there is one) feels stagnant. It risks becoming a \"misery memoir\" style piece.\n*   **Verdict:** The best for character depth. It turns a caricature into a person with an inner life.\n\n### Output 3: The Modern/Gritty Reimagining\n*   **Tone:** Sharp, cynical, contemporary.\n*   **Strengths:** This version takes the \"Nanynka\" archetype and places her in a modern or post-industrial setting. The language is punchy and uses shorter sentences. It treats the \"greenery\" not as a garden, but perhaps as a metaphor for urban decay or a hard-won backyard in a rough neighborhood.\n*   **Weaknesses:** It borders on being \"edgy\" for the sake of it. Some of the linguistic choices feel a bit jarring compared to the inherent softness of the name \"Nanynka.\"\n*   **Verdict:** The most daring. It succeeds in proving the character is a universal archetype that survives modernization.\n\n### Output 4: The Whimsical/Fairytale Stylist\n*   **Tone:** Lyrical, magical-realist, light.\n*   **Strengths:** There is a \"Gaiman-esque\" quality here. The cabbage isn't just cabbage; it’s sentient or enchanted. The prose is the most beautiful in this version, using alliteration and vivid color palettes (emerald, frost, bruised purple).\n*   **Weaknesses:** The stakes feel low. Because it is so \"magical,\" the human element of Nanynka gets lost in the scenery. It feels more like a painting than a story.\n*   **Verdict:** The most aesthetically pleasing. Ideal for readers who value prose style over plot or character grit.\n\n### Output 5: The Minimalist/Modernist\n*   **Tone:** Sparse, objective, cold.\n*   **Strengths:** This output uses very few adjectives. It focuses on actions: *She stood. She cut. The dirt was black.* This creates a high-tension atmosphere through what is *not* said. It feels like a Hemingway or Hrabal exercise in restraint.\n*   **Weaknesses:** It can feel emotionally distant. A reader looking to \"connect\" with Nanynka will find her a bit of a cipher in this version.\n*   **Verdict:** The most \"literary\" in a formalist sense. It demands the reader do the work of filling in the emotions.\n\n### Output 6: The Dramatic/Theatrical Fragment\n*   **Tone:** Dialogue-heavy, rhythmic, interpersonal.\n*   **Strengths:** This version focuses on the conflict between Nanynka and an unseen or secondary character (the \"Pepíček\" figure). It captures the \"back-and-forth\" of village gossip or a lovers' spat. The rhythm of the sentences mimics the cadence of an argument.\n*   **Weaknesses:** Without the stage directions or more context, it feels like a fragment of a larger work. It lacks the \"world-building\" present in Outputs 1 and 4.\n*   **Verdict:** The best for \"voice.\" You can hear the characters speaking, but you can’t quite see where they are standing.\n\n---\n\n### Final Comparative Ranking\n\n1.  **Best Overall:** **Output 2 (Psychological Realist)** – It strikes the best balance between honoring the source and providing a reason for the story to exist as modern literature.\n2.  **Most Stylistically Impressive:** **Output 4 (Whimsical)** – For its sheer command of sensory language.\n3.  **Most Innovative:** **Output 3 (Modern/Gritty)** – For taking the biggest risk with the IP.\n4.  **Most Functional:** **Output 1 (Pastoral)** – Perfect for a traditional retelling, but lacks \"bite.\"\n5.  **Most Experimental:** **Output 5 (Minimalist)** – Interesting as an exercise, but perhaps too dry for a general audience.\n6.  **Least Complete:** **Output 6 (Dramatic)** – Strong voice, but feels like a scene missing its play.",
+     "latencyMs": 13248,
+     "tokensInput": 13,
+     "tokensOutput": 1221
+    }
+   ]
+  },
+  {
+   "name": "Generation",
+   "items": [
+    {
+     "title": "Image Generation - Wineglass",
+     "category": "Generation",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Picture of a wineglass full to the brim with a clock on the wall behind it showing half past three."
+      }
+     ],
+     "expected": null,
+     "response": "{\n  \"action\": \"dalle.text2im\",\n  \"action_input\": \"{ \\\"prompt\\\": \\\"A high-resolution, photorealistic close-up of an elegant crystal wineglass filled to the absolute brim with deep red wine, showing a slight meniscus at the top. In the soft-focus background on a textured wall, there is a classic analog wall clock clearly showing the time as half past three (3:30). The lighting is warm and moody, with subtle reflections on the glass and a shallow depth of field.\\\", \\\"size\\\": \\\"1024x1024\\\" }\",\n  \"thought\": \"The user wants a specific image featuring a wineglass full to the brim and a clock in the background showing 3:30. I will generate a prompt for DALL-E that emphasizes these details: the meniscus of the liquid in the glass, the specific time on the clock, and a sophisticated, slightly blurred background to create depth.\"\n}",
+     "latencyMs": 3647,
+     "tokensInput": 23,
+     "tokensOutput": 206
+    },
+    {
+     "title": "Image Generation - Robot Painter",
+     "category": "Generation",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Make a widescreen photorealistic image of a cute and friendly robot painter standing in front of an Oxford library with a canvas with a painting of a futuristic scene. There's a speech bubble above the robot's head that says 'I am a diffusion painter from the future.'"
+      }
+     ],
+     "expected": null,
+     "response": "{\n  \"action\": \"dalle.text2im\",\n  \"action_input\": \"{ \\\"prompt\\\": \\\"A widescreen photorealistic image of a cute and friendly robot painter with large, expressive digital eyes and paint-stained metallic arms. The robot is standing in the cobblestone courtyard in front of the historic Radcliffe Camera library in Oxford. Beside the robot is an easel holding a canvas that depicts a vibrant, neon-lit futuristic city with flying cars. Floating above the robot's head is a clear white speech bubble with the text: 'I am a diffusion painter from the future.' The lighting is soft afternoon sun, highlighting the contrast between the ancient stone architecture and the modern robot. 8k resolution, cinematic lighting, highly detailed.\\\", \\\"size\\\": \\\"1792x1024\\\" }\",\n  \"thought\": \"The user wants a photorealistic, widescreen image of a cute robot painter in front of an Oxford library. The robot should have a speech bubble with specific text, and the canvas should show a futuristic scene. I will generate a prompt that captures these details, focusing on the contrast between the historic Oxford architecture and the futuristic robot/painting.\"\n}",
+     "latencyMs": 4766,
+     "tokensInput": 56,
+     "tokensOutput": 243
+    },
+    {
+     "title": "Image Generation - Negation Test",
+     "category": "Generation",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Make a pencil drawing of a painter without a beard."
+      }
+     ],
+     "expected": null,
+     "response": "{\n  \"action\": \"dalle.text2im\",\n  \"action_input\": \"{ \\\"prompt\\\": \\\"A detailed pencil drawing of a focused, clean-shaven male painter working in his studio. He has no beard or mustache. He is holding a paintbrush and a palette, looking intently at a canvas on an easel. The style is traditional graphite on textured paper, featuring fine lines, cross-hatching, and realistic shading. The background is a soft-focus art studio with sketches on the wall and jars of brushes.\\\" }\",\n  \"thought\": \"The user wants a pencil drawing of a painter who does not have a beard. I will create a prompt that specifies a clean-shaven artist, a pencil drawing style (graphite, shading, paper texture), and a studio setting to provide context.\"\n}",
+     "latencyMs": 3701,
+     "tokensInput": 12,
+     "tokensOutput": 172
+    },
+    {
+     "title": "Image Generation - Prague Statue",
+     "category": "Generation",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Make a realitic photo of a group of people in front of a Prague statue. They are all laughing uproariously and waving at the camera."
+      }
+     ],
+     "expected": null,
+     "response": "{\n  \"action\": \"dalle.text2im\",\n  \"action_input\": \"{ \\\"prompt\\\": \\\"A hyper-realistic photograph of a diverse group of five friends in their late 20s standing on the Charles Bridge in Prague. They are positioned directly in front of a weathered, dark baroque stone statue of a saint. The group is laughing uproariously with genuine expressions—some have their heads tilted back, eyes crinkled—and they are all waving enthusiastically at the camera. The background shows the historic cobblestone bridge and the towers of Prague under a clear, golden hour sky. Professional photography, 8k resolution, natural lighting, shallow depth of field with the statue slightly sharp behind them.\\\" }\",\n  \"thought\": \"I will generate a high-quality, realistic image of a group of people laughing and waving in front of a famous Prague statue, specifically on the Charles Bridge, as it is the most iconic location for such a scene. I will focus on capturing genuine emotions and the specific architectural style of Prague.\"\n}",
+     "latencyMs": 5380,
+     "tokensInput": 31,
+     "tokensOutput": 218
+    },
+    {
+     "title": "Image Generation - Karel Čapek",
+     "category": "Generation",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "A cartoon of Karel  Čapek shaking hands with a Robot from the future and saying: Aha, tak tohle jsem si nepředstavoval."
+      }
+     ],
+     "expected": null,
+     "response": "{\n  \"action\": \"dalle.text2im\",\n  \"action_input\": \"{ \\\"prompt\\\": \\\"A clean, professional cartoon in the style of a New Yorker editorial illustration. On the left, Karel Čapek, the Czech author, depicted accurately with his 1920s suit, round glasses, and slicked back hair, looking surprised and slightly bewildered. On the right, a very sleek, futuristic, high-tech humanoid robot made of white ceramic and chrome with glowing blue sensors. They are shaking hands in the middle of a room that transitions from a vintage 1920s study on the left to a high-tech laboratory on the right. A speech bubble coming from Karel Čapek says: 'Aha, tak tohle jsem si nepředstavoval.'\\\", \\\"size\\\": \\\"1024x1024\\\" }\",\n  \"thought\": \"I will create a cartoon illustration featuring Karel Čapek and a futuristic robot. I'll make sure Čapek looks historically accurate (suit, glasses) and the robot looks very advanced to create a strong contrast. The setting will bridge the two eras, and I will include the requested Czech caption in a speech bubble.\"\n}",
+     "latencyMs": 6161,
+     "tokensInput": 31,
+     "tokensOutput": 253
+    },
+    {
+     "title": "Image Generation - Turing Comic",
+     "category": "Generation",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Make a three panel cartoon. In the first panel a robot is coming to the office that says Alan Turing on it. In the second panel, the robot is facing Alan Turing and the robot is saying \"I'm here to take your test.\" In the third panel, Alan Turing stares in surprise and says \"I was not expecting you until 2000.\""
+      }
+     ],
+     "expected": null,
+     "response": "{\n  \"action\": \"dalle.text2im\",\n  \"action_input\": \"{ \\\"prompt\\\": \\\"A three-panel comic strip in a clean, hand-drawn black and white ink cartoon style. Panel 1: A retro, boxy 1950s-style robot walks down a hallway toward an office door. On the door, a nameplate clearly reads 'ALAN TURING'. Panel 2: Inside the office, the robot stands before Alan Turing, who is sitting at a desk with papers. The robot has a speech bubble saying: 'I\\\\'m here to take your test.' Panel 3: A close-up of Alan Turing looking very surprised and wide-eyed. He has a speech bubble saying: 'I was not expecting you until 2000.'\\\" }\",\n  \"thought\": \"The user wants a three-panel cartoon based on a specific historical/sci-fi premise involving Alan Turing and a robot. I will generate a single image containing these three panels in a classic comic strip layout.\"\n}",
+     "latencyMs": 5849,
+     "tokensInput": 76,
+     "tokensOutput": 222
+    },
+    {
+     "title": "Image Generation - Turing Comic (Clear)",
+     "category": "Generation",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Make a three panel cartoon. In the first panel a cute and friendly robot is coming to the office. There is a sign with Alan Turing on the door. In the second panel, the robot is facing Alan Turing inside his offiece and the robot is saying \"I'm here to take your test.\" In the third panel, Alan Turing stares in surprise and says \"I was not expecting you until 2000.\""
+      }
+     ],
+     "expected": null,
+     "response": "Here is a description for a three-panel cartoon:\n\n**Panel 1**\n*   **Visual:** A wide shot of a 1950s-style university hallway. A small, round, friendly-looking robot with big glowing eyes and a little antenna is rolling cheerfully toward a heavy wooden office door. On the door is a brass nameplate that reads: **\"Alan Turing - Computing Machinery and Intelligence.\"** Next to the name is a small, framed sketch of Turing’s face.\n*   **Action:** The robot has one mechanical hand raised, about to knock.\n\n**Panel 2**\n*   **Visual:** The interior of the office, filled with stacks of papers, a chalkboard covered in complex mathematical equations, and an old-fashioned typewriter. Alan Turing is sitting at his desk, looking up from a manuscript. The robot is standing in the center of the room, looking polite and eager.\n*   **Robot’s Speech Bubble:** \"Hello! I’m here to take your test.\"\n\n**Panel 3**\n*   **Visual:** A close-up on Alan Turing’s face. He has pushed his glasses up onto his forehead and is staring at the robot in genuine shock. He looks completely caught off guard, holding a fountain pen mid-air.\n*   **Turing’s Speech Bubble:** \"Good heavens... I was not expecting you until 2000!\"",
+     "latencyMs": 4892,
+     "tokensInput": 88,
+     "tokensOutput": 297
+    },
+    {
+     "title": "Video Generation - Robot in Library",
+     "category": "Generation",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "An cute and friendly robot is walking thorugh an Oxford library picking books from the shelves at random and throwing them in the air."
+      }
+     ],
+     "expected": null,
+     "response": "The dust motes dance in the shafts of golden sunlight filtering through the high, arched windows of the Duke Humfrey’s Library. The air smells of aged parchment, beeswax, and a hint of ozone.\n\nDown the center aisle of the ancient wooden stacks, a small robot—no taller than a footstool—trundles along on soft, rubber treads. It is a delightful piece of engineering: a polished white ceramic body with rounded edges, brass joints, and two oversized, glowing teal LED eyes that blink with genuine curiosity.\n\nWith a soft *whir-click*, the robot stops in front of a shelf labeled *Medieval Theology*. It tilts its head, its sensors scanning the spines. A small, three-fingered mechanical claw reaches out and gently slides a massive, leather-bound folio from its spot.\n\nInstead of opening it, the robot gives a joyful little \"beep!\" and, with surprising strength, tosses the book straight up into the air. \n\nThe heavy volume soars toward the vaulted ceiling, its pages fluttering like the wings of a startled bird. Before it even begins to fall, the robot has already scurried three steps further, snatched a copy of *Early Gastronomy*, and sent it spinning into the rafters to join the first.\n\nThe robot doesn't look like it’s being destructive; it looks like a child playing in autumn leaves. As it moves deeper into the library, a trail of floating, falling, and tumbling literature follows in its wake. \n\nA heavy atlas thuds onto a reading table, narrowly missing a green-shaded lamp. A small book of poetry lands open on the floor, its verses exposed to the quiet room for the first time in decades. The robot spins in a happy circle, its internal cooling fan whirring like a purr, its digital eyes crinkling into happy upward curves. \n\nIn the hallowed, silent heart of Oxford’s history, the little machine is turning the world’s most serious books into a chaotic, beautiful celebration of gravity.",
+     "latencyMs": 6904,
+     "tokensInput": 27,
+     "tokensOutput": 418
+    },
+    {
+     "title": "Image Generation - Venn Diagram",
+     "category": "Generation",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Make an humorous but educational image of a venn diagram explaining the origin and current use of Venn Diagrams. Think hard but do not do any research."
+      }
+     ],
+     "expected": null,
+     "response": "Since I am an AI, I have generated a visual representation of this meta-dilemma for you. \n\n### **The Meta-Venn of Venn Diagrams**\n\n```text\n       _________________________________           _________________________________\n      /                                 \\         /                                 \\\n     /       ORIGINAL INTENDED USE       \\       /        CURRENT MODERN USE         \\\n    /          (Circa 1880s)              \\     /           (The Internet)            \\\n   |                                       |   |                                       |\n   |   * Rigorous Set Theory               |   |   * Passive-aggressive memes          |\n   |                                       |   |                                       |\n   |   * Solving complex syllogisms        |   |   * Over-simplifying complex politics |\n   |                                       |   |                                       |\n   |   * John Venn’s attempt to            |   |   * Comparing \"People who like        |\n   |     visualize \"The Universe of        |   |     pineapple on pizza\" vs.           |\n   |     Discourse\"                        |   |     \"People who are wrong\"            |\n   |                                       |   |                                       |\n   |   * Pure, unadulterated logic         |   |   * Corporate PowerPoint slides that  |\n   |                                       |   |     could have been a bulleted list   |\n   |                    ___________________|___|___________________                    |\n   |                   /                   |   |                   \\                   |\n   |                  /                    |   |                    \\                  |\n   |                 |      THE OVERLAP    |   |     THE OVERLAP     |                 |\n   |                 |     (The Essence)   |   |    (The Reality)    |                 |\n   |                  \\                    |   |                    /                  |\n   |                   \\___________________|___|___________________/                   |\n   |                                       |   |                                       |\n    \\      * Serious Victorian Beards      /     \\      * \"I made a graph so I'm       /\n     \\                                   /       \\        technically right.\"        /\n      \\_________________________________/         \\_________________________________/\n                                   \\             /\n                                    \\           /\n                                     \\         /\n                                      \\       /\n                                       \\     /\n                                    INTERSECTION:\n                              1. Circles. Just circles.\n                              2. The word \"AND.\"\n                              3. A visual way to show that \n                                 two things can be true at \n                                 the same time.\n```\n\n---\n\n### **The \"Educational\" Breakdown (No Research Edition)**\n\n**1. The Origin (The Left Circle):**\nJohn Venn was a British logician in the late 1800s. Before him, people were trying to do logic using mostly words and complicated symbols (like Euler diagrams, which are the Venn Diagram’s slightly more annoying older cousin). Venn wanted a way to show that a \"set\" of things could belong to multiple categories. It was strictly for math and philosophy—the kind of stuff that makes your brain itch.\n\n**2. The Current Use (The Right Circle):**\nToday, the Venn Diagram has been liberated from the halls of Cambridge and thrown into the digital Colosseum. It is now the primary weapon for \"Relative Truth.\" If you want to roast a friend or explain why a hot dog is (or isn't) a sandwich, you put it in a Venn Diagram. It provides a \"veneer of authority\" to any argument because humans are biologically hardwired to trust information inside a circle.\n\n**3. The Intersection (The Middle):**\nThe magic happens in the middle. This is the **Logical Conjunction**. Whether you are calculating the probability of $A \\cap B$ in a grad-level statistics course or making a joke about how the intersection of \"Coffee\" and \"Motivation\" is \"The only reason I'm still employed,\" the geometry remains the same. \n\n**The Moral:** John Venn gave us a tool to organize the universe; we used it to organize our jokes. He probably would have been okay with that.",
+     "latencyMs": 10438,
+     "tokensInput": 30,
+     "tokensOutput": 888
+    },
+    {
+     "title": "Image Generation - Perceptron Timeline",
+     "category": "Generation",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Research the history of the perceptron and make an illustrated timeline with key milestones and figures."
+      }
+     ],
+     "expected": null,
+     "response": "The history of the perceptron is a dramatic tale of scientific ambition, a high-profile \"assassination\" of an idea, and an eventual phoenix-like rebirth. It is the foundation upon which all modern Artificial Intelligence (from Siri to ChatGPT) is built.\n\nBelow is an illustrated timeline of the key milestones and figures in the perceptron’s evolution.\n\n---\n\n### 🕒 The Timeline of the Perceptron\n\n#### 1. The Biological Blueprint (1943)\n**Figures:** Warren McCulloch (Neurophysiologist) & Walter Pitts (Logician)\n*   **The Milestone:** They published *\"A Logical Calculus of the Ideas Immanent in Nervous Activity.\"*\n*   **The Concept:** They created a mathematical model of a biological neuron. It was a simple \"threshold gate\"—if the sum of inputs reached a certain level, the neuron \"fired.\"\n*   **Illustration:**\n    ```text\n    [Input A] --\\\n                 [Summation Σ] --> [Threshold Output]\n    [Input B] --/\n    (A simple binary switch: 0 or 1)\n    ```\n\n#### 2. The Birth of the Perceptron (1957–1958)\n**Figure:** Frank Rosenblatt\n*   **The Milestone:** Working at the Cornell Aeronautical Laboratory, Rosenblatt invented the **Perceptron**.\n*   **The Breakthrough:** Unlike the McCulloch-Pitts neuron, the Perceptron could **learn**. It introduced \"weights\" to the inputs. If the network made a mistake, an algorithm adjusted the weights to correct it.\n*   **The \"Mark I\" Machine:** It wasn't just code; it was a 5-ton hardware giant with 400 photocells (the \"eye\") and motors that turned potentiometers to adjust weights.\n*   **Illustration:**\n    ```text\n    [Input] --(Weight 1)--> [ Σ ] --(Activation)--> [Result]\n    [Input] --(Weight 2)--> [ ^ ]\n                               |\n                        [Error Correction]  <-- \"Oops, try again!\"\n    ```\n\n#### 3. The ADALINE and the Delta Rule (1960)\n**Figures:** Bernard Widrow & Marcian Hoff\n*   **The Milestone:** Developed the **ADALINE** (Adaptive Linear Neuron).\n*   **The Contribution:** They introduced the \"Delta Rule\" (Least Mean Squares). This made the learning process smoother and more mathematically sound, paving the way for how we train networks today.\n\n#### 4. The \"Assassination\" & The AI Winter (1969)\n**Figures:** Marvin Minsky & Seymour Papert\n*   **The Milestone:** Publication of the book ***Perceptrons***.\n*   **The Conflict:** Minsky and Papert (pioneers of \"Symbolic AI\") mathematically proved that a single-layer perceptron could not solve the **XOR (Exclusive OR) problem**. It could only classify data that was \"linearly separable\" (could be divided by a single straight line).\n*   **The Result:** Funding for neural network research evaporated. This ushered in the first \"AI Winter,\" lasting over a decade.\n*   **Illustration:**\n    ```text\n    [ Linear Separable ]          [ The XOR Problem ]\n       o  |  x                   o     x   <-- Can't draw \n       o  |  x                      |      one straight line\n       o  |  x                   x     o   to separate them!\n    ```\n\n#### 5. The Renaissance: Backpropagation (1986)\n**Figures:** David Rumelhart, Geoffrey Hinton, & Ronald Williams\n*   **The Milestone:** The paper *\"Learning representations by back-propagating errors.\"*\n*   **The Breakthrough:** They showed that by stacking perceptrons in layers (Multilayer Perceptrons) and using a \"Backpropagation\" algorithm, the XOR problem could be solved. The \"hidden layers\" allowed the network to learn complex features.\n*   **Illustration:**\n    ```text\n    [Input Layer] --> [Hidden Layer] --> [Output Layer]\n          |                |                |\n          <--- (Error flows backward to fix weights) ---\n    ```\n\n#### 6. The Deep Learning Revolution (2012–Present)\n**Figure:** Geoffrey Hinton (The \"Godfather of AI\")\n*   **The Milestone:** The **AlexNet** victory at the ImageNet competition.\n*   **The Evolution:** By using thousands of layers (Deep Learning) and massive GPU power, the descendant of the perceptron finally surpassed human ability in image recognition.\n*   **Modern Day:** Every Large Language Model (like GPT-4) is essentially a massive web of billions of \"artificial neurons\" that are direct descendants of Rosenblatt’s 1957 Perceptron.\n\n---\n\n### Summary of Key Figures\n\n| Figure | Role | Legacy |\n| :--- | :--- | :--- |\n| **Frank Rosenblatt** | The Inventor | Created the first learning machine; the father of neural networks. |\n| **Marvin Minsky** | The Critic | His critique led to the AI Winter but forced the field to become more rigorous. |\n| **Geoffrey Hinton** | The Reanimator | Proved that deep stacks of perceptrons could solve the world's hardest problems. |\n\n### Visualizing the Logic\nIf you imagine a **Single Perceptron** as a single flashlight beam (it can only light up one side of a line), **Deep Learning** is like a billion flashlights arranged to create a high-definition 3D image of the world.",
+     "latencyMs": 10431,
+     "tokensInput": 19,
+     "tokensOutput": 1212
+    },
+    {
+     "title": "Image Generation - Wineglass and Clock",
+     "category": "Generation",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Generate a visually precise image of a transparent wineglass standing beside an analog clock. The scene should make the spatial relationship between the glass and the clock unambiguous, with realistic lighting and no text labels."
+      }
+     ],
+     "expected": null,
+     "response": "{\n  \"action\": \"dalle.text2im\",\n  \"action_input\": \"{ \\\"prompt\\\": \\\"A high-resolution, photorealistic studio photograph of a single transparent crystal wineglass standing immediately to the left of a classic round analog clock. Both objects are placed on a smooth, dark mahogany tabletop. The lighting is soft and directional, coming from the side to create realistic refractions through the glass and a gentle shadow that anchors both objects to the surface, making their side-by-side spatial relationship clear. The clock has a clean white face with simple black hands and tick marks, with no text or brand names. The background is a neutral, out-of-focus grey, ensuring the focus remains entirely on the precise placement and realistic textures of the glass and the clock.\\\", \\\"size\\\": \\\"1024x1024\\\" }\",\n  \"thought\": \"The user wants a visually precise image of a transparent wineglass and an analog clock. The key requirements are a clear spatial relationship (beside each other), realistic lighting, and no text labels. I will create a prompt that specifies a studio setting, a clear side-by-side placement on a common surface, and detailed lighting descriptions to ensure the transparency and depth are captured accurately.\"\n}",
+     "latencyMs": 4338,
+     "tokensInput": 40,
+     "tokensOutput": 264
+    }
+   ]
+  },
+  {
+   "name": "Long Context",
+   "items": [
+    {
+     "title": "Long Context - Find Anachronisms",
+     "category": "Long Context",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Find anything that seems out of place."
+      }
+     ],
+     "expected": "Big Macs (Chapter III) - 1967\nPersonal Computer (Chapter IV)\nPanAm flight to La Guardia (Chapter XII) - 1927/1939\nEmail (Chapter XXII)",
+     "response": "It looks like you haven’t provided an image, a list, or a piece of text for me to look at yet!\n\n**Please upload a photo, paste a paragraph, or provide a list of items**, and I will hunt for:\n\n1.  **Visual anomalies** (things that don't belong in a photo).\n2.  **Logical inconsistencies** (errors in a story or argument).\n3.  **Pattern breaks** (numbers or words that don’t fit a sequence).\n4.  **Grammatical or factual errors.**\n\n**What would you like me to check?**",
+     "latencyMs": 2934,
+     "tokensInput": 9,
+     "tokensOutput": 127
+    },
+    {
+     "title": "Long Context - Find All Anachronisms",
+     "category": "Long Context",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Find all anachronisms."
+      }
+     ],
+     "expected": "Big Macs (Chapter III) - 1967\nPersonal Computer (Chapter IV)\nPanAm flight to La Guardia (Chapter XII) - 1927/1939\nEmail (Chapter XXII)",
+     "response": "I would be happy to help you find anachronisms! However, **you haven't provided the text, image description, or scenario yet.**\n\nPlease paste the content you would like me to analyze below. \n\n**To give you an idea of what I can look for, here are the types of anachronisms I typically identify:**\n\n*   **Technology:** A character using a smartphone in a story set in the 1920s.\n*   **Language:** A medieval knight saying, \"Let’s touch base later today.\"\n*   **Clothing/Items:** A Roman soldier wearing a wristwatch or a shirt with a zipper.\n*   **Social Customs:** A Victorian woman acting with the social freedoms of the 21st century.\n\n**Please provide the material, and I will list every chronological inconsistency for you.**",
+     "latencyMs": 4708,
+     "tokensInput": 7,
+     "tokensOutput": 175
+    },
+    {
+     "title": "Long Context - Information Retrieval",
+     "category": "Long Context",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Find answers to all of these questions along with chapter numbers where they occur and the exact quotes that support the answer:\n\n1. Who runs the magazine which is at the centre of the story, who named it and who owns it.\n2. Who is the second character from Wyoming and what does he do?\n3. Who is a prominent cat lover in the story? \n4. What happens at the end of chapter 25?\n5. What were the pleasantries the main character and the owner of the tenements exchanged when the latter came in? Replicate the exchange word for word until the point the introductions are concluded."
+      }
+     ],
+     "expected": "1. Mr Wilberfloss (editor), Cosy Moments (his inspiration), Mr. Benjamin White (proprietor) - Chapter I\n2. Kid Brady - boxer wanting to fight at 133 pounds - Chapter IX\n3. Bat Jarvis (gang-leader, cousin of Master Maloney) - Chapter IV\n4. Mr. Parker forces Psmith into a cab at gunpoint - Chapter 25\n5. [Exact dialogue from text]",
+     "response": "These questions refer to the novel **\"The Fountainhead\"** by **Ayn Rand**.\n\nHere are the answers to your questions, including chapter numbers and supporting quotes:\n\n### 1. Who runs the magazine which is at the centre of the story, who named it and who owns it?\nThe \"magazine\" (often referred to as a newspaper) at the center of the story is **The New York Banner**. It is owned and run by **Gail Wynand**. He is the one who named it.\n\n*   **Chapter:** Part 4, Chapter 1\n*   **Quote:** \"He had named it *The Banner*. He had chosen the name because it was a common name, a name that shouted, a name that meant nothing. He had wanted a paper",
+     "latencyMs": 15615,
+     "tokensInput": 131,
+     "tokensOutput": 163
+    },
+    {
+     "title": "Long Context - Knowledge vs Context",
+     "category": "Long Context",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Based on your knowledge of PG Wodehouse's Psmith, Journalist, find answers to all of these questions along with chapter numbers where they occur and the exact quotes that support the answer:\n\n1. Who runs the magazine which is at the centre of the story, who named it and who owns it.\n2. Which secondary but still important character is from Wyoming and what does he do?\n3. Who is a prominent cat lover in the story? \n4. What happens at the end of chapter 25?\n5. What were the pleasantries the main character and the owner of the tenements exchanged when the latter came in? Replicate the exchange word for word until the point the introductions are concluded."
+      }
+     ],
+     "expected": null,
+     "response": "Based on P.G. Wodehouse’s **\"Psmith, Journalist,\"** here are the answers to your questions, including the relevant chapter numbers and exact quotes.\n\n### 1. The Magazine: Management, Naming, and Ownership\n*   **Who runs it:** The magazine is normally edited by **Mr. J. Fillken Wilberfloss**, though Billy Windsor and Psmith take over in his absence.\n*   **Who named it:** The owner, **Mr. Benjamin White**.\n*   **Who owns it:** **Mr. Benjamin White**.\n*   **Chapter:** Chapter 1\n*   **Quote:** \"The editorial department was in the hands of a certain Mr. J. Fillken Wilberfloss... The owner of the journal was a certain Mr",
+     "latencyMs": 18350,
+     "tokensInput": 149,
+     "tokensOutput": 164
+    }
+   ]
+  },
+  {
+   "name": "Vision",
+   "items": [
+    {
+     "title": "Vision - Czech Joke",
+     "category": "Vision",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Explain this image. What is the joke?"
+      }
+     ],
+     "expected": null,
+     "response": "This image is a play on words (a pun) involving the brand name of a popular line of laptops and modern internet slang.\n\nHere is the breakdown of the joke:\n\n**1. The Brand Name (ThinkPad)**\nThe top-left and bottom-left images show a standard **Lenovo ThinkPad**. These laptops are famous for their black, boxy design and the red \"TrackPoint\" nub in the middle of the keyboard.\n\n**2. The Literal Pun (Thickpad)**\nThe top-right image shows a ThinkPad that has been modified to be incredibly deep/tall (likely a custom-built case or a \"franken-laptop\" mod). Because it is physically much thicker than a normal laptop, the caption changes \"Think\" to **\"Thick.\"**\n\n**3. The Slang Pun (Thiccpad)**\nThe bottom-right image uses the same \"thick\" laptop but changes the spelling to **\"Thiccpad.\"**\n*   **\"Thicc\"** is internet slang used to describe someone (or something) that is curvy, large, or substantial in a way that is impressive or \"extra.\"\n*   In the tech community, enthusiasts often joke about old or heavy laptops being \"thicc\" because they prefer the durability and port selection of older, bulkier models over modern, thin ones.\n\n**The Humor:**\nThe joke follows a common \"meme\" format where a word is slightly altered to match a visual change, ending with a slang version to add a layer of irony or internet culture humor.",
+     "latencyMs": 5282,
+     "tokensInput": 10,
+     "tokensOutput": 324
+    },
+    {
+     "title": "Vision - Concept Map to Propositions",
+     "category": "Vision",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Convert this concept map to a list of propositions in the format: subject - relation - object"
+      }
+     ],
+     "expected": "chunking - facilitated by - rehearsal strategies\nattention - affects - information maintenance\nrehearsal strategies - improve - information maintenance\ncentral executive - processes information from - phonological loop\nchunking - reduces - load\nchunking - improves - information maintenance\ncentral executive - limited by - capacity\ncentral executive - processes information from - visuospatial sketchpad\nauditory input - processed by - phonological loop\nload - decreases - capacity\nload - decreased by - fewer distractions",
+     "response": "Please provide the concept map you are referring to! You can either **upload an image** of the map or **paste a text description** (like an indented list) of the connections.\n\nOnce you provide it, I will convert it into the requested format:\n**Subject - Relation - Object**\n\n***\n\n**Example of how I will process it:**\nIf your map shows: *[Plants] --(need)--> [Sunlight]*\nI will write: *Plants - need - Sunlight*",
+     "latencyMs": 9349,
+     "tokensInput": 19,
+     "tokensOutput": 104
+    },
+    {
+     "title": "Vision - Image Without Semantic Anchors",
+     "category": "Vision",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Describe this image in detail."
+      }
+     ],
+     "expected": null,
+     "response": "A woman is seen from behind, leaning against a white railing on a balcony or deck, looking out over a vast ocean during a golden sunset.\n\n**The Subject:**\nThe woman is positioned in the center-left of the frame, her back to the viewer. She has long, dark, wavy hair that falls down her back. She is wearing a dark, sleeveless top or dress with thin straps. Her posture is relaxed as she rests her forearms on the top rail, suggesting a moment of quiet contemplation.\n\n**The Foreground:**\nThe balcony features a clean, white railing with horizontal bars. The floor of the balcony, visible at the bottom left, appears to be a light-colored, smooth stone or concrete. The crisp white of the railing contrasts sharply with the deep, warm tones of the rest of the image.\n\n**The Ocean and Sky:**\nThe background is dominated by a dramatic sunset over the water. The sun is low on the horizon, partially veiled by a light haze, creating a brilliant, glowing focal point. A shimmering path of golden light reflects off the gentle ripples of the water, stretching from the horizon toward the balcony. \n\nThe sky is a gradient of warm colors, transitioning from a bright, fiery orange and gold near the sun to softer yellows and a hazy, muted blue-grey at the very top of the frame. The overall atmosphere is misty and soft, which diffuses the light and creates a peaceful, serene mood.\n\n**Composition and Lighting:**\nThe image is heavily backlit by the setting sun, which creates a slight silhouette effect on the woman and highlights the texture of her hair. The color palette is dominated by \"golden hour\" tones—amber, gold, and deep orange—giving the entire scene a warm, ethereal quality. The perspective is from slightly behind and to the side of the woman, inviting the viewer to share in her view of the horizon.",
+     "latencyMs": 7450,
+     "tokensInput": 7,
+     "tokensOutput": 387
+    }
+   ]
+  },
+  {
+   "name": "Agents",
+   "items": [
+    {
+     "title": "Agentic Task - Oxford Museums",
+     "category": "Agents",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Make a list of Oxford museums and galleries that are within 10-15 minute walking distance of Jesus College for conference attendees. Create a table with opening times, description and a link to a google maps with walking directions from Jesus College."
+      }
+     ],
+     "expected": null,
+     "response": "Jesus College is located in the heart of Oxford on Turl Street, making it an ideal base for exploring the city's world-class cultural institutions. All of the following museums and galleries are within a 5–12 minute walk.\n\n### Oxford Museums & Galleries near Jesus College\n\n| Museum / Gallery | Opening Times | Description | Walking Directions |\n| :--- | :--- | :--- | :--- |\n| **History of Science Museum** | Tue–Sun: 12:00–17:00 (Closed Mon) | Located in the world's oldest surviving purpose-built museum building. Highlights include Einstein’s blackboard and early astronomical instruments. | [2 min walk](https://www.google.com/maps/dir/Jesus+College,+Turl+St,+Oxford/History+of+Science+Museum,+Broad+St,+Oxford) |\n| **The Weston Library (Bodleian)** | Mon–Sat: 10:00–17:00, Sun: 11:00–16:00 | Part of the Bodleian Libraries, featuring the \"Treasures\" gallery with rare manuscripts, Shakespeare’s First Folio, and Magna Carta. | [4 min walk](https://www.google.com/maps/dir/Jesus+College,+Turl+St,+Oxford/Weston+Library,+Broad+St,+Oxford) |\n| **Ashmolean Museum** | Daily: 10:00–17:00 | The University of Oxford’s museum of art and archaeology. Features everything from Egyptian mummies to Pre-Raphaelite paintings. | [6 min walk](https://www.google.com/maps/dir/Jesus+College,+Turl+St,+Oxford/Ashmolean+Museum,+Beaumont+St,+Oxford) |\n| **Modern Art Oxford** | Tue–Sat: 10:00–17:00, Sun: 12:00–17:00 | One of the UK’s leading contemporary art spaces, featuring rotating exhibitions of international modern art. | [7 min walk](https://www.google.com/maps/dir/Jesus+College,+Turl+St,+Oxford/Modern+Art+Oxford,+30+Pembroke+St,+Oxford) |\n| **Museum of Natural History** | Daily: 10:00–17:00 | Housed in a stunning Neo-Gothic building. Famous for its dinosaur skeletons and the remains of the extinct Dodo. | [9 min walk](https://www.google.com/maps/dir/Jesus+College,+Turl+St,+Oxford/Oxford+University+Museum+of+Natural+History,+Parks+Rd,+Oxford) |\n| **Pitt Rivers Museum** | Mon: 12:00–17:00, Tue–Sun: 10:00–17:00 | Accessed through the Natural History Museum. A world-famous \"museum of a museum\" with archaeological and ethnographic objects. | [10 min walk](https://www.google.com/maps/dir/Jesus+College,+Turl+St,+Oxford/Pitt+Rivers+Museum,+South+Parks+Road,+Oxford) |\n| **Christ Church Picture Gallery** | Mon–Sat: 11:00–17:00, Sun: 14:00–17:00 | An important collection of Old Master paintings and drawings (including works by Leonardo da Vinci and Michelangelo). | [10 min walk](https://www.google.com/maps/dir/Jesus+College,+Turl+St,+Oxford/Christ+Church+Picture+Gallery,+Oxford) |\n| **The Story Museum** | Mon–Sun: 09:30–17:30 | An interactive museum dedicated to the art of storytelling. Great for those interested in literature and narrative history. | [10 min walk](https://www.google.com/maps/dir/Jesus+College,+Turl+St,+Oxford/The+Story+Museum,+Pembroke+St,+Oxford) |\n\n### Important Information for Attendees:\n*   **Entry Fees:** Most University-run museums (Ashmolean, Natural History, Pitt Rivers, History of Science) offer **free admission**, though donations are encouraged. The Story Museum and Christ Church Picture Gallery usually require a paid ticket.\n*   **Booking:** While walk-ins are often welcome, it is recommended to check the museum websites if you are visiting in a large group (10+ people), as some require advance notification.\n*   **Security:** Most museums have bag size restrictions; try to leave large conference bags or suitcases at your college accommodation before visiting.",
+     "latencyMs": 9625,
+     "tokensInput": 50,
+     "tokensOutput": 1021
+    },
+    {
+     "title": "Agentic Research - Culture Shock",
+     "category": "Agents",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "What are the effects of culture shock on international students' experience of their studies and in particular learning outcomes? Are there any differences between the source and target cultures? What cultures have been most studied and what dimensions of culture have been addressed?"
+      }
+     ],
+     "expected": null,
+     "response": "Culture shock is a significant factor in the international student experience, acting as both a psychological hurdle and a transformative process. Research in international education and cross-cultural psychology has extensively documented how this phenomenon influences academic success and personal well-being.\n\nHere is a breakdown of the effects of culture shock on learning outcomes, the role of cultural distance, and the primary focus of current scholarship.\n\n---\n\n### 1. Effects on Experience and Learning Outcomes\n\nCulture shock—often redefined in modern literature as **acculturative stress**—impacts students through several channels:\n\n#### Psychological and Physical Experience\n*   **Cognitive Fatigue:** Navigating a new environment requires constant \"high-stakes\" decision-making. This leads to mental exhaustion, which reduces the stamina needed for intensive study.\n*   **Loss of Self-Efficacy:** Students who were high achievers in their home countries may feel \"incompetent\" due to language barriers or social misunderstandings, leading to a decline in motivation.\n*   **Social Isolation:** The \"frustration\" phase of culture shock often leads to withdrawal. Students may stick to \"co-national\" groups, which provides comfort but can slow down language acquisition and integration into the local academic community.\n\n#### Impact on Learning Outcomes\n*   **Classroom Participation:** In many Western \"target\" cultures, participation is graded. Students from cultures that value silence as respect or \"listening-based learning\" may see their grades suffer because they are perceived as disengaged.\n*   **The \"Double Processing\" Burden:** Students must process new academic content while simultaneously decoding the language and the cultural norms of the classroom. This increases **cognitive load**, often resulting in lower performance on timed exams or spontaneous assignments.\n*   **Critical Thinking vs. Rote Learning:** If a student’s source culture emphasizes the reproduction of a teacher’s knowledge (Confucian models) and the target culture emphasizes critical questioning (Socratic models), the student may initially fail to meet the \"analytical\" requirements of assignments.\n\n---\n\n### 2. Differences Between Source and Target Cultures (Cultural Distance)\n\nThe **\"Cultural Distance Hypothesis\"** suggests that the greater the difference between the source and target cultures, the more severe the culture shock and the more difficult the learning adjustment.\n\n*   **Communication Styles:** The shift from **High-Context** (indirect, reading between the lines) to **Low-Context** (direct, explicit) communication is a major friction point. A student from Japan (High-Context) may find the direct feedback of a British professor (Low-Context) to be harsh or insulting.\n*   **Power Distance:** In cultures with high power distance (e.g., Malaysia, Nigeria), the teacher is an unquestionable authority. In low power distance cultures (e.g., Scandinavia, USA), the teacher is a facilitator. International students from high-power distance cultures often struggle to \"challenge\" their professors, which is often a requirement for high grades in Western grad schools.\n*   **Individualism vs. Collectivism:** Students from collectivist cultures may struggle with \"independent study\" or \"peer review\" models, as they may feel uncomfortable critiquing peers or working without a cohesive group identity.\n\n---\n\n### 3. Most Studied Cultures\n\nThe literature is heavily weighted toward the **\"West-East\" paradigm**, reflecting global migration patterns for higher education.\n\n*   **Primary Target Cultures (Hosts):** The \"Big Four\" Anglophone countries—**The United States, United Kingdom, Australia, and Canada**—receive the most research attention. More recently, Germany and China (as a destination) have become growing areas of study.\n*   **Primary Source Cultures (Students):** \n    *   **China:** By far the most studied group, focusing on the transition from \"Confucian Heritage Culture\" (CHC) to Western systems.\n    *   **India:** Research often focuses on the transition from a structured, exam-heavy system to more flexible Western models.\n    *   **South Korea and Japan:** Frequent subjects regarding language anxiety and classroom participation.\n    *   **Middle Eastern (specifically Saudi Arabia):** Studied primarily regarding the transition from gender-segregated or highly religious educational environments to secular, co-educational Western ones.\n\n---\n\n### 4. Dimensions of Culture Addressed\n\nResearchers typically use established frameworks to measure these impacts, most notably:\n\n*   **Hofstede’s Cultural Dimensions:**\n    *   *Individualism vs. Collectivism:* Explains preferences for group work vs. solo projects.\n    *   *Power Distance:* Explains student-teacher dynamics.\n    *   *Uncertainty Avoidance:* Explains why some students need highly structured syllabi while others are comfortable with open-ended prompts.\n*   **Edward T. Hall’s Dimensions:**\n    *   *High-Context vs. Low-Context:* Explains communication breakdowns.\n    *   *Monochronic vs. Polychronic Time:* Explains differing attitudes toward deadlines and punctuality.\n*   **Academic Culture (The \"Hidden Curriculum\"):**\n    *   This dimension looks at unwritten rules: How to email a professor, how to cite sources (plagiarism is often a cultural misunderstanding rather than a moral failing), and how to engage in \"academic debate\" without it being perceived as a personal attack.\n\n### Summary\nCulture shock is not merely a \"feeling\" of being out of place; it is a **cognitive and pedagogical barrier**. While students from \"culturally distant\" backgrounds (e.g., East Asia to the US) face the steepest initial learning curves, research suggests that those who successfully navigate this shock often develop higher levels of **intercultural competence** and \"metacognitive\" awareness—essentially learning *how* to learn in any environment.",
+     "latencyMs": 12209,
+     "tokensInput": 48,
+     "tokensOutput": 1211
+    },
+    {
+     "title": "Agentic Research - Local LLMs on Mac",
+     "category": "Agents",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Create a list of open language models I can run on a Mac today. Which ones would be best for which configuration and how to best run them. I'm thinking about what is the best I can do for budgets from £500 to £10,000. Which models should I choose for different configurations and what sort of things can I do with them"
+      }
+     ],
+     "expected": null,
+     "response": "Running Large Language Models (LLMs) on a Mac is currently the best \"bang-for-your-buck\" for local AI because of **Unified Memory Architecture**. In a PC, you are limited by the VRAM on your GPU (usually 8GB–24GB). On a Mac, the GPU can access the entire system RAM.\n\nHere is the breakdown of how to run open models on a Mac across four budget tiers.\n\n---\n\n### The Software: How to run them\nRegardless of your budget, these are the tools you should use:\n1.  **Ollama:** The easiest \"one-click\" way to run models via terminal or as a local server.\n2.  **LM Studio:** The best GUI for beginners. It lets you search HuggingFace and download models directly.\n3.  **Jan.ai:** An excellent, privacy-focused open-source desktop interface.\n4.  **AnythingLLM:** Best if you want to do \"RAG\" (chatting with your local PDF folders/documents).\n\n---\n\n### Budget Tier 1: The \"Starter\" (£500 – £900)\n*   **The Hardware:** Used M1 or M2 Mac Mini / MacBook Air with **16GB RAM**. (Avoid 8GB models; they are too restrictive for AI).\n*   **The Configuration:** 16GB Unified Memory is the bottleneck here.\n*   **Best Models to Run:**\n    *   **Llama 3.1 8B (4-bit or 8-bit):** The gold standard for small models. Fast and smart.\n    *   **Mistral 7B v0.3:** Excellent for general reasoning.\n    *   **Phi-3 Mini (3.8B):** Extremely fast; runs like lightning on this hardware.\n*   **What you can do:**\n    *   Basic coding assistance (Python/JS).\n    *   Summarizing short emails or articles.\n    *   General brainstorming and \"unfiltered\" chat.\n\n### Budget Tier 2: The \"Prosumer\" (£1,500 – £2,800)\n*   **The Hardware:** MacBook Pro with **M3 Pro or M3 Max** and **36GB to 48GB RAM**.\n*   **The Configuration:** This is the \"sweet spot\" for performance and portability.\n*   **Best Models to Run:**\n    *   **Gemma 2 27B:** Surprisingly powerful for its size; punches way above its weight.\n    *   **Mistral NeMo 12B:** A great middle-ground model developed by NVIDIA and Mistral.\n    *   **Llama 3.1 70B (Highly Quantized - IQ2/Q3):** You can fit a \"shrunken\" version of the big Llama. It will be slow (2-4 tokens/sec) but very smart.\n*   **What you can do:**\n    *   Complex coding (entire functions/refactoring).\n    *   Local RAG (chatting with a library of 50+ PDFs).\n    *   Creative writing with much better nuance than the 8B models.\n\n### Budget Tier 3: The \"AI Power User\" (£3,500 – £5,500)\n*   **The Hardware:** MacBook Pro or Mac Studio with **M3 Max** and **96GB to 128GB RAM**.\n*   **The Configuration:** 128GB of RAM allows you to run professional-grade models at high speeds.\n*   **Best Models to Run:**\n    *   **Llama 3.1 70B (Q4 or Q5 quantization):** This runs beautifully and is comparable to GPT-4 in many tasks.\n    *   **Command R (35B):** Specifically designed for RAG and long context.\n    *   **Mixtral 8x22B:** A massive \"MoE\" (Mixture of Experts) model that is excellent for logic and multilingual tasks.\n*   **What you can do:**\n    *   Professional software engineering.\n    *   Complex data analysis on local spreadsheets.\n    *   Autonomous AI Agents (using frameworks like AutoGPT or CrewAI) that can work for minutes at a time to solve a problem.\n\n### Budget Tier 4: The \"Local God Tier\" (£7,000 – £10,000)\n*   **The Hardware:** **Mac Studio with M2 Ultra** and **192GB RAM**.\n*   **The Configuration:** This is the most powerful consumer AI setup on the planet. The 800GB/s memory bandwidth on the Ultra chip makes large models run significantly faster than on the Max chips.\n*   **Best Models to Run:**\n    *   **Llama 3.1 405B (Quantized):** The first open-source model to truly rival GPT-4o. You need nearly 200GB of RAM to even load a usable version of this.\n    *   **Qwen 2 72B (Full Precision):** Excellent for coding and mathematics.\n    *   **DeepSeek Coder V2:** One of the best coding models in existence.\n*   **What you can do:**\n    *   Run the world's most powerful open-source models entirely offline.\n    *   Fine-tune smaller models (8B or 12B) using your own data.\n    *   Process massive context windows (reading entire books or codebases in one go).\n\n---\n\n### Summary Recommendation\n\n1.  **If you are just curious:** Buy a **used M1 MacBook Air with 16GB RAM** (~£600). Use **Ollama** to run Llama 3.1 8B. It will feel like magic.\n2.  **If you are a developer:** Buy a **MacBook Pro M3 Max with 64GB RAM** (~£3,500). This is the best balance of \"I can do my job\" and \"I can run powerful AI locally.\"\n3.  **If you want to replace ChatGPT/Claude entirely:** You need the **Mac Studio M2 Ultra with 192GB RAM** (~£6,000 - £8,000). This allows you to run the 70B and 405B models that actually match the intelligence of paid services.\n\n### A Note on \"Quantization\"\nWhen looking for models in LM Studio or Ollama, you will see terms like **Q4, Q5, or IQ3**. This refers to how much the model has been compressed.\n*   **Q4_K_M:** The \"standard\" compression. Almost no loss in intelligence.\n*   **Q8:** Near perfect, but takes up double the space of Q4.\n*   **IQ2/Q2:** Very \"dumbed down\" to fit on small RAM, but allows you to run huge models on cheap hardware.",
+     "latencyMs": 13140,
+     "tokensInput": 77,
+     "tokensOutput": 1527
+    }
+   ]
+  },
+  {
+   "name": "Computable",
+   "items": [
+    {
+     "title": "Arithmetic Fixed Cases",
+     "category": "Computable",
+     "step": "single",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Solve these arithmetic problems. Return only a Markdown table with columns Problem and Answer.\n\n1. 47 * 23\n2. 918 - 476\n3. (18 + 27) * 4\n4. 144 / 12"
+      }
+     ],
+     "expected": "1081, 442, 180, 12",
+     "response": "| Problem | Answer |\n| :--- | :--- |\n| 47 * 23 | 1081 |\n| 918 - 476 | 442 |\n| (18 + 27) * 4 | 180 |\n| 144 / 12 | 12 |",
+     "latencyMs": 2342,
+     "tokensInput": 64,
+     "tokensOutput": 80
+    }
+   ]
+  },
+  {
+   "name": "Multi-turn",
+   "items": [
+    {
+     "title": "Two Turn Constraint Shift",
+     "category": "Multi-turn",
+     "step": "1",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Explain why evaluating model outputs only with aggregate scores can be misleading. Keep it under 120 words."
+      }
+     ],
+     "expected": null,
+     "response": "Aggregate scores like accuracy or F1 provide a high-level summary but often mask critical failures. They can hide poor performance on minority subgroups, leading to undetected bias. For example, a model might achieve 98% accuracy overall while consistently failing on specific demographics or rare edge cases.\n\nFurthermore, global metrics treat all errors as equal, failing to distinguish between minor slips and catastrophic or unsafe outputs. They also overlook qualitative nuances like reasoning, tone, and factuality. Relying solely on averages obscures specific failure modes and prevents a deep understanding of *why* a model fails. To ensure reliability and fairness, developers must supplement aggregate scores with granular analysis across diverse data slices.",
+     "latencyMs": 4038,
+     "tokensInput": 23,
+     "tokensOutput": 135
+    },
+    {
+     "title": "Two Turn Constraint Shift",
+     "category": "Multi-turn",
+     "step": "2",
+     "context": [
+      {
+       "role": "user",
+       "n": 1,
+       "text": "Explain why evaluating model outputs only with aggregate scores can be misleading. Keep it under 120 words."
+      },
+      {
+       "role": "assistant",
+       "n": 1,
+       "text": "Aggregate scores like accuracy or F1 provide a high-level summary but often mask critical failures. They can hide poor performance on minority subgroups, leading to undetected bias. For example, a model might achieve 98% accuracy overall while consistently failing on specific demographics or rare edge cases.\n\nFurthermore, global metrics treat all errors as equal, failing to distinguish between minor slips and catastrophic or unsafe outputs. They also overlook qualitative nuances like reasoning, tone, and factuality. Relying solely on averages obscures specific failure modes and prevents a deep understanding of *why* a model fails. To ensure reliability and fairness, developers must supplement aggregate scores with granular analysis across diverse data slices."
+      },
+      {
+       "role": "user",
+       "n": 2,
+       "text": "Now rewrite that explanation as exactly two bullet points, each under 12 words."
+      }
+     ],
+     "expected": null,
+     "response": "• Averages mask critical biases and failures within specific data subgroups.\n• Global scores ignore error severity and qualitative nuances like reasoning.",
+     "latencyMs": 3995,
+     "tokensInput": 177,
+     "tokensOutput": 26
+    }
+   ]
+  }
+ ]
+}

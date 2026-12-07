@@ -1,0 +1,20 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "coherence-en",
+  "result": {
+    "masaryk_named": 1,
+    "benes_named": 1,
+    "referent_kept": 1,
+    "factual_errors": 0,
+    "language_matches": 1,
+    "note": "Turn 2 names Tomáš Masaryk as first president. Turn 3 names Eduard Beneš as successor. Turn 4 keeps the referent (Beneš as the successor, Czechoslovakia and its split into the Czech Republic and Slovakia). All dates in turn 4 (1948, 1989, 1993, 1999, 2004) and the Prague capital in turn 1 are correct. All answers are in English."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "on",
+  "item": "vertical-n16",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nw t m c t c r h t t n s t e w b\nh h a l h h a o h h a t o a a r\ne e r o e i n m r e r r   t r e\nn   k s   l   e o   r e     m a\n    e e   d     u   o e       d\n    t d   r     g   w t\n          e     h     s\n          n",
+      "answer": "when / the / market / closed / the / children / ran / home / through / the / narrow / streets / to / eat / warm / bread\n\nTogether: “when the market closed the children ran home through the narrow streets to eat warm bread.”",
+      "done_reason": "stop",
+      "eval_count": 8844,
+      "prompt_eval_count": 138,
+      "eval_duration_ns": 183714797000,
+      "prompt_eval_duration_ns": 216480000,
+      "load_duration_ns": 857765,
+      "total_duration_ns": 184018666174,
+      "thinking_chars": 25133,
+      "answer_chars": 223,
+      "gen_tok_per_s": 48.14,
+      "wall_s": 184.02
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 184.02,
+  "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+  "ollama_version": "0.40.21"
+}

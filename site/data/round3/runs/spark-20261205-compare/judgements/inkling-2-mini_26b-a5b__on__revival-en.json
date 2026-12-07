@@ -1,0 +1,68 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "on",
+  "item": "revival-en",
+  "extract": {
+    "people": [
+      {
+        "name": "Josef Dobrovský"
+      },
+      {
+        "name": "Josef Jungmann"
+      },
+      {
+        "name": "František Ladislav Čelakovský"
+      },
+      {
+        "name": "Karel Jaromír Erben"
+      },
+      {
+        "name": "Josef Kajetán Tyl"
+      },
+      {
+        "name": "Karel Hynek Mácha"
+      },
+      {
+        "name": "Božena Němcová"
+      },
+      {
+        "name": "František Palacký"
+      }
+    ]
+  },
+  "off_checklist": [
+    "Karel Jaromír Erben",
+    "Josef Kajetán Tyl"
+  ],
+  "classify": [
+    {
+      "name": "Karel Jaromír Erben",
+      "verdict": "revival_figure",
+      "note": "The intro describes Karel Jaromír Erben (1811–1870) as a historian, archivist, writer, poet, translator and collector of Czech folk songs and tales, and explicitly as a figure of the Czech national revival (česká národní obrození). He was an active participant in the period's scholarly and literary work, which fits the revival_figure category.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Karel Jaromír Erben",
+        "pageid": 7763,
+        "revid": 26459983
+      }
+    },
+    {
+      "name": "Josef Kajetán Tyl",
+      "verdict": "revival_figure",
+      "note": "The intro describes Josef Kajetán Tyl (1808–1856) as a Czech dramatist, director, actor, translator, theatre critic, writer and journalist. His active career in Czech-language theatre, literature and journalism falls within the Czech National Revival period (c. 1775–1848), so he is a revival participant.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Kajetán Tyl",
+        "pageid": 7996,
+        "revid": 26460005
+      }
+    }
+  ]
+}

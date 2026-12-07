@@ -1,0 +1,42 @@
+<svg width="400" height="200" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Colors -->
+  <style>
+    .frame { stroke: #2c3e50; stroke-width: 6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wheel { stroke: #333; stroke-width: 4; fill: none; }
+    .detail { stroke: #333; stroke-width: 3; fill: none; }
+    .seat { fill: #2c3e50; }
+  </style>
+
+  <!-- Rear Wheel -->
+  <circle cx="100" cy="150" r="40" class="wheel" />
+  <circle cx="100" cy="150" r="38" class="detail" stroke-dasharray="2,4" />
+
+  <!-- Front Wheel -->
+  <circle cx="300" cy="150" r="40" class="wheel" />
+  <circle cx="300" cy="150" r="38" class="detail" stroke-dasharray="2,4" />
+
+  <!-- Main Frame -->
+  <!-- Rear hub to pedal area -->
+  <line x1="100" y1="150" x2="180" y2="150" class="frame" />
+  <!-- Pedal area to front hub -->
+  <line x1="180" y1="150" x2="300" y2="150" class="frame" />
+  <!-- Pedal area to seat post -->
+  <line x1="180" y1="150" x2="160" y2="100" class="frame" />
+  <!-- Seat post to handlebars -->
+  <line x1="160" y1="100" x2="260" y2="100" class="frame" />
+  <!-- Handlebars to front hub -->
+  <line x1="260" y1="100" x2="300" y2="150" class="frame" />
+  <!-- Pedal area to handlebars (diagonal support) -->
+  <line x1="180" y1="150" x2="260" y2="100" class="frame" />
+
+  <!-- Seat -->
+  <ellipse cx="160" cy="100" rx="15" ry="5" class="seat" />
+
+  <!-- Handlebars -->
+  <path d="M 260 100 L 260 85 L 275 85" class="frame" />
+
+  <!-- Pedals/Crank -->
+  <circle cx="180" cy="150" r="10" class="detail" />
+  <line x1="180" y1="150" x2="180" y2="170" class="detail" />
+  <line x1="170" y1="170" x2="190" y2="170" class="detail" />
+</svg>

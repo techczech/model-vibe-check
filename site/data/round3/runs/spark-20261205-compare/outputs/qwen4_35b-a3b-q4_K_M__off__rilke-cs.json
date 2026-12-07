@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "rilke-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Přelož do češtiny název Rilkovy básně: Du mußt das Leben nicht verstehen",
+      "answer": "**„Du mußt das Leben nicht verstehen\"** se dá přeložit jako:\n\n**„Nemusíš životu rozumět\"** (případně v archaičtějším, básničtějším Hábovwě originále, kde stojí *Verstehe nicht das Leben*, tedy „Nerozuměj životu\" nebo „Ne chápej život\").\n\nRilkova myšlenka zde není antimentální ani rezignovaná – jde spíše o pozvání k tomu, aby život nebyl redukován na racionální pojetí, ale aby se prožíval celým bytím.",
+      "done_reason": "stop",
+      "eval_count": 135,
+      "prompt_eval_count": 47,
+      "eval_duration_ns": 2716076000,
+      "prompt_eval_duration_ns": 112557000,
+      "load_duration_ns": 889750,
+      "total_duration_ns": 2848775232,
+      "thinking_chars": 0,
+      "answer_chars": 403,
+      "gen_tok_per_s": 49.7,
+      "wall_s": 2.85
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 2.85,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

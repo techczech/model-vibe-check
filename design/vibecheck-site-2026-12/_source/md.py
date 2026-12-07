@@ -31,11 +31,13 @@ def words(text):
     return len(strip_think(text).split())
 
 
-def render(text):
+def render(text, links=True):
     """Markdown to sanitised HTML. Headings in an output are demoted so they never compete with the page's own headings."""
     html = _MD.render(strip_think(text))
     html = bleach.clean(html, tags=TAGS, attributes=ATTRS, protocols=PROTOCOLS, strip=True)
     html = re.sub(r"<(/?)h([1-6])(?=[\s>])", lambda m: "<%sh%s" % (m.group(1), "4" if int(m.group(2)) <= 3 else "5"), html)
+    if not links:
+        html = bleach.clean(html, tags=[tag for tag in TAGS if tag != "a"], attributes=ATTRS, protocols=PROTOCOLS, strip=True)
     html = html.replace("<a href=", '<a rel="noopener noreferrer" href=')
     html = html.replace("<table>", '<div class="tablewrap"><table class="plain">').replace("</table>", "</table></div>")
     return html
@@ -53,11 +55,11 @@ def _split(text, n):
     return text, ""
 
 
-def block(text, lang=None, plain=False, mono=False, collapse=600, preview=120):
+def block(text, lang=None, plain=False, mono=False, collapse=600, preview=120, links=True):
     """The output as HTML. Shown in full unless it is longer than `collapse` words; then a preview and a 'Show all' control."""
     clean = strip_think(text)
     if not clean:
-        return '<p class="muted" style="margin:0">Empty answer: the model used its whole token budget before answering.</p>'
+        return '<p class="muted" style="margin:0">No answer text was recorded.</p>'
     la = f' lang="{lang}"' if lang else ""
     n = len(clean.split())
     cls = "ans md" + (" mono" if mono else "")
@@ -65,7 +67,7 @@ def block(text, lang=None, plain=False, mono=False, collapse=600, preview=120):
         body = f'<div class="ans plain{" mono" if mono else ""}"{la}>{E(clean)}</div>'
         return body
     if n <= collapse:
-        return f'<div class="{cls}"{la}>{render(clean)}</div>'
+        return f'<div class="{cls}"{la}>{render(clean, links=links)}</div>'
     head, rest = _split(clean, preview)
-    return (f'<div class="{cls}"{la}>{render(head)}</div><details class="full"><summary>Show all {n:,} words</summary>'
-            f'<div class="{cls}"{la}>{render(rest)}</div></details>')
+    return (f'<div class="{cls}"{la}>{render(head, links=links)}</div><details class="full"><summary>Show all {n:,} words</summary>'
+            f'<div class="{cls}"{la}>{render(rest, links=links)}</div></details>')

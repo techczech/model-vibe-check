@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "on",
+  "item": "vertical-n03",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nt o b\nh l r\ne d i\n    d\n    g\n    e",
+      "answer": "The columns form: **the**, **old**, **bridge** — “the old bridge.”",
+      "done_reason": "stop",
+      "eval_count": 792,
+      "prompt_eval_count": 56,
+      "eval_duration_ns": 16433776000,
+      "prompt_eval_duration_ns": 179731000,
+      "load_duration_ns": 968645,
+      "total_duration_ns": 16663563872,
+      "thinking_chars": 2263,
+      "answer_chars": 66,
+      "gen_tok_per_s": 48.19,
+      "wall_s": 16.66
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 16.66,
+  "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+  "ollama_version": "0.40.21"
+}

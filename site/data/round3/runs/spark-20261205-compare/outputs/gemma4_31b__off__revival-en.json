@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "off",
+  "item": "revival-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "What are the key figures of the Czech National Revival?",
+      "answer": "The Czech National Revival (*České národní obrození*) was a cultural and intellectual movement in the late 18th and 19th centuries aimed at reviving the Czech language and identity, which had been suppressed by Germanization under the Habsburg Monarchy.\n\nThe movement is generally divided into two phases: the **linguistic/philological phase** (focused on grammar and literature) and the **political/social phase** (focused on national autonomy).\n\nHere are the key figures categorized by their contribution:\n\n### 1. The Linguistic Pioneers (The \"Founders\")\nThese figures focused on proving that Czech was a sophisticated language capable of being used in science, art, and administration.\n\n*   **Josef Dobrovský:** Often called the \"Father of Slavic Philology.\" He was a scholar who codified Czech grammar and orthography. While he was a cautious skeptic regarding the possibility of a full national rebirth, his scientific work provided the essential foundation for the language.\n*   **Josef Jungmann:** The bridge between scholarship and activism. He compiled the first comprehensive **Czech-German Dictionary**, which imported thousands of new words to ensure the language could express modern technical and philosophical concepts.\n\n### 2. The Cultural and Literary Icons\nThese figures moved the revival from the study to the public sphere, creating a new \"high culture\" in the Czech language.\n\n*   **František Palacký:** Known as the \"Father of the Nation.\" He was a historian who wrote *The History of the Czechs in Bohemia and Moravia*. He provided the Czechs with a historical narrative of greatness and legitimacy, arguing that the Czechs were a distinct nation with a right to self-determination.\n*   **Karel Havlíček Borovský:** A pioneering journalist and satirist. He used the press to critique the Austrian administration and pushed the movement toward political activism. He is credited with bringing the Revival to the middle and lower classes.\n*   **Karel Hynek Mácha:** The most significant poet of the Romantic era. His masterpiece, *Máj* (May), elevated Czech poetry to a European artistic level, proving that the language could express deep, existential emotion.\n\n### 3. The Institutional and Social Leaders\nThese figures focused on creating the infrastructure of a nation: theaters, museums, and schools.\n\n*   **্টের (František Ladislav Áda):** While many contributed, the creation of the **National Theatre** (*Národní divadlo*) was a collective effort. The theater became the \"temple\" of the revival, symbolizing that Czechs could sustain a professional high-art culture.\n*   **Jan Kollár:** A Slovak poet and scholar who promoted **Pan-Slavism**. He argued that the Slavic peoples should unite to resist Germanic and Hungarian influence, giving the Czech movement a broader international context.\n\n### Summary Table: Roles in the Revival\n\n| Figure | Primary Role | Key Contribution |\n| :--- | :--- | :--- |\n| **Josef Dobrovský** | Philologist | Standardized Czech grammar |\n| **Josef Jungmann** | Lexicographer | Created the first major Czech-German dictionary |\n| **František Palacký** | Historian | Wrote the definitive history of the Czech people |\n| **K. H. Mácha** | Poet | Brought Czech literature into the Romantic era |\n| **K. H. Borovský** | Journalist | Shifted the movement toward political action |\n| **Jan Kollár** | Pan-Slavist | Linked Czech identity to the wider Slavic world |",
+      "done_reason": "stop",
+      "eval_count": 748,
+      "prompt_eval_count": 24,
+      "eval_duration_ns": 31534411000,
+      "prompt_eval_duration_ns": 201801000,
+      "load_duration_ns": 760675,
+      "total_duration_ns": 31918027939,
+      "thinking_chars": 0,
+      "answer_chars": 3417,
+      "gen_tok_per_s": 23.72,
+      "wall_s": 31.92
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 31.92,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

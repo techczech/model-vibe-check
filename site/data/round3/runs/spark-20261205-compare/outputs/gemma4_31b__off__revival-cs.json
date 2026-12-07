@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "off",
+  "item": "revival-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Jaké jsou hlavní postavy českého národního obrození?",
+      "answer": "České národní obrození (cca 1760–1848) nebylo dílem jednoho člověka, ale procesem, kterému se podílelo mnoho osob z různých oblastí – od jazykovědců a spisovatelů až po historiky a politiky.\n\nZde jsou ty nejdůležitější postavy rozdělené podle jejich přínosu:\n\n### 1. Jazykovědci a reformátoři (Základy jazyka)\nTito lidé se snažili „zachránit“ češtinu, která byla v té době vytlačena němčinou z administrativy a vyšších společností.\n\n*   **Josef Dobrovský:** „Otec českého novověkého školství a literatury“. Byl to geniální lingvista a kritik. Vytvořil základy moderní české gramatiky a slovníku. I když byl skeptický k tomu, zda se čeština vůbec vyplatí obživovat, položil jí vědecký základ.\n*   **Josef Jungmann:** Autor monumentálního *Slovníku jazyka českého*. Jeho cílem bylo dokázat, že čeština je plnohodnotný kulturní jazyk, který zvládne vyjádřit i komplexní vědecké a filozofické pojmy.\n\n### 2. Spisovatelé a romantici (Kulturní rozkvět)\nTito autoři vdechli češtině život a emocie, pomohli jí stát se jazykem literatury a umění.\n\n*   **František Palacký:** „Otec národa“. Nejvýznamnější historik obrození. Napsal *Dějiny národů českých v obrazech*, kterými dal Čechům nový pocit národní identity a hrdosti. Byl také hlavním politickým strategem českého národa.\n*   **Karel Havlíček Borovský:** První moderní český novinář a kritik. Bojoval za svobodu slova a demokratizaci společnosti. Své kritiky vtipně a ostře formuloval v časopisech (např. *Národní noviny*).\n*   **Božena Němcová:** Představitelka romantismu. Svým dílem (např. *Babička*) oslavovala český lid, krajinu a tradice, čímž pomáhla utvrdit národní sebevědomí.\n\n### 3. Ideologové a organizátoři\nLidé, kteří se starali o instituce a šíření národního vědomí.\n\n*   **Václav Stefanik** (v kontextu obrození méně, spíše pozdější), ale v rámci obrození jsou důležití lidé jako **Karel Hynek Mácha**, který sice neřešil národnostní politiku, ale do češtiny vnesl světovou úroveň poezie (*Máj*).\n\n---\n\n### Shrnutí: Kdo dělal co?\n| Postava | Hlavní přínos | Klíčové dílo/aktivita |\n| :--- | :--- | :--- |\n| **J. Dobrovský** | Vědecký základ češtiny | Gramatika, slovníky |\n| **J. Jungmann** | Rozšíření slovní zásoby | *Slovník jazyka českého* |\n| **F. Palacký** | Národní historie a politika | *Dějiny národů českých* |\n| **K. H. Borovský** | Politické probuzení, žurnalistika | *Národní noviny* |\n| **B. Němcová** | Lidová literatura, emoce | *Babička* |\n\n**Zajímavost:** Národní obrození lze rozdělit na **buditelů** (raná fáze – Dobrovský, Jungmann), kteří se soustředili na jazyk, a **romantiků/politických bojovníků** (pozdní fáze – Palacký, Havlíček), kteří už šli k otázce státnosti a politických práv.",
+      "done_reason": "stop",
+      "eval_count": 924,
+      "prompt_eval_count": 28,
+      "eval_duration_ns": 54322340000,
+      "prompt_eval_duration_ns": 203930000,
+      "load_duration_ns": 584066,
+      "total_duration_ns": 54795024867,
+      "thinking_chars": 0,
+      "answer_chars": 2674,
+      "gen_tok_per_s": 17.01,
+      "wall_s": 54.8
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 54.8,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

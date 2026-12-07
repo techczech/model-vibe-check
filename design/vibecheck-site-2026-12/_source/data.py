@@ -7,8 +7,8 @@ Sources (read at build time or copied from them, nothing invented):
 """
 import json, os, glob, re
 
-SM = os.path.expanduser("~/gitrepos/07_webapps-websites/02_lovable/semanticmachines/src/data/benchmarks")
-RUN = os.path.expanduser("~/gitrepos/02_writing-creation/ai-creations/tools/benchmark-results/runs/spark-20261205-compare")
+SM = os.environ.get("VIBECHECK_BENCHMARKS") or os.path.expanduser("~/gitrepos/07_webapps-websites/02_lovable/semanticmachines/src/data/benchmarks")
+RUN = os.environ.get("VIBECHECK_LANGUAGE_RUN") or os.path.expanduser("~/gitrepos/02_writing-creation/ai-creations/tools/benchmark-results/runs/spark-20261205-compare")
 
 DATAPOINTS = "https://datapoints.semanticmachines.fyi/"
 
@@ -245,7 +245,7 @@ OUTPUTS["total"] = sum(OUTPUTS.values())
 
 
 # ---------- Spark design benchmark (blind, two judges), 6 Dec 2026 ----------
-AL = os.path.expanduser("~/gitrepos/02_writing-creation/ai-creations/tools/benchmark-results/runs/agentlab-20261206-design")
+AL = os.environ.get("VIBECHECK_DESIGN_RUN") or os.path.expanduser("~/gitrepos/02_writing-creation/ai-creations/tools/benchmark-results/runs/agentlab-20261206-design")
 TAG2KEY = {v: k for k, v in TAGSCORE.items()}
 DESIGN_TASKS = [("frontend-landing", "Driftglass landing page"), ("frontend-dashboard", "Studio usage dashboard"),
                 ("frontend-settings", "Hush notification settings"), ("frontend-reading", "Phone-first field note"),

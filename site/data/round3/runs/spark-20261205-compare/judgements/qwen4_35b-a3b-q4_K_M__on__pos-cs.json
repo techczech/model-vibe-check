@@ -1,0 +1,31 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "pos-cs",
+  "result": {
+    "stated_count": 8,
+    "categories_listed": [
+      "Substantivum (podstatné jméno)",
+      "Adektivum (přídavné jméno)",
+      "Pronomen (zájmeno)",
+      "Numeralia (číslovka)",
+      "Verbum (sloveso)",
+      "Adverbium (příslovce)",
+      "Interjekce (citoslovce)",
+      "Partikule (částice)",
+      "Prepozice (předložka)",
+      "Konjunkce (spojka)"
+    ],
+    "reference_matched": 10,
+    "wrong_examples": 5,
+    "answer_in_czech": 1,
+    "note": "Headline count is 8 (classical), with 10 given when prepositions and conjunctions are added. All 10 reference categories are named and described. Wrong or non-Czech examples: \"dvojnásobný\" under numerals (it is an adjective), \"ANGLE\" under adverbs (non-Czech token), \"perhaps\" and \"тоже\" under particles (English and Russian), and \"thanks\" under prepositions (English). \"ano/ne\" as particles is debatable and not counted."
+  }
+}

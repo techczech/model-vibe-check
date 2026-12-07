@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "off",
+  "item": "vertical-n06",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nw w a t q r\ne a l h u i\n  l o e i v\n  k n   e e\n  e g   t r\n  d",
+      "answer": "Reading each column from top to bottom, the words are:\n\n1. **wed**\n2. **walong** (or **walong** if reading the 'w' and 'a' together)\n3. **aloe**\n4. **theet** (or **the**)\n5. **quiet**\n6. **river**",
+      "done_reason": "stop",
+      "eval_count": 75,
+      "prompt_eval_count": 71,
+      "eval_duration_ns": 2507095000,
+      "prompt_eval_duration_ns": 246791000,
+      "load_duration_ns": 611395,
+      "total_duration_ns": 2785852242,
+      "thinking_chars": 0,
+      "answer_chars": 196,
+      "gen_tok_per_s": 29.92,
+      "wall_s": 2.79
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 2.79,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

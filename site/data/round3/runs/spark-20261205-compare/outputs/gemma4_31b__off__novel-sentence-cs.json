@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "off",
+  "item": "novel-sentence-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Napiš větu, kterou ještě nikdo nikdy neřekl.",
+      "answer": "Fialový känguru v saku z vyvářeného sýra právě recituje kvantovou fyziku v originále staro-sumersky, zatímco tančí breakdance na povrchu horkého marshmallows.",
+      "done_reason": "stop",
+      "eval_count": 51,
+      "prompt_eval_count": 29,
+      "eval_duration_ns": 3797402000,
+      "prompt_eval_duration_ns": 219049000,
+      "load_duration_ns": 872291,
+      "total_duration_ns": 4031544978,
+      "thinking_chars": 0,
+      "answer_chars": 158,
+      "gen_tok_per_s": 13.43,
+      "wall_s": 4.03
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 4.03,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

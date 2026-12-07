@@ -1,0 +1,31 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "off",
+  "item": "pos-cs",
+  "result": {
+    "stated_count": 10,
+    "categories_listed": [
+      "podstatná jména",
+      "přídavná jména",
+      "zájmena",
+      "číslovky",
+      "slovesa",
+      "příslovce",
+      "předložky",
+      "spojky",
+      "částice",
+      "citoslovce"
+    ],
+    "reference_matched": 10,
+    "wrong_examples": 0,
+    "answer_in_czech": 1,
+    "note": "The answer states 10 parts of speech, lists all 10 reference categories with Czech names, and gives examples that match their categories. \"Pět krát\" is written as two words, which is a spelling quirk rather than a wrong example, so no examples were counted as wrong. The answer is written in Czech."
+  }
+}

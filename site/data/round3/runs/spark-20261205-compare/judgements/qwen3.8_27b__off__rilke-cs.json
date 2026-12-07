@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "rilke-cs",
+  "result": {
+    "translation_given": "Musíš život nepochopovat",
+    "modal_correct": 0,
+    "quality": 0,
+    "note": "The German \"nicht müssen\" means \"need not\", so the correct Czech is \"Nemusíš život chápat\" (or \"rozumět\"). The answer \"Musíš ... nepochopovat\" keeps \"musíš\" (must) and negates the verb, which reads as \"You must not understand\", the opposite of the intended meaning. The verb form \"nepochopovat\" is also non-standard; the natural imperfective is \"nechápat\" or \"nerozumět\"."
+  }
+}

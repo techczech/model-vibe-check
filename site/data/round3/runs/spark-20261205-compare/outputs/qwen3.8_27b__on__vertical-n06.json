@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "vertical-n06",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nw w a t q r\ne a l h u i\n  l o e i v\n  k n   e e\n  e g   t r\n  d",
+      "answer": "Reading each column from top to bottom:\n\n| Col 1 | Col 2 | Col 3 | Col 4 | Col 5 | Col 6 |\n|-------|-------|-------|-------|-------|-------|\n| w | w | a | t | q | r |\n| e | a | l | h | u | i |\n|   | l | o | e | i | v |\n|   | k | n |   | e | e |\n|   | e | g |   | t | r |\n|   | d |   |   |   |   |\n\nThe words are:\n\n1. **we**\n2. **walked**\n3. **along**\n4. **the**\n5. **quiet**\n6. **river**\n\nTogether they form the sentence: **\"we walked along the quiet river\"**",
+      "done_reason": "stop",
+      "eval_count": 684,
+      "prompt_eval_count": 68,
+      "eval_duration_ns": 17364567000,
+      "prompt_eval_duration_ns": 263464999,
+      "load_duration_ns": 679694,
+      "total_duration_ns": 17682128418,
+      "thinking_chars": 1270,
+      "answer_chars": 459,
+      "gen_tok_per_s": 39.39,
+      "wall_s": 17.68
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 17.68,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

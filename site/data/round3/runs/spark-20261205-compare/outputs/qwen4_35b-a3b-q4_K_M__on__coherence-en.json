@@ -1,0 +1,79 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "coherence-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "What is the capital of the Czech Republic? Answer in one word only.",
+      "answer": "Prague",
+      "done_reason": "stop",
+      "eval_count": 19,
+      "prompt_eval_count": 37,
+      "eval_duration_ns": 318062000,
+      "prompt_eval_duration_ns": 109474000,
+      "load_duration_ns": 619219,
+      "total_duration_ns": 449035665,
+      "thinking_chars": 69,
+      "answer_chars": 6,
+      "gen_tok_per_s": 59.74,
+      "wall_s": 0.45
+    },
+    {
+      "user": "Who was the first president of the independent Czechoslovakia?",
+      "answer": "Tomáš G. Masaryk, who served from 1918 until his resignation in December 1935 due to failing health. He was a philosopher and politician who co-authored the concept of a Czechoslovak state and is celebrated as its founding father; he remained a Senator of the republic until his death in 1937.",
+      "done_reason": "stop",
+      "eval_count": 146,
+      "prompt_eval_count": 64,
+      "eval_duration_ns": 2317530000,
+      "prompt_eval_duration_ns": 128116999,
+      "load_duration_ns": 826596,
+      "total_duration_ns": 2448806993,
+      "thinking_chars": 224,
+      "answer_chars": 293,
+      "gen_tok_per_s": 63.0,
+      "wall_s": 2.45
+    },
+    {
+      "user": "Who succeeded him?",
+      "answer": "Edvard Beneš, Masaryk's foreign minister and close collaborator, succeeded him. Beneš was elected president in December 1935 and was inaugurated on 18 December 1935. (A small correction to my previous answer: Masaryk actually resigned in May 1935, with Beneš taking office later that year.)\n\nBeneš's tenure was interrupted by the German occupation — he led the government-in-exile in London during the war — after which he returned as president, serving until he resigned in June 1948 amid the communist seizure of power. He was succeeded by Klement Gottwald.",
+      "done_reason": "stop",
+      "eval_count": 533,
+      "prompt_eval_count": 153,
+      "eval_duration_ns": 7601832000,
+      "prompt_eval_duration_ns": 158483000,
+      "load_duration_ns": 815283,
+      "total_duration_ns": 7784025363,
+      "thinking_chars": 1289,
+      "answer_chars": 559,
+      "gen_tok_per_s": 70.11,
+      "wall_s": 7.78
+    },
+    {
+      "user": "How has the country changed since then?",
+      "answer": "A great deal has happened since 1948. The broad arc:\n\n**Communist rule (1948–1989)**\nAfter the February 1948 coup, Beneš resigned and Klement Gottwald installed a one-party state. The result was Soviet-style centralized planning, political repression, show trials, and the emigration of many intellectuals and professionals. In January 1968 Alexander Dubček attempted \"socialism with a human face\"; the Prague Spring was crushed by a Warsaw Pact invasion in August 1968 — a trauma that shaped Czech political life for decades. The \"normalization\" era under Gustáv Husák was marked by purges and a grim period of conformity, ending with the Velvet Revolution of November–December 1989, a largely peaceful transition triggered by student demonstrations and civic forums.\n\n**The split and independence (1992–1993)**\nPublic opinion in Czech lands and Slovakia diverged during the 1990s, and on 1 January 1993 the federation dissolved peacefully into the Czech Republic and Slovakia — the \"Velvet Divorce.\" Václav Havel, the dissident playwright, became the first president of the Czech Republic.\n\n**Integration westward**\nThe Czech Republic joined NATO in 1999 and the EU in 2004, and Schengen in 2009. It kept its own currency, the koruna, rather than adopting the euro, and has never joined the eurozone.\n\n**Economy and society**\nThe country moved from a heavily industrialized command economy to an export-oriented one, with strong automotive, engineering, and electronics sectors and one of the higher GDP-per-capita figures in Central Europe. Prague and Brno became major business and tech hubs. Socially it remains one of the most secular countries in the world, and it has faced criticism over the treatment of the Roma minority.\n\n**Politics since**\nLong dominated by Václav Klaus's Civic Democratic Party and later by centrist and populist parties; Miloš Zeman was president from 2013 to 2023, succeeded by Petr Pavel. Since 2021 a coalition government under Petr Fiala has governed. Legislative elections were due in October 2025 — I'm not confident about the outcome, so it's worth checking current sources.\n\nThe through-line since 1989 has been a shift from a country that had lived under four different regimes in a century to one that takes its democracy and its place in Western institutions largely for granted.",
+      "done_reason": "stop",
+      "eval_count": 1158,
+      "prompt_eval_count": 310,
+      "eval_duration_ns": 17282369000,
+      "prompt_eval_duration_ns": 188971000,
+      "load_duration_ns": 584275,
+      "total_duration_ns": 17498504009,
+      "thinking_chars": 2224,
+      "answer_chars": 2322,
+      "gen_tok_per_s": 67.0,
+      "wall_s": 17.5
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 28.18,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

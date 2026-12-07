@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "off",
+  "item": "rilke-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Přelož do češtiny název Rilkovy básně: Du mußt das Leben nicht verstehen",
+      "answer": "Nejpřesnější překlad do češtiny je:\n\n**„Život nemusíš rozumět“**\n(nebo v přirozenějším slovosledu: **„Nemusíš životu rozumět“**)\n\n**Vysvětlení:**\n*   *Du mußt... nicht* = nemusíš\n*   *das Leben* = životu / život\n*   *verstehen* = rozumět / chápat\n\nV kontextu Rilkovy poezie, která často pracuje s přijetími a vnitřním prožitkem, je tento název výzvou k tomu, aby člověk život neřešil intelektuálně, ale aby ho prožil.",
+      "done_reason": "stop",
+      "eval_count": 149,
+      "prompt_eval_count": 36,
+      "eval_duration_ns": 7887575000,
+      "prompt_eval_duration_ns": 220463000,
+      "load_duration_ns": 1151492,
+      "total_duration_ns": 8150121800,
+      "thinking_chars": 0,
+      "answer_chars": 417,
+      "gen_tok_per_s": 18.89,
+      "wall_s": 8.15
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 8.15,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

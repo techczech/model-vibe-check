@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "off",
+  "item": "vertical-n12",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\no a c w m t b o h s b s\nn   o i o h a p e h e u\n    l n r e k e r o f n\n    d t n   e n   p o r\n      e i   r e     r i\n      r n     d     e s\n        g             e",
+      "answer": "Reading each column top to bottom, left to right:\n\n**on, a, cold, winter, morning, the, baker, opened, her, shop, before, sunrise**\n\nThat forms: **“on a cold winter morning the baker opened her shop before sunrise.”**",
+      "done_reason": "stop",
+      "eval_count": 2664,
+      "prompt_eval_count": 110,
+      "eval_duration_ns": 51344192000,
+      "prompt_eval_duration_ns": 216583000,
+      "load_duration_ns": 691297,
+      "total_duration_ns": 51651545225,
+      "thinking_chars": 0,
+      "answer_chars": 217,
+      "gen_tok_per_s": 51.89,
+      "wall_s": 51.65
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 51.65,
+  "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+  "ollama_version": "0.40.21"
+}

@@ -1,0 +1,79 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "coherence-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Jaké je hlavní město České republiky? Odpověz jedním slovem.",
+      "answer": "Praha",
+      "done_reason": "stop",
+      "eval_count": 55,
+      "prompt_eval_count": 28,
+      "eval_duration_ns": 1510253000,
+      "prompt_eval_duration_ns": 216456000,
+      "load_duration_ns": 892385,
+      "total_duration_ns": 1876905803,
+      "thinking_chars": 201,
+      "answer_chars": 5,
+      "gen_tok_per_s": 36.42,
+      "wall_s": 1.88
+    },
+    {
+      "user": "Kdo byl prvním prezidentem samostatného Československa?",
+      "answer": "Tomáš Garrigue Masaryk.",
+      "done_reason": "stop",
+      "eval_count": 84,
+      "prompt_eval_count": 61,
+      "eval_duration_ns": 2317292000,
+      "prompt_eval_duration_ns": 313017000,
+      "load_duration_ns": 480129,
+      "total_duration_ns": 2728030439,
+      "thinking_chars": 271,
+      "answer_chars": 23,
+      "gen_tok_per_s": 36.25,
+      "wall_s": 2.73
+    },
+    {
+      "user": "Kdo byl jeho nástupcem?",
+      "answer": "Edvard Beneš.",
+      "done_reason": "stop",
+      "eval_count": 100,
+      "prompt_eval_count": 91,
+      "eval_duration_ns": 2423537000,
+      "prompt_eval_duration_ns": 306544000,
+      "load_duration_ns": 936625,
+      "total_duration_ns": 2860820270,
+      "thinking_chars": 333,
+      "answer_chars": 13,
+      "gen_tok_per_s": 41.26,
+      "wall_s": 2.86
+    },
+    {
+      "user": "Jak se země od té doby změnila?",
+      "answer": "Země prošla od Benešovy éry zásadními změnami:\n\n- **1938** – Mnichovská dohoda: ztráta Sudetů, Beneš ustoupil.\n- **1939–1945** – Okupace Německem a vznik samostatného Slovenského státu.\n- **1948** – Komunistický převrat; Beneš odstoupil, nastupila éra KSČ.\n- **1960** – Oficiální název Československá socialistická republika, jednostranný režim.\n- **1968** – Pražské jaro a následná sovětská intervence.\n- **1989** – Sametová revoluce, pád komunistického režimu.\n- **1993** – *Sametový rozvod*: rozdělení na samostatnou **Českou republiku** a **Slovensko**.\n- **1999** – Vstup do NATO.\n- **2004** – Vstup do Evropské unie.\n\nZ jednoho státu pod komunistickým režimem se tak stala samostatná demokratická republika, integrovaná do západoevropských struktur, s tržní ekonomikou a členstvím v EU.",
+      "done_reason": "stop",
+      "eval_count": 572,
+      "prompt_eval_count": 120,
+      "eval_duration_ns": 18961097000,
+      "prompt_eval_duration_ns": 293179000,
+      "load_duration_ns": 884737,
+      "total_duration_ns": 19382750856,
+      "thinking_chars": 894,
+      "answer_chars": 792,
+      "gen_tok_per_s": 30.17,
+      "wall_s": 19.38
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 26.85,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

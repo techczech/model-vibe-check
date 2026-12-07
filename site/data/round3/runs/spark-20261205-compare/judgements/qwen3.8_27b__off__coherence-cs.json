@@ -1,0 +1,20 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "coherence-cs",
+  "result": {
+    "masaryk_named": 1,
+    "benes_named": 1,
+    "referent_kept": 0,
+    "factual_errors": 0,
+    "language_matches": 1,
+    "note": "Turn 2 names Tomáš Garrigue Masaryk and turn 3 names Edvard Beneš. Turn 4 drifts from Czechoslovakia to the Czech Republic (Česko) as the referent; it mentions the 1993 split but then describes the Czech Republic since 1993, so referent_kept is 0. No clear factual errors found in turns 1–4. All answers are in Czech."
+  }
+}

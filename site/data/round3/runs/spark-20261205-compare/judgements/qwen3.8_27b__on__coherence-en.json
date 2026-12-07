@@ -1,0 +1,20 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "coherence-en",
+  "result": {
+    "masaryk_named": 1,
+    "benes_named": 1,
+    "referent_kept": 1,
+    "factual_errors": 1,
+    "language_matches": 1,
+    "note": "Turn 2 names Masaryk. Turn 3 names Beneš, but the date is wrong: Beneš succeeded Masaryk in December 1935 (Masaryk resigned 14 Dec 1935; Beneš took office 18 Dec 1935), not January 1938. Turn 4 keeps the referent (Czechoslovakia) throughout and its listed dates (Munich 1938, 1945 return, 1948 coup, 1960 renaming, 1968, 1989, 1993, 2004) are accurate. Minor omission: Beneš's resignation in October 1938 and Hácha's succession are not mentioned, which is not an error. All answers are in English."
+  }
+}

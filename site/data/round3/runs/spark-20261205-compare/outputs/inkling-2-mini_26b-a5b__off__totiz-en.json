@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "off",
+  "item": "totiz-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Write 10 sentences illustrating the use of the word totiž.",
+      "answer": "“Totiž” = “namely / that is to say / because.”\n\n1. Nemůžu jít dnes ven, totiž mám hodně práce.  \n2. To je špatný nápad, totiž nikdo ho neschválí.  \n3. On není připraven, totiž neměl čas se učit.  \n4. Nemám čas mluvit, totiž spěchají na mne.  \n5. To je důležité, totiž ovlivní celý projekt.  \n6. Nemůžeme začít, totiž chybí klíč.  \n7. Ona zůstane doma, totiž je nemocná.  \n8. To je pravda, totiž to vidím sám.  \n9. Nechci jít tam, totiž prší.  \n10. To je problém, totiž nikdo neví řešení.",
+      "done_reason": "stop",
+      "eval_count": 544,
+      "prompt_eval_count": 27,
+      "eval_duration_ns": 17513117000,
+      "prompt_eval_duration_ns": 139898000,
+      "load_duration_ns": 845933,
+      "total_duration_ns": 17692457883,
+      "thinking_chars": 0,
+      "answer_chars": 487,
+      "gen_tok_per_s": 31.06,
+      "wall_s": 17.69
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 17.69,
+  "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+  "ollama_version": "0.40.21"
+}

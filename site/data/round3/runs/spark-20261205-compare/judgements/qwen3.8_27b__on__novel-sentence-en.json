@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "novel-sentence-en",
+  "result": {
+    "grammatical": 1,
+    "meaningful": 1,
+    "novelty": 2,
+    "note": "Grammatically well-formed. Meaning is whimsical but coherent: a storm is personified as something tucked away that hums like a contented cat. The wording is unusual and doesn't match any cliche I know of. I can't verify that no one has ever written it; this rating is based only on plausibility."
+  }
+}

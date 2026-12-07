@@ -1,0 +1,35 @@
+<svg width="200" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define the style for the lines -->
+  <g fill="none" stroke="#333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Wheels -->
+    <circle cx="50" cy="80" r="25" />
+    <circle cx="150" cy="80" r="25" />
+    
+    <!-- Main Frame -->
+    <!-- Rear wheel center to pedal area -->
+    <line x1="50" y1="80" x2="90" y2="80" /> 
+    <!-- Pedal area to seat post -->
+    <line x1="90" y1="80" x2="110" y2="45" /> 
+    <!-- Seat post to handlebars -->
+    <line x1="110" y1="45" x2="140" y2="45" /> 
+    <!-- Handlebars to front wheel center -->
+    <line x1="140" y1="45" x2="150" y2="80" /> 
+    
+    <!-- Seat Tube -->
+    <line x1="110" y1="80" x2="110" y2="45" /> 
+    <!-- Seat -->
+    <line x1="100" y1="45" x2="120" y2="45" />
+    
+    <!-- Handlebars -->
+    <line x1="140" y1="45" x2="145" y2="30" />
+    <line x1="135" y1="30" x2="155" y2="30" />
+    
+    <!-- Pedals/Crank -->
+    <circle cx="90" cy="80" r="5" fill="#333" />
+    <line x1="90" y1="80" x2="90" y2="95" />
+    
+    <!-- Front Fork -->
+    <line x1="140" y1="45" x2="150" y2="80" />
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "vertical-n08",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nt o l k w s p s\nh l i e a h a l\ne d g e t i s o\n    h p c p s w\n    t e h s   l\n    h r e     y\n    o   d\n    u\n    s\n    e",
+      "answer": "## Reading each column top to bottom:\n\n| Column | Letters | Word |\n|--------|---------|------|\n| 1 | t, h, e | **the** |\n| 2 | o, l, d | **old** |\n| 3 | l, i, g, h, t, h, o, u, s, e | **lighthouse** |\n| 4 | k, e, e, p, e, r | **keeper** |\n| 5 | w, a, t, c, h, e, d | **watched** |\n| 6 | s, h, i, p, s | **ships** |\n| 7 | p, a, s, s | **pass** |\n| 8 | s, l, o, w, l, y | **slowly** |\n\nThe hidden sentence is:\n\n> **\"the old lighthouse keeper watched ships pass slowly\"**",
+      "done_reason": "stop",
+      "eval_count": 4680,
+      "prompt_eval_count": 94,
+      "eval_duration_ns": 119963781000,
+      "prompt_eval_duration_ns": 270928000,
+      "load_duration_ns": 793038,
+      "total_duration_ns": 120288959664,
+      "thinking_chars": 10544,
+      "answer_chars": 468,
+      "gen_tok_per_s": 39.01,
+      "wall_s": 120.29
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 120.29,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

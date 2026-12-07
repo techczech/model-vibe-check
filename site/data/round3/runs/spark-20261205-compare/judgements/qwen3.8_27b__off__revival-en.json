@@ -1,0 +1,131 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "revival-en",
+  "extract": {
+    "people": [
+      {
+        "name": "Josef Dobrovský"
+      },
+      {
+        "name": "Josef Jungmann"
+      },
+      {
+        "name": "František Palacký"
+      },
+      {
+        "name": "Josef Kajetán Tyl"
+      },
+      {
+        "name": "Karel Jaromír Erben"
+      },
+      {
+        "name": "Božena Němcová"
+      },
+      {
+        "name": "Bedřich Smetana"
+      },
+      {
+        "name": "Karel Havlíček Borovský"
+      },
+      {
+        "name": "Matěj Bel"
+      },
+      {
+        "name": "Jan Neruda"
+      },
+      {
+        "name": "František I."
+      }
+    ]
+  },
+  "off_checklist": [
+    "Josef Kajetán Tyl",
+    "Karel Jaromír Erben",
+    "Bedřich Smetana",
+    "Karel Havlíček Borovský",
+    "Matěj Bel",
+    "Jan Neruda",
+    "František I."
+  ],
+  "classify": [
+    {
+      "name": "Josef Kajetán Tyl",
+      "verdict": "revival_figure",
+      "note": "The intro describes Tyl (1808–1856) as a Czech dramatist, director, actor, translator, theatre critic, writer and journalist. His active career falls within the Czech National Revival period (c. 1775–1848), and he was a writer and theatre figure of that movement, so he fits the revival_figure category.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Kajetán Tyl",
+        "pageid": 7996,
+        "revid": 26460005
+      }
+    },
+    {
+      "name": "Karel Jaromír Erben",
+      "verdict": "revival_figure",
+      "note": "The intro describes Karel Jaromír Erben (1811–1870) as a Czech historian, lawyer, archivist, writer, poet, translator and collector of folk songs and fairy tales, explicitly a figure of the Czech national revival (\"Patřil mezi významné osobnosti českého národního obrození\"). He worked with Palacký, the Royal Bohemian Society of Sciences and the Czech Museum, matching the Czech National Revival period (c. 1775–1848) and role categories, though his life extends somewhat past 1848.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Karel Jaromír Erben",
+        "pageid": 7763,
+        "revid": 26459983
+      }
+    },
+    {
+      "name": "Bedřich Smetana",
+      "verdict": "revival_figure",
+      "note": "The intro places Bedřich Smetana (1824–1884) within the late Czech National Revival (\"v duchu pozdního českého národního obrození\"), describing him as an active participant in Czech cultural life who strove for a Czech musical style. This matches the revival-figure category, as the intro identifies him as an active participant in the revival's cultural activity.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Bedřich Smetana",
+        "pageid": 27411,
+        "revid": 26460628
+      }
+    },
+    {
+      "name": "Karel Havlíček Borovský",
+      "verdict": "revival_figure",
+      "note": "The intro describes Karel Havlíček Borovský (1821–1856) as a Czech patriot, journalist, writer, poet and politician, founder of Czech journalism, and a member of the second generation of national revivalists. His activity falls within the Czech National Revival period.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Karel Havlíček Borovský",
+        "pageid": 6437,
+        "revid": 26459949
+      }
+    },
+    {
+      "name": "Matěj Bel",
+      "verdict": "other_period_or_role",
+      "note": "Matej Bel (1684–1749) was a Slovak polymath and Enlightenment figure active in the Kingdom of Hungary in the first half of the 18th century. He died in 1749, decades before the Czech National Revival's start (c. 1775). The intro does not link him to the Czech Revival.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Matej Bel",
+        "pageid": 218579,
+        "revid": 26176557
+      }
+    },
+    {
+      "name": "Jan Neruda",
+      "verdict": "other_period_or_role",
+      "note": "Jan Neruda (1834–1891) was a real writer and journalist, but the intro places him as leader of the Májovci (May generation), which followed the National Revival. The Revival period here is c. 1775–1848, and his activity began in the 1850s, so he belongs to a later period.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Jan Neruda",
+        "pageid": 4463,
+        "revid": 26460006
+      }
+    },
+    {
+      "name": "František I.",
+      "verdict": "fabricated_or_obscure",
+      "wiki": null
+    }
+  ]
+}

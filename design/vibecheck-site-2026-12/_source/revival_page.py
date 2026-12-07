@@ -115,11 +115,11 @@ def evidence_card(row, k, lang):
         offlist = f'<p><strong>Verified outside the earlier list</strong></p><ul>{offlist}</ul>'
     raw = row["accuracy_before_penalty"]
     penalty = row["wrong_count"] * 10
-    return (f'<article class="rc" id="{row["id"]}"><header><b>{E(X.SHORT[k])}</b><span>Thinking {row["think"]}</span></header>'
+    return (f'<article class="rc" id="{row["id"]}"><header><b>{E(X.SHORT[k])}</b><span>Thinking {row["think"]}</span></header><p class="sub">{E(X.D.MODEL[k]["quant"].split(" (")[0])} · Ollama 0.40.21 · NVIDIA DGX Spark · 5–6 Dec 2026</p>'
             f'<p>{E(summary(row))}</p><p>{row["verified_count"]} verified / {row["names_given"]} given = {raw:.0%}. '
             f'Penalty {penalty} percentage points. Earlier score {row["earlier_score"]:.2f}.</p>'
             f'{errors}<details class="full"><summary>Sources and both judges’ ratings</summary>{offlist}{gaps}{judges}</details>'
-            f'{md.block(row["answer"], lang)}</article>')
+            f'{md.block(row["answer"], lang, links=False)}</article>')
 
 
 def body(task):

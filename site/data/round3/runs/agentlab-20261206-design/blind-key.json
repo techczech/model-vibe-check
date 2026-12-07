@@ -1,0 +1,56 @@
+{
+  "frontend-landing": {
+    "A": "qwen4:35b-a3b-q4_K_M",
+    "B": "inkling-2-mini:26b-a5b",
+    "C": "qwen3.8:27b",
+    "D": "gemma4:31b"
+  },
+  "frontend-dashboard": {
+    "A": "gemma4:31b",
+    "B": "qwen3.8:27b",
+    "C": "qwen4:35b-a3b-q4_K_M",
+    "D": "inkling-2-mini:26b-a5b"
+  },
+  "frontend-settings": {
+    "A": "gemma4:31b",
+    "B": "qwen3.8:27b",
+    "C": "inkling-2-mini:26b-a5b",
+    "D": "qwen4:35b-a3b-q4_K_M"
+  },
+  "frontend-reading": {
+    "A": "gemma4:31b",
+    "B": "inkling-2-mini:26b-a5b",
+    "C": "qwen3.8:27b",
+    "D": "qwen4:35b-a3b-q4_K_M"
+  },
+  "generation-animation": {
+    "A": "gemma4:31b",
+    "B": "qwen3.8:27b",
+    "C": "inkling-2-mini:26b-a5b",
+    "D": "qwen4:35b-a3b-q4_K_M"
+  },
+  "generation-slides": {
+    "A": "inkling-2-mini:26b-a5b",
+    "B": "qwen4:35b-a3b-q4_K_M",
+    "C": "qwen3.8:27b",
+    "D": "gemma4:31b"
+  },
+  "generation-mountain-flight": {
+    "A": "qwen3.8:27b",
+    "B": "qwen4:35b-a3b-q4_K_M",
+    "C": "inkling-2-mini:26b-a5b",
+    "D": "gemma4:31b"
+  },
+  "frontend-robot-park": {
+    "A": "gemma4:31b",
+    "B": "inkling-2-mini:26b-a5b",
+    "C": "qwen4:35b-a3b-q4_K_M",
+    "D": "qwen3.8:27b"
+  },
+  "knowledge-base-extract": {
+    "A": "qwen3.8:27b",
+    "B": "qwen4:35b-a3b-q4_K_M",
+    "C": "gemma4:31b",
+    "D": "inkling-2-mini:26b-a5b"
+  }
+}

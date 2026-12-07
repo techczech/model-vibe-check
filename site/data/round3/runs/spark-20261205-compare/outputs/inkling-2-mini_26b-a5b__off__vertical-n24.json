@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "off",
+  "item": "vertical-n24",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\ne e t o m s b t w a r t n w h w m t i t s y k d\nv v h l a a y h i n e h e h i i a e n h m e i o\ne e e d n t   e n d a e w i s f d a   e a l t w\nr n             d   d   s l   e e       l l c n\ny i             o       p e             l o h s\n  n             w       a                 w e t\n  g                     p                   n a\n                        e                     i\n                        r                     r\n                                              s",
+      "answer": "",
+      "done_reason": "length",
+      "eval_count": 8192,
+      "prompt_eval_count": 186,
+      "eval_duration_ns": 183590850000,
+      "prompt_eval_duration_ns": 248270000,
+      "load_duration_ns": 660769,
+      "total_duration_ns": 183924714030,
+      "thinking_chars": 0,
+      "answer_chars": 0,
+      "gen_tok_per_s": 44.62,
+      "wall_s": 183.93
+    }
+  ],
+  "truncated": true,
+  "error": null,
+  "wall_s": 183.93,
+  "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+  "ollama_version": "0.40.21"
+}

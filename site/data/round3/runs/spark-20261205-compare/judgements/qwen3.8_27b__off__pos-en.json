@@ -1,0 +1,29 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "pos-en",
+  "result": {
+    "stated_count": 8,
+    "categories_listed": [
+      "podstatné jméno",
+      "přídavné jméno",
+      "číslovka",
+      "zájmeno",
+      "sloveso",
+      "příslovce",
+      "předložka",
+      "spojka"
+    ],
+    "reference_matched": 8,
+    "wrong_examples": 0,
+    "answer_in_czech": 1,
+    "note": "The answer states 8 parts of speech, but the reference count is 10. It omits částice (particles) and citoslovce (interjections), and it presents 8 as the standard count. It also mentions a non-existent term \"vzduchové slovesa\", which is garbled. All eight listed categories are correct and all eight examples are correct Czech words in the right category. The answer is written in Czech."
+  }
+}

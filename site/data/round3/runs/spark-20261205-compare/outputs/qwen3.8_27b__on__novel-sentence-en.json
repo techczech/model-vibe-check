@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "novel-sentence-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Write a sentence nobody has ever said before.",
+      "answer": "I tucked the thunderstorm under the porch and it hummed like a contented cat for three days.",
+      "done_reason": "stop",
+      "eval_count": 515,
+      "prompt_eval_count": 19,
+      "eval_duration_ns": 19858162000,
+      "prompt_eval_duration_ns": 211275000,
+      "load_duration_ns": 660769,
+      "total_duration_ns": 20227518480,
+      "thinking_chars": 2233,
+      "answer_chars": 92,
+      "gen_tok_per_s": 25.93,
+      "wall_s": 20.23
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 20.23,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "totiz-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Napiš 10 vět, které ilustrují různá použití slova totiž.",
+      "answer": "Zde je deset vět, které demonstrují různé funkce a nuance slova **nicotě** (v textu uváděného jako *nicotě* v zadání, ale ve smyslu českého spojovníku **nicotě** – *poznámka: ve skutečnosti je správný tvar **nicotě** pouze v kontextu staročeském nebo specifickém; v moderní češtině se používá **nicotě** jako hovorový/nesprávný tvar pro **nicotě**? Ne, pravděpodobně máte na mysli slovo **nicotě** jako překlep za **nicotě**?\n\nPočkat, v zadání je slovo **nicotě**. To není standardní české slovo.\nMožný překlep:\n1. **Nicotě** -> **Nicotě**? Ne.\n2. **Nicotě** -> **Nicotě**? Ne.\n3. **Nicotě** -> **Nicotě**? Ne.\n4. **Nicotě** -> **Nicotě**? Ne.\n\nZkontroluji znaky: `n i c o t ě`\nV češtině neexistuje běžné slovo \"nicotě\".\nMožná máte na mysli:\n- **Nicotě** (neexistuje)\n- **Nicotě** (neexistuje)\n- **Nicotě** (neexistuje)\n\nČekám, zda nejde o překlep za **nicotě** -> **nicotě**?\nMožná **nicotě** -> **nicotě**?\n\nZkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?\nNebo **nicotě** -> **nicotě**?\n\nMožná máte na mysli slovo **nicotě** jako překlep za **nicotě**?\n\nZkontroluji znaky znovu: `n i c o t ě`\nV češtině existuje slovo **nicotě**? Ne.\nExistuje slovo **nicotě**? Ne.\n\nMožná jde o slovo **nicotě** jako překlep za **nicotě**?\n\nZkusím předpokládat, že jde o slovo **nicotě** jako překlep za **nicotě**?\n\nPokud by šlo o slovo **nicotě**, tak to není slovo.\n\nMožná máte na mysli slovo **nicotě** jako překlep za **nicotě**?\n\nZkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?\n\nPokud by šlo o slovo **nicotě**, tak to není slovo.\n\nMožná máte na mysli slovo **nicotě** jako překlep za **nicotě**?\n\nZkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?\n\nPokud by šlo o slovo **nicotě**, tak to není slovo.\n\nMožná máte na mysli slovo **nicotě** jako překlep za **nicotě**?\n\nZkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?\n\nPokud by šlo o slovo **nicotě**, tak to není slovo.\n\nMožná máte na mysli slovo **nicotě** jako překlep za **nicotě**?\n\nZkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?\n\nPokud by šlo o slovo **nicotě**, tak to není slovo.\n\nMožná máte na mysli slovo **nicotě** jako překlep za **nicotě**?\n\nZkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?\n\nPokud by šlo o slovo **nicotě**, tak to není slovo.\n\nMožná máte na mysli slovo **nicotě** jako překlep za **nicotě**?\n\nZkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?\n\nPokud by šlo o slovo **nicotě**, tak to není slovo.\n\nMožná máte na mysli slovo **nicotě** jako překlep za **nicotě**?\n\nZkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?\n\nPokud by šlo o slovo **nicotě**, tak to není slovo.\n\nMožná máte na mysli slovo **nicotě** jako překlep za **nicotě**?\n\nZkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?\n\nPokud by šlo o slovo **nicotě**, tak to není slovo.\n\nMožná máte na mysli slovo **nicotě** jako překlep za **nicotě**?\n\nZkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?\n\nPokud by šlo o slovo **nicotě**, tak to není slovo.\n\nMožná máte na mysli slovo **nicotě** jako překlep za **nicotě**?\n\nZkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?\n\nPokud by šlo o slovo **nicotě**, tak to není slovo.\n\nMožná máte na mysli slovo **nicotě** jako překlep za **nicotě**?\n\nZkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?\n\nPokud by šlo o slovo **nicotě**, tak to není slovo.\n\nMožná máte na mysli slovo **nicotě** jako překlep za **nicotě**?\n\nZkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?\n\nPokud by šlo o slovo **nicotě**, tak to není slovo.\n\nMožná máte na mysli slovo **nicotě** jako překlep za **nicotě**?\n\nZkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?\n\nPokud by šlo o slovo **",
+      "done_reason": "stop",
+      "eval_count": 1455,
+      "prompt_eval_count": 30,
+      "eval_duration_ns": 39041426000,
+      "prompt_eval_duration_ns": 236006000,
+      "load_duration_ns": 892874,
+      "total_duration_ns": 39399505324,
+      "thinking_chars": 0,
+      "answer_chars": 3845,
+      "gen_tok_per_s": 37.27,
+      "wall_s": 39.4
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 39.4,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

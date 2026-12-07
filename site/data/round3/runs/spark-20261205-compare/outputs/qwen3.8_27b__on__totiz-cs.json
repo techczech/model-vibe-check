@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "totiz-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Napiš 10 vět, které ilustrují různá použití slova totiž.",
+      "answer": "Zde je 10 vět s různým užitím slova **točivě**:\n\n1. **Točivě** se ohýbající větev šustěla v ranním větru.\n2. Mechanik **točivě** zatlácel na klíč, aby povolí ušpiněný šroub.\n3. **Točivě** se vinoucí potok protéká úzkým kaňonem.\n4. Tanečnice provedla **točivý** piruetový pohyb a ztratila rovnováhu.\n5. **Točivě** zkroucené prameny vlasů padaly jí na ramena.\n6. **Točivě** se točící vrtačka vyvrtala díru do železa.\n7. **Točivě** se otáčející kolo štěrčiny mlýnala obilí.\n8. **Točivě** se vinoucí hadice se zapojila do přístroje.\n9. **Točivě** se točící šroubovice zvedala do výšek.\n10. **Točivě** se ohýbající pružina se vrátila do původního tvaru.\n\nVe větách 1, 3, 6, 7, 8, 9 a 10 funguje *točivě* jako příslovce kvality, které modifikuje sloveso (ohýbat se, vinout se, točit se, otáčet se, ohýbat se) a popisuje způsob pohybu – spirálovitý, zkroucený, rotující. Ve větě 2 je to příslovce, které kvalifikuje způsob, jakým někdo zatláčí na nástroj (s točivým, kroutícím pohybem). Ve větě 4 se objevuje adjektivní tvar *točivý*, který modifikuje podstatné jméno *pohyb*. Ve větě 5 je opět adjektivní tvar *točivě* (vzato za adjektivu *točivý*) popsující stav vlasů – zkroucené, spirálovité.",
+      "done_reason": "stop",
+      "eval_count": 3227,
+      "prompt_eval_count": 28,
+      "eval_duration_ns": 102184461000,
+      "prompt_eval_duration_ns": 207087000,
+      "load_duration_ns": 569450,
+      "total_duration_ns": 102497727216,
+      "thinking_chars": 8574,
+      "answer_chars": 1189,
+      "gen_tok_per_s": 31.58,
+      "wall_s": 102.5
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 102.5,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

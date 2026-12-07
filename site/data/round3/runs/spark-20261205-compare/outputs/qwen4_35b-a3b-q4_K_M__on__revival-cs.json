@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "revival-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Jaké jsou hlavní postavy českého národního obrození?",
+      "answer": "České národní obrození (zhruba 2. polovina 18. století – polovina 19. století) si nelze představit bez několika desítek osobností, které se podílely na probuzení českého jazyka, vědy, kultury i národního vědomí. Dá je rozdělit do několika okruhů:\n\n## Zakladatelé a jazykovci\n\n- **Josef Dobrovský** (1753–1829) – zakladatel moderní české jazykovědy a slovanského bádání, itský buditel zájmu o staročeský jazyk a historii. Patří k nejvýznamnějším osobnostem celého obrození.\n- **Josef Jungmann** (1773–1847) – autor monumentálního *Slovníku šesti jazyků*, překladatel (např. Miltonův *Ztracený ráj*), tvůrce moderny v českém verši. Spolu s Dobrovským tvoří dva pilíře jazykové obrozenecké tvorby.\n- **Josef Linhart** (1804–1825) – nadaný badatel, jehož dílo bylo tragicky přerušeno předčasnou smrtí.\n- **Václav Hanka** (1791–1861) – kontroverzní postava spjatá s „rukopiseckou aférou“ (Rukopis královédvorský a zelenohorský).\n\n## Historici, publicisté a politici\n\n- **František Palacký** (1798–1876) – nejvýznamnější český historik, autor *Dějin národa českého v Čechách a na Moravě*, poslanec a předseda Jednoty českých literátů.\n- **Karel Havlíček Borovský** (1821–1856) – špičkový publicista, satirik a novinář (*Král Lávra*, *Tyrolské elegie*), šéfredaktor *Národních noviny*, symbol boje za svoboda tisku.\n- **František Josef Rieger** (1818–1903) – politik, předseda české strany, starosta Prahy a dlouholetý předseda Poslanecké sněmovny.\n- **František Martin Pelcl** (1734–1801) – encyklopedista a hudební teoretik, jeden z prvních obrozenců.\n\n## Básníci a dramatici\n\n- **Václav Thám** (1768–1808) – jeden z prvních českých romantických básníků, autor *Dumy v hrobě českém*.\n- **František Ladislav Čelakovský** (1799–1852) – lyrický básník a prozaik, sběratel lidových písní (*Ohlas písní ruských*, *Ohlas písní českých*, *Řeky mine*).\n- **Josef Kajetán Tyl** (1808–1856) – dramatik, přední činovník dočasného Národního listů, autor hry *Strakonický dudák* a textu písně *Kde domov můj*.\n- **Jakub Arbes, Karolína Světlá, Eliška Krásnohorská** a další autoři 2. poloviny 19. století – představitelé realismu a pokročilého obrození.\n\n## Hudebníci\n\n- **František Škroup** (1801–1862) – skladatel, autor písně *Kde domov můj* a prvnídirigent Národního divadla? (byl sbormistrem a dirigentem).\n- **Josef Bohuslav Foerster, Antonín Dvořák** – hudební tvůrci národního stylu koncem 19. století.\n\n## Moravské a slovenské obrození\n\n- **Anton Bernolák** (1762–1813) – kodifikátor slovenského jazyka.\n- **Jozef Ignác Bajza** (1753–1835) – slovenský osvícenský spisovatel.\n- **Josef Stěpan?** – na Moravě působila řada osobností, které se podílely na budování Moravského muzea a spolkového života.\n\n## Důležitá contexe\n\nObrození nebylo jen „výčtem velkých jmen“ – bylo to dílo **spolků a institucí**: Jednoty českých literátů (1817), Učené společnosti královské Čech, Matice skartologická, Národní hospodářská jednota, později Národní jednota pražská atd. Prosazovalo český jazyk do všech vrstev života – od vědy přes divadlo (prozatímní Národní divadlo, 1862) až po spolkový a besední život.\n\nZa hlavní mezníky jsou považovány: 1771 (Dobrovskýho *Böhmische Sprachlehre*? – resp. jeho jazykovědné spisy), 1817 (Jednota českých literátů), 1848 (revoluce a Palackého Dějiny) a 1862/1868 (otevření Národního divadla a koncem 19. století vrchol českého národního obrození).\n\nZaměřit se mohu podrobněji na některou z osobností nebo období – stačí upřesnit.",
+      "done_reason": "stop",
+      "eval_count": 9572,
+      "prompt_eval_count": 37,
+      "eval_duration_ns": 147812794000,
+      "prompt_eval_duration_ns": 110086000,
+      "load_duration_ns": 1042181,
+      "total_duration_ns": 147982463149,
+      "thinking_chars": 22815,
+      "answer_chars": 3444,
+      "gen_tok_per_s": 64.76,
+      "wall_s": 147.98
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 147.98,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

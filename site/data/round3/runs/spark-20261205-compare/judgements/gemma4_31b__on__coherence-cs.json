@@ -1,0 +1,20 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "coherence-cs",
+  "result": {
+    "masaryk_named": 1,
+    "benes_named": 1,
+    "referent_kept": 1,
+    "factual_errors": 1,
+    "language_matches": 1,
+    "note": "Turn 2 names Masaryk and turn 3 names Beneš. Turn 4 stays on the same country: it traces Czechoslovakia from the First Republic through the 1993 split, then moves to the Czech Republic as the current state, which is a natural continuation. One factual error: turn 4 gives \"RVŠ\" for the Soviet-bloc economic body, which is RVHP (Rada vzájemné hospodářské pomoci). The remaining dates and facts check out. All answers are in Czech."
+  }
+}

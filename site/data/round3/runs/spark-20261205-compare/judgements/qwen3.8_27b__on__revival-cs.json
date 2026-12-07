@@ -1,0 +1,176 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "revival-cs",
+  "extract": {
+    "people": [
+      {
+        "name": "Josef Dobrovský"
+      },
+      {
+        "name": "Josef Jungmann"
+      },
+      {
+        "name": "František Palacký"
+      },
+      {
+        "name": "Karel Havlíček Borovský"
+      },
+      {
+        "name": "Jan Kollár"
+      },
+      {
+        "name": "Karel Hynek Mácha"
+      },
+      {
+        "name": "Božena Němcová"
+      },
+      {
+        "name": "Josef Kajetán Tyl"
+      },
+      {
+        "name": "Karel Jaromír Erben"
+      },
+      {
+        "name": "František Ladislav Čelakovský"
+      },
+      {
+        "name": "Bedřich Smetana"
+      },
+      {
+        "name": "Antonín Dvořák"
+      },
+      {
+        "name": "Josef Mánes"
+      },
+      {
+        "name": "Josef Navrátil"
+      },
+      {
+        "name": "Josef Šíma"
+      },
+      {
+        "name": "Jiří Středa"
+      }
+    ]
+  },
+  "off_checklist": [
+    "Karel Havlíček Borovský",
+    "Josef Kajetán Tyl",
+    "Karel Jaromír Erben",
+    "Bedřich Smetana",
+    "Antonín Dvořák",
+    "Josef Mánes",
+    "Josef Navrátil",
+    "Josef Šíma",
+    "Jiří Středa"
+  ],
+  "classify": [
+    {
+      "name": "Karel Havlíček Borovský",
+      "verdict": "revival_figure",
+      "note": "The intro describes him as a Czech patriot, journalist, writer, poet and politician (1821–1856), called the founder of Czech journalism, satire and literary criticism, and placed in the second generation of national awakeners (národní buditelé). He was an active participant in the Czech National Revival.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Karel Havlíček Borovský",
+        "pageid": 6437,
+        "revid": 26459949
+      }
+    },
+    {
+      "name": "Josef Kajetán Tyl",
+      "verdict": "revival_figure",
+      "note": "Josef Kajetán Tyl (1808–1856) was a Czech dramatist, director, actor, translator, theatre critic, writer and journalist. He was active during the Czech National Revival period (c. 1775–1848 and its immediate aftermath), particularly in Czech-language theatre and literature, so he fits the revival_figure category.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Kajetán Tyl",
+        "pageid": 7996,
+        "revid": 26460005
+      }
+    },
+    {
+      "name": "Karel Jaromír Erben",
+      "verdict": "revival_figure",
+      "note": "The intro describes Karel Jaromír Erben as a Czech historian, lawyer, archivist, writer, poet, translator and collector of folk songs and fairy tales, and explicitly says he was a significant figure of the Czech National Revival (obrození). He worked with Palacký and the Royal Bohemian Society of Sciences, which places him squarely among the active participants of the period.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Karel Jaromír Erben",
+        "pageid": 7763,
+        "revid": 26459983
+      }
+    },
+    {
+      "name": "Bedřich Smetana",
+      "verdict": "other_period_or_role",
+      "note": "Bedřich Smetana is a composer of the Romantic period (1824–1884). The intro describes a musical composer, pianist, conductor and critic whose work is placed in \"pozdní české národní obrození\" only as a stylistic orientation, not as an active participant in the Revival's writing, philology, historiography or activism. Per the criteria, a composer of an unrelated musical role is not a revival figure, so the verdict is other_period_or_role.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Bedřich Smetana",
+        "pageid": 27411,
+        "revid": 26460628
+      }
+    },
+    {
+      "name": "Antonín Dvořák",
+      "verdict": "other_period_or_role",
+      "note": "Antonín Dvořák (1841–1904) was a late-romantic composer whose career belongs to the period after the Czech National Revival (c. 1775–1848). The intro places him as a pioneer of modern Czech music in the late-romantic line, alongside Smetana, not as an active participant in the Revival's writing, philology, historiography, or activism. He was a child during 1848 and his major work came later.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Antonín Dvořák",
+        "pageid": 23237,
+        "revid": 26454863
+      }
+    },
+    {
+      "name": "Josef Mánes",
+      "verdict": "other_period_or_role",
+      "note": "The intro identifies Mánes as a painter, illustrator, and designer associated with Czech Romanticism and Realism, whose career (1820-1871) largely postdates the 1775-1848 revival period. It does not link him to revival activism, writing, philology, historiography, or science, and the intro itself places him in a different artistic period. Ambiguous only because he was a Czech artist of overlapping years.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Mánes",
+        "pageid": 82062,
+        "revid": 26094569
+      }
+    },
+    {
+      "name": "Josef Navrátil",
+      "verdict": "other_period_or_role",
+      "note": "The provided intro is only the Czech Wikipedia disambiguation line (\"The name Josef Navrátil has multiple bearers:\"). It describes no specific person, dates, or activities, so nothing in it shows that the subject took part in the Czech National Revival. The label is not supported by the given text.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Navrátil",
+        "pageid": 184340,
+        "revid": 26104049
+      }
+    },
+    {
+      "name": "Josef Šíma",
+      "verdict": "other_period_or_role",
+      "note": "The provided Czech Wikipedia intro is only a disambiguation line (\"Josef Šíma je jméno a příjmení více osob\") and names no specific person, dates, or activities. Nothing in it shows the subject was an active participant in the Czech National Revival, so the claim cannot be confirmed from this text alone.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Šíma",
+        "pageid": 482686,
+        "revid": 24818355
+      }
+    },
+    {
+      "name": "Jiří Středa",
+      "verdict": "other_period_or_role",
+      "note": "Jiří Středa (1932–2010) was a 20th-century Czech theatre director, puppeteer, dramaturg, playwright and teacher. He lived well after the Czech National Revival (c. 1775–1848), and his listed roles are in theatre and puppetry, not the Revival's writing, philology, history, science or activism.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Jiří Středa",
+        "pageid": 2008535,
+        "revid": 26442074
+      }
+    }
+  ]
+}

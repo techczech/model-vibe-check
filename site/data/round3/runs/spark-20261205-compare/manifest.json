@@ -1,0 +1,101 @@
+{
+ "run_id": "spark-20261205-compare",
+ "ollama_version": "0.40.21",
+ "pack_version": 3,
+ "pack_sha256": "5e34b2a1b14b1df007cd49a8ef0bfd006aaeb7cf8f1e4f21229f82a4ca6ac948",
+ "gen_options": {
+  "think_off_or_na": {
+   "temperature": 0.6,
+   "seed": 20261101,
+   "num_ctx": 16384,
+   "num_predict": 8192
+  },
+  "think_on": {
+   "temperature": 0.6,
+   "seed": 20261101,
+   "num_ctx": 24576,
+   "num_predict": 16384
+  }
+ },
+ "judge_model": "claude:haiku",
+ "judge_digest": null,
+ "judge_options": {
+  "temperature": 0,
+  "seed": 20261101,
+  "num_ctx": 16384,
+  "num_predict": 2048
+ },
+ "runner_commit": null,
+ "call_timeout_s": 900,
+ "models": [
+  {
+   "tag": "gemma4:31b",
+   "family": "Gemma 4",
+   "generation": "4",
+   "size_label": "31B",
+   "params_b": 31,
+   "role": "ladder",
+   "arch": "dense",
+   "active_params_b": 31,
+   "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+   "capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+   ]
+  },
+  {
+   "tag": "qwen3.8:27b",
+   "family": "Qwen 3.8",
+   "generation": "3.8",
+   "size_label": "27B",
+   "params_b": 27,
+   "role": "compare-2026-12",
+   "arch": "dense",
+   "active_params_b": 27,
+   "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+   "capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+   ]
+  },
+  {
+   "tag": "qwen4:35b-a3b-q4_K_M",
+   "family": "Qwen 4",
+   "generation": "4",
+   "size_label": "35B-A3B",
+   "params_b": 35,
+   "role": "compare-2026-12",
+   "arch": "moe",
+   "active_params_b": 3,
+   "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+   "capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+   ]
+  },
+  {
+   "tag": "inkling-2-mini:26b-a5b",
+   "family": "Inkling 2",
+   "generation": "2",
+   "size_label": "Mini 26B-A5B",
+   "params_b": 26,
+   "role": "compare-2026-12",
+   "arch": "moe",
+   "active_params_b": 5,
+   "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+   "capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+   ]
+  }
+ ],
+ "updated": "2026-12-06T04:25:23"
+}

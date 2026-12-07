@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "totiz-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Napiš 10 vět, které ilustrují různá použití slova totiž.",
+      "answer": "# 10 vět ilustrujících použití slova „totiž\"\n\n1. **Vysvětlení předchozího výroku:**\n   *Měl bys přijít dřív, totiž už v devět hodin.*\n\n2. **Upřesnění pojmu:**\n   *Návštěva byla interesting, totiž velmi poučná.*\n\n3. **Anaphorické odkazování (vysvětlení výrazu):**\n   *Nenašel jsem klíče, totiž ty stříbrné od předních dveří.*\n\n4. **Formální vysvětlovací věta (knihovní/jazykový citace):**\n   *Práce byla rozdělena, totiž na tři etapy, z nichž každá měla jiného vedoucího.*\n\n5. **Interpunkční/odůvodnění v argumentaci:**\n   *Musíme šetřit energiemi, totiž ceny elektřiny letos again výrazně vzrostly.*\n\n6. **Oprava či zpřesnění vlastního sdělení:**\n   *Přijede v pátek, totiž ne v pátek, ale v sobotu dopoledne.*\n\n7. **Zdůraznění důvodu (postpozice):**\n   *Neodpovídal na telefonní hovory, totiž byl zaneprázdněn na jednání.*\n\n8. **Vysvětlení v odborném textu:**\n   *Termín „kvantový superskok\" totiž označuje náhlou změnu skupenství materiálu.*\n\n9. **Hovorové/stylizované vyjádření:**\n   *Kniha je skvělá, totiž – když ji otevete, prostě nemůžete přestat číst.*\n\n10. **Slovní zásoba/synonymický rozbor:**\n    *Spojoval věty spojovacími výrazy, totiž „a\", „ale\", „proto\" a „ovšem\".*",
+      "done_reason": "stop",
+      "eval_count": 433,
+      "prompt_eval_count": 41,
+      "eval_duration_ns": 8017509000,
+      "prompt_eval_duration_ns": 109730000,
+      "load_duration_ns": 860550,
+      "total_duration_ns": 8150522132,
+      "thinking_chars": 0,
+      "answer_chars": 1180,
+      "gen_tok_per_s": 54.01,
+      "wall_s": 8.15
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 8.15,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

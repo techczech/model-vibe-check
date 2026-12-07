@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <title>Bicycle</title>
+  <desc>A side-view illustration of a road bicycle with wheels, frame, seat, handlebar, chain, and pedals.</desc>
+
+  <!-- Background and ground -->
+  <rect width="800" height="500" fill="#f4f6f3"/>
+  <line x1="40" y1="466" x2="760" y2="466" stroke="#c9cfc6" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="400" cy="468" rx="320" ry="10" fill="#00000010"/>
+
+  <!-- Wheels -->
+  <g id="wheels">
+    <!-- Rear wheel -->
+    <circle cx="185" cy="380" r="88" fill="none" stroke="#222" stroke-width="12"/>
+    <circle cx="185" cy="380" r="72" fill="none" stroke="#b9c2bc" stroke-width="5"/>
+    <g stroke="#9aa59e" stroke-width="2">
+      <line x1="185" y1="380" x2="185" y2="314"/>
+      <line x1="185" y1="380" x2="185" y2="314" transform="rotate(45 185 380)"/>
+      <line x1="185" y1="380" x2="185" y2="314" transform="rotate(90 185 380)"/>
+      <line x1="185" y1="380" x2="185" y2="314" transform="rotate(135 185 380)"/>
+      <line x1="185" y1="380" x2="185" y2="314" transform="rotate(180 185 380)"/>
+      <line x1="185" y1="380" x2="185" y2="314" transform="rotate(225 185 380)"/>
+      <line x1="185" y1="380" x2="185" y2="314" transform="rotate(270 185 380)"/>
+      <line x1="185" y1="380" x2="185" y2="314" transform="rotate(315 185 380)"/>
+    </g>
+    <circle cx="185" cy="380" r="8" fill="#333"/>
+
+    <!-- Front wheel -->
+    <circle cx="615" cy="380" r="88" fill="none" stroke="#222" stroke-width="12"/>
+    <circle cx="615" cy="380" r="72" fill="none" stroke="#b9c2bc" stroke-width="5"/>
+    <g stroke="#9aa59e" stroke-width="2">
+      <line x1="615" y1="380" x2="615" y2="314"/>
+      <line x1="615" y1="380" x2="615" y2="314" transform="rotate(45 615 380)"/>
+      <line x1="615" y1="380" x2="615" y2="314" transform="rotate(90 615 380)"/>
+      <line x1="615" y1="380" x2="615" y2="314" transform="rotate(135 615 380)"/>
+      <line x1="615" y1="380" x2="615" y2="314" transform="rotate(180 615 380)"/>
+      <line x1="615" y1="380" x2="615" y2="314" transform="rotate(225 615 380)"/>
+      <line x1="615" y1="380" x2="615" y2="314" transform="rotate(270 615 380)"/>
+      <line x1="615" y1="380" x2="615" y2="314" transform="rotate(315 615 380)"/>
+    </g>
+    <circle cx="615" cy="380" r="8" fill="#333"/>
+  </g>
+
+  <!-- Chain -->
+  <line x1="187" y1="378" x2="366" y2="349" stroke="#333" stroke-width="3"/>
+  <line x1="187" y1="382" x2="369" y2="402" stroke="#333" stroke-width="3"/>
+
+  <!-- Frame -->
+  <g stroke="#d6492b" stroke-width="10" stroke-linecap="round" fill="none">
+    <line x1="185" y1="380" x2="370" y2="375"/>
+    <line x1="185" y1="380" x2="331" y2="230"/>
+    <line x1="370" y1="375" x2="330" y2="222"/>
+    <line x1="370" y1="375" x2="556" y2="272"/>
+    <line x1="331" y1="224" x2="537" y2="226"/>
+    <line x1="556" y1="270" x2="615" y2="380"/>
+  </g>
+  <!-- Head tube -->
+  <line x1="536" y1="222" x2="556" y2="272" stroke="#d6492b" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Chainring and cranks -->
+  <circle cx="370" cy="375" r="28" fill="none" stroke="#333" stroke-width="6"/>
+  <circle cx="370" cy="375" r="9" fill="#333"/>
+  <line x1="370" y1="375" x2="398" y2="406" stroke="#333" stroke-width="6" stroke-linecap="round"/>
+  <rect x="386" y="404" width="26" height="8" rx="3" fill="#222"/>
+  <line x1="370" y1="375" x2="342" y2="344" stroke="#333" stroke-width="6" stroke-linecap="round"/>
+  <rect x="330" y="340" width="26" height="8" rx="3" fill="#222"/>
+
+  <!-- Seat post and saddle -->
+  <line x1="332" y1="228" x2="326" y2="206" stroke="#555" stroke-width="7" stroke-linecap="round"/>
+  <rect x="297" y="192" width="68" height="13" rx="6.5" fill="#222" transform="rotate(-4 331 198)"/>
+
+  <!-- Handlebar -->
+  <line x1="540" y1="226" x2="562" y2="178" stroke="#555" stroke-width="8" stroke-linecap="round"/>
+  <path d="M562,178 C576,168 592,176 594,192" fill="none" stroke="#222" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Axles -->
+  <circle cx="185" cy="380" r="5" fill="#222"/>
+  <circle cx="615" cy="380" r="5" fill="#222"/>
+</svg>

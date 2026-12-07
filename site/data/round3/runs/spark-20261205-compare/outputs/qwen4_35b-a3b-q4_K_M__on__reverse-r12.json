@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "reverse-r12",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Reverse this string exactly, character by character. Reply with the reversed string only, no explanation: fvzdukhfjkya",
+      "answer": "aykjfhkudzvf",
+      "done_reason": "stop",
+      "eval_count": 135,
+      "prompt_eval_count": 48,
+      "eval_duration_ns": 1638099000,
+      "prompt_eval_duration_ns": 117096000,
+      "load_duration_ns": 841300,
+      "total_duration_ns": 1781277736,
+      "thinking_chars": 241,
+      "answer_chars": 12,
+      "gen_tok_per_s": 82.41,
+      "wall_s": 1.78
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 1.78,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

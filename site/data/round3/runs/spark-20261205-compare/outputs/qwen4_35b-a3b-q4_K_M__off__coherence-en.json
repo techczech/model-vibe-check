@@ -1,0 +1,79 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "coherence-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "What is the capital of the Czech Republic? Answer in one word only.",
+      "answer": "Prague",
+      "done_reason": "stop",
+      "eval_count": 3,
+      "prompt_eval_count": 38,
+      "eval_duration_ns": 39390000,
+      "prompt_eval_duration_ns": 105061000,
+      "load_duration_ns": 517268,
+      "total_duration_ns": 166789133,
+      "thinking_chars": 0,
+      "answer_chars": 6,
+      "gen_tok_per_s": 76.16,
+      "wall_s": 0.17
+    },
+    {
+      "user": "Who was the first president of the independent Czechoslovakia?",
+      "answer": "Tomáš Masaryk",
+      "done_reason": "stop",
+      "eval_count": 6,
+      "prompt_eval_count": 65,
+      "eval_duration_ns": 105847000,
+      "prompt_eval_duration_ns": 107368000,
+      "load_duration_ns": 581140,
+      "total_duration_ns": 215893791,
+      "thinking_chars": 0,
+      "answer_chars": 13,
+      "gen_tok_per_s": 56.69,
+      "wall_s": 0.22
+    },
+    {
+      "user": "Who succeeded him?",
+      "answer": "Eduard Beneš",
+      "done_reason": "stop",
+      "eval_count": 6,
+      "prompt_eval_count": 86,
+      "eval_duration_ns": 110757000,
+      "prompt_eval_duration_ns": 109272000,
+      "load_duration_ns": 511556,
+      "total_duration_ns": 223750069,
+      "thinking_chars": 0,
+      "answer_chars": 12,
+      "gen_tok_per_s": 54.17,
+      "wall_s": 0.22
+    },
+    {
+      "user": "How has the country changed since then?",
+      "answer": "Czechoslovakia underwent significant changes:\n\n**Communist Era (1948–1989):** After Beneš, power was seized by the Communist Party, aligning the country with the Soviet Bloc.\n\n**Velvet Revolution (1989):** A peaceful transition led to democracy and a market economy.\n\n**Velvet Divorce (1993):** The country split peacefully into the **Czech Republic** and **Slovakia**.\n\n**Modern Era:** The Czech Republic joined NATO (1999) and the EU (2004), becoming a developed, democratic nation with Prague as a major European capital.",
+      "done_reason": "stop",
+      "eval_count": 137,
+      "prompt_eval_count": 111,
+      "eval_duration_ns": 1848811000,
+      "prompt_eval_duration_ns": 1241545000,
+      "load_duration_ns": 1143720,
+      "total_duration_ns": 3094307518,
+      "thinking_chars": 0,
+      "answer_chars": 524,
+      "gen_tok_per_s": 74.1,
+      "wall_s": 3.1
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 3.7,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

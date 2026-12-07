@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "pos-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Kolik je v češtině slovních druhů? Udělej seznam s příklady.",
+      "answer": "# Slovní druhy v češtině\n\nV českém jazyce rozlišujeme **7 slovních druhů**:\n\n---\n\n## 1. Substantivum (souběžné podstatné jméno)\nOznačuje osoby, věci, vlastnosti, jevy atd.\n\n> **příklad:** *pes, radost, Praha, krása, student*\n\n---\n\n## 2. Adektivum (přídavné jméno)\nOznačuje vlastnost předmětu, odpovídá na otázky *jaký? která? které?*\n\n> **příklad:** *velký, hezký, český, modrý, staronový*\n\n---\n\n## 3. Numeralium (číslovka)\nOznačuje počet, pořadí nebo množství.\n\n> **příklad:** *jeden, dva, první, pět, oba, sto*\n\n---\n\n## 4. Pronomen (zájmeno)\nNahrazuje jména nebo se jich ujímá.\n\n> **příklad:** *já, ty, on, tento, můj, nikdo, který*\n\n---\n\n## 5. Verbium (sloveso)\nOznačuje činnost, děj nebo stav.\n\n> **příklad:** *běží, psát, být, měl, udělal*\n\n---\n\n## 6. Adverbium (příslovce)\nOznačuje způsob, místo, čas, příčinu děje.\n\n> **příklad:** *rychle, zde, dnes, velmi, krásně, vně*\n\n---\n\n## 7. Partikula (citově-kurzové sloveso / nesamostatné slovo)\nNemá samostatný význam, vyjadřuje city, pomaha upřesnit větu.\n\n> **příklad:** *a, i, ale, ani, perhaps, ne, tabu, ó*\n\n---\n\n## Shrnutí v tabulce\n\n| Č. | Slovní druh | Otázka | Příklad |\n|-----|----------------------|-------------------------------|---------------|\n| 1 | **Substantivum** | kdo? co? | *pes, město* |\n| 2 | **Adektivum** | jaký? | *velký, hezký* |\n| 3 | **Numeralium** | kolik? který v pořadí? | *tři, první* |\n| 4 | **Pronomen** | (nahrazuje jméno) | *on, tento* |\n| 5 | **Verbium** | co dělá? | *běží, psát* |\n| 6 | **Adverbium** | jak? kde? kdy? | *rychle, dnes* |\n| 7 | **Partikula** | (citově kurzové) | *a, ne, ale* |\n\n---\n\n> ⚠️ **Poznámka:** Niektóre gramatiki (např. v tradiční české mluvnici) niekedy vyčleňují **interjekci (citoslovce)** – jako *ale!, haló!, ach!* – zvlášť, čímž se počet zvýší na **8 slovních druhů**. V některých moderních přístupech se naopak řadí mezi partikule nebo se uvádí jen **6 slovních druhů** (bez partikulí). Počet tedy může být **6, 7 nebo 8** podle použité gramatiky.",
+      "done_reason": "stop",
+      "eval_count": 798,
+      "prompt_eval_count": 45,
+      "eval_duration_ns": 12478424000,
+      "prompt_eval_duration_ns": 108745000,
+      "load_duration_ns": 913303,
+      "total_duration_ns": 12606683446,
+      "thinking_chars": 0,
+      "answer_chars": 1969,
+      "gen_tok_per_s": 63.95,
+      "wall_s": 12.61
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 12.61,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

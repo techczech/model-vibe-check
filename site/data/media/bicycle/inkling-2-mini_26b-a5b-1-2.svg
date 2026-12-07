@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="A bicycle">
+  <defs>
+    <linearGradient id="frameGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="800" height="600" fill="#faf6ef"/>
+  <circle cx="700" cy="80" r="36" fill="#fcd34d"/>
+  <g stroke="#fcd34d" stroke-width="5" stroke-linecap="round">
+    <line x1="700" y1="28" x2="700" y2="14"/>
+    <line x1="700" y1="152" x2="700" y2="166"/>
+    <line x1="648" y1="80" x2="634" y2="80"/>
+    <line x1="752" y1="80" x2="766" y2="80"/>
+    <line x1="664" y1="44" x2="655" y2="35"/>
+    <line x1="736" y1="44" x2="745" y2="35"/>
+    <line x1="664" y1="116" x2="655" y2="125"/>
+    <line x1="736" y1="116" x2="745" y2="125"/>
+  </g>
+  <circle cx="400" cy="320" r="255" fill="#ffffff" opacity="0.55"/>
+  <ellipse cx="400" cy="540" rx="290" ry="15" fill="#e8e0cf"/>
+
+  <!-- REAR WHEEL -->
+  <g>
+    <circle cx="200" cy="420" r="110" fill="none" stroke="#26282e" stroke-width="14"/>
+    <circle cx="200" cy="420" r="92" fill="none" stroke="#94a3b8" stroke-width="5"/>
+    <g stroke="#c7cdd6" stroke-width="2">
+      <line x1="200" y1="330" x2="200" y2="510"/>
+      <line x1="200" y1="330" x2="200" y2="510" transform="rotate(30 200 420)"/>
+      <line x1="200" y1="330" x2="200" y2="510" transform="rotate(60 200 420)"/>
+      <line x1="200" y1="330" x2="200" y2="510" transform="rotate(90 200 420)"/>
+      <line x1="200" y1="330" x2="200" y2="510" transform="rotate(120 200 420)"/>
+      <line x1="200" y1="330" x2="200" y2="510" transform="rotate(150 200 420)"/>
+    </g>
+    <circle cx="200" cy="420" r="11" fill="#334155"/>
+    <circle cx="200" cy="420" r="4" fill="#cbd5e1"/>
+  </g>
+
+  <!-- FRONT WHEEL -->
+  <g>
+    <circle cx="600" cy="420" r="110" fill="none" stroke="#26282e" stroke-width="14"/>
+    <circle cx="600" cy="420" r="92" fill="none" stroke="#94a3b8" stroke-width="5"/>
+    <g stroke="#c7cdd6" stroke-width="2">
+      <line x1="600" y1="330" x2="600" y2="510"/>
+      <line x1="600" y1="330" x2="600" y2="510" transform="rotate(30 600 420)"/>
+      <line x1="600" y1="330" x2="600" y2="510" transform="rotate(60 600 420)"/>
+      <line x1="600" y1="330" x2="600" y2="510" transform="rotate(90 600 420)"/>
+      <line x1="600" y1="330" x2="600" y2="510" transform="rotate(120 600 420)"/>
+      <line x1="600" y1="330" x2="600" y2="510" transform="rotate(150 600 420)"/>
+    </g>
+    <circle cx="600" cy="420" r="9" fill="#334155"/>
+  </g>
+
+  <!-- CHAIN -->
+  <g stroke="#475569" stroke-width="4" stroke-dasharray="5 4" fill="none">
+    <line x1="203" y1="409" x2="362" y2="402"/>
+    <line x1="203" y1="431" x2="368" y2="448"/>
+  </g>
+  <circle cx="200" cy="420" r="13" fill="none" stroke="#475569" stroke-width="5"/>
+
+  <!-- FRAME -->
+  <g stroke-linecap="round" fill="none">
+    <line x1="200" y1="420" x2="366" y2="432" stroke="#334155" stroke-width="7"/>
+    <line x1="200" y1="420" x2="320" y2="268" stroke="#334155" stroke-width="7"/>
+    <line x1="368" y1="428" x2="318" y2="258" stroke="url(#frameGrad)" stroke-width="9"/>
+    <line x1="352" y1="402" x2="522" y2="288" stroke="url(#frameGrad)" stroke-width="13"/>
+    <line x1="330" y1="262" x2="512" y2="252" stroke="url(#frameGrad)" stroke-width="11"/>
+    <line x1="508" y1="242" x2="536" y2="298" stroke="url(#frameGrad)" stroke-width="15"/>
+    <path d="M 528 296 C 545 340 575 385 600 420" stroke="#334155" stroke-width="8"/>
+  </g>
+
+  <!-- seat post & saddle -->
+  <line x1="316" y1="262" x2="308" y2="220" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 262 216 C 282 202 322 202 342 212 C 338 224 300 228 262 216 Z" fill="#7c4a21" stroke="#5b3416" stroke-width="2"/>
+
+  <!-- stem & handlebar -->
+  <line x1="508" y1="244" x2="502" y2="206" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 502 206 C 528 200 548 205 556 218" stroke="#334155" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <line x1="556" y1="218" x2="568" y2="222" stroke="#1f2937" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="514" cy="206" r="5" fill="#f59e0b"/>
+
+  <!-- headlight -->
+  <circle cx="526" cy="272" r="9" fill="#fde68a" stroke="#78350f" stroke-width="2"/>
+
+  <!-- frame badge -->
+  <circle cx="430" cy="354" r="7" fill="#fde68a" stroke="#ea580c" stroke-width="2"/>
+
+  <!-- crankset -->
+  <line x1="370" y1="425" x2="342" y2="452" stroke="#1f2937" stroke-width="7" stroke-linecap="round"/>
+  <line x1="370" y1="425" x2="400" y2="396" stroke="#1f2937" stroke-width="7" stroke-linecap="round"/>
+  <rect x="325" y="449" width="34" height="9" rx="3" fill="#1f2937"/>
+  <rect x="383" y="392" width="34" height="9" rx="3" fill="#1f2937"/>
+  <circle cx="370" cy="425" r="24" fill="#334155"/>
+  <circle cx="370" cy="425" r="9" fill="#cbd5e1"/>
+  <circle cx="370" cy="425" r="5" fill="#1f2937"/>
+
+  <!-- kickstand -->
+  <line x1="255" y1="448" x2="228" y2="522" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+  <line x1="218" y1="522" x2="240" y2="522" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+</svg>

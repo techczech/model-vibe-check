@@ -1,0 +1,23 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "gemma4:31b",
+  "think": "off",
+  "item": "totiz-en",
+  "result": {
+    "sentences": 10,
+    "uses_covered": [
+      "explanatory",
+      "causal",
+      "corrective"
+    ],
+    "unnatural": 2,
+    "quality": 2,
+    "note": "Ten sentences, none starting with totiž. Explanatory uses (namely) appear in 5-7. Causal uses (you see/because) appear in 1-4, 8-9. Corrective is covered only loosely through the \"specifying\" examples (5-7); no true \"or rather\" correction is shown. Sentence 4 has a wrong verb form (\"nejeld\" should be \"nejel\"). Sentence 10 has a wrong adjective/adverb agreement (\"je napsaná velmi srozumitelně\" should be \"je napsána srozumitelně\"). Sentence 2's gloss uses \"namely\" where the sense is causal, so the translation is inaccurate."
+  }
+}

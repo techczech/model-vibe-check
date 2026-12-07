@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Wheels -->
+  <circle cx="100" cy="210" r="65" fill="none" stroke="#333" stroke-width="8"/>
+  <circle cx="300" cy="210" r="65" fill="none" stroke="#333" stroke-width="8"/>
+  <circle cx="100" cy="210" r="6" fill="#333"/>
+  <circle cx="300" cy="210" r="6" fill="#333"/>
+
+  <!-- Spokes -->
+  <g stroke="#999" stroke-width="2">
+    <line x1="100" y1="145" x2="100" y2="275"/>
+    <line x1="35" y1="210" x2="165" y2="210"/>
+    <line x1="54" y1="164" x2="146" y2="256"/>
+    <line x1="146" y1="164" x2="54" y2="256"/>
+    <line x1="300" y1="145" x2="300" y2="275"/>
+    <line x1="235" y1="210" x2="365" y2="210"/>
+    <line x1="254" y1="164" x2="346" y2="256"/>
+    <line x1="346" y1="164" x2="254" y2="256"/>
+  </g>
+
+  <!-- Frame -->
+  <g stroke="#e74c3c" stroke-width="8" fill="none" stroke-linecap="round">
+    <line x1="100" y1="210" x2="190" y2="210"/>   <!-- chainstay -->
+    <line x1="190" y1="210" x2="150" y2="110"/>   <!-- seat tube -->
+    <line x1="190" y1="210" x2="255" y2="115"/>   <!-- down tube -->
+    <line x1="150" y1="110" x2="255" y2="115"/>   <!-- top tube -->
+    <line x1="255" y1="115" x2="300" y2="210"/>   <!-- fork -->
+    <line x1="150" y1="110" x2="100" y2="210"/>   <!-- seat stay -->
+  </g>
+
+  <!-- Seat post & saddle -->
+  <line x1="150" y1="110" x2="145" y2="85" stroke="#333" stroke-width="6"/>
+  <line x1="125" y1="82" x2="165" y2="82" stroke="#333" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Handlebar -->
+  <line x1="255" y1="115" x2="248" y2="80" stroke="#333" stroke-width="6"/>
+  <line x1="248" y1="80" x2="270" y2="72" stroke="#333" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Pedal crank -->
+  <circle cx="190" cy="210" r="12" fill="#333"/>
+  <circle cx="190" cy="210" r="4" fill="#fff"/>
+  <line x1="190" y1="210" x2="210" y2="235" stroke="#333" stroke-width="5"/>
+  <line x1="210" y1="235" x2="224" y2="235" stroke="#333" stroke-width="6" stroke-linecap="round"/>
+</svg>

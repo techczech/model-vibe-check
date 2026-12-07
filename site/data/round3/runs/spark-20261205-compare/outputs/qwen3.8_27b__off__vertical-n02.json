@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "vertical-n02",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\ng m\no o\no r\nd n\n  i\n  n\n  g",
+      "answer": "To determine the words formed by reading each column from top to bottom, let's break down the text column by column.\n\nThe text is arranged as follows:\n\n```\ng m\no o\no r\nd n\n  i\n  n\n  g\n```\n\n**Column 1 (Left):**\nReading from top to bottom:\n1. g\n2. o\n3. o\n4. d\n5. (space)\n6. (space)\n7. (space)\n\nThe letters are: **g, o, o, d**\nWord formed: **good**\n\n**Column 2 (Right):**\nReading from top to bottom:\n1. m\n2. o\n3. r\n4. n\n5. i\n6. n\n7. g\n\nThe letters are: **m, o, r, n, i, n, g**\nWord formed: **morning**\n\n### Final Answer:\nThe words formed are **good** and **morning**.",
+      "done_reason": "stop",
+      "eval_count": 217,
+      "prompt_eval_count": 53,
+      "eval_duration_ns": 5048389000,
+      "prompt_eval_duration_ns": 248509000,
+      "load_duration_ns": 509027,
+      "total_duration_ns": 5349686156,
+      "thinking_chars": 0,
+      "answer_chars": 564,
+      "gen_tok_per_s": 42.98,
+      "wall_s": 5.35
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 5.35,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

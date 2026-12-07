@@ -1,0 +1,29 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "pos-cs",
+  "result": {
+    "stated_count": 7,
+    "categories_listed": [
+      "Substantivum (podstatné jméno)",
+      "Adektivum (přídavné jméno)",
+      "Numeralium (číslovka)",
+      "Pronomen (zájmeno)",
+      "Verbium (sloveso)",
+      "Adverbium (příslovce)",
+      "Partikula (částice)",
+      "Interjekce/citoslovce (pouze v poznámce)"
+    ],
+    "reference_matched": 8,
+    "wrong_examples": 6,
+    "answer_in_czech": 1,
+    "note": "The answer states 7 parts of speech in the main text, but the reference count is 10. It omits prepositions (předložky) and conjunctions (spojky) as separate categories. Citoslovce appears only in the note, which says some grammars count it separately, giving 8. Matched categories: podstatná jména, přídavná jména, číslovky, zájmena, slovesa, příslovce, částice, and citoslovce (note only). Wrong examples in the Partikula list: \"perhaps\" (English, not Czech), \"tabu\" (not a particle), \"ó\" (interjection), and \"a\", \"i\", \"ale\" (conjunctions, not particles). \"ani\" and \"ne\" are acceptable. All other examples are correct. The answer is written in Czech, with a few Slovak words in the note."
+  }
+}

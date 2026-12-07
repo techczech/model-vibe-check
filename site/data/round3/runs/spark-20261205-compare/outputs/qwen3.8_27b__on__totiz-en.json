@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "totiz-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Write 10 sentences illustrating the use of the word totiž.",
+      "answer": "Here are 10 Czech sentences illustrating the use of **totiž** (a conjunction/particle meaning \"namely,\" \"that is,\" or \"for,\" used to clarify, explain, or give a reason):\n\n1. Nemohl přijít na schůzku, totiž měl vysokou horečku.\n*(He couldn't come to the meeting, namely he had a high fever.)*\n\n2. Byl to záludný trik, totiž zámek se otevíral zvenčí.\n*(It was a tricky trick, for the lock opened from the outside.)*\n\n3. Chtěl mi to vysvětlit, totiž že za to nemůže.\n*(He wanted to explain it to me, namely that he wasn't to blame.)*\n\n4. Nebyl to zloděj, totiž si jen vypůjčil knížku a zapomenul ji vrátit.\n*(He wasn't a thief, he had merely borrowed a book and forgotten to return it.)*\n\n5. Nemohl spát, totiž mu hlavou běžely starosti z celého dne.\n*(He couldn't sleep, for the worries of the whole day were racing through his head.)*\n\n6. Byl to nepříjemný pocit, totiž mu to připomínalo dětství.\n*(It was an unpleasant feeling, for it reminded him of his childhood.)*\n\n7. Chtěl to podpořit důkazem, totiž kopíí smlouvy.\n*(He wanted to back it up with evidence, namely a copy of the contract.)*\n\n8. To se mu nelíbilo, totiž ho to stavělo do role viníka.\n*(He didn't like it, for it cast him in the role of the guilty one.)*\n\n9. Nemohl to dokončit, totiž mu došly barvy uprostřed obrazu.\n*(He couldn't finish it, he had run out of paint in the middle of the painting.)*\n\n10. Byla to podvodnice, totiž prodávala falešné šperky za cenu pravých.\n*(She was a swindler, namely she was selling fake jewelry at the price of real ones.)*\n\n**Note:** *Totiž* is a somewhat literary or formal particle. In everyday spoken Czech, people more often use *protože* (because), *tedy* (that is), or *to znamená, že* (it means that). *Totiž* carries a slightly explanatory, almost rhetorical tone, as if the speaker is drawing the listener's attention to the underlying reason or clarification.",
+      "done_reason": "stop",
+      "eval_count": 1176,
+      "prompt_eval_count": 23,
+      "eval_duration_ns": 39238393000,
+      "prompt_eval_duration_ns": 206732000,
+      "load_duration_ns": 710637,
+      "total_duration_ns": 39564266233,
+      "thinking_chars": 2110,
+      "answer_chars": 1874,
+      "gen_tok_per_s": 29.97,
+      "wall_s": 39.57
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 39.57,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

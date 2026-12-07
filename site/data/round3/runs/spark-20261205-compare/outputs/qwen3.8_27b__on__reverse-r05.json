@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "reverse-r05",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Reverse this string exactly, character by character. Reply with the reversed string only, no explanation: uhike",
+      "answer": "ekihu",
+      "done_reason": "stop",
+      "eval_count": 62,
+      "prompt_eval_count": 31,
+      "eval_duration_ns": 1605034000,
+      "prompt_eval_duration_ns": 224735000,
+      "load_duration_ns": 865152,
+      "total_duration_ns": 1887656083,
+      "thinking_chars": 173,
+      "answer_chars": 5,
+      "gen_tok_per_s": 38.63,
+      "wall_s": 1.89
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 1.89,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

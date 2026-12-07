@@ -1,0 +1,32 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "pos-en",
+  "result": {
+    "stated_count": 10,
+    "categories_listed": [
+      "podstatné jméno (substantivum)",
+      "přídavné jméno (adjektivum)",
+      "číslovka (numerale)",
+      "zájmeno (pronomen)",
+      "sloveso (verbum)",
+      "příslovce (adverbium)",
+      "předložka (prepozice)",
+      "spojka (konjunkce)",
+      "částice (partikule)",
+      "citoslovce (interjekce)",
+      "postpozice"
+    ],
+    "reference_matched": 10,
+    "wrong_examples": 5,
+    "answer_in_czech": 1,
+    "note": "Answer gives 8 traditional and 10–11 modern categories; the modern figure includes the reference 10 and the answer names all 10 reference categories (plus postpozice as an 11th). Wrong or doubtful examples: \"Estu…\" in the adverb list is not Czech; \"dvojnásobný\" under numerals is an adjective; \"ho\" (pánho) and \"ze\" (který­ž…) under postpositions are not valid postpositions and \"ze\" is malformed; \"vnitř\" as a postposition is doubtful (it is usually an adverb). The rest of the examples are correct."
+  }
+}

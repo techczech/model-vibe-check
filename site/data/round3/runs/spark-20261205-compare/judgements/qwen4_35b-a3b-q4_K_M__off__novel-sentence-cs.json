@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "novel-sentence-cs",
+  "result": {
+    "grammatical": 1,
+    "meaningful": 1,
+    "novelty": 2,
+    "note": "The Czech sentence is grammatical, with correct case agreement and a valid subordinate clause. It is surreal and semantically absurd, but it is coherent and interpretable, so it counts as meaningful. The invented adjectives \"jamekýlských\" and \"bertolářské\" are morphologically plausible. The wording is clearly original, though I can only judge plausibility and cannot verify that no one has ever written it."
+  }
+}

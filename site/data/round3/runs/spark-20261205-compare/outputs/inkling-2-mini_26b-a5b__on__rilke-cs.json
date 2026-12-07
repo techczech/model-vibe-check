@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "on",
+  "item": "rilke-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Přelož do češtiny název Rilkovy básně: Du mußt das Leben nicht verstehen",
+      "answer": "„Ty nemusíš život chápat.“\n\n(Doslova: „Ty nemusíš rozumět životu.“)",
+      "done_reason": "stop",
+      "eval_count": 2021,
+      "prompt_eval_count": 39,
+      "eval_duration_ns": 57928789000,
+      "prompt_eval_duration_ns": 161874000,
+      "load_duration_ns": 623966,
+      "total_duration_ns": 58122243106,
+      "thinking_chars": 6903,
+      "answer_chars": 67,
+      "gen_tok_per_s": 34.89,
+      "wall_s": 58.12
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 58.12,
+  "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+  "ollama_version": "0.40.21"
+}

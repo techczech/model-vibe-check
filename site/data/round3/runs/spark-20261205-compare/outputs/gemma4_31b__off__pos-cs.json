@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "off",
+  "item": "pos-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Kolik je v češtině slovních druhů? Udělej seznam s příklady.",
+      "answer": "V češtině se rozlišuje **12 slovních druhů**. Tyto druhy se dělí do dvou základních skupin: **samostatných** (mají svůj vlastní význam a mohou tvořit jádro věty) a **nesamostatných** (význam mají až ve vztahu k jiným slovem).\n\nZde je kompletní seznam s vysvětlením a příklady:\n\n### I. Samostatné slovní druhy\nTyto slova lze v určitém kontextu použít samostatně.\n\n1. **Jméno (substantivum)** – označuje osoby, předměty, pojmy, místa.\n   * *Příklady:* pes, Praha, láska, stůl, student.\n2. **Přídavné jméno (adjektivum)** – vyjádřuje vlastnost jména.\n   * *Příklady:* červený, velký, chytrý, zajímavý, studený.\n3. **Číslovka (numeralium)** – označuje množství nebo pořadí.\n   * *Příklady:* jeden, pět, desátý, dvojí, první.\n4. **Zájmeno (pronomen)** – nahrazuje nebo doprzejmuje jméno, přídavné jméno či číslovku.\n   * *Příklady:* já, ty, on, ten, který, někdo, všechno.\n5. **Sloveso (verbum)** – vyjadřuje děj, stav nebo vlastnost.\n   * *Příklady:* běžet, spát, být, mít, přemýšlet.\n6. **Příslovce (adverbium)** – vyjadřuje okolnosti děje (jak, kde, kdy) nebo vlastnost.\n   * *Příklady:* rychle, včera, tady, velmi, pomalu.\n\n---\n\n### II. Nesamostatné slovní druhy\nTyto slova nemají samostatný význam a slouží k propojení vět nebo k upřesnění významu jiných slov.\n\n7. **Vazba (předložka)** – vyjadřuje vztah mezi slovy (místní, časový atd.).\n   * *Příklady:* v, na, pod, s, bez, do, z.\n8. **Spojka (konjunkce)** – spojuje slova nebo celé věty do vět složených.\n   * *Příklady:* a, ale, nebo, protože, že, aby.\n9. **Částice (partikule)** – vyjadřuje přizvolení, popření, zdůraznění nebo otázku.\n   * *Příklady:* ne, ano, jen, už, sice, zda.\n10. **Vyvolávací slovo (interjekce)** – vyjadřuje emoce, pocity nebo slouží k volání.\n    * *Příklady:* au!, jé!, tisk!, hovně!, halo!\n11. **Pomocné sloveso (auxiliarium)** – slouží k tvorbě složených časů nebo tvarů (často se řadí pod slovesa, ale v detailní gramatice se odděluje).\n    * *Příklady:* být (jsem), mít (mám).\n12. **Modální sloveso (modalis)** – vyjadřuje vztah mluvčího k ději (možnost, povinnost).\n    * *Příklady:* chtít, moct, muset, smět.\n\n*(Poznámka: V základních školách se často učí zjednodušený systém, kde se modální a pomocná slovesa počítají prostě jako „slovesa“, čímž klesá počet druhů na 10. Výše uvedený seznam je však kompletnější.)*",
+      "done_reason": "stop",
+      "eval_count": 882,
+      "prompt_eval_count": 33,
+      "eval_duration_ns": 44735342000,
+      "prompt_eval_duration_ns": 222307000,
+      "load_duration_ns": 635106,
+      "total_duration_ns": 45075975011,
+      "thinking_chars": 0,
+      "answer_chars": 2302,
+      "gen_tok_per_s": 19.72,
+      "wall_s": 45.08
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 45.08,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

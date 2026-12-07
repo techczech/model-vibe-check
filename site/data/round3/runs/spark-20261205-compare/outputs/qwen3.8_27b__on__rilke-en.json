@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "rilke-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Translate the title of the Rilke poem:  Du mußt das Leben nicht verstehen",
+      "answer": "**You Need Not Understand Life**\n\nThis is the established English rendering of the title, and it captures the gentle, consoling tone of the German — a permission rather than a prohibition.",
+      "done_reason": "stop",
+      "eval_count": 308,
+      "prompt_eval_count": 27,
+      "eval_duration_ns": 9857467000,
+      "prompt_eval_duration_ns": 206361000,
+      "load_duration_ns": 501857,
+      "total_duration_ns": 10112907503,
+      "thinking_chars": 1107,
+      "answer_chars": 188,
+      "gen_tok_per_s": 31.25,
+      "wall_s": 10.11
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 10.11,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

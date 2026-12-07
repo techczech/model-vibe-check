@@ -212,7 +212,7 @@ def score_text(tkey, sc):
 
 def setup_sub(k, th, wall=None):
     q = "Q4" if k == "gemma4" else D.MODEL[k]["quant"].split(" (")[0]
-    bits = [q, "Ollama", "DGX Spark"]
+    bits = [q, "Ollama 0.40.21", "NVIDIA DGX Spark", "5–6 Dec 2026"]
     if wall:
         bits.append(f"{wall} s")
     return " · ".join(bits)
@@ -242,7 +242,7 @@ def human_card(t, item, k, th):
     else:
         body = ans_block(c["turns"][-1]["a"] if c["turns"] else "", lang=lg)
     sub = setup_sub(k, th, c["turns"][-1]["wall"] if c["turns"] else None)
-    return f'<article class="hc"><header><b>{E(SHORT[k])}</b> {think_chip(th)}</header><p class="sub">{E(sub)}</p>{body}{judge_note(t, c, sc, h, eq=(t["judgement"] == "mixed"))}</article>'
+    return f'<article class="hc site-result" id="result-{E(item)}-{E(k)}-{E(th)}" tabindex="-1"><header><b>{E(SHORT[k])}</b> {think_chip(th)}</header><p class="sub">{E(sub)}</p>{body}{judge_note(t, c, sc, h, eq=(t["judgement"] == "mixed"))}</article>'
 
 
 def dec_card(t, item, k, th, top=False, show_turns=True):
@@ -258,8 +258,15 @@ def dec_card(t, item, k, th, top=False, show_turns=True):
     elif c["truncated"]:
         extra = '<p class="jn"><b>Cut off:</b> the answer hit the token limit.</p>'
     body = ans_block(c["turns"][-1]["a"] if c["turns"] else "", plain=(t["key"] in ("reverse-r", "reverse-w")), mono=(t["key"] in ("reverse-r", "reverse-w")))
+    if t["kind"] == "chat" and show_turns:
+        body = "".join(
+            f'<div class="turn"><p class="q">{i}. {E(tr["q"])}</p>{ans_block(tr["a"], lang=lang_of(item))}</div>'
+            for i, tr in enumerate(c["turns"], 1)
+        )
+    if c["note"]:
+        reading += f'<p class="jn"><b>Claude Haiku:</b> {E(c["note"])}</p>'
     sub = setup_sub(k, th, c["turns"][-1]["wall"] if c["turns"] else None)
-    return f'<article class="rc{" top" if top else ""}"><header><b>{E(SHORT[k])}</b> <span>{think_chip(th)} {badge}</span></header><p class="sub">{E(sub)}</p>{reading}{extra}{body}</article>', h
+    return f'<article class="rc site-result{" top" if top else ""}" id="result-{E(item)}-{E(k)}-{E(th)}" tabindex="-1"><header><b>{E(SHORT[k])}</b> <span>{think_chip(th)} {badge}</span></header><p class="sub">{E(sub)}</p>{reading}{extra}{body}</article>', h
 
 
 def sorted_cards(t, item):
@@ -379,7 +386,7 @@ def earlier_section(t):
             f'<div class="hgrid">{cards}</div>')
 
 
-def dec_task_page(t):
+def dec_task_page(t, render=epage, production=False):
     key = t["key"]
     order = sorted(X.SETUPS, key=lambda s: -(t["means"][s][0] if t["means"][s][0] is not None else -1))
     bars = mbars([(f'{SHORT[k]} · {th}', t["means"][(k, th)][0]) for k, th in order if t["means"][(k, th)][0] is not None], fmt="{:.2f}", scale=1)
@@ -394,7 +401,16 @@ def dec_task_page(t):
         miss_txt = "<p class=\"note\">" + str(len(missing)) + " output" + ("s" if len(missing) > 1 else "") + " have no score and are left out of the means: " + "; ".join(f"{SHORT[k]}, thinking {th}, {i}" for k, th, i in missing) + ".</p>"
     # task prompts
     prompts = ""
-    if t["kind"] == "ladder" and key in ("reverse-r", "reverse-w", "vertical-ladder"):
+    if production and t["kind"] == "ladder":
+        for i in t["items"]:
+            prompts += prompt_box(X.dec_cell(i, "gemma4", "on")["turns"][0]["q"], f"Prompt, {i}", "en")
+        prompts = f'<details class="sbox"><summary>Exact prompts for all {t["n_items"]} items</summary>{prompts}</details>'
+    elif production and t["kind"] == "chat":
+        for i in t["items"]:
+            qs = [tr["q"] for tr in X.dec_cell(i, "gemma4", "on")["turns"]]
+            for num, q in enumerate(qs, 1):
+                prompts += prompt_box(q, f"{i}, turn {num}", lang_of(i))
+    elif t["kind"] == "ladder" and key in ("reverse-r", "reverse-w", "vertical-ladder"):
         i0 = t["items"][3]
         p0 = X.dec_cell(i0, "gemma4", "on")["turns"][0]["q"]
         prompts = prompt_box(p0, f"Prompt, example item ({i0})", "en") + f'<p class="muted">{t["n_items"]} items use the same wording with different strings or grids.</p>'
@@ -431,8 +447,8 @@ def dec_task_page(t):
     human = t["judgement"] == "human"
     head = f'''<div class="tk"><div class="crumbs"><a href="tests.html">Tests</a><span>›</span><span>Language pack, 5–6 Dec 2026</span></div>
 <h1>{E(t["title"])}</h1>
-<p class="lede">{E(t["what"])}</p>
-<div class="covrow"><span class="chip w-spark">{ic("server")}DGX Spark</span><span class="chip">{t["n_items"]} item{"s" if t["n_items"] != 1 else ""}</span><span class="chip">{E(t["langs"])}</span><span class="chip">4 models · thinking on and off</span><a class="btn" href="check-spark-dec-2026.html#language">{ic("arrow")}Read the check this belongs to</a></div>{pattern_box(key)}'''
+{pattern_box(key) if production else ""}<p class="lede">{E(t["what"])}</p>
+<div class="covrow"><span class="chip w-spark">{ic("server")}DGX Spark</span><span class="chip">{t["n_items"]} item{"s" if t["n_items"] != 1 else ""}</span><span class="chip">{E(t["langs"])}</span><span class="chip">4 models · thinking on and off</span><a class="btn" href="check-spark-dec-2026.html#language">{ic("arrow")}Read the check this belongs to</a></div>{"" if production else pattern_box(key)}'''
     glance = f'''<div class="glance"><section class="box"><h2>{"Model judge’s scores, summary" if human else "Result"}</h2><p>{verdict}</p>{bars}<p class="muted" style="margin:.5rem 0 0">{"Mean of the model judge’s scores per setup, 0 to 1. Read the outputs above first; the scores are one model’s view." if human else "Mean score per setup, 0 to 1."}</p>{miss_txt}</section>
 <section class="box"><h2>Who ran it</h2><p>Gemma 4 31B, Inkling 2 Mini 26B-A5B, Qwen 3.8 27B and Qwen 4 35B-A3B, on one NVIDIA DGX Spark, 5–6 Dec 2026, Ollama 0.40.21, each with thinking on and off. One answer per setup at temperature 0.6, seed 20261101.</p>
 <p>No other model has results for this task in the December run. {E("The July vibe run has Gemini 3 Flash outputs for this prompt; they are at the foot of the page." if key in X.EARLIER else "Nothing from an earlier run is shown.")}</p></section></div>'''
@@ -445,7 +461,7 @@ def dec_task_page(t):
     else:
         order_note = "Cards run from highest score to lowest; a box outlines the top card when the scores differ."
         body = head + glance + f'<h2 id="task">The task</h2>{prompts}' + facts + f'<h2 id="results">Every output</h2><p class="muted">{E(order_note)}</p>{results}' + earlier_section(t) + tail
-    return epage(f"task-{key}.html", t["title"], body)
+    return render(f"task-{key}.html", t["title"], body)
 
 
 # ---------- creative-writing task pages ----------

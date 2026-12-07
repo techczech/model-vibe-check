@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Robot Wonderland — a theme park for futuristic encounters. Mech Marsh, Swarm Studio, Future Foundry. Open 10:00–19:00, day tickets £34.">
+<title>Robot Wonderland — a theme park for futuristic encounters</title>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:      #0c0e0a;
+  --panel:    #14170f;
+  --acid:     #d8ff3a;
+  --volt:     #58e6c9;
+  --flare:    #ff5c2e;
+  --paper:    #f2f0e4;
+  --line:     rgba(216,255,58,.22);
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --disp: "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--body);
+  line-height:1.5;
+  overflow-x:hidden;
+}
+::selection{ background:var(--acid); color:var(--ink); }
+a{ color:var(--acid); }
+img,svg{ display:block; }
+:focus-visible{ outline:3px solid var(--acid); outline-offset:3px; border-radius:2px; }
+.visually-hidden{
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap;
+}
+
+/* ============ GRAIN + GRID OVERLAYS ============ */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 88px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 88px 100%;
+  opacity:.18;
+  mask-image:radial-gradient(ellipse 120% 90% at 50% 10%, #000 30%, transparent 90%);
+  -webkit-mask-image:radial-gradient(ellipse 120% 90% at 50% 10%, #000 30%, transparent 90%);
+}
+.grain{
+  position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* ============ STATUS BAR ============ */
+.statusbar{
+  position:relative; z-index:5;
+  display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; align-items:center;
+  padding:.55rem 1.2rem;
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+  border-bottom:1px solid var(--line);
+  color:var(--volt);
+}
+.statusbar .dot{
+  display:inline-block; width:.55em; height:.55em; border-radius:50%;
+  background:var(--acid); margin-right:.5em;
+  animation:blink 2.2s steps(2,end) infinite;
+}
+@keyframes blink{ 50%{ opacity:.25; } }
+.statusbar strong{ color:var(--acid); font-weight:600; }
+
+/* ============ HERO ============ */
+.hero{
+  position:relative; z-index:1;
+  padding:clamp(3rem,8vw,6.5rem) clamp(1.2rem,5vw,4rem) clamp(2rem,5vw,4rem);
+}
+.hero-kicker{
+  font-family:var(--mono); font-size:clamp(.7rem,1.4vw,.85rem);
+  letter-spacing:.35em; text-transform:uppercase; color:var(--volt);
+  display:flex; align-items:center; gap:1rem; margin-bottom:1.4rem;
+}
+.hero-kicker::after{ content:""; flex:1; height:1px; background:var(--line); max-width:9rem; }
+h1{
+  font-family:var(--disp);
+  font-size:clamp(3.4rem,13.5vw,11.5rem);
+  line-height:.86;
+  text-transform:uppercase;
+  letter-spacing:-.015em;
+  font-weight:800;
+}
+h1 .row{ display:block; white-space:nowrap; }
+h1 .row.scramble{ min-height:1em; }
+h1 .row:nth-child(2){
+  margin-left:clamp(1.5rem,10vw,9rem);
+  color:transparent;
+  -webkit-text-stroke:2px var(--acid);
+}
+h1 .row:nth-child(3){ color:var(--flare); }
+.hero-sub{
+  margin-top:2.2rem; max-width:44ch;
+  font-size:clamp(1rem,1.6vw,1.2rem); color:rgba(242,240,228,.78);
+}
+.hero-sub em{ font-style:normal; color:var(--acid); }
+.hero-meta{
+  margin-top:2.6rem; display:flex; flex-wrap:wrap; gap:.7rem;
+  font-family:var(--mono); font-size:.78rem; letter-spacing:.1em;
+}
+.chip{
+  border:1px solid var(--line); padding:.5rem .9rem;
+  display:inline-flex; gap:.6rem; align-items:center;
+  background:rgba(20,23,15,.6);
+}
+.chip b{ color:var(--acid); font-weight:600; }
+.coords{
+  position:absolute; right:clamp(1rem,4vw,3rem); bottom:1.4rem;
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.15em;
+  color:rgba(242,240,228,.35);
+  writing-mode:vertical-rl; text-orientation:mixed;
+}
+@media (max-width:640px){ .coords{ display:none; } }
+
+/* ============ MARQUEE ============ */
+.marquee{
+  position:relative; z-index:1;
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  overflow:hidden; white-space:nowrap;
+  background:var(--acid); color:var(--ink);
+  transform:rotate(-1.2deg) scale(1.02);
+}
+.marquee-track{
+  display:inline-flex; padding:.65rem 0;
+  animation:slide 26s linear infinite;
+  will-change:transform;
+}
+.marquee:hover .marquee-track{ animation-play-state:paused; }
+.marquee span{
+  font-family:var(--mono); font-weight:700; font-size:.9rem;
+  letter-spacing:.22em; text-transform:uppercase; padding:0 1.6rem;
+}
+.marquee i{ font-style:normal; padding:0 .2rem; }
+@keyframes slide{ to{ transform:translateX(-50%); } }
+
+/* ============ SECTIONS ============ */
+section{ position:relative; z-index:1; padding:clamp(3.5rem,8vw,6rem) clamp(1.2rem,5vw,4rem); }
+.sec-head{
+  display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap;
+  margin-bottom:2.6rem;
+}
+.sec-num{
+  font-family:var(--mono); font-size:.8rem; letter-spacing:.2em; color:var(--flare);
+}
+h2{
+  font-family:var(--disp); font-weight:800; text-transform:uppercase;
+  font-size:clamp(2.2rem,6vw,4.4rem); line-height:.95; letter-spacing:-.01em;
+}
+.sec-note{ margin-left:auto; font-family:var(--mono); font-size:.72rem; letter-spacing:.15em; color:rgba(242,240,228,.5); text-transform:uppercase; }
+@media (max-width:700px){ .sec-note{ margin-left:0; } }
+
+/* reveal on scroll */
+.reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in{ opacity:1; transform:none; }
+
+/* ============ ATTRACTION EXPLORER ============ */
+#attractions{ border-top:1px solid var(--line); }
+.explore{ display:grid; grid-template-columns:minmax(260px,1.1fr) 1.6fr; gap:clamp(1.4rem,3vw,3rem); align-items:start; }
+@media (max-width:900px){ .explore{ grid-template-columns:1fr; } }
+
+.rail{ display:flex; flex-direction:column; gap:.8rem; }
+.rail-btn{
+  --i:0;
+  position:relative; text-align:left; cursor:pointer;
+  background:var(--panel); color:var(--paper);
+  border:1px solid var(--line);
+  padding:1.1rem 1.2rem 1.1rem 3.4rem;
+  font-family:var(--body);
+  clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  transition:background .25s ease, transform .25s ease, border-color .25s ease;
+}
+.rail-btn .idx{
+  position:absolute; left:1rem; top:1.15rem;
+  font-family:var(--mono); font-size:.72rem; color:var(--volt); letter-spacing:.15em;
+}
+.rail-btn .nm{
+  display:block; font-family:var(--disp); font-weight:800; text-transform:uppercase;
+  font-size:1.5rem; line-height:1;
+}
+.rail-btn .tag{ display:block; margin-top:.3rem; font-size:.8rem; color:rgba(242,240,228,.6); }
+.rail-btn[aria-selected="true"]{
+  background:var(--acid); color:var(--ink); border-color:var(--acid);
+  transform:translateX(.5rem);
+}
+.rail-btn[aria-selected="true"] .idx,
+.rail-btn[aria-selected="true"] .tag{ color:rgba(12,14,10,.7); }
+.rail-btn:hover:not([aria-selected="true"]){ transform:translateX(.5rem); border-color:var(--acid); }
+
+.detail{
+  position:relative; min-height:24rem;
+  border:1px solid var(--line); background:linear-gradient(160deg, var(--panel), var(--ink));
+  padding:clamp(1.4rem,3vw,2.4rem);
+  clip-path:polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
+}
+.detail::before{
+  content:attr(data-code);
+  position:absolute; right:1.1rem; top:.8rem;
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.2em; color:rgba(242,240,228,.4);
+}
+.d-emoji{
+  font-size:clamp(3rem,7vw,4.6rem); line-height:1; margin-bottom:1.2rem;
+  filter:drop-shadow(0 0 18px rgba(216,255,58,.25));
+}
+.d-title{
+  font-family:var(--disp); font-weight:800; text-transform:uppercase;
+  font-size:clamp(1.9rem,4.5vw,3.1rem); line-height:.95;
+}
+.d-desc{ margin-top:1rem; max-width:52ch; color:rgba(242,240,228,.82); }
+.d-specs{
+  margin-top:1.8rem; display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+  background:var(--line); border:1px solid var(--line);
+}
+.d-specs div{ background:var(--ink); padding:.9rem 1rem; }
+.d-specs dt{
+  font-family:var(--mono); font-size:.65rem; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--volt); margin-bottom:.3rem;
+}
+.d-specs dd{ font-family:var(--mono); font-size:.95rem; font-weight:600; color:var(--acid); }
+@media (max-width:520px){ .d-specs{ grid-template-columns:1fr; } }
+.d-swap{ animation:swap .45s ease both; }
+@keyframes swap{
+  from{ opacity:0; transform:translateY(14px); }
+  to{ opacity:1; transform:none; }
+}
+
+/* ============ TICKET PICKER ============ */
+#tickets{ background:var(--acid); color:var(--ink); }
+#tickets .sec-num, #tickets .sec-note{ color:rgba(12,14,10,.55); }
+#tickets h2{ color:var(--ink); }
+#tickets a{ color:var(--ink); text-decoration-thickness:3px; }
+.tix-grid{ display:grid; grid-template-columns:1.5fr 1fr; gap:clamp(1.2rem,3vw,2.4rem); align-items:stretch; }
+@media (max-width:880px){ .tix-grid{ grid-template-columns:1fr; } }
+.tix-panel{
+  background:var(--ink); color:var(--paper); border:1px solid rgba(12,14,10,.4);
+  padding:clamp(1.3rem,3vw,2.2rem);
+  box-shadow:8px 8px 0 rgba(12,14,10,.85);
+}
+.tix-panel legend, .tix-label{
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--volt); margin-bottom:.9rem; display:block;
+}
+fieldset{ border:0; }
+.date-strip{ display:flex; gap:.55rem; overflow-x:auto; padding-bottom:.4rem; scroll-snap-type:x mandatory; }
+.date-strip::-webkit-scrollbar{ height:6px; }
+.date-strip::-webkit-scrollbar-thumb{ background:var(--line); }
+.date-btn{
+  flex:0 0 auto; scroll-snap-align:start; cursor:pointer;
+  background:transparent; color:var(--paper);
+  border:1px solid var(--line);
+  min-width:5.4rem; padding:.7rem .8rem;
+  font-family:var(--mono); font-size:.78rem; letter-spacing:.06em;
+  display:grid; gap:.15rem; justify-items:center;
+  transition:background .2s, color .2s, border-color .2s;
+}
+.date-btn b{ font-size:1.15rem; color:var(--acid); }
+.date-btn[aria-pressed="true"]{ background:var(--acid); color:var(--ink); border-color:var(--acid); }
+.date-btn[aria-pressed="true"] b{ color:var(--ink); }
+.date-btn:hover:not([aria-pressed="true"]){ border-color:var(--acid); }
+
+.qty-row{ margin-top:1.6rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+.stepper{ display:inline-flex; align-items:center; border:1px solid var(--line); }
+.stepper button{
+  width:3.1rem; height:3.1rem; cursor:pointer;
+  background:var(--panel); color:var(--acid); border:0;
+  font-family:var(--mono); font-size:1.3rem; font-weight:700;
+  transition:background .15s, color .15s;
+}
+.stepper button:hover{ background:var(--acid); color:var(--ink); }
+.stepper .val{
+  min-width:4rem; text-align:center; font-family:var(--mono);
+  font-size:1.2rem; font-weight:700;
+  border-left:1px solid var(--line); border-right:1px solid var(--line);
+  padding:0 0; height:3.1rem; display:flex; align-items:center; justify-content:center;
+}
+.qty-hint{ font-size:.8rem; color:rgba(242,240,228,.55); max-width:16ch; }
+
+.summary{
+  display:flex; flex-direction:column; justify-content:space-between; gap:1.4rem;
+}
+.sum-line{
+  display:flex; justify-content:space-between; align-items:baseline; gap:1rem;
+  font-family:var(--mono); font-size:.85rem; letter-spacing:.05em;
+  border-bottom:1px dashed rgba(12,14,10,.35); padding-bottom:.6rem; margin-bottom:.6rem;
+}
+.sum-total{ display:flex; justify-content:space-between; align-items:baseline; }
+.sum-total .lbl{ font-family:var(--mono); font-size:.75rem; letter-spacing:.22em; text-transform:uppercase; }
+.sum-total .amt{
+  font-family:var(--disp); font-weight:800; font-size:clamp(2.6rem,7vw,4.2rem); line-height:1;
+}
+.sum-note{ font-size:.78rem; color:rgba(242,240,228,.6); }
+.hold-btn{
+  position:relative; overflow:hidden; cursor:pointer;
+  width:100%; padding:1.05rem 1.2rem;
+  background:var(--acid); color:var(--ink);
+  border:1px solid var(--ink);
+  font-family:var(--disp); font-weight:800; font-size:1.15rem; text-transform:uppercase; letter-spacing:.06em;
+  clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  transition:transform .15s ease;
+}
+.hold-btn:hover{ transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--ink); }
+.hold-btn:active{ transform:translate(0,0); box-shadow:none; }
+.confirm{
+  margin-top:.9rem; border:1px dashed var(--acid); padding:.8rem 1rem;
+  font-family:var(--mono); font-size:.78rem; letter-spacing:.06em; color:var(--acid);
+  background:rgba(216,255,58,.07);
+  display:none;
+}
+.confirm.show{ display:block; animation:swap .4s ease both; }
+
+/* ============ HOURS / FOOTER ============ */
+.hours{ border-top:1px solid var(--line); }
+.hours-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+@media (max-width:700px){ .hours-grid{ grid-template-columns:1fr; } }
+.hours-grid > div{ background:var(--ink); padding:1.4rem 1.5rem; }
+.hours-grid h3{
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--volt); margin-bottom:.55rem;
+}
+.hours-grid p{ font-size:.95rem; color:rgba(242,240,228,.85); }
+.hours-grid b{ color:var(--acid); font-weight:600; }
+
+footer{
+  position:relative; z-index:1;
+  border-top:1px solid var(--line);
+  padding:2rem clamp(1.2rem,5vw,4rem) 2.6rem;
+  display:flex; flex-wrap:wrap; gap:.8rem 2rem; align-items:center; justify-content:space-between;
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.15em; text-transform:uppercase;
+  color:rgba(242,240,228,.5);
+}
+footer a{ color:var(--acid); text-decoration:none; }
+footer a:hover{ text-decoration:underline; }
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:.001s !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001s !important;
+  }
+  .marquee-track{ animation:none; }
+  .reveal{ opacity:1; transform:none; }
+  .statusbar .dot{ animation:none; }
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ===== STATUS BAR ===== -->
+<div class="statusbar" role="banner">
+  <span><span class="dot" aria-hidden="true"></span>Systems nominal</span>
+  <span>Open <strong>10:00–19:00</strong></span>
+  <span>Day tickets <strong>£34</strong></span>
+  <span>Grid: <strong>N 51.507 / E -0.128</strong></span>
+</div>
+
+<main>
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <p class="hero-kicker">A theme park for futuristic encounters</p>
+    <h1 aria-label="Robot Wonderland">
+      <span class="row scramble" data-text="ROBOT" aria-hidden="true">ROBOT</span>
+      <span class="row scramble" data-text="WONDER-" aria-hidden="true">WONDER-</span>
+      <span class="row scramble" data-text="LAND" aria-hidden="true">LAND</span>
+    </h1>
+    <p class="hero-sub">
+      Three worlds. One ticket. Pilot a walking machine through <em>Mech Marsh</em>,
+      choreograph a swarm of tiny builders in <em>Swarm Studio</em>, and ride a tram
+      through a city being assembled by robots, live, in <em>Future Foundry</em>.
+    </p>
+    <div class="hero-meta" aria-label="Quick facts">
+      <span class="chip"><b>03</b> attractions</span>
+      <span class="chip"><b>10:00–19:00</b> daily</span>
+      <span class="chip"><b>£34</b> day ticket</span>
+      <span class="chip"><b>All ages</b> supervised</span>
+    </div>
+    <span class="coords" aria-hidden="true">EXHIBIT 07 · KINETIC WING · EST. 2031</span>
+  </header>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>MECH MARSH <i>⚙</i> SWARM STUDIO <i>⚙</i> FUTURE FOUNDRY <i>⚙</i> OPEN 10:00–19:00 <i>⚙</i> DAY TICKETS £34 <i>⚙</i>&nbsp;</span>
+      <span>MECH MARSH <i>⚙</i> SWARM STUDIO <i>⚙</i> FUTURE FOUNDRY <i>⚙</i> OPEN 10:00–19:00 <i>⚙</i> DAY TICKETS £34 <i>⚙</i>&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ===== ATTRACTION EXPLORER ===== -->
+  <section id="attractions" aria-labelledby="attractions-h">
+    <div class="sec-head reveal">
+      <span class="sec-num">SEC/01</span>
+      <h2 id="attractions-h">Choose your encounter</h2>
+      <span class="sec-note">Select a world to inspect</span>
+    </div>
+
+    <div class="explore reveal">
+      <div class="rail" role="tablist" aria-label="Attractions" aria-orientation="vertical" id="rail">
+        <button class="rail-btn" role="tab" id="tab-0" aria-selected="true" aria-controls="detail" data-i="0">
+          <span class="idx" aria-hidden="true">01</span>
+          <span class="nm">Mech Marsh</span>
+          <span class="tag">Pilot a walking machine through the fog banks</span>
+        </button>
+        <button class="rail-btn" role="tab" id="tab-1" aria-selected="false" aria-controls="detail" tabindex="-1" data-i="1">
+          <span class="idx" aria-hidden="true">02</span>
+          <span class="nm">Swarm Studio</span>
+          <span class="tag">Choreograph a flock of tiny builders</span>
+        </button>
+        <button class="rail-btn" role="tab" id="tab-2" aria-selected="false" aria-controls="detail" tabindex="-1" data-i="2">
+          <span class="idx" aria-hidden="true">03</span>
+          <span class="nm">Future Foundry</span>
+          <span class="tag">Tram ride through a city built by robots, live</span>
+        </button>
+      </div>
+
+      <div class="detail" role="tabpanel" id="detail" aria-labelledby="tab-0" data-code="UNIT-01 // MECH MARSH">
+        <div id="detail-body">
+          <div class="d-emoji" aria-hidden="true">🤖</div>
+          <h3 class="d-title">Mech Marsh</h3>
+          <p class="d-desc">
+            Strap in and take the controls of a six-tonne walking machine, guiding it
+            step by step across tidal platforms hidden in artificial fog. Your crew's
+            gait is read out live — steady walkers earn a marsh stamp in their logbook.
+          </p>
+          <dl class="d-specs">
+            <div><dt>Ride time</dt><dd>8 min</dd></div>
+            <div><dt>Min height</dt><dd>110 cm</dd></div>
+            <div><dt>Intensity</dt><dd>Modest</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TICKET PICKER ===== -->
+  <section id="tickets" aria-labelledby="tickets-h">
+    <div class="sec-head reveal">
+      <span class="sec-num">SEC/02</span>
+      <h2 id="tickets-h">Book a day pass</h2>
+      <span class="sec-note">One price · every world</span>
+    </div>
+
+    <div class="tix-grid reveal">
+      <form class="tix-panel" id="tix-form" aria-describedby="tix-summary-note">
+        <fieldset>
+          <legend>1 · Pick a day</legend>
+          <div class="date-strip" id="date-strip" role="group" aria-label="Choose a date"></div>
+        </fieldset>
+
+        <div class="qty-row">
+          <span class="tix-label" id="guests-label" style="margin-bottom:0">2 · Guests</span>
+          <div class="stepper" role="group" aria-labelledby="guests-label">
+            <button type="button" id="minus" aria-label="Fewer guests">−</button>
+            <span class="val" id="guest-count" aria-live="polite">2</span>
+            <button type="button" id="plus" aria-label="More guests">+</button>
+          </div>
+          <p class="qty-hint">Up to 8 guests per booking — all ages welcome.</p>
+        </div>
+      </form>
+
+      <aside class="tix-panel summary" aria-live="polite">
+        <div>
+          <div class="sum-line"><span>Day ticket × <b id="sum-qty">2</b></span><span id="sum-unit">£68</span></div>
+          <div class="sum-line"><span>Visit</span><span id="sum-date">—</span></div>
+        </div>
+        <div>
+          <div class="sum-total">
+            <span class="lbl">Total</span>
+            <span class="amt" id="sum-total">£68</span>
+          </div>
+          <p class="sum-note" id="tix-summary-note">
+            £34 per guest, open 10:00–19:00. No payment taken — this demo holds your place in the queue.
+          </p>
+        </div>
+        <button class="hold-btn" type="button" id="hold-btn">Hold my pass →</button>
+        <p class="confirm" id="confirm" role="status"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== PRACTICALS ===== -->
+  <section class="hours" aria-labelledby="hours-h">
+    <div class="sec-head reveal">
+      <span class="sec-nav sec-num">SEC/03</span>
+      <h2 id="hours-h">Know before you go</h2>
+    </div>
+    <div class="hours-grid reveal">
+      <div>
+        <h3>Opening hours</h3>
+        <p><b>10:00–19:00</b> every day of the year. Last boarding for
+           Future Foundry is <b>18:20</b>; Mech Marsh closes at <b>18:45</b>.</p>
+      </div>
+      <div>
+        <h3>Admission</h3>
+        <p><b>£34</b> per guest, all ages. One day pass covers all three worlds,
+           including re-runs of the same ride on the same day.</p>
+      </div>
+      <div>
+        <h3>Getting here</h3>
+        <p>Royal Mile line to <b>Foundry End</b> station, then the covered walk.
+           Buses 12 and 44 stop at the gate. Electric chargers on the east concourse.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Robot Wonderland — a fictional park</span>
+  <span>Open 10:00–19:00 · £34 day tickets</span>
+  <a href="#tickets">Book a pass ↑</a>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Hero scramble-decode ---------- */
+  var GLYPHS = "█▓▒░<>/\\|+=*#%0123456789ABCDEF";
+  function scramble(el, delay){
+    var target = el.getAttribute("data-text");
+    if(reduced){ el.textContent = target; return; }
+    var frame = 0, total = 26;
+    el.textContent = "";
+    setTimeout(function tick(){
+      frame++;
+      var settled = Math.floor((frame/total) * target.length);
+      var out = "";
+      for(var i=0;i<target.length;i++){
+        out += i < settled ? target[i] : GLYPHS[Math.floor(Math.random()*GLYPHS.length)];
+      }
+      el.textContent = out;
+      if(frame < total){ setTimeout(tick, 42); } else { el.textContent = target; }
+    }, delay);
+  }
+  var rows = document.querySelectorAll("h1 .scramble");
+  for(var r=0;r<rows.length;r++){ scramble(rows[r], 200 + r*260); }
+
+  /* ---------- Scroll reveal ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if(reduced || !("IntersectionObserver" in window)){
+    reveals.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- Attraction explorer ---------- */
+  var DATA = [
+    {
+      code:"UNIT-01 // MECH MARSH", emoji:"🤖", name:"Mech Marsh",
+      desc:"Strap in and take the controls of a six-tonne walking machine, guiding it step by step across tidal platforms hidden in artificial fog. Your crew's gait is read out live — steady walkers earn a marsh stamp in their logbook.",
+      specs:[["Ride time","8 min"],["Min height","110 cm"],["Intensity","Modest"]]
+    },
+    {
+      code:"UNIT-02 // SWARM STUDIO", emoji:"🐝", name:"Swarm Studio",
+      desc:"Grab a wand and lead a swarm of hundreds of tiny magnetic builders over a glowing workbench. Stack towers, release flocks, then press RUN and watch your choreography replayed in perfect unison — or spectacular collapse.",
+      specs:[["Session","20 min"],["Min height","Any"],["Intensity","Gentle"]]
+    },
+    {
+      code:"UNIT-03 // FUTURE FOUNDRY", emoji:"🏗️", name:"Future Foundry",
+      desc:"Board a slow tram circling a half-finished city where construction robots build, demolish and rebuild blocks in front of you. A foreman AI narrates the blueprint, and the street you exit on may not exist anymore.",
+      specs:[["Ride time","12 min"],["Min height","Any"],["Intensity","Mild"]]
+    }
+  ];
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".rail-btn"));
+  var panel = document.getElementById("detail");
+  var body = document.getElementById("detail-body");
+
+  function render(i){
+    var d = DATA[i];
+    var html =
+      '<div class="d-emoji" aria-hidden="true">' + d.emoji + '</div>' +
+      '<h3 class="d-title">' + d.name + '</h3>' +
+      '<p class="d-desc">' + d.desc + '</p>' +
+      '<dl class="d-specs">' +
+        d.specs.map(function(s){
+          return '<div><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>';
+        }).join("") +
+      '</dl>';
+    body.innerHTML = html;
+    panel.setAttribute("data-code", d.code);
+    panel.setAttribute("aria-labelledby", "tab-" + i);
+    if(!reduced){
+      body.classList.remove("d-swap");
+      void body.offsetWidth; /* restart animation */
+      body.classList.add("d-swap");
+    }
+  }
+  function select(i){
+    tabs.forEach(function(t,j){
+      var on = (j===i);
+      t.setAttribute("aria-selected", on ? "true":"false");
+      t.tabIndex = on ? 0 : -1;
+    });
+    render(i);
+  }
+  tabs.forEach(function(tab,i){
+    tab.addEventListener("click", function(){ select(i); tab.focus(); });
+    tab.addEventListener("keydown", function(ev){
+      var n = null;
+      if(ev.key === "ArrowDown" || ev.key === "ArrowRight") n = (i+1)%tabs.length;
+      if(ev.key === "ArrowUp"   || ev.key === "ArrowLeft")  n = (i-1+tabs.length)%tabs.length;
+      if(ev.key === "Home") n = 0;
+      if(ev.key === "End")  n = tabs.length-1;
+      if(n !== null){
+        ev.preventDefault(); select(n); tabs[n].focus();
+      }
+    });
+  });
+
+  /* ---------- Ticket picker ---------- */
+  var PRICE = 34, MIN = 1, MAX = 8;
+  var guests = 2, day = null;
+  var fmtDay = function(d){ return d.toLocaleDateString("en-GB",{ weekday:"short", day:"numeric", month:"short" }); };
+
+  var strip = document.getElementById("date-strip");
+  var today = new Date();
+  for(var d=0; d<7; d++){
+    var date = new Date(today.getFullYear(), today.getMonth(), today.getDate()+d);
+    (function(date){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "date-btn";
+      b.setAttribute("aria-pressed","false");
+      var wk = date.toLocaleDateString("en-GB",{ weekday:"short" }).toUpperCase();
+      b.innerHTML = "<span>" + wk + "</span><b>" + date.getDate() + "</b>" +
+                    "<span>" + date.toLocaleDateString("en-GB",{ month:"short" }).toUpperCase() + "</span>";
+      b.addEventListener("click", function(){
+        day = date;
+        strip.querySelectorAll(".date-btn").forEach(function(x){
+          x.setAttribute("aria-pressed", x===b ? "true":"false");
+        });
+        update();
+      });
+      strip.appendChild(b);
+    })(date);
+  }
+
+  var countEl = document.getElementById("guest-count");
+  document.getElementById("minus").addEventListener("click", function(){
+    if(guests > MIN){ guests--; update(); }
+  });
+  document.getElementById("plus").addEventListener("click", function(){
+    if(guests < MAX){ guests++; update(); }
+  });
+  /* keyboard: arrow keys on the count display itself */
+  countEl.tabIndex = 0;
+  countEl.addEventListener("keydown", function(ev){
+    if(ev.key === "ArrowUp"){ ev.preventDefault(); if(guests<MAX){ guests++; update(); } }
+    if(ev.key === "ArrowDown"){ ev.preventDefault(); if(guests>MIN){ guests--; update(); } }
+  });
+
+  function update(){
+    countEl.textContent = guests;
+    document.getElementById("sum-qty").textContent = guests;
+    var total = guests * PRICE;
+    document.getElementById("sum-unit").textContent = "£" + total;
+    document.getElementById("sum-total").textContent = "£" + total;
+    document.getElementById("sum-date").textContent = day ? fmtDay(day) : "Pick a day";
+    hideConfirm();
+  }
+
+  var confirmBox = document.getElementById("confirm");
+  function hideConfirm(){ confirmBox.classList.remove("show"); confirmBox.textContent = ""; }
+
+  document.getElementById("hold-btn").addEventListener("click", function(){
+    if(!day){
+      confirmBox.textContent = "⚠ Pick a day from the strip first.";
+      confirmBox.classList.add("show");
+      strip.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+      return;
+    }
+    var code = "RW-" + Math.floor(1000 + Math.random()*9000);
+    confirmBox.textContent = "✓ Pass held — " + guests + " guest" + (guests>1?"s":"") +
+      ", " + fmtDay(day) + " · 10:00–19:00 · £" + (guests*PRICE) +
+      " · Queue code " + code;
+    confirmBox.classList.add("show");
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

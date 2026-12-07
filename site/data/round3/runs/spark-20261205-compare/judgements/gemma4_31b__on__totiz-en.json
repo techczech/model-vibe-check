@@ -1,0 +1,21 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "totiz-en",
+  "result": {
+    "sentences": 10,
+    "uses_covered": [
+      "causal"
+    ],
+    "unnatural": 0,
+    "quality": 2,
+    "note": "All 10 sentences are grammatical, natural Czech, and place totiž in second position, never sentence-initially. Every example gives a reason or explanation for the preceding clause, so they all illustrate the causal use. None shows the explanatory \"namely / that is\" sense or the corrective \"or rather\" sense, even though the intro names them. Several English glosses (\"you see\", \"after all\") are loose but acceptable."
+  }
+}

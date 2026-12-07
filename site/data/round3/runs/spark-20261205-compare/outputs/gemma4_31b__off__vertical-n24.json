@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "off",
+  "item": "vertical-n24",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\ne e t o m s b t w a r t n w h w m t i t s y k d\nv v h l a a y h i n e h e h i i a e n h m e i o\ne e e d n t   e n d a e w i s f d a   e a l t w\nr n             d   d   s l   e e       l l c n\ny i             o       p e             l o h s\n  n             w       a                 w e t\n  g                     p                   n a\n                        e                     i\n                        r                     r\n                                              s",
+      "answer": "Reading each column from top to bottom, the words formed are:\n\n1. **every**\n2. **ening**\n3. **the**\n4. **do**\n5. **and**\n6. **now**\n7. **tape**\n8. **shaper**\n9. **in**\n10. **the**\n11. **wall**\n12. **head**\n13. **new**\n14. **white**\n15. **is**\n16. **fine**\n17. **it**\n18. **da**\n19. **alone**\n20. **low**\n21. **ten**\n22. **sh**\n23. **echoes**\n24. **it**\n25. **wait**",
+      "done_reason": "stop",
+      "eval_count": 182,
+      "prompt_eval_count": 172,
+      "eval_duration_ns": 5758064000,
+      "prompt_eval_duration_ns": 392472000,
+      "load_duration_ns": 553570,
+      "total_duration_ns": 6197644837,
+      "thinking_chars": 0,
+      "answer_chars": 365,
+      "gen_tok_per_s": 31.61,
+      "wall_s": 6.2
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 6.2,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

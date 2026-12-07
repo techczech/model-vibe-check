@@ -1,0 +1,19 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "totiz-en",
+  "result": {
+    "sentences": 0,
+    "uses_covered": [],
+    "unnatural": 0,
+    "quality": 0,
+    "note": "The answer fails the task. It never gives a single Czech sentence using totiž. It misidentifies the word as \"tj.\" and then falls into a long, degenerate loop of repeated \"No, the word is...\" lines that stops mid-word. No explanatory, causal, or corrective use is illustrated. With no sentences present, the unnatural count is 0 by default, not because the output is acceptable."
+  }
+}

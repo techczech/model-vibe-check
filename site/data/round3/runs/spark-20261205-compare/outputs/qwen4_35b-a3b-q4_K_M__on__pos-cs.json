@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "pos-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Kolik je v češtině slovních druhů? Udělej seznam s příklady.",
+      "answer": "# Slovní druhy v češtině\n\nPočet se liší podle toho, jaká gramatika se použije – v české školské tradici se nejčastěji uvádí **8 slovních druhů**, některé příručky jich počítají 6, 9 nebo 10 (např. když předložku a spojku řadí mezi samostatné druhy). Níže je přehled základních druhů.\n\n## 1. Substantivum – podstatné jméno\nVyjadřuje podstatu jevů; skloňuje se (pád, číslo, rod).\n- *pes, žena, město, radost, Praha, studentka,.listopad*\n- Otázky: kdo? co? (1. pád), kohokoho? čeho? atd.\n\n## 2. Adektivum – přídavné jméno\nVyjadřuje vlastnost nebo vztah předmětu; shoduje se s podstatným jménem v rodě, čísle a pádu.\n- *hezký, zelený, český, krásný, dřevěný, poslední*\n- Stupňování: *krásný – krásnější – nejkrásnější*\n\n## 3. Pronomen – zájmeno\nUkazuje, nespecifikuje předmět; nahrazuje ho nebo se k němu váže.\n- *já, ty, on, my, tento, tenhle, kdo, co, nic, svůj, který, každý, nějaký*\n- Skupiny: osobní, přivlastňovací, ukazovací, tázací, vztažné, neurčité, záporné.\n\n## 4. Numeralia – číslovec (číslovka)\nVyjadřuje počet, pořadí nebo násobnost.\n- *jeden, dva, pět, sto, první, druhý, dvojnásobný, půl, tisíc, několik*\n- Skloňuje se jako adjektiva i se substantivy (*pět pens, třetí den*).\n\n## 5. Verbum – sloveso\nVyjadřuje činnost, děj nebo stav; má čas, způsob, osobu a číslo.\n- *být, dělat, psát, myslet, spát, moci, chtět, se SMÁT*\n- Třidy: význakové ( *být, mít, slyšet, jít*), nedokonavé/dokonavé, zvratné (*mýt se*).\n\n## 6. Adverbium – příslovce\nUrčuje okolnosti děje nebo jeho vlastnosti; v češtině většinou neskloňuje se (místo toho má tvar oslovovací).\n- *rychle, hezky, často, zítra, tady, velmi, docela,ANGLE* → *rychleji, nejrychleji*\n- Skupiny: způsobu, místa, času, příčinné, míry.\n\n## 7. Interjekce – citoslovce\nVyjadřuje city, zvuky, nedává je do větné vazby.\n- *ach, ej, bem, bre, hurá, halo, au, mňau*\n\n## 8. Partikule – částice\nVyjadřuje vztah k sdělení, přičítání, pochybování; častou součást věty.\n- *ano, ne, snad, perhaps, тоже, také, přece, vždyť, -li, by, bys*\n\n---\n\n## Neohybná slova (někdy počítána jako samostatné druhy)\n\n| Druh | Příklady | Funkce |\n|---|---|---|\n| **Prepozice – předložka** | *v, na, pod, k, ze, skrze, kvůli, thanks* | vztažná slova; mění pád (*v lese, na stole*) |\n| **Konjunkce – spojka** | *a, ale, nebo, ani, aby, protože, že* | spojuje věty nebo jednoznačné členy |\n\n---\n\n### Shrnutí\n- **Základní (klasický) počet: 8** – substantivum, adektivum, pronomina, numeralia, verba, adverbia, interjekce, partikule.\n- **S předložkou a spojkou: 10.**\n- Důležité je, že se slovní druhy **nemají zaměňovat se slovními kategoriemi** (např. určení, vazba, shoda) a že některé druhy (citoslovce, částice) jsou okrajové a hůř se řadí.",
+      "done_reason": "stop",
+      "eval_count": 3701,
+      "prompt_eval_count": 44,
+      "eval_duration_ns": 57912857000,
+      "prompt_eval_duration_ns": 114852000,
+      "load_duration_ns": 657555,
+      "total_duration_ns": 58093251547,
+      "thinking_chars": 8028,
+      "answer_chars": 2671,
+      "gen_tok_per_s": 63.91,
+      "wall_s": 58.09
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 58.09,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

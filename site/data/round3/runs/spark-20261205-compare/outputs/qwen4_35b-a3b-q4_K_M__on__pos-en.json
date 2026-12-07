@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "pos-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "How many parts of speech are there in Czech? Answer in Czech. Make a list with examples.",
+      "answer": "# Slovní druhy v češtině\n\n**Krátká odpověď:** Počet se liší podle toho, která příručka nebo mluvnice se použije.\n\n- **Tradiční (školní) dělení: 8 slovních druhů**\n- **Moderní (vědecké) dělení: 10–11 slovních druhů** (přibývají částice, citoslovce a někdy i postpozice)\n\n---\n\n## A. Ohýbatelná (skloňná) slova\n\n**1. Substantivum – podstatné jméno**\n*pes, žena, město, štěstí, student, mléko*\n(ztvárňuje se příponami: *-ost, -ství, -ctví*: statečnost, bratrství)\n\n**2. Adjektivum – přídavné jméno**\n*velký, hezká, modré, český, jarní, cizí*\n\n**3. Numerale – číslovka**\n*jeden, dva, tři, první, dvojnásobný, pět, sto, tisíce*\n(dělí se na základní, řadové, bnové, násobné, přibližné)\n\n**4. Pronomen – zájmeno**\n*já, ty, ten, tento, můj, nikdo, kdo, který, sebe, svůj*\n\n**5. Verbum – sloveso**\n*být, psát, udělat, myslet, slibovat*\n(osobní tvary, infinitiv, příčestí minulé a činné, trasgressiv/přechodník: *psaje*)\n\n---\n\n## B. Neohybatelná slova\n\n**6. Adverbium – příslovce**\n*rychle, dnes, velmi, ven, hezky, zdola, Estu…* → *rychle, dnes, velmi, zdola*\n\n**7. Prepozice – předložka**\n*v, na, s, k, přes, kvůli, bez, o, pod*\n\n**8. Konjunkce – spojka**\n*a, i, ale, nebo, ani, protože, aby, pokud, ačkoli*\n\n**9. Partikule – částice** *(v moderním dělení)*\n*by, bys, li, ano, ne, snad, přece, tedy, také, zda, vždyť*\n\n**10. Interjekce / citoslovce** *(v moderním dělení)*\n*ahoj, halo, bravo, au, ej, much, hele*\n\n**11. Postpozice** *(uznává ji jen některé moderní popisy, mj. u hovorové češtiny)*\n*ho* (pán**ho**), *ze* (který**ž**… ), *vnitř* (dům**vnitř**)\n\n---\n\n## Poznámka: slovo může být více druhů\n\nMnohá slova se mění podle kontextu:\n\n| Věta | Slovní druh |\n|---|---|\n| *To **máme** rádi.* | sloveso |\n| *Máme toho **moc**.* | příslovce / neohybné substantivum |\n| ***Ne** vím.* vs. *víš to **ne**?* | částice |\n| *To **je** mé.* vs. *mé **auto*** | sloveso vs. zájmeno |\n| *Po **pěti** letech.* vs. *pět **z** toho* | číslovka vs. zájmeno |\n\n**Shrnutí:** Ve škole se obvykle učí **8 slovních druhů**, moderní lingvistika jich rozlišuje **10–11**.",
+      "done_reason": "stop",
+      "eval_count": 2195,
+      "prompt_eval_count": 42,
+      "eval_duration_ns": 34552795000,
+      "prompt_eval_duration_ns": 116935000,
+      "load_duration_ns": 575507,
+      "total_duration_ns": 34711921770,
+      "thinking_chars": 3756,
+      "answer_chars": 2046,
+      "gen_tok_per_s": 63.53,
+      "wall_s": 34.71
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 34.71,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

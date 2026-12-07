@@ -1,0 +1,79 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "off",
+  "item": "coherence-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "What is the capital of the Czech Republic? Answer in one word only.",
+      "answer": "Prague",
+      "done_reason": "stop",
+      "eval_count": 3,
+      "prompt_eval_count": 28,
+      "eval_duration_ns": 108513000,
+      "prompt_eval_duration_ns": 202070000,
+      "load_duration_ns": 1507174,
+      "total_duration_ns": 351300402,
+      "thinking_chars": 0,
+      "answer_chars": 6,
+      "gen_tok_per_s": 27.65,
+      "wall_s": 0.35
+    },
+    {
+      "user": "Who was the first president of the independent Czechoslovakia?",
+      "answer": "Tomáš Garrigue Masaryk",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "prompt_eval_count": 50,
+      "eval_duration_ns": 322467000,
+      "prompt_eval_duration_ns": 214278000,
+      "load_duration_ns": 1102212,
+      "total_duration_ns": 540579536,
+      "thinking_chars": 0,
+      "answer_chars": 22,
+      "gen_tok_per_s": 24.81,
+      "wall_s": 0.54
+    },
+    {
+      "user": "Who succeeded him?",
+      "answer": "Edvard Beneš",
+      "done_reason": "stop",
+      "eval_count": 5,
+      "prompt_eval_count": 71,
+      "eval_duration_ns": 107083000,
+      "prompt_eval_duration_ns": 224313000,
+      "load_duration_ns": 535650,
+      "total_duration_ns": 335182276,
+      "thinking_chars": 0,
+      "answer_chars": 12,
+      "gen_tok_per_s": 46.69,
+      "wall_s": 0.34
+    },
+    {
+      "user": "How has the country changed since then?",
+      "answer": "Since the presidency of Edvard Beneš, the country has undergone profound political, social, and territorial transformations:\n\n**1. Political Shifts**\n*   **Communist Era (1948–1989):** Following a coup in 1948, Czechoslovakia became a one-party socialist state under the influence of the Soviet Union. This period was marked by centralized economic planning, censorship, and political repression.\n*   **The Velvet Revolution (1989):** A non-violent revolution led to the collapse of the communist regime, restoring democracy and a market economy.\n\n**2. The \"Velvet Divorce\" (1993)**\nThe most significant structural change occurred on January 1, 1993, when Czechoslovakia peacefully split into two separate sovereign nations: the **Czech Republic** (now known simply as Czechia) and **Slovakia**.\n\n**3. International Integration**\nSince the split, both nations have shifted their alignment from the East to the West:\n*   **NATO:** Both countries joined the North Atlantic Treaty Organization (Czech Republic in 1999, Slovakia in 2004).\n*   **European Union:** Both joined the EU in 2004, fully integrating into the European single market.\n\n**4. Economic Transition**\nThe economy transitioned from a state-controlled command economy to a capitalist market economy, leading to the privatization of industry and a surge in foreign investment, particularly in the automotive and technology sectors.",
+      "done_reason": "stop",
+      "eval_count": 314,
+      "prompt_eval_count": 93,
+      "eval_duration_ns": 11822174000,
+      "prompt_eval_duration_ns": 230915000,
+      "load_duration_ns": 1199317,
+      "total_duration_ns": 12057368718,
+      "thinking_chars": 0,
+      "answer_chars": 1393,
+      "gen_tok_per_s": 26.56,
+      "wall_s": 12.06
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 13.29,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

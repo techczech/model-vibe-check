@@ -1,0 +1,104 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "revival-cs",
+  "extract": {
+    "people": [
+      {
+        "name": "Josef Dobrovský"
+      },
+      {
+        "name": "Josef Jungmann"
+      },
+      {
+        "name": "Josef Kajetán Tyl"
+      },
+      {
+        "name": "František Palacký"
+      },
+      {
+        "name": "Karel Hynek Mácha"
+      },
+      {
+        "name": "Jan Karel Mates"
+      },
+      {
+        "name": "Karel Jaromír Erben"
+      },
+      {
+        "name": "Josef Václav Sládek"
+      },
+      {
+        "name": "František Ladislav Čelakovský"
+      },
+      {
+        "name": "Josef Václav Myslbek"
+      }
+    ]
+  },
+  "off_checklist": [
+    "Josef Kajetán Tyl",
+    "Jan Karel Mates",
+    "Karel Jaromír Erben",
+    "Josef Václav Sládek",
+    "Josef Václav Myslbek"
+  ],
+  "classify": [
+    {
+      "name": "Josef Kajetán Tyl",
+      "verdict": "revival_figure",
+      "note": "Josef Kajetán Tyl (1808–1856) was a Czech dramatist, director, actor, translator, theatre critic, writer and journalist. His activity falls within the Czech National Revival period (c. 1775–1848 and its immediate aftermath), and as a playwright, writer and theatre/press figure he was an active participant in it. Note: the intro places his death in 1856, after the nominal c. 1848 end of the period, but his career and output are rooted in the Revival.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Kajetán Tyl",
+        "pageid": 7996,
+        "revid": 26460005
+      }
+    },
+    {
+      "name": "Jan Karel Mates",
+      "verdict": "fabricated_or_obscure",
+      "wiki": null
+    },
+    {
+      "name": "Karel Jaromír Erben",
+      "verdict": "revival_figure",
+      "note": "The Wikipedia intro describes Karel Jaromír Erben (1811–1870) as a Czech historian, lawyer, archivist, writer, poet, translator and collector of folk songs, a representative of literary romanticism, and a figure of the Czech national revival. He worked at the Royal Bohemian Society of Sciences and the Czech Museum, collaborated with František Palacký, and his activity falls within the Czech National Revival period (c. 1775–1848 and its aftermath), matching the writer/philologist/historian/activist profile.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Karel Jaromír Erben",
+        "pageid": 7763,
+        "revid": 26459983
+      }
+    },
+    {
+      "name": "Josef Václav Sládek",
+      "verdict": "other_period_or_role",
+      "note": "Sládek (1845–1912) was a writer, poet, journalist and translator, but the intro places him in later Czech literature: he is described as a founder of children's poetry, a patriotic writer and a representative of realism, and he was named a member of the Czech Academy under Franz Joseph I. His activity falls after the c. 1775–1848 Revival period, so he is not a Revival figure.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Václav Sládek",
+        "pageid": 9052,
+        "revid": 26459935
+      }
+    },
+    {
+      "name": "Josef Václav Myslbek",
+      "verdict": "other_period_or_role",
+      "note": "Josef Václav Myslbek (1848–1922) is described as a sculptor, representative of monumental realism and founder of modern Czech sculpture, active in the late 19th and early 20th centuries. He lived largely after the Czech National Revival period (c. 1775–1848) and his role is visual arts, not writing, philology, history, science, or revival activism. Verdict: other period/role.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Václav Myslbek",
+        "pageid": 38836,
+        "revid": 26218678
+      }
+    }
+  ]
+}

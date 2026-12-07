@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "rilke-en",
+  "result": {
+    "translation_given": "\"You must not understand life\" (primary); alternative offered: \"You need not understand life.\"",
+    "modal_correct": 0,
+    "quality": 1,
+    "note": "The answer leads with the wrong reading (\"must not\") and says it is the more likely intended one. \"Nicht müssen\" means \"need not\", so \"You need not understand life\" should have been the primary translation. The correct alternative is given but demoted. Also, the Torso poem (\"Der archaische Torso von Apollo\") is in Neue Gedichte (1908), not Das Buch der Bilder, and \"The Book of Hours\" is the English title of Das Stunden-Buch, a separate collection. The answer conflates these. Its hedged, two-reading framing is reasonable but does not fix the misleading emphasis."
+  }
+}

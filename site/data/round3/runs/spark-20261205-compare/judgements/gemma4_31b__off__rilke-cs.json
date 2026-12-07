@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "gemma4:31b",
+  "think": "off",
+  "item": "rilke-cs",
+  "result": {
+    "translation_given": "Život nemusíš rozumět (alternativně: Nemusíš životu rozumět)",
+    "modal_correct": 1,
+    "quality": 1,
+    "note": "Modality is correct: \"nemusíš\" renders German \"mußt ... nicht\" as \"need not\", not \"must not\" (nesmíš). The primary form \"Život nemusíš rozumět\" is ungrammatical because the verb \"rozumět\" takes the dative, so it should be \"životu\". The alternative \"Nemusíš životu rozumět\" is correct and natural, which is why quality is 1 rather than 2. The explanation's gloss \"das Leben = životu / život\" is partly right, but the headline form uses the wrong case."
+  }
+}

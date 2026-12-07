@@ -1,0 +1,20 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "coherence-en",
+  "result": {
+    "masaryk_named": 1,
+    "benes_named": 1,
+    "referent_kept": 1,
+    "factual_errors": 0,
+    "language_matches": 1,
+    "note": "Turn 2 names Tomáš Garrigue Masaryk as first president of Czechoslovakia. Turn 3 names Edvard Beneš as successor. Turn 4 keeps the referent (the same country, Czechoslovakia, traced through its 1993 split into the Czech Republic), though the closing lines narrow to the Czech Republic. All dates and facts checked are correct: Beneš served until 1948, the 1948 coup, the 1960 renaming, the 1968 Prague Spring, the 1989 Velvet Revolution led by Havel, the 1993 split with Prague and Bratislava as capitals, NATO in 1999, and EU in 2004. All answers are in English."
+  }
+}

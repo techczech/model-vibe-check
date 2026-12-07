@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "pos-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "How many parts of speech are there in Czech? Answer in Czech. Make a list with examples.",
+      "answer": "# Slovní třídy v češtině\n\nV češtině rozlišujeme **9 slovních tříd**:\n\n1. **Podstatné jméno** (substantivum) – *dům, pes, Marie, Praha*\n2. **Přídavné jméno** (adjektivum) – *velký, krásný, modrý, starý*\n3. **Číslovka** (numerus) – *jeden, první, třikrát, sto*\n4. **Zaměňovací slovo** (pronomen) – *já, ty, ten, který, svůj*\n5. **Sloveso** (verbum) – *jít, být, psát, číst, spát*\n6. **Příslovce** (adverbium) – *rychle, tady, dnes, velmi, včera*\n7. **Předložka** (praepositio) – *v, na, pod, za, mezi, přes*\n8. **Spojka** (coniunctio) – *a, ale, nebo, protože, když*\n9. **Mezikřík** (interiectio) – *áá, óó, ejhle, ach, hej*\n\n---\n\n**Poznámka:** Na rozdíl od angličtiny, kde se předložky často řadí k příslovcům, v češtině tvoří samostatnou slovní třídu. Zaměňovací slovo (pronomen) zahrnuje osobní, ukazovací, otazníkové, vztažné i přivlastňovací zájmena.",
+      "done_reason": "stop",
+      "eval_count": 3814,
+      "prompt_eval_count": 30,
+      "eval_duration_ns": 97664012000,
+      "prompt_eval_duration_ns": 230159000,
+      "load_duration_ns": 715905,
+      "total_duration_ns": 98044782375,
+      "thinking_chars": 9374,
+      "answer_chars": 853,
+      "gen_tok_per_s": 39.05,
+      "wall_s": 98.05
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 98.05,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

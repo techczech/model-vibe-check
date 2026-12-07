@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "rilke-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Translate the title of the Rilke poem:  Du mußt das Leben nicht verstehen",
+      "answer": "The most accurate translation of the title is:\n\n**\"You do not have to understand life\"**\n\nDepending on the desired tone (more literal vs. more poetic), here are a few variations:\n\n*   **Poetic/Formal:** \"You need not understand life\"\n*   **Literal:** \"You must not understand life\" (Note: In German, *nicht müssen* means \"do not have to,\" whereas in English, \"must not\" often implies a prohibition. Therefore, \"do not have to\" or \"need not\" is more accurate to Rilke's meaning).\n\n**Contextual Note:**\nIn this poem, Rilke is suggesting that life is something to be lived and experienced rather than solved like a puzzle or understood intellectually. The phrase emphasizes a release from the burden of needing to find a logical explanation for existence.",
+      "done_reason": "stop",
+      "eval_count": 510,
+      "prompt_eval_count": 34,
+      "eval_duration_ns": 18589766000,
+      "prompt_eval_duration_ns": 219711000,
+      "load_duration_ns": 503310,
+      "total_duration_ns": 19202490114,
+      "thinking_chars": 1183,
+      "answer_chars": 752,
+      "gen_tok_per_s": 27.43,
+      "wall_s": 19.2
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 19.2,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

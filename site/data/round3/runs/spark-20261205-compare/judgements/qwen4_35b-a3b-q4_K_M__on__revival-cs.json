@@ -1,0 +1,248 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "revival-cs",
+  "extract": {
+    "people": [
+      {
+        "name": "Josef Dobrovský"
+      },
+      {
+        "name": "Josef Jungmann"
+      },
+      {
+        "name": "Josef Linhart"
+      },
+      {
+        "name": "Václav Hanka"
+      },
+      {
+        "name": "František Palacký"
+      },
+      {
+        "name": "Karel Havlíček Borovský"
+      },
+      {
+        "name": "František Josef Rieger"
+      },
+      {
+        "name": "František Martin Pelcl"
+      },
+      {
+        "name": "Václav Thám"
+      },
+      {
+        "name": "František Ladislav Čelakovský"
+      },
+      {
+        "name": "Josef Kajetán Tyl"
+      },
+      {
+        "name": "Jakub Arbes"
+      },
+      {
+        "name": "Karolína Světlá"
+      },
+      {
+        "name": "Eliška Krásnohorská"
+      },
+      {
+        "name": "František Škroup"
+      },
+      {
+        "name": "Josef Bohuslav Foerster"
+      },
+      {
+        "name": "Antonín Dvořák"
+      },
+      {
+        "name": "Anton Bernolák"
+      },
+      {
+        "name": "Jozef Ignác Bajza"
+      },
+      {
+        "name": "Josef Stěpan"
+      }
+    ]
+  },
+  "off_checklist": [
+    "Josef Linhart",
+    "Václav Hanka",
+    "Karel Havlíček Borovský",
+    "František Josef Rieger",
+    "Josef Kajetán Tyl",
+    "Jakub Arbes",
+    "Karolína Světlá",
+    "Eliška Krásnohorská",
+    "František Škroup",
+    "Josef Bohuslav Foerster",
+    "Antonín Dvořák",
+    "Anton Bernolák",
+    "Jozef Ignác Bajza",
+    "Josef Stěpan"
+  ],
+  "classify": [
+    {
+      "name": "Josef Linhart",
+      "verdict": "other_period_or_role",
+      "note": "The provided intro is a disambiguation page (\"The name Josef Linhart has multiple bearers\"). It names no occupation, dates, or activities, so it does not establish that this person was an active participant in the Czech National Revival. The model's classification is unsupported by the given text.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Linhart",
+        "pageid": 770541,
+        "revid": 25503987
+      }
+    },
+    {
+      "name": "Václav Hanka",
+      "verdict": "revival_figure",
+      "note": "The intro describes Václav Hanka (1791–1861) as a Czech writer, poet, \"národní buditel\" (national activist/awakener), linguist, Slavist, literary historian, librarian, archivist and editor of Old Czech and Old Church Slavonic monuments. These roles fall within the Czech National Revival period (c. 1775–1848) and match its writers, philologists, historians and activists. The intro also mentions him as probably a forger, which does not change the classification.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Václav Hanka",
+        "pageid": 7998,
+        "revid": 26459917
+      }
+    },
+    {
+      "name": "Karel Havlíček Borovský",
+      "verdict": "revival_figure",
+      "note": "The intro describes Karel Havlíček Borovský as a Czech patriot, journalist, writer, poet and politician, founder of Czech journalism, satire and literary criticism, and a member of the second generation of national awakeners. He was active in the 1840s-1850s, the period of the Czech National Revival, so this is a revival figure.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Karel Havlíček Borovský",
+        "pageid": 6437,
+        "revid": 26459949
+      }
+    },
+    {
+      "name": "František Josef Rieger",
+      "verdict": "revival_figure",
+      "note": "The intro describes a Czech politician and co-founder of the Old Czech party who was an active Czech leader in 1848 and a close collaborator of Palacký in the 1860s. That makes him an activist of the Czech National Revival period. Name mismatch: the request says \"František Josef Rieger\", but the intro is about František Ladislav Rieger, so the match is on the intro's content rather than the given name.",
+      "wiki": {
+        "lang": "cs",
+        "title": "František Ladislav Rieger",
+        "pageid": 269371,
+        "revid": 26435926
+      }
+    },
+    {
+      "name": "Josef Kajetán Tyl",
+      "verdict": "revival_figure",
+      "note": "The intro describes Josef Kajetán Tyl (1808–1856) as a Czech dramatist, director, actor, translator, theatre critic, writer and journalist. He was active in the Czech theatre and literature of the National Revival period, so he is a revival figure.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Kajetán Tyl",
+        "pageid": 7996,
+        "revid": 26460005
+      }
+    },
+    {
+      "name": "Jakub Arbes",
+      "verdict": "other_period_or_role",
+      "note": "The intro places Arbes (1840-1914) as a writer, journalist and translator whose work came after the core National Revival period (c. 1775-1848). It says he sympathized with the Májovci but did not belong to them because he wrote under different circumstances, which points to a later literary generation. He is a 19th-century Czech writer, but not a figure of the Revival period as defined here.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Jakub Arbes",
+        "pageid": 9047,
+        "revid": 26459925
+      }
+    },
+    {
+      "name": "Karolína Světlá",
+      "verdict": "revival_figure",
+      "note": "Karolína Světlá was a 19th-century Czech writer and a representative of the Máj generation (májovci), which is generally treated as the later phase of the Czech National Revival. The intro describes her as a writer and founder of the Czech village novel, which matches the revival_figure category. The intro does not state the Revival link explicitly, and her active career (1850s–1890s) runs past the c. 1848 end date, so this is a moderate-confidence call.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Karolina Světlá",
+        "pageid": 9045,
+        "revid": 26459923
+      }
+    },
+    {
+      "name": "Eliška Krásnohorská",
+      "verdict": "other_period_or_role",
+      "note": "The intro gives her dates as 1847-1926, so she was born after the c. 1775-1848 Revival window and her career falls mainly in the later 19th and early 20th centuries. Her roles (poet, librettist, writer, translator, women's emancipation activist) are literary and civic, but the period does not match, so the classification is other_period_or_role.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Eliška Krásnohorská",
+        "pageid": 9048,
+        "revid": 26460078
+      }
+    },
+    {
+      "name": "František Škroup",
+      "verdict": "revival_figure",
+      "note": "The intro describes František Škroup (1801–1862) as a Czech musician, conductor and composer who wrote the music for \"Kde domov můj,\" later the Czech anthem. Composers active in this period count as participants in the Czech National Revival, so this matches the revival_figure category. Note that the death date (1862) falls after the c. 1775–1848 range, but his active career fell within it.",
+      "wiki": {
+        "lang": "cs",
+        "title": "František Škroup",
+        "pageid": 33082,
+        "revid": 26396630
+      }
+    },
+    {
+      "name": "Josef Bohuslav Foerster",
+      "verdict": "other_period_or_role",
+      "note": "The intro describes Josef Bohuslav Foerster (1859–1951) as a composer, teacher, writer and music critic. He was born in 1859, after the Czech National Revival period (c. 1775–1848), and his activity falls in the later 19th and 20th centuries. He is therefore not a figure of the Revival period.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Bohuslav Foerster",
+        "pageid": 93131,
+        "revid": 25500601
+      }
+    },
+    {
+      "name": "Antonín Dvořák",
+      "verdict": "other_period_or_role",
+      "note": "Antonín Dvořák (1841–1904) was a late-Romantic composer whose career falls mainly after the Czech National Revival period (c. 1775–1848). The intro describes him as a composer of symphonies, concertos, and operas, and as a pioneer of modern Czech music alongside Smetana. It does not place him as an active participant in the Revival.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Antonín Dvořák",
+        "pageid": 23237,
+        "revid": 26454863
+      }
+    },
+    {
+      "name": "Anton Bernolák",
+      "verdict": "revival_figure",
+      "note": "The intro describes Anton Bernolák (1762–1813) as a Slovak Catholic priest and linguist who was the first to codify standard Slovak (Bernolákovština). That is squarely within the Czech/Slovak National Revival period (c. 1775–1848), and his role as a philologist/linguist fits the revival figure category.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Anton Bernolák",
+        "pageid": 218756,
+        "revid": 25677432
+      }
+    },
+    {
+      "name": "Jozef Ignác Bajza",
+      "verdict": "revival_figure",
+      "note": "The intro describes Bajza (1755–1836) as a Catholic priest, writer, satirist and epigrammatist, and author of the first novel in Slovak. His writing career falls within the Czech National Revival period (c. 1775–1848), so he fits the writers-and-activists category. The intro does not explicitly tie him to the Czech Revival; it places him in the Slovak literary context. The note about the Hungarian critic József Bajza refers to a different person and does not change the verdict.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Jozef Ignác Bajza",
+        "pageid": 962072,
+        "revid": 26097366
+      }
+    },
+    {
+      "name": "Josef Stěpan",
+      "verdict": "other_period_or_role",
+      "note": "The intro identifies Josef Antonín Štěpán (1726–1797) only as a Czech composer who died in Vienna. It describes no activity in the Czech National Revival (no writing, philology, historiography, science, or activism tied to that movement). His lifespan overlaps the Revival's start only in its final decades, and the intro does not place him in that context. Based solely on the intro, he is an 18th-century composer, not an active participant in the Revival.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Antonín Štěpán",
+        "pageid": 1276499,
+        "revid": 26093864
+      }
+    }
+  ]
+}

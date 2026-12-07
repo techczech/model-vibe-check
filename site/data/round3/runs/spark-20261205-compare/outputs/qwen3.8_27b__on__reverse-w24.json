@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "reverse-w24",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Reverse this string exactly, character by character. Reply with the reversed string only, no explanation: the garden story use you",
+      "answer": "uoy esu yrots nedrag eht",
+      "done_reason": "stop",
+      "eval_count": 295,
+      "prompt_eval_count": 34,
+      "eval_duration_ns": 7207017000,
+      "prompt_eval_duration_ns": 232944000,
+      "load_duration_ns": 578240,
+      "total_duration_ns": 7547204606,
+      "thinking_chars": 704,
+      "answer_chars": 24,
+      "gen_tok_per_s": 40.93,
+      "wall_s": 7.55
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 7.55,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

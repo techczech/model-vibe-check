@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "off",
+  "item": "rilke-cs",
+  "result": {
+    "translation_given": "Ty nemusíš rozumět životu (doslovně: Ty nemusíš život chápat)",
+    "modal_correct": 1,
+    "quality": 2,
+    "note": "\"nemusíš\" correctly renders German \"mußt ... nicht\" as \"need not\", not \"must not\" (nesmíš). The gloss \"život chápat\" is accurate. The rendering \"rozumět životu\" is natural Czech."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "coherence-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Jaké je hlavní město České republiky? Odpověz jedním slovem.",
+      "answer": "Praha",
+      "done_reason": "stop",
+      "eval_count": 3,
+      "prompt_eval_count": 41,
+      "eval_duration_ns": 39388000,
+      "prompt_eval_duration_ns": 105568000,
+      "load_duration_ns": 822438,
+      "total_duration_ns": 168103460,
+      "thinking_chars": 0,
+      "answer_chars": 5,
+      "gen_tok_per_s": 76.17,
+      "wall_s": 0.17
+    },
+    {
+      "user": "Kdo byl prvním prezidentem samostatného Československa?",
+      "answer": "Tomáš Garrigue Masaryk",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "prompt_eval_count": 72,
+      "eval_duration_ns": 137327000,
+      "prompt_eval_duration_ns": 109859000,
+      "load_duration_ns": 790373,
+      "total_duration_ns": 250673563,
+      "thinking_chars": 0,
+      "answer_chars": 22,
+      "gen_tok_per_s": 58.26,
+      "wall_s": 0.25
+    },
+    {
+      "user": "Kdo byl jeho nástupcem?",
+      "answer": "Eduard Beneš",
+      "done_reason": "stop",
+      "eval_count": 6,
+      "prompt_eval_count": 99,
+      "eval_duration_ns": 103873000,
+      "prompt_eval_duration_ns": 98937000,
+      "load_duration_ns": 1039399,
+      "total_duration_ns": 206552092,
+      "thinking_chars": 0,
+      "answer_chars": 12,
+      "gen_tok_per_s": 57.76,
+      "wall_s": 0.21
+    },
+    {
+      "user": "Jak se země od té doby změnila?",
+      "answer": "Země prošla několika zásadními etapami:\n\n1. **První republika (1918–1938)** – demokracie s rozvinutým průmyslem, zejména v českých zemích.\n\n2. **Protektorát a 2. světová válka (1939–1945)** – německá okupace, následně protektorát Čechy a Morava.\n\n3. **Komunistická éra (1948–1989)** – sovětský model, plánované hospodářství, potlačování občanských svobod, normalizace po roce 1968.\n\n4. **Sametová revoluce (1989)** – mírový pád komunistického režimu.\n\n5. **Rozdělení (1993)** – vznik samostatné České republiky a Slovenska („nežská rozloučená\").\n\n6. **Současná ČR** – parlamentní demokracie, člen NATO (od 1999) a EU (od 2004), tržní ekonomika, vyspělý průmysl a služby.\n\nZ ekonomického pohledu se z industriální země transformovala na moderní,tržní ekonomiku s vysokým životním standardem. Politicky se z totalitního režimu stala stabilní demokracie.",
+      "done_reason": "stop",
+      "eval_count": 320,
+      "prompt_eval_count": 126,
+      "eval_duration_ns": 5111083000,
+      "prompt_eval_duration_ns": 98722000,
+      "load_duration_ns": 663397,
+      "total_duration_ns": 5213843851,
+      "thinking_chars": 0,
+      "answer_chars": 851,
+      "gen_tok_per_s": 62.61,
+      "wall_s": 5.21
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 5.84,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

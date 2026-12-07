@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="460"
+     viewBox="0 0 720 460" role="img" aria-labelledby="title desc">
+  <title id="title">Coral bicycle</title>
+  <desc id="desc">A coral-red bicycle with spoked wheels, curved handlebars,
+    a dark saddle, and pedals against a cream background.</desc>
+
+  <defs>
+    <g id="wheel">
+      <circle r="98" fill="#fff" stroke="#243442" stroke-width="13"/>
+      <circle r="88" fill="none" stroke="#b7c7ce" stroke-width="3"/>
+      <g stroke="#c5d1d6" stroke-width="2">
+        <path d="M-88 0H88 M0-88V88
+                 M-62-62L62 62 M-62 62L62-62
+                 M-34-81L34 81 M-81-34L81 34
+                 M-81 34L81-34 M-34 81L34-81"/>
+      </g>
+      <circle r="9" fill="#243442"/>
+    </g>
+  </defs>
+
+  <!-- Background and ground -->
+  <rect width="720" height="460" rx="24" fill="#faf7f0"/>
+  <ellipse cx="360" cy="418" rx="285" ry="12" fill="#243442" opacity=".08"/>
+  <path d="M65 415H655" stroke="#dce2dd" stroke-width="2"/>
+
+  <!-- Wheels -->
+  <use href="#wheel" x="180" y="310"/>
+  <use href="#wheel" x="540" y="310"/>
+
+  <!-- Chain -->
+  <path d="M180 300L324 288
+           A22 22 0 0 1 324 332
+           L180 320A10 10 0 0 1 180 300Z"
+        fill="none" stroke="#88979e" stroke-width="3"/>
+
+  <!-- Seat post and handlebar stem -->
+  <g fill="none" stroke="#778b96" stroke-width="9"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path d="M278 195L265 162"/>
+    <path d="M454 187L440 154L466 133"/>
+  </g>
+
+  <!-- Frame and fork -->
+  <g fill="none" stroke="#ef6656" stroke-width="10"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path d="M180 310L277 193L326 310Z"/>
+    <path d="M277 193L453 185L470 223L326 310"/>
+    <path d="M470 223L516 298Q524 310 540 310"/>
+  </g>
+
+  <!-- Frame highlights -->
+  <g fill="none" stroke="#ffab94" stroke-width="3" stroke-linecap="round">
+    <path d="M288 191L443 184"/>
+    <path d="M286 211L319 291"/>
+  </g>
+
+  <!-- Saddle -->
+  <path d="M244 151H280Q292 151 299 162
+           Q300 167 289 167H249
+           Q235 166 235 159Q235 152 244 151Z"
+        fill="#243442"/>
+
+  <!-- Curved handlebars and grip -->
+  <path d="M463 133H495Q511 133 511 148V158"
+        fill="none" stroke="#778b96" stroke-width="8"
+        stroke-linecap="round"/>
+  <path d="M511 149V162"
+        stroke="#243442" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- Brake cable -->
+  <path d="M504 147Q479 151 488 197L519 278"
+        fill="none" stroke="#243442" stroke-width="2" opacity=".65"/>
+
+  <!-- Chainring, crank arms, and pedals -->
+  <circle cx="326" cy="310" r="22" fill="#243442"/>
+  <circle cx="326" cy="310" r="14" fill="#faf7f0"/>
+  <path d="M305 285L347 335"
+        stroke="#778b96" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="326" cy="310" r="6" fill="#243442"/>
+  <g stroke="#243442" stroke-width="8" stroke-linecap="round">
+    <path d="M294 284H316"/>
+    <path d="M337 337H359"/>
+  </g>
+
+  <!-- Axle caps -->
+  <g fill="#778b96" stroke="#243442" stroke-width="3">
+    <circle cx="180" cy="310" r="6"/>
+    <circle cx="540" cy="310" r="6"/>
+  </g>
+</svg>

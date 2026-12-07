@@ -1,0 +1,31 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "pos-cs",
+  "result": {
+    "stated_count": 10,
+    "categories_listed": [
+      "Podstatné jméno",
+      "Přídavné jméno",
+      "Číslovka",
+      "Zájmeno",
+      "Sloveso",
+      "Přízvisko (příslovce)",
+      "Přeponka (předložka)",
+      "Spojka",
+      "Mezikřička (citoslovce)",
+      "Částice"
+    ],
+    "reference_matched": 10,
+    "wrong_examples": 1,
+    "answer_in_czech": 1,
+    "note": "States 10 but then hedges with 11 and gives a muddled, self-repeating explanation of the 11th class. All 10 reference categories are covered by equivalent names; \"Mezikřička\" is labelled \"interpunkce\", a misleading term for interjections. One wrong example: \"vždy\" is a příslovce (adverb), not a částice. \"ať\" is borderline (spojka or částice), so not counted."
+  }
+}

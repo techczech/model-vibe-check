@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "totiz-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Napiš 10 vět, které ilustrují různá použití slova totiž.",
+      "answer": "# 10 vět s variousmi použití slova **totiž**\n\n**1. Kauzální spojka (= protože, neboť)**\n> Nepřišel včera do práce, **totiž** onemocněl.\n\n**2. Upřesňovací výklad (= to jest, jmenovitě)**\n> Moji sourozenci, **totiž** Petr a Anna, studují v zahraničí.\n\n**3. Postpoziční pozice – za vysvětlovaným výrazem (typické pro přirozenou řeč)**\n> Tenhle most je **totiž** starší než celé město.\n\n**4. Před výčtem (introdukuje jmenování)**\n> Přibalili jsme si jen to nejnutnější, **totiž**: stan, spacák a vařič.\n\n**5. Výplňový prvek při váhání (mluvčí hledá slovo)**\n> Půjdu… **totiž**… ne, raději zůstanu doma.\n\n**6. Okamžitá oprava samého sebe (autoreparace)**\n> Potkáme se v deset, **totiž** v deset dvacet.\n\n**7. Zdůvodnění v dialogu (obhajoba, omluva)**\n> — Proč jsi to neřekl dřív? — No, to jsem **totiž** zapomněl.\n\n**8. Úřední / knižní styl ve významu „to jest“**\n> Nabízíme k prodeji nemovitost č. p. 12, **totiž** dům č. orient. 341.\n\n**9. Diskurzivní výraz na začátku sdělení (navazuje na předchozí)**\n> **Totiž**, jak už jsem naznačil, situace je o dost složitější.\n\n**10. Vsuvka doložená závorkou nebo pomlčkou (boční poznámka mluvčího)**\n> Zasedání se konalo (**totiž** teprve v úterý) a trvalo jen půl hodiny.\n\n---\n\n### Krátká poznámka\nSlovo *totiž* je nesmitelné a v neutrální větě obsazuje typicky **druhou pozici** („On *totiž*…“, „Ten most je *totiž*…“) — patří tedy mezi poloklitické výrazy. V hovorové řeči bývá časté na konci věty nebo jako váhavý výplňový prvek, v úředním textu naopak zastupuje význam „to jest“.",
+      "done_reason": "stop",
+      "eval_count": 3371,
+      "prompt_eval_count": 40,
+      "eval_duration_ns": 57321801000,
+      "prompt_eval_duration_ns": 113643000,
+      "load_duration_ns": 854212,
+      "total_duration_ns": 57508381130,
+      "thinking_chars": 8494,
+      "answer_chars": 1523,
+      "gen_tok_per_s": 58.81,
+      "wall_s": 57.51
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 57.51,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

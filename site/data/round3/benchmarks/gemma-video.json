@@ -1,0 +1,190 @@
+{
+ "screencast": {
+  "label": "Screencast: NotebookLM importing ten sources",
+  "durationSeconds": 25.75,
+  "analysed": "2026-06-04",
+  "model": "Gemma 4 12B (GGUF Q4_K_M, LM Studio, fully local)",
+  "method": "26 frames @ 1 FPS, 1024px wide; two passes (description + scene breakdown); scene boundaries verified frame-by-frame by Claude Opus 4.8",
+  "methodNotes": [
+   "26 frames @ 1 FPS, 1024px wide, via `lmstudio_video.py` → LM Studio `/v1/chat/completions`.",
+   "Pass 1 prompt: \"This is a screen recording. Describe what application and content is shown, what the user does, and how the screen changes over time. Read out any prominent on-screen text, titles, or headings you can see.\" (8,200 tokens total)",
+   "Pass 2 prompt: \"This is a screen recording of a web app. Break it into scenes. For each scene give the approximate start time in seconds (frames are 1 per second), one line on what is visible, and one line on what changes or what the user does.\" (9,867 tokens total)",
+   "Scene boundaries in the deliverable were verified frame-by-frame by Claude Opus 4.8 (the model's own Pass-2 timings ran compressed — content accurate, timing unreliable)."
+  ],
+  "evaluationNotes": [
+   "Strong: on-screen text reading (notebook title, tooltips, toasts, source counts, university names), workflow comprehension, temporal ordering.",
+   "Weak: absolute timestamps (compressed ~26s into ~10s); needs external frame review or labelled-frame prompting for timing-critical work."
+  ],
+  "scenes": [
+   {
+    "start": 0,
+    "end": 1,
+    "title": "Source discovery",
+    "description": "The notebook opens on NotebookLM's source-discovery results for the query “What are AI use policies are published…”. Ten sources on university AI-use policies are pre-selected, with the Import button ready. The Chat pane still shows the “Let's start your notebook…” welcome.",
+    "onscreen": [
+     "10 sources selected",
+     "Import",
+     "Let's start your notebook…"
+    ]
+   },
+   {
+    "start": 1,
+    "end": 7,
+    "title": "Sources imported, notebook created",
+    "description": "Import lands: a “10 sources added” toast confirms, the notebook home shows the title “Russel Group AI Use · 10 sources · 3 Jun 2026”, and a tooltip invites customising the notebook with a cover image. Source entries finish resolving in the left panel.",
+    "onscreen": [
+     "10 sources added",
+     "Add a cover image and custom note to personalise your notebook",
+     "10 sources · 3 Jun 2026"
+    ]
+   },
+   {
+    "start": 7,
+    "end": 10,
+    "title": "Overview summary starts generating",
+    "description": "The Customise tooltip clears and the Chat pane begins composing the notebook overview — skeleton placeholder bars appear where the summary text will land.",
+    "onscreen": []
+   },
+   {
+    "start": 10,
+    "end": 14,
+    "title": "Studio tour: data table tooltip",
+    "description": "Attention moves to the Studio panel. Hovering the Data tool raises the tooltip “Generate a data table from your sources”; the tile highlights as it is selected.",
+    "onscreen": [
+     "Generate a data table from your sources"
+    ]
+   },
+   {
+    "start": 14,
+    "end": 24,
+    "title": "Data table generating",
+    "description": "The Data tool is activated: Studio shows “Generating data table… based on 10 sources”. The overview summary in Chat is still composing — both generations run in parallel.",
+    "onscreen": [
+     "Generating data table…",
+     "based on 10 sources"
+    ]
+   },
+   {
+    "start": 24,
+    "end": 25.75,
+    "title": "AI overview appears",
+    "description": "The Chat pane renders the finished overview: academic integrity policies and misconduct procedures for Imperial College London, LSE, and the University of Manchester — academic malpractice, generative AI, contract cheating, plagiarism, and rules for referencing AI usage. The data table is still generating as the recording ends.",
+    "onscreen": [
+     "academic integrity policies",
+     "misconduct procedures",
+     "referencing AI usage"
+    ]
+   }
+  ],
+  "transcript": null,
+  "passes": [
+   {
+    "label": "Pass 1 · Open description",
+    "tokens": "8,200 total / 944 completion",
+    "text": "A screen recording shows a user interacting with NotebookLM, an AI-powered research and note-taking tool.\n\nThe notebook is titled “Russel Group AI Use” and focuses on academic integrity policies related to generative AI across several UK universities.\n\n1. Initial Setup: The user starts a new notebook. A “Chat” window displays a welcoming message, inviting the user to start by asking questions or creating something based on their sources. On the left, “Source discovery” shows search results related to AI use policies at universities.\n2. Adding Sources: The user imports several specific documents and web pages. These include articles regarding academic integrity, generative AI guidelines, and official university policy documents. A tooltip appears over a customization button, encouraging the user to personalize their notebook with a cover image.\n3. Exploring Tools: As sources are confirmed as added (showing “10 sources”), the interface highlights various features in the “Studio” panel on the right. Interactive tooltips appear for different content formats: “Generate an AI slide deck…”, “Infographic - Generate an AI infographic based on your sources,” and “Generate a data table from your sources.”\n4. Summary Generation: The “Chat” window updates with a summary generated by the AI. It synthesizes information about academic integrity policies and misconduct procedures for institutions like Imperial College London, the London School of Economics (LSE), and the University of Manchester. The text highlights rules regarding plagiarism, contract cheating, and the requirement for students to produce original work while properly citing AI usage."
+   },
+   {
+    "label": "Pass 2 · Scene breakdown (timings later corrected by frame review)",
+    "tokens": "9,867 total / 2,603 completion",
+    "text": "Scene 1 (0–2s) — A search results page on NotebookLM titled “Russel Group AI Use,” showing several source links related to university AI policies. The user is browsing through the discovered sources in the initial setup phase of a notebook.\n\nScene 2 (2–4s) — A transition to the main “Chat” interface where a folder icon and the title “Russel Group AI Use” appear, with a notification saying “10 sources added.” The user clicks the “Import” button, and the system processes the selected source materials into the active workspace.\n\nScene 3 (4–6s) — The “Studio” panel on the right side of the screen with various tool icons like Video, Report, Quiz, and Data. The user explores the interactive features by hovering over different tools, seeing informative tooltips for generating video slides and data tables.\n\nScene 4 (6–10s) — A text block in the center “Chat” area providing a summary of academic integrity policies from Imperial College London, LSE, and the University of Manchester. The AI processes the selected source material to generate a cohesive summary for the user."
+   }
+  ],
+  "recorded": "2026-06-03",
+  "hardware": "Local: LM Studio on an Apple M4 Max with 128 GB"
+ },
+ "meeting": {
+  "label": "A meeting clip",
+  "durationSeconds": 30,
+  "analysed": "2026-06-04",
+  "model": "Gemma 4 12B (visuals) + Parakeet TDT 0.6B (speech), both fully local",
+  "method": "First 30s of a 2h Teams recording. Visuals: 30 frames @ 1 FPS, 1024px, Gemma 4 12B via LM Studio. Speech: Parakeet TDT 0.6B v3 (MLX) timestamped transcript. Scene boundaries verified frame-by-frame by Claude Opus 4.8.",
+  "methodNotes": [
+   "Clip: `ffmpeg -t 30` re-encode to 1280px / CRF 26 / AAC 64k mono (478 KB).",
+   "Visuals: 30 frames @ 1 FPS, 1024px → `lmstudio_video.py` → LM Studio. Prompt: \"This is the opening of a recorded online meeting or webinar. Describe what is shown on screen: the application, layout, any slides or shared content, visible people, and how the screen changes over time. Read out any prominent on-screen text…\" (8,698 tokens)",
+   "Speech: `speech-to-text` skill, `parakeet_to_srt.py` → 4 SRT segments.",
+   "Scene boundaries verified frame-by-frame by Claude Opus 4.8."
+  ],
+  "evaluationNotes": [
+   "Gemma read the Teams title card metadata, slide titles, presenter details, and even participant names from the gallery thumbnails ([name removed], [name removed]).",
+   "Parakeet's timestamps and Gemma's visual scenes were produced independently and align naturally (slide change at ~16s lands on \"getting to know each other\").",
+   "Speech lane is verbatim incl. disfluencies (\"a little bit above me, uh\") — fine for sync, run cleanup prompts from the speech-to-text skill for publishable text."
+  ],
+  "scenes": [
+   {
+    "start": 0,
+    "end": 2,
+    "title": "Teams recording title card",
+    "description": "The recording opens on the dark Microsoft Teams title card for the session: “[session title removed]”, dated [date removed], recorded by [name removed], organised by the [organiser removed].",
+    "onscreen": [
+     "[session title removed]",
+     "[date removed]"
+    ]
+   },
+   {
+    "start": 2,
+    "end": 16,
+    "title": "Title slide, welcome",
+    "description": "The shared screen switches to the opening slide: a robot figure over [place removed] rooftops with “[session title removed]” on a dark blue panel, [organisation removed] and [organisation removed] logos top-left, contact email below. The Teams participant gallery lines the right edge. The presenter welcomes everybody to the session.",
+    "onscreen": [
+     "[session title removed]",
+     "[email removed]"
+    ]
+   },
+   {
+    "start": 16,
+    "end": 17,
+    "title": "Section slide: getting to know each other",
+    "description": "A brief interstitial slide — “Getting to know each other” on a plain light background — lands exactly as the presenter says he wants to start by getting to know each other.",
+    "onscreen": [
+     "Getting to know each other"
+    ]
+   },
+   {
+    "start": 17,
+    "end": 30,
+    "title": "Presenter introduction slide",
+    "description": "The presenter slide appears: [name removed], [job title removed] at the [organisation removed], with email and [website removed], alongside the [lab name removed] graphic. The presenter introduces his role and starts on his background as the clip ends.",
+    "onscreen": [
+     "[name removed]",
+     "[job title removed]",
+     "[lab name removed]"
+    ]
+   }
+  ],
+  "transcript": [
+   {
+    "start": 1.92,
+    "end": 10.56,
+    "text": "Welcome everybody to this session on [session title removed]."
+   },
+   {
+    "start": 10.56,
+    "end": 16.56,
+    "text": "And I want to start by getting to know each other."
+   },
+   {
+    "start": 16.56,
+    "end": 26.56,
+    "text": "And so a little bit above me, uh, I have uh I'm an [job title removed] at the [organisation removed]."
+   },
+   {
+    "start": 26.56,
+    "end": 29.68,
+    "text": "But before this, I ran a uh"
+   }
+  ],
+  "passes": [
+   {
+    "label": "Gemma 4 12B · visual description pass",
+    "tokens": "8,698 total / 954 completion",
+    "text": "The video starts with an opening title screen for a session titled “[session title removed]”, scheduled for [date removed], recorded by [name removed] and organized by the [organiser removed].\n\nThe scene then transitions to a presentation slide featuring a robot illustration and large text on a dark blue background that reads: “[session title removed].” The [organisation removed] and [organisation removed] logos are visible in the top-left corner, and an email address for [name removed] is displayed at the bottom. On the right side of the screen, a Microsoft Teams gallery shows several other participants' video thumbnails and names, including [name removed] and [name removed].\n\nA short transition occurs where the slide text changes to “Getting to know each other.”\n\nThe final part of the sequence shows a stable slide introducing the presenter: “[name removed],” with his email ([email removed]), title as “[job title removed]” at the “[organisation removed],” and his website, [website removed], at the bottom. To the right of this text is a detailed graphic for the “[lab name removed],” which outlines their mission to provide tools and strategies for academic productivity through various resources like AI tools and writing tips. The side panel with other participants remains visible throughout these frames."
+   },
+   {
+    "label": "Parakeet TDT 0.6B · speech transcription (raw SRT segments)",
+    "tokens": "4 segments, 0–29.7s",
+    "text": "[00:01.9 → 00:10.6] Welcome everybody to this session on [session title removed].\n\n[00:10.6 → 00:16.6] And I want to start by getting to know each other.\n\n[00:16.6 → 00:26.6] And so a little bit above me, uh, I have uh I'm an [job title removed] at the [organisation removed].\n\n[00:26.6 → 00:29.7] But before this, I ran a uh"
+   }
+  ],
+  "hardware": "Local: LM Studio on an Apple M4 Max with 128 GB"
+ }
+}

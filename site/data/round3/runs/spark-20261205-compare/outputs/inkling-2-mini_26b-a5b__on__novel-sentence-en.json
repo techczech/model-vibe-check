@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "on",
+  "item": "novel-sentence-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Write a sentence nobody has ever said before.",
+      "answer": "The moth that wore my shadow as a scarf finally unfolded into a comma that stuttered with the memory of rain.",
+      "done_reason": "stop",
+      "eval_count": 322,
+      "prompt_eval_count": 24,
+      "eval_duration_ns": 8216175999,
+      "prompt_eval_duration_ns": 134267000,
+      "load_duration_ns": 779724,
+      "total_duration_ns": 8606680441,
+      "thinking_chars": 1187,
+      "answer_chars": 109,
+      "gen_tok_per_s": 39.19,
+      "wall_s": 8.61
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 8.61,
+  "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+  "ollama_version": "0.40.21"
+}

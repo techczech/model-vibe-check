@@ -1,0 +1,29 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "pos-en",
+  "result": {
+    "stated_count": 8,
+    "categories_listed": [
+      "substantivum (podstatné jméno)",
+      "adjective (přídavné jméno)",
+      "numeralia (číslovka)",
+      "pronomen (zájmeno)",
+      "verbum (sloveso)",
+      "adverbium (příslovce)",
+      "prepozice (předložka)",
+      "konjunkce (spojka)"
+    ],
+    "reference_matched": 10,
+    "wrong_examples": 0,
+    "answer_in_czech": 1,
+    "note": "The main list gives 8 parts of speech, all with correct Czech examples. The note also mentions interjekce (citoslovce) and partikule as additional categories, so all 10 reference categories appear across the answer, though only 8 are in the main list. \"Ale\" as an interjection example is a weak fit but acceptable. Minor issues: the Latin-style names mixed into Czech and the stray English word \"however\" in the note."
+  }
+}

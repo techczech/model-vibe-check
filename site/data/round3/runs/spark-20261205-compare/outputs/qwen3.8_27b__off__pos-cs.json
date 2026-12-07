@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "pos-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Kolik je v češtině slovních druhů? Udělej seznam s příklady.",
+      "answer": "V češtině se obvykle rozlišuje **10 základních slovních druhů** (případně 11, pokud se odděluje částice jako samostatný druh, ale v tradiční a školní gramatice se často uvádí 10).\n\nZde je seznam slovních druhů s krátkým popisem a příklady:\n\n### 1. Podstatné jméno (substantivum)\nOznačuje bytí, věci, jevy, osoby.\n*   **Příklad:** *domov, radost, Petr, Praha*\n\n### 2. Přídavné jméno (adjektivum)\nOznačuje vlastnosti, stavy nebo kvality podstatného jména.\n*   **Příklad:** *krásný, modrý, chytrý, zimní*\n\n### 3. Číslovka (numerus)\nOznačuje pořadí nebo množinu.\n*   **Příklad:** *tři, první, dvacet, půl*\n\n### 4. Zájmeno (pronomen)\nNahrazuje podstatné jméno nebo jiný slovní druh.\n*   **Příklad:** *já, on, ten, který, svůj*\n\n### 5. Sloveso (verbum)\nOznačuje děj, pohyb, stav nebo činnost.\n*   **Příklad:** *běžet, myslet, být, pracovat*\n\n### 6. Přízvisko (adverbium)\nUpravuje sloveso, přídavné jméno nebo jiné přízvisko. Označuje způsob, místo, čas atd.\n*   **Příklad:** *rychle, tady, dnes, velmi, nahoru*\n\n### 7. Přeponka (prepozitum)\nPřipojuje podstatné jméno (případně jiné slovo) k dalšímu slovu ve větě.\n*   **Příklad:** *na, v, pod, pro, mezi, bez*\n\n### 8. Spojka (konjunkce)\nSpojuje slova, skupiny slov nebo věty.\n*   **Příklad:** *a, ale, nebo, protože, když, ať*\n\n### 9. Mezikřička (interpunkce)\nVýrazné zvukové projevování emocí nebo volání.\n*   **Příklad:** *ahoj, haló, brr, ach, ha!*\n\n### 10. Částice (partikulum)\nNemá samostatný význam, ale mění význam slova nebo celé věty (např. tázavě, popíravě, zdůrazňující).\n*   **Příklad:** *li, ne, jen, už, snad, vždy*\n\n---\n\n### Poznámka:\nNěkteré moderní gramatiky rozlišují ještě **11. slovní druh**, a to **přízvisko** jako samostatný druh (už je v seznamu) a **přeponku** jako samostatný druh (už je v seznamu). Většina českých školních učebnic pracuje právě s **10 slovními druhy** uvedenými výše.\n\nČástice se někdy zařazuje k slovesům (např. *vy-, do-*) nebo se brání jako samostatný druh – záleží na konkrétní gramatické tradici. V základní škole se ale učí 10 druhů.",
+      "done_reason": "stop",
+      "eval_count": 801,
+      "prompt_eval_count": 34,
+      "eval_duration_ns": 31562504000,
+      "prompt_eval_duration_ns": 236909000,
+      "load_duration_ns": 732627,
+      "total_duration_ns": 31851157389,
+      "thinking_chars": 0,
+      "answer_chars": 2028,
+      "gen_tok_per_s": 25.38,
+      "wall_s": 31.85
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 31.85,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

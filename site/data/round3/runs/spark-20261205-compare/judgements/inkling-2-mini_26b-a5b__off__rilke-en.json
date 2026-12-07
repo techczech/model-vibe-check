@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "off",
+  "item": "rilke-en",
+  "result": {
+    "translation_given": "“You must not understand life” — more naturally, “You mustn’t try to understand life.”",
+    "modal_correct": 0,
+    "quality": 0,
+    "note": "Misreads the modal. German \"nicht müssen\" means \"need not\" (\"You don't have to understand life\"), not \"must not\". Both offered renderings say \"must not\"/\"mustn't\", so the answer is wrong on the key point. The \"try to\" gloss does not fix the modal error."
+  }
+}

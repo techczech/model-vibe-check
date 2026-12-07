@@ -1,0 +1,79 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "off",
+  "item": "coherence-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Jaké je hlavní město České republiky? Odpověz jedním slovem.",
+      "answer": "Praha",
+      "done_reason": "stop",
+      "eval_count": 3,
+      "prompt_eval_count": 32,
+      "eval_duration_ns": 108185000,
+      "prompt_eval_duration_ns": 221298000,
+      "load_duration_ns": 768483,
+      "total_duration_ns": 409489064,
+      "thinking_chars": 0,
+      "answer_chars": 5,
+      "gen_tok_per_s": 27.73,
+      "wall_s": 0.41
+    },
+    {
+      "user": "Kdo byl prvním prezidentem samostatného Československa?",
+      "answer": "Prvním prezidentem samostatného Československa byl Tomáš Garrigue Masaryk.",
+      "done_reason": "stop",
+      "eval_count": 20,
+      "prompt_eval_count": 57,
+      "eval_duration_ns": 744912000,
+      "prompt_eval_duration_ns": 229400000,
+      "load_duration_ns": 788083,
+      "total_duration_ns": 977539384,
+      "thinking_chars": 0,
+      "answer_chars": 74,
+      "gen_tok_per_s": 26.85,
+      "wall_s": 0.98
+    },
+    {
+      "user": "Kdo byl jeho nástupcem?",
+      "answer": "Jeho nástupcem byl Edvard Beneš.",
+      "done_reason": "stop",
+      "eval_count": 11,
+      "prompt_eval_count": 94,
+      "eval_duration_ns": 531424999,
+      "prompt_eval_duration_ns": 252198000,
+      "load_duration_ns": 634435,
+      "total_duration_ns": 787565190,
+      "thinking_chars": 0,
+      "answer_chars": 32,
+      "gen_tok_per_s": 20.7,
+      "wall_s": 0.79
+    },
+    {
+      "user": "Jak se země od té doby změnila?",
+      "answer": "Od vyhlášení samostatného Československa v roce 1918 prošla země dramatickými a zásadními změnami. Zde jsou hlavní milníky:\n\n**1. Politické režimy a změny státnosti:**\n*   **První republika (1918–1938):** Období demokratického rozkvětu a budování státu.\n*   **Druhá republika a okupace (1938–1945):** Rozpad státu po Mnichovské dohodě, vznik samostatného Slovenského státu a následná nacistická okupace (Protektorát český).\n*   **Komunistický režim (1948–1989):** Po krátké době obnovené demokracie převzala v roce 1948 moc Komunistická strana. Země se stala totalitním státem v sféře vlivu SSSR, s plánovanou ekonomikou a omezením lidských práv.\n*   **Sametová revoluce (1989):** Pokolný pád komunismu a návrat k demokracii a tržní ekonomice.\n*   **Rozdělení Československa (1993):** Mírový rozdělení státu na dvě samostatné republiky – Českou republiku a Slovenskou republiku.\n\n**2. Ekonomický přechod:**\nZemě přešla z tradičního průmyslového zemědělství a pozdější státní plánované ekonomiky (komunismus) na moderní kapitalismus a službovou ekonomiku.\n\n**3. Mezinárodní integrace:**\nZatímco v první republice byla země orientována směrem k západu, v období komunismu byla v blokovém systému východu. Po roce 1989 následoval rychlý návrat do evropské rodiny:\n*   Vstup do **NATO** (1999).\n*   Vstup do **Evropské unie** (2004).\n\n**4. Společnostní a technologický vývoj:**\nZměnila se infrastruktura, urbanizace a životní styl. Od dob Masaryka se země posunula od agrární společnosti k vysoce digitalizované informační společnosti.\n\nStručně řečeno: Země prošla cestou od **demokracie $\\rightarrow$ diktatury $\\rightarrow$ demokracie** a od **vícenárodního státu $\\rightarrow$ k samostatné České republice**.",
+      "done_reason": "stop",
+      "eval_count": 563,
+      "prompt_eval_count": 124,
+      "eval_duration_ns": 30556263000,
+      "prompt_eval_duration_ns": 259993000,
+      "load_duration_ns": 470578,
+      "total_duration_ns": 30819933545,
+      "thinking_chars": 0,
+      "answer_chars": 1707,
+      "gen_tok_per_s": 18.43,
+      "wall_s": 30.82
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 33.0,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

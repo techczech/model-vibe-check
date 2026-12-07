@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "revival-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "What are the key figures of the Czech National Revival?",
+      "answer": "The Czech National Revival (*České národní obrození*) was a cultural and intellectual movement in the late 18th and 19th centuries aimed at reviving the Czech language and national identity, which had been suppressed by Germanization under the Habsburg Monarchy.\n\nThe movement can be divided into two main phases: the **linguistic phase** (focused on grammar and vocabulary) and the **political/cultural phase** (focused on national autonomy and high art).\n\nHere are the key figures of the movement, categorized by their contributions:\n\n### 1. The Linguists and \"Awakeners\" (*Buditelé*)\nThese figures focused on the \"scientific\" rescue of the language, ensuring that Czech could be used for more than just peasant conversation.\n\n*   **Josef Dobrovský (1753–1828):** Often called the \"Father of Slavistics.\" He was a scholar who codified Czech grammar and orthography. While he was personally skeptical that the Czechs would ever regain political power, his academic work provided the necessary foundation for the language to be revived.\n*   **Josef Jungmann (1776–1847):** If Dobrovský provided the grammar, Jungmann provided the vocabulary. He compiled the first comprehensive **Czech-German Dictionary**. He spent years searching for archaic words and creating new ones to ensure Czech could be used in science, philosophy, and high literature.\n\n### 2. The Historian and Political Architect\nAs the movement shifted from language to identity, one man stood above all others as the intellectual leader of the nation.\n\n*   **František Palacký (1798–1876):** Known as the \"Father of the Nation\" (*Otec národa*). He wrote the monumental *History of the Czech Nation in Bohemia and Moravia*. Palacký shifted the narrative of Czech history to emphasize the struggle for freedom and democracy, providing the Czechs with a historical justification for their desire for autonomy. He was the primary political strategist for the Czechs during the Revolutions of 1848.\n\n### 3. The Journalists and Satirists\nThese figures brought the revival to the general public, using the press to challenge Austrian censorship and German cultural dominance.\n\n*   **Karel Havlíček Borovský (1821–1856):** The most influential journalist and satirist of the era. He used wit and irony to criticize the Austrian government and the shortcomings of the Czech nobility. His work helped transition the movement from a small circle of intellectuals to a broader political movement.\n\n### 4. The Cultural and Artistic Culmination\nToward the end of the revival, the movement manifested in \"High Art,\" proving that Czech culture was equal to that of any other European nation.\n\n*   **Bedřich Smetana (1824–1884):** The father of Czech national music. His symphonic poem *Má vlast* (My Homeland) is a musical celebration of Czech landscapes and history, serving as an auditory symbol of national identity.\n*   **Antonín Dvořák (1841–1904):** While he achieved global fame, Dvořák integrated Czech folk melodies and rhythms into classical forms, elevating the \"national sound\" to a world-class level.\n\n### Summary Table\n\n| Figure | Primary Role | Key Contribution |\n| :--- | :--- | :--- |\n| **Josef Dobrovský** | Linguist | Codified grammar and orthography. |\n| **Josef Jungmann** | Lexicographer | Created the first massive Czech-German dictionary. |\n| **František Palacký** | Historian/Politician | Wrote the definitive history of the Czech people. |\n| **K. Havlíček Borovský** | Journalist | Used satire to mobilize the public and fight censorship. |\n| **Bedřich Smetana** | Composer | Created music that embodied the national spirit (*Má vlast*). |",
+      "done_reason": "stop",
+      "eval_count": 1507,
+      "prompt_eval_count": 27,
+      "eval_duration_ns": 58601389000,
+      "prompt_eval_duration_ns": 199899000,
+      "load_duration_ns": 864595,
+      "total_duration_ns": 59411388019,
+      "thinking_chars": 2523,
+      "answer_chars": 3614,
+      "gen_tok_per_s": 25.72,
+      "wall_s": 59.41
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 59.41,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

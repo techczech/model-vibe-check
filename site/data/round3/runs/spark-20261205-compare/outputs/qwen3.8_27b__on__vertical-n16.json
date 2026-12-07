@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "vertical-n16",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nw t m c t c r h t t n s t e w b\nh h a l h h a o h h a t o a a r\ne e r o e i n m r e r r   t r e\nn   k s   l   e o   r e     m a\n    e e   d     u   o e       d\n    t d   r     g   w t\n          e     h     s\n          n",
+      "answer": "## Reading Each Column Top to Bottom\n\n| Column | Letters | Word |\n|--------|---------|------|\n| 1 | w-h-e-n | **WHEN** |\n| 2 | t-h-e | **THE** |\n| 3 | m-a-r-k-e-t | **MARKET** |\n| 4 | c-l-o-s-e-d | **CLOSED** |\n| 5 | t-h-e | **THE** |\n| 6 | c-h-i-l-d-r-e-n | **CHILDREN** |\n| 7 | r-a-n | **RAN** |\n| 8 | h-o-m-e | **HOME** |\n| 9 | t-h-r-o-u-g-h | **THROUGH** |\n| 10 | t-h-e | **THE** |\n| 11 | n-a-r-r-o-w-s | **NARROWS** |\n| 12 | s-t-r-e-e-t | **STREET** |\n| 13 | t-o | **TO** |\n| 14 | e-a-t | **EAT** |\n| 15 | w-a-r-m | **WARM** |\n| 16 | b-r-e-a-d | **BREAD** |\n\n## The Hidden Message\n\n> **WHEN THE MARKET CLOSED THE CHILDREN RAN HOME THROUGH THE NARROWS STREET TO EAT WARM BREAD**",
+      "done_reason": "stop",
+      "eval_count": 11818,
+      "prompt_eval_count": 131,
+      "eval_duration_ns": 286551622000,
+      "prompt_eval_duration_ns": 284264000,
+      "load_duration_ns": 467439,
+      "total_duration_ns": 286938733036,
+      "thinking_chars": 23950,
+      "answer_chars": 682,
+      "gen_tok_per_s": 41.24,
+      "wall_s": 286.94
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 286.94,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

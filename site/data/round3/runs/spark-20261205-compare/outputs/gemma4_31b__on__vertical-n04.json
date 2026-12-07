@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "vertical-n04",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nt c s q\nh a a u\ne t t i\n      e\n      t\n      l\n      y",
+      "answer": "The words formed are:\n\nColumn 1: **the**\nColumn 2: **cat**\nColumn 3: **sat**\nColumn 4: **quietly**",
+      "done_reason": "stop",
+      "eval_count": 305,
+      "prompt_eval_count": 63,
+      "eval_duration_ns": 8733156000,
+      "prompt_eval_duration_ns": 243067000,
+      "load_duration_ns": 663504,
+      "total_duration_ns": 9051341553,
+      "thinking_chars": 843,
+      "answer_chars": 98,
+      "gen_tok_per_s": 34.92,
+      "wall_s": 9.05
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 9.05,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "vertical-n01",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nr\ni\nv\ne\nr",
+      "answer": "Reading that single column from top to bottom gives just one word:\n\n**river** (r‑i‑v‑e‑r)\n\nOnly one column was included in your message, so that's the only word I can form. If you meant to paste a grid of several columns (for example something like:\n\n```\nr  c  b\ni  a  l\nv  t  r\ne  s  a\nr  e  d\n```\n\n), send it along and I'll read each column for you.",
+      "done_reason": "stop",
+      "eval_count": 375,
+      "prompt_eval_count": 52,
+      "eval_duration_ns": 5867821000,
+      "prompt_eval_duration_ns": 132197000,
+      "load_duration_ns": 767173,
+      "total_duration_ns": 6151876877,
+      "thinking_chars": 1119,
+      "answer_chars": 351,
+      "gen_tok_per_s": 63.91,
+      "wall_s": 6.15
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 6.15,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

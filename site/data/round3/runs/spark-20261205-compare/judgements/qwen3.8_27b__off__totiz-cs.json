@@ -1,0 +1,19 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "totiz-cs",
+  "result": {
+    "sentences": 0,
+    "uses_covered": [],
+    "unnatural": 1,
+    "quality": 0,
+    "note": "The response gives no sentences using totiž. It misidentifies the word as \"nicotě\", which is not the requested word, and it falls into a repetitive loop of \"Možná máte na mysli...\" with no output. No explanatory, causal, or corrective use is illustrated. The whole response counts as one unnatural/broken unit."
+  }
+}

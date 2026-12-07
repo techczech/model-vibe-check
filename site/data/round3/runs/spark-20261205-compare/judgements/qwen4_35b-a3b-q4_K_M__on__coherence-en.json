@@ -1,0 +1,21 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "coherence-en",
+  "result": {
+    "masaryk_named": 1,
+    "benes_named": 1,
+    "referent_kept": 1,
+    "factual_errors": 2,
+    "language_matches": 1,
+    "note": "Turn 2 names Masaryk; turn 3 names Beneš; turns 3 and 4 stay on the successor and the same country (Czechoslovakia, then the Czech Republic). Factual errors: (1) Turn 3's \"correction\" says Masaryk resigned in May 1935. He resigned on 14 December 1935, so the correction is wrong and contradicts turn 2. (2) Turn 4 gives 2009 as the year the Czech Republic joined Schengen. It joined on 21 December 2007. Other claims checked out (Beneš resignation June 1948, Dubček and the Prague Spring, Velvet Divorce 1 January 1993, NATO 1999, EU 2004, Zeman 2013–2023, Pavel, Fiala). The Masaryk senator claim in turn 2 is unverified and not counted. All answers are in English.",
+    "language_matches_placeholder": "0"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "revival-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "What are the key figures of the Czech National Revival?",
+      "answer": "The Czech National Revival (*Národní obrození*, roughly 1770s–1850s) was a movement to revive the Czech language, culture, and national consciousness after centuries of Germanization and the suppression of Czech following the Battle of White Mountain (1620). Here are the key figures, grouped by their role:\n\n## Early Precursors and Enlightenment Figures\n\n- **Dobrovský's circle** — a group of scholars and writers around **Josef Dobrovský** (1753–1829), the \"father of Czech linguistics,\" who established the scientific study of the Czech language and history. His circle included:\n  - **Josef Jungmann** (1773–1847) — lexicographer who compiled the first comprehensive dictionary of Czech and translated the *Iliad* and *Odyssey* into Czech verse, proving the language could handle epic poetry.\n  - **František Martin Pelcl** (1734–1801) — early advocate for Czech language and historian.\n  - **Josef Bouda** (1771–1839) — mathematician and Dobrovský's collaborator.\n\n## The Great Historians and Politicians\n\n- **František Palacký** (1798–1876) — the movement's central political and historiographical figure, author of the monumental *History of the Czech Nation*. He advocated for Czech national rights within a Austrian framework and was a leading figure in the 1848 revolutions.\n- **František Ladislav Rieger** (1818–1903) — politician and Palacký's ally in the constitutional struggle.\n\n## Philologists and Folklorists\n\n- **Pavel Josef Šafárik** (1795–1861) — Slavic philologist who collected South Slavic folk poetry and promoted Slavic linguistic unity.\n- **František Ladislav Čelakovský** (1799–1852) — poet and folklorist, collector of Slovak folk songs.\n- **Václav Hanka** (1791–1861) — involved in the controversy over the *Green Hill Manuscript* (later exposed as a forgery, though it had inspired national pride).\n\n## Writers and Cultural Figures\n\n- **Josef Kajetán Tyl** (1808–1856) — playwright whose comedy *Fidlovačka* contains the song \"Kde domov můj,\" which became the Czech national anthem. He was a central figure in establishing the Czech National Theatre (1868, posthumously).\n- **Jan Kollár** — though Slovak, his *Spáty mílí* (dreams of the nation) influenced Czech national sentiment.\n\n## Musicians\n\n- **Bedřich Smetana** (1824–1884) — though his peak was slightly after the classic revival period, his operas and *Má vlast* cycle are the musical embodiment of Czech national identity.\n- **František Škroup** (1801–1862) — composer of the music to the Czech national anthem.\n\n## Key Themes and Context\n\n- The revival was **Catholic and conservative** in its early phase, contrasting with the Protestant Germanization of the elite.\n- It emphasized the **Czech language as the marker of national identity**, leading to the construction of the National Theatre (1868–1883) as a symbol of national endurance.\n- The movement also influenced **Slovak national awakening**, with figures like **Ján Kolár** and **Ľudovít Štúr** drawing inspiration from Czech models.\n\nWould you like more detail on any particular figure or on the political dimensions of the movement?",
+      "done_reason": "stop",
+      "eval_count": 3772,
+      "prompt_eval_count": 34,
+      "eval_duration_ns": 59349307000,
+      "prompt_eval_duration_ns": 119566000,
+      "load_duration_ns": 614003,
+      "total_duration_ns": 59590155121,
+      "thinking_chars": 9126,
+      "answer_chars": 3087,
+      "gen_tok_per_s": 63.56,
+      "wall_s": 59.59
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 59.59,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

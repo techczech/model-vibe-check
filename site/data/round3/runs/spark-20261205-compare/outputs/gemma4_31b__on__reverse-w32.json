@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "reverse-w32",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Reverse this string exactly, character by character. Reply with the reversed string only, no explanation: we but never market be up day me",
+      "answer": "em yad pu eb tekram reven tub ew",
+      "done_reason": "stop",
+      "eval_count": 963,
+      "prompt_eval_count": 43,
+      "eval_duration_ns": 28598968000,
+      "prompt_eval_duration_ns": 231126000,
+      "load_duration_ns": 750852,
+      "total_duration_ns": 29600924498,
+      "thinking_chars": 1993,
+      "answer_chars": 32,
+      "gen_tok_per_s": 33.67,
+      "wall_s": 29.6
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 29.6,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

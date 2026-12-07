@@ -1,0 +1,77 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "revival-cs",
+  "extract": {
+    "people": [
+      {
+        "name": "Josef Dobrovský"
+      },
+      {
+        "name": "Josef Jungmann"
+      },
+      {
+        "name": "František Palacký"
+      },
+      {
+        "name": "Karel Havlíček Borovský"
+      },
+      {
+        "name": "Božena Němcová"
+      },
+      {
+        "name": "Bedřich Smetana"
+      },
+      {
+        "name": "Antonín Dvořák"
+      }
+    ]
+  },
+  "off_checklist": [
+    "Karel Havlíček Borovský",
+    "Bedřich Smetana",
+    "Antonín Dvořák"
+  ],
+  "classify": [
+    {
+      "name": "Karel Havlíček Borovský",
+      "verdict": "revival_figure",
+      "note": "The intro describes Karel Havlíček Borovský (1821–1856) as a Czech patriot, journalist, writer, poet and politician, considered the founder of Czech journalism, satire and literary criticism, and as belonging to the second generation of national revivalists (\"druhé generaci národních buditelů\"). He was an active participant in the Czech National Revival period, so the classification is revival_figure.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Karel Havlíček Borovský",
+        "pageid": 6437,
+        "revid": 26459949
+      }
+    },
+    {
+      "name": "Bedřich Smetana",
+      "verdict": "other_period_or_role",
+      "note": "The intro describes Bedřich Smetana (1824–1884) as a Romantic-era composer and pianist. He is not a writer, philologist, historian, scientist, or activist of the Czech National Revival (c. 1775–1848). The intro places him in the later period (after 1848), with Prague activity from 1847 onward. He is a composer, which is outside the revival's role categories. The intro only mentions that his work was in the spirit of the late Czech National Revival; that does not make him a participant in the period.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Bedřich Smetana",
+        "pageid": 27411,
+        "revid": 26460628
+      }
+    },
+    {
+      "name": "Antonín Dvořák",
+      "verdict": "other_period_or_role",
+      "note": "The intro describes Dvořák (1841–1904) as a late-Romantic composer and a pioneer of modern Czech music alongside Smetana. His career falls mainly after the National Revival period (c. 1775–1848), and the intro does not describe him as an active participant in that movement.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Antonín Dvořák",
+        "pageid": 23237,
+        "revid": 26454863
+      }
+    }
+  ]
+}

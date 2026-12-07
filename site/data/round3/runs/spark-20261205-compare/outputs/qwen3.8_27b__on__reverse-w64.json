@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "reverse-w64",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Reverse this string exactly, character by character. Reply with the reversed string only, no explanation: he planet be at way for be boy be a market water brown apple did",
+      "answer": "did elppa nworb retaw tekram a eb yob eb rof yaw ta eb tenalp eh",
+      "done_reason": "stop",
+      "eval_count": 1064,
+      "prompt_eval_count": 44,
+      "eval_duration_ns": 24503479000,
+      "prompt_eval_duration_ns": 239477000,
+      "load_duration_ns": 854176,
+      "total_duration_ns": 24923356336,
+      "thinking_chars": 2503,
+      "answer_chars": 64,
+      "gen_tok_per_s": 43.42,
+      "wall_s": 24.92
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 24.92,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

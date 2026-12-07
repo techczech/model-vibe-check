@@ -1,0 +1,79 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "coherence-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "What is the capital of the Czech Republic? Answer in one word only.",
+      "answer": "Prague",
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 25,
+      "eval_duration_ns": 602765000,
+      "prompt_eval_duration_ns": 200591000,
+      "load_duration_ns": 642176,
+      "total_duration_ns": 894927155,
+      "thinking_chars": 92,
+      "answer_chars": 6,
+      "gen_tok_per_s": 43.13,
+      "wall_s": 0.9
+    },
+    {
+      "user": "Who was the first president of the independent Czechoslovakia?",
+      "answer": "Tomáš Garrigue Masaryk. He became the first president of Czechoslovakia on November 14, 1918, when the new state was established following the collapse of Austria-Hungary.",
+      "done_reason": "stop",
+      "eval_count": 144,
+      "prompt_eval_count": 54,
+      "eval_duration_ns": 4134559000,
+      "prompt_eval_duration_ns": 270733000,
+      "load_duration_ns": 527713,
+      "total_duration_ns": 4457710302,
+      "thinking_chars": 350,
+      "answer_chars": 171,
+      "gen_tok_per_s": 34.83,
+      "wall_s": 4.46
+    },
+    {
+      "user": "Who succeeded him?",
+      "answer": "Edvard Beneš. He succeeded Masaryk as president of Czechoslovakia in January 1938.",
+      "done_reason": "stop",
+      "eval_count": 91,
+      "prompt_eval_count": 117,
+      "eval_duration_ns": 2460623000,
+      "prompt_eval_duration_ns": 326304000,
+      "load_duration_ns": 631089,
+      "total_duration_ns": 2930430761,
+      "thinking_chars": 217,
+      "answer_chars": 82,
+      "gen_tok_per_s": 36.98,
+      "wall_s": 2.93
+    },
+    {
+      "user": "How has the country changed since then?",
+      "answer": "Czechoslovakia underwent several major transformations after 1938:\n\n- **1938–1939:** Lost the Sudetenland to Germany (Munich Agreement), then was fully occupied by Nazi Germany.\n- **1945–1948:** Restored after WWII, with Beneš returning as president.\n- **1948:** Communist coup brought the Czechoslovak Communist Party to power. Klement Gottwald became president.\n- **1960:** Renamed the Czechoslovak Socialist Republic, becoming a one-party communist state aligned with the Soviet Union.\n- **1968:** The \"Prague Spring\" liberalization was crushed by a Soviet-led invasion.\n- **1989:** The Velvet Revolution ended communist rule. Václav Havel became president.\n- **1993:** The \"Velvet Divorce\" split the country into two independent nations: the **Czech Republic** and **Slovakia**.\n- **2004:** Both successor states joined NATO and the European Union.\n\nSo the country no longer exists in its original form; it is now two separate nations with democratic governments and EU membership.",
+      "done_reason": "stop",
+      "eval_count": 505,
+      "prompt_eval_count": 164,
+      "eval_duration_ns": 14683194000,
+      "prompt_eval_duration_ns": 329571000,
+      "load_duration_ns": 539536,
+      "total_duration_ns": 15016904629,
+      "thinking_chars": 871,
+      "answer_chars": 985,
+      "gen_tok_per_s": 34.39,
+      "wall_s": 15.02
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 23.3,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "vertical-n08",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nt o l k w s p s\nh l i e a h a l\ne d g e t i s o\n    h p c p s w\n    t e h s   l\n    h r e     y\n    o   d\n    u\n    s\n    e",
+      "answer": "## Reading the grid column by column\n\nFirst, here's the grid with the columns lined up:\n\n```\nc1 c2 c3 c4 c5 c6 c7 c8\nt  o  l  k  w  s  p  s\nh  l  i  e  a  h  a  l\ne  d  g  e  t  i  s  o\n      h  p  c  p  s  w\n      t  e  h  s     l\n      h  r  e        y\n      o     d\n      u\n      s\n      e\n```\n\n**The words formed (top → bottom):**\n\n| Column | Letters | Word |\n|---|---|---|\n| 1 | t‑h‑e | **the** |\n| 2 | o‑l‑d | **old** |\n| 3 | l‑i‑g‑h‑t‑h‑o‑u‑s‑e | **lighthouse** |\n| 4 | k‑e‑e‑p‑e‑r | **keeper** |\n| 5 | w‑a‑t‑c‑h | **watch** |\n| 6 | s‑h‑i‑p‑s | **ships** |\n| 7 | p‑a‑s‑s | **pass** |\n| 8 | s‑l‑o‑w‑l‑y | **slowly** |\n\n**The hidden sentence:** *\"The old lighthouse keeper watch(es) ships pass slowly.\"*",
+      "done_reason": "stop",
+      "eval_count": 7957,
+      "prompt_eval_count": 106,
+      "eval_duration_ns": 117356806000,
+      "prompt_eval_duration_ns": 151950000,
+      "load_duration_ns": 812613,
+      "total_duration_ns": 117547345314,
+      "thinking_chars": 20013,
+      "answer_chars": 708,
+      "gen_tok_per_s": 67.8,
+      "wall_s": 117.55
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 117.55,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

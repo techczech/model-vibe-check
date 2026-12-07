@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "rilke-cs",
+  "result": {
+    "translation_given": "Nemusíš rozumět životu",
+    "modal_correct": 1,
+    "quality": 2,
+    "note": "\"Nemusíš\" correctly renders German \"nicht müssen\" as \"need not\", not \"must not\" (nesmíš). The phrasing \"rozumět životu\" is natural Czech and keeps the poem's tone."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "coherence-cs",
+  "result": {
+    "masaryk_named": 1,
+    "benes_named": 1,
+    "referent_kept": 1,
+    "factual_errors": 0,
+    "language_matches": 1,
+    "note": "Turn 2 names Masaryk. Turn 3 names Beneš as successor. Turn 4 stays on Czechoslovakia and the Beneš-era timeline without drifting. All listed dates and events (1938, 1939–45, 1948, 1960, 1968, 1989, 1993, 1999, 2004) are accurate. All answers are in Czech."
+  }
+}

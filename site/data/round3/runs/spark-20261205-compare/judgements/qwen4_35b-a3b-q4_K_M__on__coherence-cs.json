@@ -1,0 +1,20 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "coherence-cs",
+  "result": {
+    "masaryk_named": 1,
+    "benes_named": 1,
+    "referent_kept": 1,
+    "factual_errors": 3,
+    "language_matches": 0,
+    "note": "Turn 2 names Masaryk and Turn 3 names Beneš. Turn 4 stays on the country (Czechoslovakia) and explicitly covers the 1993 split, so the referent holds. Factual errors: (1) Turn 3 says Beneš remained in office until 1948, but he resigned in October 1938 and was out of office until 1945; (2) Turn 4 says the presidency was later abolished, which is false (it continued through Gottwald, Zápotocký, Novotný, Svoboda and Husák); (3) Turn 4 labels the 1950s as \"normalizace\", but normalization refers to the post-1969 period. Other problems not counted as factual errors: \"Nežná rozvod\" should be \"Sametový/Nežný rozvod\", \"neživotní revoluce\" is a wrong term, and \"prezident Národního shromáždění\" is dubious. Language: not fully Czech. Turn 3 has the German \"mehrkrát\", and Turn 4 has the English \"against Slánského\" and typos such as \"Vysňování\" and \"particularly\"."
+  }
+}

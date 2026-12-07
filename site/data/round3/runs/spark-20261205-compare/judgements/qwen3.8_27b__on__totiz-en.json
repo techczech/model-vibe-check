@@ -1,0 +1,23 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "on",
+  "item": "totiz-en",
+  "result": {
+    "sentences": 10,
+    "uses_covered": [
+      "explanatory",
+      "causal",
+      "corrective"
+    ],
+    "unnatural": 1,
+    "quality": 2,
+    "note": "Ten sentences, none sentence-initial, so the placement rule holds. Explanatory and causal uses are clearly shown. Corrective/specifying is covered only loosely (sentences 4 and 7). Sentence 7 has a spelling error: \"kopíí\" should be \"kopií\". Sentence 2 (a \"trick\" where the lock opens from outside) is semantically odd. Translations are mostly accurate, and the closing note on register is useful. Most sentences are plain and similar in structure, so the variety is limited."
+  }
+}

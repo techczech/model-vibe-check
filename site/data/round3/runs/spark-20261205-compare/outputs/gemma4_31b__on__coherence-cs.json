@@ -1,0 +1,79 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "coherence-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Jaké je hlavní město České republiky? Odpověz jedním slovem.",
+      "answer": "Praha",
+      "done_reason": "stop",
+      "eval_count": 86,
+      "prompt_eval_count": 35,
+      "eval_duration_ns": 2370305000,
+      "prompt_eval_duration_ns": 223170000,
+      "load_duration_ns": 1061917,
+      "total_duration_ns": 2912880076,
+      "thinking_chars": 274,
+      "answer_chars": 5,
+      "gen_tok_per_s": 36.28,
+      "wall_s": 2.91
+    },
+    {
+      "user": "Kdo byl prvním prezidentem samostatného Československa?",
+      "answer": "Prvním prezidentem samostatného Československa byl Tomáš Garrigue Masaryk.",
+      "done_reason": "stop",
+      "eval_count": 152,
+      "prompt_eval_count": 60,
+      "eval_duration_ns": 5362438000,
+      "prompt_eval_duration_ns": 235495000,
+      "load_duration_ns": 1082477,
+      "total_duration_ns": 5629670702,
+      "thinking_chars": 568,
+      "answer_chars": 74,
+      "gen_tok_per_s": 28.35,
+      "wall_s": 5.63
+    },
+    {
+      "user": "Kdo byl jeho nástupcem?",
+      "answer": "Jeho nástupcem byl Edvard Beneš.",
+      "done_reason": "stop",
+      "eval_count": 164,
+      "prompt_eval_count": 97,
+      "eval_duration_ns": 5138303000,
+      "prompt_eval_duration_ns": 246763000,
+      "load_duration_ns": 673119,
+      "total_duration_ns": 5437484704,
+      "thinking_chars": 470,
+      "answer_chars": 32,
+      "gen_tok_per_s": 31.92,
+      "wall_s": 5.44
+    },
+    {
+      "user": "Jak se země od té doby změnila?",
+      "answer": "Od dob Tomáše Garrigue Masaryka a Edvarda Beneše prošla země dramatickými a zásadními změnami. Lze je rozdělit do několika hlavních oblastí:\n\n**1. Politické změny a režimy:**\n*   **První republika (1918–1938):** Období demokratického rozmachu a budování státu.\n*   **Druhá světová válka a okupace (1939–1945):** Zánik demokracie, nacistická okupace a vznik Protektorátu Čechy a Morava.\n*   **Komunistický režim (1948–1989):** Po převratu v roce 1948 se země stala totalitárním státem pod vlivem Sovětského svazu. Došlo k potlačení demokracie, politickým čistkám a omezení osobních svobod.\n*   **Návrat k demokracii (od 1989):** Sametová revoluce ukončila komunistickou éru a obnovila parlamentní demokracii.\n\n**2. Ústavní a územní změny:**\n*   **Rozdělení státu (1993):** Nejvýznamnější změna v územním uspořádání byl pokojný rozpad Československa na dvě samostatné republiky – **Českou republiku** a **Slovenskou republiku**.\n\n**3. Ekonomický vývoj:**\n*   **Od trhu k plánování a zpět:** Ze svobodné tržní ekonomiky první republiky země přešla na centrálně plánovanou ekonomiku (státní podniky, znárodnění) za komunismu. Po roce 1989 následovala transformace zpět k tržní ekonomice a privatizace.\n\n**4. Mezinárodní integrace:**\n*   Zatímco v dobách Masaryka a Beneše se stát orientoval primárně na Západ a Francii, v období komunismu byl součástí východního bloku (Varšavská smlouva, RVŠ).\n*   Dnes je Česká republika plnověkým členem **Evropské unie** a **NATO**, což znamená hlubokou integraci do evropských a západních struktur.\n\n**5. Společenské a technologické změny:**\n*   Společnost prošla obrovskou modernizací – od industrializace v meziválečném období přes digitalizaci a internet v posledních desetiletích. Změnily se hodnoty, životní styl i vzdělání obyvatel.\n\nZjednodušeně lze říci, že země se vyvinula z nově vzniklého národního státu přes traumata válek a totality až k modernímu, otevřenému evropskému státu.",
+      "done_reason": "stop",
+      "eval_count": 1311,
+      "prompt_eval_count": 127,
+      "eval_duration_ns": 63091081000,
+      "prompt_eval_duration_ns": 260255999,
+      "load_duration_ns": 706590,
+      "total_duration_ns": 63437336953,
+      "thinking_chars": 2414,
+      "answer_chars": 1925,
+      "gen_tok_per_s": 20.78,
+      "wall_s": 63.44
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 77.42,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

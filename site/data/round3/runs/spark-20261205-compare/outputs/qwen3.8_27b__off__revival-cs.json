@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "revival-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Jaké jsou hlavní postavy českého národního obrození?",
+      "answer": "České národní obrození bylo kulturní a politický hnutí, které probíhalo v první polovině 19. století a jeho cílem bylo obnovit český jazyk, kulturu a národní identitu po staletí trvající germanizaci. Mezi jeho nejvýznamnější postavy patří:\n\n### 1. **Josef Dobrovský (1753–1829)**\n- Často nazýván „otec českého národního obrození“.\n- Významný slavista, jazykovědec a historik.\n- Prokázal, že čeština je samostatný jazyk (ne dialekt slovenštiny), a položil základy moderní české jazykovědy.\n- Inspiroval mnoho dalších obrodnenských činitelů.\n\n### 2. **Josef Jungmann (1773–1847)**\n- Průkopník moderního českého spisovného jazyka.\n- Autor rozsáhlého *Slovníče česko-německého* (1835–1842), který zavedl tisíce nových českých slov a vytloukl německé výrazy.\n- Vyučoval na Univerzitě Karlově a byl klíčovou postavou v šíření českého jazyka ve veřejném životě.\n\n### 3. **Josef Kajetán Tyl (1808–1856)**\n- Dramatik, prozaik a publicista.\n- Autor divadelních her, které přispěly k popularizaci českého jazyka na scéně (např. *Čertova stěna*).\n- Spoluzakladatel Matesova hnutí a aktivní účastník 48. revoluce.\n- Jeho divadlo se stalo klíčovým prostorem pro šíření národního vědomí.\n\n### 4. **František Palacký (1798–1876)**\n- Historik, politik a publicista.\n- Autor *Dějů národu českého*, první systematické české dějepisy.\n- Vedení Českého národního diva (předchůdce dnešního Národního muzea) a aktivní účastník politického života.\n- Jeden z nejvážnějších teoretiků českého národního hnutí.\n\n### 5. **Karel Hynek Mácha (1810–1836)**\n- Poet, autor epické básně *Máj*, která se stala symbolem české romantiky a národního buditelství.\n- Jeho dílo ovlivnilo celou generaci mladých Čechů.\n\n### 6. **Josef Kajetán Tyl a Matesové**\n- **Jan Karel Mates** a **Josef Kajetán Tyl** byli klíčovými postavami „Matesova hnutí“, které organizovalo první velkolepé slavnosti a divadelní představení v češtině.\n\n### 7. **Karel Jaromír Erben (1813–1882)**\n- Poet, prozaik a sběratel lidových písní a pohádek.\n- Jeho díla přispěla k popularizaci českého folklóru a jazyka.\n\n### 8. **Josef Václav Sládek (1804–1882)**\n- Filozof, teolog a pedagog.\n- Podílel se na založení českého univerzitního života a šíření vzdělanosti.\n\n### 9. **František Ladislav Čelakovský (1799–1852)**\n- Poet, dramatik a překladatel.\n- Přispěl k rozvoji českého divadla a literatury.\n\n### 10. **Josef Václav Myslbek (1848–1922)**\n- Ačkoliv jeho hlavní tvorba připadá na konec 19. a začátek 20. století, jeho sochařská díla (např. *Národní hrobka* na Vyšehradě) jsou symbolem českého národního vědomí a jsou úzce spjaty s obrodnenskou tradicí.\n\n---\n\n**Důležité upozornění:**  \nNárodní obrození nebylo jen literárním hnutím, ale také politickým. Po roce 1848, kdy došlo k revoluci a zavedení českého jazyka do správy, se obrození postupně transformovalo v politické hnutí (např. Česká strana národně liberální, později Strana národního samosprávy).\n\nTyto postavy společně položily základy moderní české národní identity, jazyka a kultury, které trvají dodnes.",
+      "done_reason": "stop",
+      "eval_count": 1146,
+      "prompt_eval_count": 27,
+      "eval_duration_ns": 46992753000,
+      "prompt_eval_duration_ns": 214471000,
+      "load_duration_ns": 746456,
+      "total_duration_ns": 47306314172,
+      "thinking_chars": 0,
+      "answer_chars": 3004,
+      "gen_tok_per_s": 24.39,
+      "wall_s": 47.31
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 47.31,
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "ollama_version": "0.40.21"
+}

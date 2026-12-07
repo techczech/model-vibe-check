@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "vertical-n08",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nt o l k w s p s\nh l i e a h a l\ne d g e t i s o\n    h p c p s w\n    t e h s   l\n    h r e     y\n    o   d\n    u\n    s\n    e",
+      "answer": "Reading each column from top to bottom, the following words are formed:\n\n1. **the**\n2. **old**\n3. **lighthouse**\n4. **keeper**\n5. **watched**\n6. **ships**\n7. **pass**\n8. **slowly**\n\nWhen read together, they form the sentence: **\"The old lighthouse keeper watched ships pass slowly.\"**",
+      "done_reason": "stop",
+      "eval_count": 6462,
+      "prompt_eval_count": 100,
+      "eval_duration_ns": 212192543000,
+      "prompt_eval_duration_ns": 268803000,
+      "load_duration_ns": 836993,
+      "total_duration_ns": 212631051052,
+      "thinking_chars": 14797,
+      "answer_chars": 284,
+      "gen_tok_per_s": 30.45,
+      "wall_s": 212.63
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 212.63,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

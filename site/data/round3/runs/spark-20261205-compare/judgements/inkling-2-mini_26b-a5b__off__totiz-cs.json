@@ -1,0 +1,22 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "off",
+  "item": "totiz-cs",
+  "result": {
+    "sentences": 10,
+    "uses_covered": [
+      "explanatory",
+      "causal"
+    ],
+    "unnatural": 3,
+    "quality": 1,
+    "note": "Ten sentences are given, but the set is narrow. Most (1, 2, 6, 7, 8, 9) use totiž causally in the \"because/for\" sense, and sentence 3 is explanatory/specifying. No corrective use (or rather/actually) appears. Sentences 5 and 10 begin with totiž, which the brief says is never sentence-initial and is ungrammatical here. Sentence 4 is semantically incoherent: \"I didn't want to lie, because I wanted to tell the truth\" does not justify the first clause. Sentence 7 is also weak logically. Overall the set is grammatical in most cases but has two clear misuses, a logical flaw, and no corrective example."
+  }
+}

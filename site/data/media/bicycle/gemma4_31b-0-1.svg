@@ -1,0 +1,34 @@
+<svg width="200" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define colors -->
+  <style>
+    .frame { stroke: #333; stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wheel { stroke: #333; stroke-width: 3; fill: none; }
+    .detail { stroke: #666; stroke-width: 2; fill: none; }
+  </style>
+
+  <!-- Wheels -->
+  <circle cx="50" cy="80" r="25" class="wheel" /> <!-- Rear Wheel -->
+  <circle cx="150" cy="80" r="25" class="wheel" /> <!-- Front Wheel -->
+  
+  <!-- Spokes (Simplified) -->
+  <line x1="50" y1="55" x2="50" y2="105" class="detail" />
+  <line x1="25" y1="80" x2="75" y2="80" class="detail" />
+  <line x1="150" y1="55" x2="150" y2="105" class="detail" />
+  <line x1="125" y1="80" x2="175" y2="80" class="detail" />
+
+  <!-- Frame -->
+  <polyline points="50,80 80,80 110,50 150,80" class="frame" /> <!-- Bottom chain stay to seat tube to fork -->
+  <polyline points="80,80 80,50 120,50" class="frame" /> <!-- Seat tube to top tube -->
+  
+  <!-- Handlebars -->
+  <polyline points="140,50 150,50 155,40" class="frame" />
+  
+  <!-- Seat -->
+  <line x1="70" y1="50" x2="90" y2="50" class="frame" />
+  <line x1="80" y1="50" x2="80" y2="60" class="frame" />
+
+  <!-- Pedals/Crank -->
+  <circle cx="80" cy="80" r="6" class="frame" fill="#eee" />
+  <line x1="80" y1="80" x2="80" y2="90" class="detail" />
+  <line x1="75" y1="90" x2="85" y2="90" class="detail" />
+</svg>

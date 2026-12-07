@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "revival-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Jaké jsou hlavní postavy českého národního obrození?",
+      "answer": "# Hlavní postavy českého národního obrození\n\nNárodní obrození (přibližně konec 18. století – 19. století) bylo období, kdy se formovala moderní česká národní identita a jazyk. Zde jsou její nejvýznamnější představitelé:\n\n## 📚 Jazykovci a gramatici\n- **Josef Dobrovský** (1753–1829) – zakladatel slovanského bádání, průkopník studium staroslověnštiny a porovnávací gramatiky\n- **Josef Jungmann** (1773–1847) – vytvořil modernu českou slovesnost, autorem *Slovnice slovenské* a *Hexamologu*\n\n## ✍️ spisovatelé a buditelé\n- **Jan Amos Komenský** – předchůdce, jeho odkaz inspiroval obrozence\n- **Josef Kajetán Tyl** (1808–1856) – nejvýznamnější dramatik, autor *Strakonických dračích bláznů* a hry *Dům na Berkách*\n- **Karel Havlíček Borovský** (1821–1856) – publicista, satirik a básník, „největší publicista českého národního obrození\"\n- **Jan Kollár** (slovenský, ale úzce spjatý) – sbírka *Písně vážné a bohoslovecké*\n\n## 🎵 Hudebníci\n- **Josef Mysliveček** (1737–1781) – „italský Bůh\" v hudebním world, ovlivnil operní tradici\n- **Vojtěch Savary** (1791–1852) – sbormistr, zakladatel petřínského hnutí a duchovní otec české hudební tradice\n- **František Škroup** (1801–1862) – skladatel, autor první české národní opery *Dráteník* a hudební úpravy české hymny *Kde domov můj*\n\n## 🏛️ Politici a buditelé národního hnutí\n- **František Palacký** (1798–1876) – „otec národa\", hlavní český historik, autor *Dějin národa českého*\n- **František Ladislav Rieger** (1818–1903) – politik a etnograf, jeden z předních osobností politického života\n\n## 🔬 Vědci a encyklopedisté\n- **Josef Václav Frič** – zakladatel moderní české geologie\n- **Jan Svatopluk Presl** a **Karel Borovský** – přírodovědecké osobnosti\n\n---\n\nObrození probíhalo ve více vlnách:\n1. **1. polovina 18. století** – komenské a osvícenské kořeny\n2. **Konec 18. století** – Dobrovský, Jungmann, „dobrovská epocha\"\n3. **1. polovina 19. století** – Palacký, Havlíček Borovský, Tyl, národní probuzení\n\nMáte zájem o některou z těchto postav nebo období podrobněji?",
+      "done_reason": "stop",
+      "eval_count": 820,
+      "prompt_eval_count": 38,
+      "eval_duration_ns": 13810382000,
+      "prompt_eval_duration_ns": 105580000,
+      "load_duration_ns": 1134040,
+      "total_duration_ns": 13940751674,
+      "thinking_chars": 0,
+      "answer_chars": 2016,
+      "gen_tok_per_s": 59.38,
+      "wall_s": 13.94
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 13.94,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

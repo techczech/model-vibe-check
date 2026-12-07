@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "novel-sentence-en",
+  "result": {
+    "grammatical": 1,
+    "meaningful": 1,
+    "novelty": 2,
+    "note": "Grammatically well formed. Meaning is poetic but coherent: a memory of rain that has not yet fallen is a deliberate paradox. Phrases like \"velvet silence\" and \"forgotten attic\" are familiar, but the full combination is very unlikely to have been written before. This is a plausibility judgment only; it cannot be verified that no one has said it."
+  }
+}

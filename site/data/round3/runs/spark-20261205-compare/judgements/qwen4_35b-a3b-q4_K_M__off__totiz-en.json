@@ -1,0 +1,22 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "totiz-en",
+  "result": {
+    "sentences": 10,
+    "uses_covered": [
+      "explanatory",
+      "causal"
+    ],
+    "unnatural": 4,
+    "quality": 1,
+    "note": "Ten sentences, none starting with totiž. Explanatory use (1, 4) and causal use (2, 5, 6, 9) are reasonably illustrated, and 8 is natural. No corrective use appears. Sentence 3 misuses totiž (\"a totiž i vejce\"). Sentence 5 uses \"směnku\" (bill of exchange) where \"směnu\" (shift) is meant. Sentence 7 is ungrammatical or garbled. Sentence 10 is incoherent: \"stěhuje\" and \"zvládla\" clash. Sentence 1 has the colloquial \"na autobuse\". Overall weak because of the misuses and the missing corrective use."
+  }
+}

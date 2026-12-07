@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "on",
+  "item": "rilke-en",
+  "result": {
+    "translation_given": "“You must not understand life” — more naturally: “You mustn’t try to understand life.”",
+    "modal_correct": 0,
+    "quality": 0,
+    "note": "Modal error. \"du mußt ... nicht verstehen\" means \"you need not understand\" (Czech \"nemusíš\"), not \"you must not\" (Czech \"nesmíš\"). The answer gives \"must not\" in both versions, including the \"mustn't try\" rewrite, so the core meaning is wrong. A correct rendering would be \"You need not understand life.\""
+  }
+}

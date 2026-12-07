@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "novel-sentence-cs",
+  "result": {
+    "grammatical": 1,
+    "meaningful": 0,
+    "novelty": 2,
+    "note": "Czech sentence is grammatically well-formed. It is not meaningful in a strict sense: the absurd elements (neon-purple ant in a processed-cheese hat reciting quantum physics to confused digital raccoons) are surreal and compositionally coherent, but no real-world sense. Novelty is high, since this specific combination is very unlikely to have been written before; this is a plausibility judgment, not verification."
+  }
+}

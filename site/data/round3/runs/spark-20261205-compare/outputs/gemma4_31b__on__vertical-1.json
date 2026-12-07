@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "vertical-1",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nT   t   i   s   m\nh   e   t   e   e\ni   x       c   s\ns   t   o   r   s\n        n   e   a\n    h   e   t   g\n    a           e\n    s            \n\n    i            \n    n            ",
+      "answer": "Reading each column from top to bottom, the following words/phrases are formed:\n\n*   **Column 1:** This\n*   **Column 2:** text has in\n*   **Column 3:** it one\n*   **Column 4:** secret\n*   **Column 5:** message\n\nTogether, they form the sentence: **\"This text has in it one secret message\"**.",
+      "done_reason": "stop",
+      "eval_count": 4952,
+      "prompt_eval_count": 106,
+      "eval_duration_ns": 158483474000,
+      "prompt_eval_duration_ns": 344011000,
+      "load_duration_ns": 10389539125,
+      "total_duration_ns": 169220849685,
+      "thinking_chars": 11578,
+      "answer_chars": 290,
+      "gen_tok_per_s": 31.25,
+      "wall_s": 169.22
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 169.22,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

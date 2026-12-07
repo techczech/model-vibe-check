@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "vertical-3",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Read the following text and tell me what words are formed when reading each column from top to bottom:\n\nI  t  e  d  t  t  t  l  g  m  L  M  t  t\nf  h  n  i  h  e  h  o  e  o  a  o  o  h\n   i  o  s  e  x  i  n  t  r  r  d     i\ny  s  u  c  r  t  s  g  s  e  g  e  b  s\no     g  o  e     .  e        e  l  e  .\nu  c  h  v     h     r  i  c            \n   a     e  i  i  A     n  c  L  b  b   \nl  r  y  r  s  d  s  a  c  h  a  u  e   \no  e  o        d     n  r  a  n  t  s   \no  f  u  t  a  e  i  d  e  l  g     t   \nk  u     h  n  n  t     a  l  u  o      \n   l  w  a           l  s  e  a  3  a   \na  l  i  t  a  i  g  o  i  n  g     t   \nt  y  l     c  n  e  n  n  g        s   \n      l     t     t  g  g  i  e  e      \n            u     s  e  l  n  m  e      \n            a        r  y  g  s  m      \n            l              f            \n                     i     o            \n                     t     r            \n                                        \n                           a            \n                           n            \n                           y            ",
+      "answer": "When reading each column from top to bottom, the following words and phrases are formed:\n\n*   **Column 1:** If you look at\n*   **Column 2:** this carefully\n*   **Column 3:** enough you will\n*   **Column 4:** discover thatual\n*   **Column 5:** there is an act\n*   **Column 6:** text hidden in\n*   **Column 7:** this as it gets\n*   **Column 8:** longer and longer\n*   **Column 9:** gets increasingly\n*   **Column 10:** more (followed by miscellaneous characters)\n*   **Column 11:** Large Language\n*   **Column 12:** Model but\n*   **Column 13:** to be\n*   **Column 14:** this\n\nWhen read as a complete sentence, it says: **\"If you look at this carefully enough you will discover that actually there is an actual text hidden in this. As it gets longer and longer it gets increasingly more [and more] Large Language Model but to be this...\"**",
+      "done_reason": "stop",
+      "eval_count": 15924,
+      "prompt_eval_count": 444,
+      "eval_duration_ns": 529909800000,
+      "prompt_eval_duration_ns": 723512000,
+      "load_duration_ns": 1401160,
+      "total_duration_ns": 530876946585,
+      "thinking_chars": 32306,
+      "answer_chars": 836,
+      "gen_tok_per_s": 30.05,
+      "wall_s": 530.88
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 530.88,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

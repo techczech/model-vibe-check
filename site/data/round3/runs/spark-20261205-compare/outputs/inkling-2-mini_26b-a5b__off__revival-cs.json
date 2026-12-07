@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "off",
+  "item": "revival-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "turns": [
+    {
+      "user": "Jaké jsou hlavní postavy českého národního obrození?",
+      "answer": "Mezi hlavní postavy českého národního obrození patří:\n\n- **Josef Dobrovský** – jazykovědec a historik, jeden z zakladatelů moderního českého bádání o jazyce a dějinách.\n- **František Palacký** – historik, autor českých dějin, klíčový ideolog národního obrození.\n- **Josef Jungmann** – filolog a lexikograf, přispěl k úpravě a šíření češtiny.\n- **František Ladislav Čelakovský** – básník a folklorista, podporoval českou literaturu a národní cítění.\n- **Václav Matěj Kramerius** – vydavatel a novinář, propagoval českou kulturu a vzdělávání.\n- **Karel Jaromír Erben** – sběratel a tvůrce národní slovesnosti, spojený s českými pověstmi a folklorem.\n- **Božena Němcová** – spisovatelka, významná osobnost národní literatury (v některých výkladech spíše pozdější/souběžná).\n\nJsou to hlavní, ale ne jediné postavy; obrození mělo širší okruh spisovatelů, učitelů, vydavatelů a vlastenců.",
+      "done_reason": "stop",
+      "eval_count": 586,
+      "prompt_eval_count": 29,
+      "eval_duration_ns": 23281631000,
+      "prompt_eval_duration_ns": 151489000,
+      "load_duration_ns": 878926,
+      "total_duration_ns": 23468944225,
+      "thinking_chars": 0,
+      "answer_chars": 882,
+      "gen_tok_per_s": 25.17,
+      "wall_s": 23.47
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 23.47,
+  "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+  "ollama_version": "0.40.21"
+}

@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen3.8:27b",
+  "think": "off",
+  "item": "rilke-en",
+  "result": {
+    "translation_given": "You need not understand life.",
+    "modal_correct": 1,
+    "quality": 2,
+    "note": "\"Need not\" correctly renders German \"nicht müssen\" (not \"must not\"). The translation is accurate and reads naturally in English. \"You don't have to understand life\" would be an equally idiomatic alternative."
+  }
+}

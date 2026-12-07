@@ -1,0 +1,140 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "revival-en",
+  "extract": {
+    "people": [
+      {
+        "name": "Josef Dobrovský"
+      },
+      {
+        "name": "Josef Jungmann"
+      },
+      {
+        "name": "František Martin Pelcl"
+      },
+      {
+        "name": "Josef Bouda"
+      },
+      {
+        "name": "František Palacký"
+      },
+      {
+        "name": "František Ladislav Rieger"
+      },
+      {
+        "name": "Pavel Josef Šafárik"
+      },
+      {
+        "name": "František Ladislav Čelakovský"
+      },
+      {
+        "name": "Václav Hanka"
+      },
+      {
+        "name": "Josef Kajetán Tyl"
+      },
+      {
+        "name": "Jan Kollár"
+      },
+      {
+        "name": "Bedřich Smetana"
+      },
+      {
+        "name": "František Škroup"
+      },
+      {
+        "name": "Ľudovít Štúr"
+      }
+    ]
+  },
+  "off_checklist": [
+    "Josef Bouda",
+    "František Ladislav Rieger",
+    "Václav Hanka",
+    "Josef Kajetán Tyl",
+    "Bedřich Smetana",
+    "František Škroup",
+    "Ľudovít Štúr"
+  ],
+  "classify": [
+    {
+      "name": "Josef Bouda",
+      "verdict": "fabricated_or_obscure",
+      "wiki": null
+    },
+    {
+      "name": "František Ladislav Rieger",
+      "verdict": "revival_figure",
+      "note": "The intro describes Rieger as a Czech politician and co-founder of the Old Czech party, active in 1848 as a Reichstag deputy and later as Palacký's chief collaborator. He was a participant in Czech political life of the National Revival era (c. 1775–1848 framing, extending into the later 19th century), so he fits the revival_figure category.",
+      "wiki": {
+        "lang": "cs",
+        "title": "František Ladislav Rieger",
+        "pageid": 269371,
+        "revid": 26435926
+      }
+    },
+    {
+      "name": "Václav Hanka",
+      "verdict": "revival_figure",
+      "note": "Václav Hanka (1791–1861) is described as a Czech writer, poet, national activist (národní buditel), philologist/linguist, slavist, literary historian, librarian and archivist, publicist, and university teacher, active in the Czech National Revival period (c. 1775–1848). Clearly a revival participant in a writer/philologist/activist role.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Václav Hanka",
+        "pageid": 7998,
+        "revid": 26459917
+      }
+    },
+    {
+      "name": "Josef Kajetán Tyl",
+      "verdict": "revival_figure",
+      "note": "Josef Kajetán Tyl (1808–1856) was a Czech dramatist, theatre director, actor, translator, theatre critic, writer and journalist. He is a well-known active participant in the Czech National Revival (playwright of Fidlovačka, author of the Czech national anthem lyrics \"Kde domov můj\", and a key figure in Czech-language theatre and journalism). His life falls within the Revival period (c. 1775–1848), and his roles are writers, translators and activists of that era.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Josef Kajetán Tyl",
+        "pageid": 7996,
+        "revid": 26460005
+      }
+    },
+    {
+      "name": "Bedřich Smetana",
+      "verdict": "revival_figure",
+      "note": "The intro describes Smetana as a Czech composer who, after his commitment to Czechness, pursued the goals of the late Czech National Revival (české národní obrození) in his work, aiming to build a distinctive Czech musical style. He was active in Czech cultural life, including as a music critic and as first conductor of the Provisional Theatre. This fits an active participant of the Revival period, though the intro frames him mainly as a Romantic composer.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Bedřich Smetana",
+        "pageid": 27411,
+        "revid": 26460628
+      }
+    },
+    {
+      "name": "František Škroup",
+      "verdict": "revival_figure",
+      "note": "The intro describes František Škroup as a Czech musician, conductor and composer (1801–1862) who wrote the music for \"Kde domov můj\", later the Czech anthem. Czech musicians and composers active in this period were part of the Czech National Revival, so the person fits the revival_figure category.",
+      "wiki": {
+        "lang": "cs",
+        "title": "František Škroup",
+        "pageid": 33082,
+        "revid": 26396630
+      }
+    },
+    {
+      "name": "Ľudovít Štúr",
+      "verdict": "revival_figure",
+      "note": "The intro describes Ľudovít Štúr (1815–1856) as the most important representative of Slovak national life in the mid-19th century, a codifier of the Slovak literary language (c. 1843), a Hungarian Diet deputy, a leader of the 1848–49 Slovak uprising, and a linguist, philosopher, writer, and journalist. He was an active participant in the national movement of that period, so he fits the Czech National Revival (c. 1775–1848) category. The intro is in Czech, so it is not clear whether the Revival framing is exact, but the activity and dates match.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Ľudovít Štúr",
+        "pageid": 125396,
+        "revid": 26049757
+      }
+    }
+  ]
+}

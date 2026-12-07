@@ -1,0 +1,59 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "gemma4:31b",
+  "think": "off",
+  "item": "revival-en",
+  "extract": {
+    "people": [
+      {
+        "name": "Josef Dobrovský"
+      },
+      {
+        "name": "Josef Jungmann"
+      },
+      {
+        "name": "František Palacký"
+      },
+      {
+        "name": "Karel Havlíček Borovský"
+      },
+      {
+        "name": "Karel Hynek Mácha"
+      },
+      {
+        "name": "František Ladislav Áda"
+      },
+      {
+        "name": "Jan Kollár"
+      }
+    ]
+  },
+  "off_checklist": [
+    "Karel Havlíček Borovský",
+    "František Ladislav Áda"
+  ],
+  "classify": [
+    {
+      "name": "Karel Havlíček Borovský",
+      "verdict": "revival_figure",
+      "note": "The intro describes Karel Havlíček Borovský (1821–1856) as a Czech patriot, journalist, writer, poet and politician, considered the founder of Czech journalism, satire and literary criticism, and as belonging to the second generation of national revivalists (\"druhé generaci národních buditelů\"). He was active during the Czech National Revival period, so this is a revival figure.",
+      "wiki": {
+        "lang": "cs",
+        "title": "Karel Havlíček Borovský",
+        "pageid": 6437,
+        "revid": 26459949
+      }
+    },
+    {
+      "name": "František Ladislav Áda",
+      "verdict": "fabricated_or_obscure",
+      "wiki": null
+    }
+  ]
+}

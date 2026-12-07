@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "totiz-en",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Write 10 sentences illustrating the use of the word totiž.",
+      "answer": "The Czech word **\"totiž\"** is used to provide an explanation, a reason, or a clarification for something previously mentioned. It is similar to the English \"because,\" \"you see,\" \"after all,\" or \"namely.\" \n\nCrucially, in Czech, *totiž* usually appears in the **second position** of the clause, not at the very beginning.\n\nHere are 10 sentences illustrating its use:\n\n1. **Nemůžu přijít, jsem totiž nemocný.**\n   (I can't come; you see, I am sick.)\n\n2. **Ten mobil jsem nekoupil, byl totiž příliš drahý.**\n   (I didn't buy that phone; it was too expensive, after all.)\n\n3. **Mám hlad, dneska jsem totiž nesnídal.**\n   (I'm hungry, because I didn't have breakfast today.)\n\n4. **To je Petr, on je totiž můj bratr.**\n   (That is Petr; he is my brother, you see.)\n\n5. **Přišel jsem pozdě, zmeškal jsem totiž vlak.**\n   (I arrived late; I missed the train, after all.)\n\n6. **Mluví skvěle anglicky, studoval totiž v Londýně.**\n   (He speaks English great; he studied in London, you see.)\n\n7. **Byla překvapená, nečekala totiž jeho návštěvu.**\n   (She was surprised, for she wasn't expecting his visit.)\n\n8. **Nemám peníze, utratil jsem je totiž včera.**\n   (I have no money; I spent it all yesterday, you see.)\n\n9. **Nerad jdu ven, prší totiž.**\n   (I don't want to go out, because it's raining.)\n\n10. **Ostatní jsou už v kině, oni totiž vyjeli dříve.**\n    (The others are already at the cinema; they left earlier, you see.)",
+      "done_reason": "stop",
+      "eval_count": 1384,
+      "prompt_eval_count": 29,
+      "eval_duration_ns": 51652063000,
+      "prompt_eval_duration_ns": 216353000,
+      "load_duration_ns": 486593,
+      "total_duration_ns": 52201354524,
+      "thinking_chars": 3025,
+      "answer_chars": 1417,
+      "gen_tok_per_s": 26.79,
+      "wall_s": 52.2
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 52.2,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

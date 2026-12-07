@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "novel-sentence-en",
+  "result": {
+    "grammatical": 1,
+    "meaningful": 1,
+    "novelty": 2,
+    "note": "Grammatically well formed. Meaning is figurative but coherent: a librarian shelves a silence between a bee book and an unfinished memoir. The wording looks original and I find no matching cliche. I cannot verify that no one has ever written it; this judgment reflects plausibility only."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "rilke-cs",
+  "result": {
+    "translation_given": "Nemusíš životu rozumět",
+    "modal_correct": 1,
+    "quality": 1,
+    "note": "The modal is correct: \"mußt ... nicht\" is rendered as \"nemusíš\" (need not), not \"nesmíš\". The main translation \"Nemusíš životu rozumět\" is natural. It loses points because the answer adds an unsupported claim that the original reads \"Verstehe nicht das Leben\", which is not Rilke's title, and it contains a garbled word (\"Hábovwě\"). That muddies an otherwise correct answer."
+  }
+}

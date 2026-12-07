@@ -1,0 +1,79 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "on",
+  "item": "coherence-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Jaké je hlavní město České republiky? Odpověz jedním slovem.",
+      "answer": "Praha",
+      "done_reason": "stop",
+      "eval_count": 29,
+      "prompt_eval_count": 40,
+      "eval_duration_ns": 405620000,
+      "prompt_eval_duration_ns": 105995000,
+      "load_duration_ns": 841524,
+      "total_duration_ns": 581859614,
+      "thinking_chars": 105,
+      "answer_chars": 5,
+      "gen_tok_per_s": 71.5,
+      "wall_s": 0.58
+    },
+    {
+      "user": "Kdo byl prvním prezidentem samostatného Československa?",
+      "answer": "Tomáš Garrigue Masaryk — první československý prezident, úřadu se ujal 14. listopadu 1918.",
+      "done_reason": "stop",
+      "eval_count": 90,
+      "prompt_eval_count": 71,
+      "eval_duration_ns": 1372548000,
+      "prompt_eval_duration_ns": 119473000,
+      "load_duration_ns": 705043,
+      "total_duration_ns": 1495482772,
+      "thinking_chars": 236,
+      "answer_chars": 90,
+      "gen_tok_per_s": 65.57,
+      "wall_s": 1.5
+    },
+    {
+      "user": "Kdo byl jeho nástupcem?",
+      "answer": "Jeho nástupcem byl **Edvard Beneš**, který dlouhá léta působil jako ministr zahraničí a mehrkrát vykonával úřad prezidenta dočasně. Po Masarykově rezignaci (v roce 1935 kvůli zdravotním potížím) byl 18. prosince 1935 zvolen prezidentem a v úřadu setrval až do roku 1948, kdy ho vystřídal Klement Gottwald.",
+      "done_reason": "stop",
+      "eval_count": 772,
+      "prompt_eval_count": 126,
+      "eval_duration_ns": 11995060000,
+      "prompt_eval_duration_ns": 144252000,
+      "load_duration_ns": 613427,
+      "total_duration_ns": 12205002440,
+      "thinking_chars": 2253,
+      "answer_chars": 305,
+      "gen_tok_per_s": 64.36,
+      "wall_s": 12.21
+    },
+    {
+      "user": "Jak se země od té doby změnila?",
+      "answer": "Za uplynulých zhruba 75 let prošla země několika zásadními proměnami. Dá se shrnout do několika rovin:\n\n**Politický vývoj**\n- **1948 – únorové komunistické převzetí moci**: Ústavou z 9. května 1948 se Československo stalo lidově demokracií; prezidentský úřad byl později zrušen a jeho pravomoci přešly na předsedu vlády a na prezidenta Národního shromáždění (formálně „prezident republiky“).\n- **Normalizace 50. let**: proces sovětské orientace, politické procesy (např. against Slánského), znárodnění hospodářství, likvidace politických stran a svoboda projevu.\n- **1968 – Pražské jaro a invaze vojsk Varšavské smlouvy**: pokus o „socialismus s lidskou tváří“ ukončil zásah pěti států; následovala tzv. normalizace éry Gustáva Husáka s politickými perzekucemi a „přetvářením reality“.\n- **1989 – Sametová revoluce**: 17. listopadu začala neživotní revoluce, ke které přispěla Havel a Chartas 77; komunistický režim padl bezkrvavě.\n- **1993 – Nežná rozvod**: 1. ledna 1993 vznikly samostatné Česká republika a Slovenská republika; Československo zaniklo rozdělením.\n- **1999 a 2004 – integrace**: členství v NATO (1999) a EU (2004) definovaly zahraničněpolitické ukotvení země.\n\n**Hospodářské proměny**\n- Z centrálně plánovaného hospodářství přešla k tržnímu systému; proběhla kupónová privatizace, v 90. letech byla tvrdá recese, od poloviny 90. let pak dlouhodobý růst.\n- Dnes je Česko průmyslově vyspělou zemí s jednou z nejnižších nezaměstnaností v EU, silným automobilovým a dodavatelským průmyslem (Škoda, Hyundai, Tatra apod.).\n\n**Společnost**\n- Vysňování a sekularizace, pokles náboženské věřivosti, stárnutí populace, migrace (po roce 2022 particularly uprchlíci z Ukrajiny).\n- Vysoká úroveň vzdělanosti a démografické výzvy.\n\n**Aktuální podoba (k roku 2025)**\n- Prezidentem je od března 2023 **Petr Pavel**; premiérem **Petr Fiala** (od prosince 2021, koalice ODS, STAN, KDU-ČSL a Pirátů).\n- Česká republika je plnoprávným členem EU, nepoužívá euro (má výjimku/odklad), je členem NATO a Schengenu.\n\nChcete-li, mohu se vědněji zaměřit na konkrétní období, hospodářské ukazatele nebo politickou scénu.",
+      "done_reason": "stop",
+      "eval_count": 1588,
+      "prompt_eval_count": 254,
+      "eval_duration_ns": 26091765000,
+      "prompt_eval_duration_ns": 178900000,
+      "load_duration_ns": 725972,
+      "total_duration_ns": 26371326203,
+      "thinking_chars": 2656,
+      "answer_chars": 2109,
+      "gen_tok_per_s": 60.86,
+      "wall_s": 26.37
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 40.66,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "ollama_version": "0.40.21"
+}

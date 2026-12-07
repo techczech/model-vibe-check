@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "gemma4:31b",
+  "think": "on",
+  "item": "revival-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Jaké jsou hlavní postavy českého národního obrození?",
+      "answer": "České národní obrození (cca 1780–1848/1867) bylo komplexním hnutím, které mělo za cíl obnovit český jazyk, kulturu a národní sebevědomí. Postavy tohoto období lze rozdělit do několika skupin podle toho, jakým způsobem k obrození přispěly.\n\nZde jsou ty nejdůležitější:\n\n### 1. Jazykovědci a „buditelé“ (První fáze)\nTito lidé se zaměřili na to, aby čeština nebyla jen jazykem „prostého lidu“, ale stala se plnohodnotným literárním a vědeckým jazykem.\n\n*   **Josef Dobrovský:** Nazýván „otcem slovanské filologie“. Byl to kritik a vědec, který položil základy moderního studia češtiny a slovanských jazyků. I když byl skeptický k tomu, zda se čeština skutečně znovu „obrodí“, jeho práce byly nezbytným základem.\n*   **Josef Jungmann:** Klíčová postava, která češtinu prakticky „rozšířila“. Vytvořil monumentální *Česko-německý slovník*, kterým do češtiny vnesl tisíce nových slov, aby bylo možné v češtině psát i o filozofii, vědě či politice.\n\n### 2. Historici a političtí vůdci\nTito lidé definovali, kým Češi jsou a kam mají směřovat.\n\n*   **František Palacký:** „Otec národa“. Napsal *Dějiny národů v Čechách*, které sjednotily národní identitu. Palacký nebyl jen historik, ale i hlavní politický strateg národního obrození, který hledal cestu k autonomii českých zemí v rámci Rakouska.\n\n### 3. Spisovatelé a žurnalisté\nPomáhli šířit národní myšlenky mezi širší veřejností a rozvíjeli českou literaturu.\n\n*   **Karel Havlíček Borovský:** Nejvýznamnější kritik a žurnalista své doby. Svým ostře vtipným a kritickým stylem bojoval proti absolutismu a za svobodu slova.\n*   **Božena Němcová:** Představitelka romantismu, která do literatury vnesla lásku k lidové mluvě a krajině. Její dílo *Babička* je symbolem české národní identity a tradičních hodnot.\n\n### 4. Hudebníci a umělci\nHudba byla jedním z nejsilnějších nástrojů národního sebevědomí, protože vyjádřila „český duch“ i tam, kde slova nestačila.\n\n*   **Bedřich Smetana:** „Otec české národní hudby“. Ve svých dílech (např. *Má vlast*) oslavoval českou krajinu, historii a národní hrdost.\n*   **Antonín Dvořák:** Proslavil českou hudbu po celém světě a do svých skladeb vnesl prvky českých lidových tónů.\n\n### Shrnutí: Kdo dělal co?\n| Postava | Hlavní přínos | Klíčové dílo/čin |\n| :--- | :--- | :--- |\n| **J. Dobrovský** | Věda o jazyce | Základy slovanské filologie |\n| **J. Jungmann** | Rozšíření slovní zásoby | Česko-německý slovník |\n| **F. Palacký** | Historie a politika | Dějiny národů v Čechách |\n| **K. H. Borovský** | Politický žurnalisme | Kritika rakouské vlády |\n| **B. Němcová** | Literární vyjádření národa | Babička |\n| **B. Smetana** | Národní hudba | Má vlast |\n\nTěmito lidmi bylo vytvořno intelektuální a kulturní zázemí, které umožnilo českému národu v pozdějším 19. století usilovat o politickou samostatnost.",
+      "done_reason": "stop",
+      "eval_count": 1520,
+      "prompt_eval_count": 31,
+      "eval_duration_ns": 78583124000,
+      "prompt_eval_duration_ns": 216371000,
+      "load_duration_ns": 789410,
+      "total_duration_ns": 79152407635,
+      "thinking_chars": 1942,
+      "answer_chars": 2789,
+      "gen_tok_per_s": 19.34,
+      "wall_s": 79.15
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 79.15,
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "ollama_version": "0.40.21"
+}

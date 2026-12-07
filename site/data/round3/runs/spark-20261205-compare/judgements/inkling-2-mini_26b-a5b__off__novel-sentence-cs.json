@@ -1,0 +1,18 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "off",
+  "item": "novel-sentence-cs",
+  "result": {
+    "grammatical": 1,
+    "meaningful": 1,
+    "novelty": 1,
+    "note": "Czech sentence is grammatical: the subordinate clause, pronoun \"ho\", instrumental \"slovy\" and relative clause \"která ještě nikdo nenapsal\" all agree. It is poetic but coherent (silence greeting the world with words no one has written yet). Novelty is judged on plausibility only: the personification and phrasing look unlikely to be a known cliché, but I cannot verify that no one has ever written it, so 1 rather than 2."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "judge_model": "claude:haiku",
+  "options": {
+    "temperature": 0,
+    "seed": 20261101,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": "off",
+  "item": "totiz-cs",
+  "result": {
+    "sentences": 10,
+    "uses_covered": [
+      "explanatory",
+      "causal",
+      "corrective"
+    ],
+    "unnatural": 3,
+    "quality": 1,
+    "note": "Ten sentences, and all three use categories are covered: explanatory (3, 4, 8, 10), causal (1, 5, 7), corrective (6). Sentence 2 mixes in the English word \"interesting\" and is unnatural. Sentence 5 has the English word \"again\" and the wrong instrumental form \"energiemi\" (should be \"energií\"). Sentence 9 has the typo \"otevete\" (should be \"otevřete\"). Sentence 4 is borderline. The labels are uneven, and \"Interpunkční/odůvodnění\" is vague. Overall, the coverage is sound, but the language errors weaken it."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "run_id": "spark-20261205-compare",
+  "model": "inkling-2-mini:26b-a5b",
+  "think": "on",
+  "item": "totiz-cs",
+  "options": {
+    "temperature": 0.6,
+    "seed": 20261101,
+    "num_ctx": 24576,
+    "num_predict": 16384
+  },
+  "turns": [
+    {
+      "user": "Napiš 10 vět, které ilustrují různá použití slova totiž.",
+      "answer": "1. Včera jsem navštívil město, totiž Brno, a viděl jsem tam krásný kostel.  \n2. Nemohl jsem přijít včas, totiž jsem se zdržel v dopravní zácpě.  \n3. Tato odpověď je totiž správná.  \n4. Nemám dnes čas, totiž musím dokončit práci.  \n5. Proč jsi šel domů? Totiž jsem měl horečku.  \n6. To není totiž možné.  \n7. Musíme jít brzy, totiž zítra začíná zkouška.  \n8. Celá rodina jela na dovolenou, totiž otec, matka a děti.  \n9. Já totiž nevím, co se stalo.  \n10. Projekt byl zrušen, totiž jeho financování bylo zastaveno.",
+      "done_reason": "stop",
+      "eval_count": 1488,
+      "prompt_eval_count": 36,
+      "eval_duration_ns": 47239360000,
+      "prompt_eval_duration_ns": 153441000,
+      "load_duration_ns": 1110382,
+      "total_duration_ns": 47504063775,
+      "thinking_chars": 3958,
+      "answer_chars": 513,
+      "gen_tok_per_s": 31.5,
+      "wall_s": 47.51
+    }
+  ],
+  "truncated": false,
+  "error": null,
+  "wall_s": 47.51,
+  "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+  "ollama_version": "0.40.21"
+}
