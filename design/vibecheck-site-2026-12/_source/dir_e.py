@@ -5,6 +5,7 @@ import re
 from html import escape as E
 import data as D
 import data_e as X
+import md
 import dir_a
 import dir_d
 import parts as P
@@ -67,13 +68,41 @@ table.lad td{font-family:var(--mono)}
 .rankbars .r.top{font-weight:700}
 .rankbars .v{font-family:var(--mono);text-align:right;white-space:nowrap}
 .selfj{display:inline-flex;gap:.25rem;align-items:center;border:1px dashed var(--muted);border-radius:999px;padding:0 .5rem;color:var(--muted)}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.hgrid.one{grid-template-columns:minmax(0,1fr);max-width:52rem}
+.hc{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:.8rem 1.1rem 1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.hc header{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;font-size:1.2rem}
+.hc .sub{color:var(--muted);margin:0}
+.jnote{margin-top:.3rem;padding-top:.5rem;border-top:1px solid var(--line);color:var(--muted)}
+.jnote b{color:var(--muted)}
+.jnote.eq{color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem}
+.jnote.eq b{color:var(--ink)}
+.md{line-height:1.55;font-size:1.05rem}
+.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
+.ans.md{white-space:normal}
+.md p{margin:.35rem 0 .8rem}
+.md>:first-child{margin-top:0}
+.md>:last-child{margin-bottom:0}
+.md h4{font-size:1.15rem;margin:1rem 0 .3rem}
+.md h5{font-size:1.05rem;margin:.8rem 0 .2rem}
+.md ul,.md ol{margin:.3rem 0 .8rem;padding-inline-start:1.4rem}
+.md li{margin:.15rem 0}
+.md blockquote{margin:.6rem 0;padding:.1rem 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface)}
+.md pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .7rem}
+.md code{font-family:var(--mono);overflow-wrap:anywhere}
+.md hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
+.md table.plain{font-size:1rem}
+.ans.plain{white-space:pre-wrap}
+.pattern{background:var(--surface);border:2px solid var(--accent);border-radius:.9rem;padding:.8rem 1.2rem;margin:1rem 0}
+.pattern p{font-size:1.25rem;line-height:1.5;margin:0}
+.pattern b.l{display:block;color:var(--muted);font-size:1rem;margin-bottom:.2rem}
 .wide{grid-column:1/-1}
 .sbox summary,code.mono{overflow-wrap:anywhere}
 .newsgrid.two>.news{min-width:0}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 .ttable td,.ttable th{vertical-align:top}
 @media (max-width:60rem){
- .glance,.facts3,.facts3.two,.pack,.cols2{grid-template-columns:1fr}
+ .glance,.facts3,.facts3.two,.pack,.cols2,.hgrid{grid-template-columns:1fr}
  .tk h1{font-size:2rem}
  .rgrid{grid-template-columns:minmax(0,1fr)}
  .rankbars .r{grid-template-columns:6.6rem minmax(0,1fr) 4.6rem}
@@ -129,15 +158,18 @@ def think_chip(th):
     return f'<span class="chip">thinking {th}</span>'
 
 
-def ans_block(text, n=520, mono=False):
-    t = (text or "").strip()
-    if not t:
-        return '<p class="muted" style="margin:0">Empty answer: the model used its whole token budget before answering.</p>'
-    cls = "ans mono" if mono else "ans"
-    if len(t) <= n:
-        return f'<div class="{cls}">{E(t)}</div>'
-    head = t[:n].rsplit(" ", 1)[0]
-    return f'<div class="{cls}">{E(head)} …</div><details class="full"><summary>Read the full answer ({len(t):,} characters)</summary><div class="{cls}">{E(t)}</div></details>'
+def ans_block(text, lang=None, plain=False, mono=False):
+    """The model output, Markdown rendered at build time, in full unless it is over 600 words (see md.block)."""
+    return md.block(text, lang=lang, plain=plain, mono=mono)
+
+
+def pattern_box(key):
+    """the pattern across models, in plain sentences, at the top of the page"""
+    text = X.PATTERN.get(key)
+    if not text:
+        return ""
+    label = "How the outputs differ" if X.JUDGEMENT.get(key) == "human" else "The pattern across models"
+    return f'<div class="pattern"><b class="l">{label}</b><p>{E(text)}</p></div>'
 
 
 def prompt_box(text, label="Prompt", lang="en"):
@@ -186,32 +218,53 @@ def setup_sub(k, th, wall=None):
     return " · ".join(bits)
 
 
+def judge_note(t, c, sc, h, eq=False):
+    """small secondary note under an output: the model judge's score and reason"""
+    badge = sbadge(h, None, "model judge score, 0 to 1") if h is not None else '<span class="score s-lo">no score</span>'
+    bits = [E(score_text(t["key"], sc))]
+    if c["note"]:
+        bits.append(E(cut(c["note"], 420)))
+    if c["truncated"]:
+        bits.append("Cut off: the answer hit the token limit" + (" while thinking." if not (c["turns"] and c["turns"][-1]["a"]) else "."))
+    return f'<div class="jnote{" eq" if eq else ""}"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> {badge}<span> {" ".join(bits)}</span></div>'
+
+
+def human_card(t, item, k, th):
+    """output first and in full; the judge's score is a small note underneath"""
+    c = X.dec_cell(item, k, th)
+    sc = c["score"]
+    h = sc["headline"] if sc else None
+    lg = lang_of(item)
+    if t["kind"] == "chat":
+        body = ""
+        for i, tr in enumerate(c["turns"], 1):
+            body += f'<div class="turn"><p class="q">{i}. {E(tr["q"])}</p>{ans_block(tr["a"], lang=lg)}</div>'
+    else:
+        body = ans_block(c["turns"][-1]["a"] if c["turns"] else "", lang=lg)
+    sub = setup_sub(k, th, c["turns"][-1]["wall"] if c["turns"] else None)
+    return f'<article class="hc"><header><b>{E(SHORT[k])}</b> {think_chip(th)}</header><p class="sub">{E(sub)}</p>{body}{judge_note(t, c, sc, h, eq=(t["judgement"] == "mixed"))}</article>'
+
+
 def dec_card(t, item, k, th, top=False, show_turns=True):
     c = X.dec_cell(item, k, th)
     sc = c["score"]
     h = sc["headline"] if sc else None
     auto = t["kind"] == "ladder"
     badge = sbadge(h, (sc["label"] if (auto and sc and sc.get("label")) else None), "checked by code" if auto else "judge score, 0 to 1")
-    note = ""
-    if c["note"]:
-        note = f'<p class="jn"><b>Judge:</b> {E(cut(c["note"], 320))}</p>'
     reading = f'<p class="jn"><b>Score:</b> {E(score_text(t["key"], sc))}</p>'
     extra = ""
     if c["truncated"] and not (c["turns"] and c["turns"][-1]["a"]):
         extra = '<p class="jn"><b>Cut off:</b> the answer hit the token limit while thinking.</p>'
     elif c["truncated"]:
         extra = '<p class="jn"><b>Cut off:</b> the answer hit the token limit.</p>'
-    if t["kind"] == "chat" and show_turns:
-        body = ""
-        for i, tr in enumerate(c["turns"], 1):
-            body += f'<div class="turn"><p class="q">{i}. {E(tr["q"])}</p>{ans_block(tr["a"], 260)}</div>'
-    else:
-        body = ans_block(c["turns"][-1]["a"] if c["turns"] else "", 520, mono=(t["key"] in ("reverse-r", "reverse-w")))
+    body = ans_block(c["turns"][-1]["a"] if c["turns"] else "", plain=(t["key"] in ("reverse-r", "reverse-w")), mono=(t["key"] in ("reverse-r", "reverse-w")))
     sub = setup_sub(k, th, c["turns"][-1]["wall"] if c["turns"] else None)
-    return f'<article class="rc{" top" if top else ""}"><header><b>{E(SHORT[k])}</b> <span>{think_chip(th)} {badge}</span></header><p class="sub">{E(sub)}</p>{note or reading}{extra}{body}</article>', h
+    return f'<article class="rc{" top" if top else ""}"><header><b>{E(SHORT[k])}</b> <span>{think_chip(th)} {badge}</span></header><p class="sub">{E(sub)}</p>{reading}{extra}{body}</article>', h
 
 
 def sorted_cards(t, item):
+    if t["judgement"] in ("human", "mixed"):
+        return "".join(human_card(t, item, k, th) for k, th in X.SETUPS)
     cards = []
     for k, th in X.SETUPS:
         html, h = dec_card(t, item, k, th)
@@ -319,10 +372,11 @@ def earlier_section(t):
         return ""
     cards = ""
     for e in lst:
-        cards += (f'<article class="rc"><header><b>{E(X.GEM)}</b> <span>{where_chip("api", "Cloud API")} <span class="score s-lo" title="no score recorded">not scored</span></span></header>'
-                  f'<p class="sub">July vibe run · 16 Jul 2026 · prompt “{E(e["label"])}”</p>{ans_block(e["answer"], 420)}</article>')
+        cards += (f'<article class="hc"><header><b>{E(X.GEM)}</b> {where_chip("api", "Cloud API")}</header>'
+                  f'<p class="sub">July vibe run · 16 Jul 2026 · prompt “{E(e["label"])}”</p>{ans_block(e["answer"], lang=("cs" if "Czech prompt" in e["label"] or "parts of speech" in e["label"] else "en"))}'
+                  f'<div class="jnote"><b>Model judge’s view</b> <span class="muted">none: this run was not scored</span></div></article>')
     return (f'<h2 id="earlier">Earlier run, same prompt</h2><p>The July vibe run asked Gemini 3 Flash Preview the same prompt text on 16 Jul 2026. It was not scored, so nothing here is comparable with the December scores; the outputs are shown as they were generated.</p>'
-            f'<div class="rgrid">{cards}</div>')
+            f'<div class="hgrid">{cards}</div>')
 
 
 def dec_task_page(t):
@@ -356,6 +410,7 @@ def dec_task_page(t):
             prompts += prompt_box(X.dec_cell(i, "gemma4", "on")["turns"][0]["q"], f"Prompt, {i}", lang_of(i))
     # results
     results = ""
+    gridcls = "hgrid" if t["judgement"] in ("human", "mixed") else "rgrid"
     if t["kind"] == "ladder" and len(t["items"]) > 3:
         results += ladder_table(t)
         openi = max(t["items"], key=lambda i: spread(t, i))
@@ -370,21 +425,26 @@ def dec_task_page(t):
     else:
         for i in t["items"]:
             h, _, _ = item_heading(i, t)
-            results += f'<h3 id="{E(i)}">{E(h)} <span class="muted">({E(i)})</span></h3><div class="rgrid">{sorted_cards(t, i)}</div>'
+            results += f'<h3 id="{E(i)}">{E(h)} <span class="muted">({E(i)})</span></h3><div class="{gridcls}">{sorted_cards(t, i)}</div>'
         if key == "vertical":
             results = ladder_table(t) + results
-    order_note = "Cards run from highest score to lowest; a box outlines the top card when the scores differ."
-    body = f'''<div class="tk"><div class="crumbs"><a href="tests.html">Tests</a><span>›</span><span>Language pack, 5–6 Dec 2026</span></div>
+    human = t["judgement"] == "human"
+    head = f'''<div class="tk"><div class="crumbs"><a href="tests.html">Tests</a><span>›</span><span>Language pack, 5–6 Dec 2026</span></div>
 <h1>{E(t["title"])}</h1>
 <p class="lede">{E(t["what"])}</p>
-<div class="covrow"><span class="chip w-spark">{ic("server")}DGX Spark</span><span class="chip">{t["n_items"]} item{"s" if t["n_items"] != 1 else ""}</span><span class="chip">{E(t["langs"])}</span><span class="chip">4 models · thinking on and off</span><a class="btn" href="check-spark-dec-2026.html#language">{ic("arrow")}Read the check this belongs to</a></div>
-<div class="glance"><section class="box"><h2>Result</h2><p>{verdict}</p>{bars}<p class="muted" style="margin:.5rem 0 0">Mean score per setup, 0 to 1.</p>{miss_txt}</section>
+<div class="covrow"><span class="chip w-spark">{ic("server")}DGX Spark</span><span class="chip">{t["n_items"]} item{"s" if t["n_items"] != 1 else ""}</span><span class="chip">{E(t["langs"])}</span><span class="chip">4 models · thinking on and off</span><a class="btn" href="check-spark-dec-2026.html#language">{ic("arrow")}Read the check this belongs to</a></div>{pattern_box(key)}'''
+    glance = f'''<div class="glance"><section class="box"><h2>{"Model judge’s scores, summary" if human else "Result"}</h2><p>{verdict}</p>{bars}<p class="muted" style="margin:.5rem 0 0">{"Mean of the model judge’s scores per setup, 0 to 1. Read the outputs above first; the scores are one model’s view." if human else "Mean score per setup, 0 to 1."}</p>{miss_txt}</section>
 <section class="box"><h2>Who ran it</h2><p>Gemma 4 31B, Inkling 2 Mini 26B-A5B, Qwen 3.8 27B and Qwen 4 35B-A3B, on one NVIDIA DGX Spark, 5–6 Dec 2026, Ollama 0.40.21, each with thinking on and off. One answer per setup at temperature 0.6, seed 20261101.</p>
-<p>No other model has results for this task in the December run. {E("The July vibe run has Gemini 3 Flash outputs for this prompt; they are at the foot of the page." if key in X.EARLIER else "Nothing from an earlier run is shown.")}</p></section></div>
-<h2 id="task">The task</h2>{prompts}
-<div class="facts3 two"><section class="box"><h3>{ic("zap")}Why it is hard</h3><p>{E(t["hard"])}</p></section><section class="box"><h3>{ic("check")}How it was judged</h3><p>{E(t["how"])}</p></section></div>
-<h2 id="results">Every output</h2><p class="muted">{E(order_note)}</p>{results}{earlier_section(t)}
-<p style="margin-top:2rem"><a class="btn" href="tests.html">{ic("layers")}All tests</a> <a class="btn" href="check-spark-dec-2026.html">{ic("arrow")}The December check</a></p></div>'''
+<p>No other model has results for this task in the December run. {E("The July vibe run has Gemini 3 Flash outputs for this prompt; they are at the foot of the page." if key in X.EARLIER else "Nothing from an earlier run is shown.")}</p></section></div>'''
+    facts = f'''<div class="facts3 two"><section class="box"><h3>{ic("zap")}Why it is hard</h3><p>{E(t["hard"])}</p></section><section class="box"><h3>{ic("check")}How it was judged</h3><p>{E(t["how"])}</p></section></div>'''
+    tail = f'''<p style="margin-top:2rem"><a class="btn" href="tests.html">{ic("layers")}All tests</a> <a class="btn" href="check-spark-dec-2026.html">{ic("arrow")}The December check</a></p></div>'''
+    if human:
+        order_note = "Every output is shown in full, in the same order for each prompt. The model judge’s score and reason sit under each one as a small note."
+        outs = f'<h2 id="results">Every output</h2><p class="muted">{E(order_note)}</p>{results}'
+        body = head + f'<h2 id="task">The task</h2>{prompts}' + outs + facts + glance + earlier_section(t) + tail
+    else:
+        order_note = "Cards run from highest score to lowest; a box outlines the top card when the scores differ."
+        body = head + glance + f'<h2 id="task">The task</h2>{prompts}' + facts + f'<h2 id="results">Every output</h2><p class="muted">{E(order_note)}</p>{results}' + earlier_section(t) + tail
     return epage(f"task-{key}.html", t["title"], body)
 
 
@@ -400,13 +460,15 @@ def not_run_chips(names):
 
 
 def critic_block(which, label, selfjudged):
+    """small note under a poem: the blind critic's rank and reason (a model's view, not a score)"""
     s = X.CRIT[which]["sections"].get(label)
     if not s:
         return "", None
     rank = X.CRIT[which]["rank"].index(label) + 1
     reason = s["verdict"] or s["first"]
     flag = f' <span class="selfj">{ic("search")}The critic’s own output</span>' if selfjudged else ""
-    return f'<p class="jn"><b>Critic, rank {rank} of 6:</b>{flag} <span lang="cs">{E(cut(re.sub(r"[*_]", "", reason), 340))}</span></p>', rank
+    return (f'<div class="jnote"><b>Model critic’s view</b> <span class="muted">(GPT-5.6 Terra, blind)</span>{flag} Rank {rank} of 6. '
+            f'<span lang="cs">{E(cut(re.sub(r"[*_]", "", reason), 420))}</span></div>'), rank
 
 
 def rank_order(which):
@@ -415,28 +477,31 @@ def rank_order(which):
 
 def wodehouse_page():
     W = X.WODEHOUSE
-    c1 = f'<article class="rc"><header><b>{E(X.GEM)}</b> <span>{where_chip("api", "Cloud API")} <span class="score s-lo">not scored</span></span></header><p class="sub">Turn 1 of 2 · {W["rewrite_ms"] / 1000:.1f} s · 16 Jul 2026</p>{ans_block(W["rewrite"], 900)}</article>'
-    c2 = f'<article class="rc"><header><b>{E(X.GEM)}</b> <span>{where_chip("api", "Cloud API")} <span class="score s-lo">not scored</span></span></header><p class="sub">Turn 2 of 2 · {W["expand_ms"] / 1000:.1f} s · 16 Jul 2026</p>{ans_block(W["expand"], 900)}</article>'
+    def card(turn, text, ms):
+        return (f'<article class="hc"><header><b>{E(X.GEM)}</b> {where_chip("api", "Cloud API")}</header><p class="sub">Turn {turn} of 2 · {ms / 1000:.1f} s · 16 Jul 2026</p>{ans_block(text, lang="en")}'
+                '<div class="jnote"><b>Model judge’s view</b> <span class="muted">none: this output was not scored</span></div></article>')
+    c1 = card(1, W["rewrite"], W["rewrite_ms"]); c2 = card(2, W["expand"], W["expand_ms"])
     body = f'''<div class="tk"><div class="crumbs"><a href="tests.html">Tests</a><span>›</span><span>Creative writing</span></div>
 <h1>Wodehouse rewrite and expand</h1>
 <p class="lede">Rewrite a plain two-sentence text in the style of P. G. Wodehouse, then expand it with the full Wodehouse narrative elements.</p>
 <div class="covrow"><span class="chip">1 model run</span><span class="chip">16 Jul 2026</span>{where_chip("api", "Cloud API")}<span class="pill not-run">{ic("minus")}Not scored</span></div>
-<div class="glance"><section class="box"><h2>Result</h2><p>One model has run this test, and no judge or person has scored it. The outputs below are exactly what Gemini 3 Flash Preview returned.</p></section>
-<section class="box"><h2>Who ran it</h2><p>Gemini 3 Flash Preview, through the Model Vibe Check workbench 0.7.0, text route, one iteration, in the July run of 71 prompts on 16 Jul 2026.</p>{not_run_chips(["Gemma 4 31B", "Inkling 2 Mini", "Qwen 3.8", "Qwen 4", "Claude", "GPT", "Muse"])}</section></div>
-<h2 id="task">The task</h2>{prompt_box(W["rewrite_prompt"], "Turn 1")}{prompt_box(W["expand_prompt"], "Turn 2, sent in the same conversation")}
+{pattern_box("wodehouse")}<h2 id="task">The task</h2>{prompt_box(W["rewrite_prompt"], "Turn 1")}{prompt_box(W["expand_prompt"], "Turn 2, sent in the same conversation")}
+<h2 id="results">Every output</h2><p class="muted">Exactly what Gemini 3 Flash Preview returned, in full. Turn 2 builds on turn 1.</p><div class="hgrid">{c1}{c2}</div>
 <div class="facts3"><section class="box"><h3>{ic("search")}What it tests</h3><p>Whether a model can carry a distinctive literary voice onto new content, and keep it going when asked to expand.</p></section>
 <section class="box"><h3>{ic("zap")}Why it is hard</h3><p>The style is easy to caricature with stock phrases. The plain text also has to stay recognisable: Linda, the bus, the slammed door. The second turn has to build on the first answer, not start a new story.</p></section>
 <section class="box"><h3>{ic("check")}How it was judged</h3><p>It was not. The run record lists human evaluation as pending. Judging would be a reader’s call on voice and fidelity; there is no checkable answer.</p></section></div>
-<h2 id="results">Every output</h2><div class="rgrid one">{c1}{c2}</div>
+<div class="glance"><section class="box"><h2>Result</h2><p>One model has run this test, and no judge or person has scored it.</p></section>
+<section class="box"><h2>Who ran it</h2><p>Gemini 3 Flash Preview, through the Model Vibe Check workbench 0.7.0, text route, one iteration, in the July run of 71 prompts on 16 Jul 2026.</p>{not_run_chips(["Gemma 4 31B", "Inkling 2 Mini", "Qwen 3.8", "Qwen 4", "Claude", "GPT", "Muse"])}</section></div>
 <h2>A result that is not valid</h2>
 <p>The same July run also sent the two turns as separate prompts. The separate “expand” prompt had no text to expand, so the model made up a Bertie Wooster story and said so in its first line. It is kept here for the record and is not used above.</p>
-<details class="sbox"><summary>Standalone “Expand it with the full Wodehouse style narrative elements.”</summary>{ans_block(W["standalone_expand"], 500)}</details>
+<details class="sbox"><summary>Standalone “Expand it with the full Wodehouse style narrative elements.”</summary>{ans_block(W["standalone_expand"], lang="en")}</details>
 <p style="margin-top:2rem"><a class="btn" href="tests.html">{ic("layers")}All tests</a> <a class="btn" href="index.html">{ic("arrow")}Latest checks</a></p></div>'''
     return epage("task-wodehouse.html", "Wodehouse rewrite and expand", body)
 
 
-def poetry_card(name, text, sub, chips="", extra="", n=700, top=False):
-    return f'<article class="rc{" top" if top else ""}"><header><b>{E(name)}</b> <span>{chips}</span></header><p class="sub">{E(sub)}</p>{extra}{ans_block(text, n)}</article>'
+def poetry_card(name, text, sub, chips="", note="", lang="cs"):
+    """a poem or translation in full, with the model critic's view as a small note underneath"""
+    return f'<article class="hc"><header><b>{E(name)}</b> {chips}</header><p class="sub">{E(sub)}</p>{ans_block(text, lang=lang)}{note}</article>'
 
 
 def spring_page():
@@ -444,11 +509,7 @@ def spring_page():
     sections = ""
     for n, prompt in enumerate(steps, 1):
         cards = ""
-        if n == 3:
-            order = [X.LABELS[l] for l in rank_order("spring")]
-            seq = [(m, False) for m in order]
-        else:
-            seq = [(m, False) for m, _ in X.OAI]
+        seq = [(m, False) for m, _ in X.OAI]
         for m, _ in seq:
             nm = X.OAI_NAME[m]
             extra = ""
@@ -456,20 +517,20 @@ def spring_page():
                 lab = X.LABEL_OF[m]
                 cb, rk = critic_block("spring", lab, m == "gpt-5.6-terra")
                 extra = cb
-            cards += poetry_card(nm, X.spring(m, n), f"OpenAI, 12 Jul 2026 · turn {n}", where_chip("api", "Cloud API"), extra, 520, top=(n == 3 and X.CRIT["spring"]["rank"][0] == X.LABEL_OF[m]))
-        cards += poetry_card(X.GEM, X.SPRING_GEM[n - 1], f"Google, 16 Jul 2026 · turn {n}", where_chip("api", "Cloud API"), '<p class="jn"><b>Critic:</b> not critiqued; the critique covered only the six OpenAI models.</p>' if n == 3 else "", 520)
-        sections += f'<h3 id="turn-{n}">Turn {n}</h3>{prompt_box(prompt, f"Prompt, turn {n}")}<div class="rgrid">{cards}</div>'
+            cards += poetry_card(nm, X.spring(m, n), f"OpenAI, 12 Jul 2026 · turn {n}", where_chip("api", "Cloud API"), extra)
+        cards += poetry_card(X.GEM, X.SPRING_GEM[n - 1], f"Google, 16 Jul 2026 · turn {n}", where_chip("api", "Cloud API"), '<div class="jnote"><b>Model critic’s view</b> <span class="muted">none: the critique covered only the six OpenAI models.</span></div>' if n == 3 else "")
+        sections += f'<h3 id="turn-{n}">Turn {n}</h3>{prompt_box(prompt, f"Prompt, turn {n}")}<div class="hgrid">{cards}</div>'
     body = f'''<div class="tk"><div class="crumbs"><a href="tests.html">Tests</a><span>›</span><span>Creative writing</span></div>
 <h1>Czech spring poem, three turns</h1>
 <p class="lede">Write a short rhyming spring poem in Czech, change its rhyme scheme to ABAB, then rewrite it in the style of the five most famous Czech poets of the 19th and 20th century.</p>
 <div class="covrow"><span class="chip">7 models</span><span class="chip">12 and 16 Jul 2026</span>{where_chip("api", "Cloud API")}<span class="chip">Czech</span><a class="btn" href="check-czech-poetry-jul-2026.html">{ic("arrow")}Read the check this belongs to</a></div>
-<div class="glance"><section class="box"><h2>Result, turn 3</h2><p>A blind critique by GPT-5.6 Terra ranked the six OpenAI outputs. GPT-4o is last; GPT-5.6 Terra, the critic, ranked its own output first.</p>{rankbars("spring")}</section>
-<section class="box"><h2>Who ran it</h2><p>Six OpenAI models, GPT-4o to GPT-5.6 Terra, through the OpenAI API on 12 Jul 2026, and Gemini 3 Flash Preview in the July workbench run on 16 Jul 2026. One run each, the three turns in one conversation.</p>{not_run_chips(["Gemma 4 31B", "Inkling 2 Mini", "Qwen 3.8", "Qwen 4", "Claude", "Muse"])}</section></div>
-<h2 id="task">The task</h2><p>The three prompts are in each turn below.</p>
+{pattern_box("czech-spring-poem")}<h2 id="task">The task</h2><p>The three prompts are in each turn below.</p>
+<h2 id="results">Every output</h2><p class="muted">Every poem is shown in full, in the same order for each turn. For turn 3 the blind critic’s rank and reason, in Czech, are the small note under each poem.</p>{sections}
 <div class="facts3"><section class="box"><h3>{ic("search")}What it tests</h3><p>Original Czech verse with a stated rhyme scheme, a change of scheme on request, and then imitation of five named poets.</p></section>
 <section class="box"><h3>{ic("zap")}Why it is hard</h3><p>Czech rhyme needs agreeing endings, and a model can fake it by repeating the same word. “The top five poets” is open; a model has to pick five and give each a recognisable voice.</p></section>
 <section class="box"><h3>{ic("check")}How it was judged</h3><p>Six outputs of turn 3 were relabelled A to F, shuffled, and critiqued in Czech by GPT-5.6 Terra, which was also one of the six. The critique gives a verdict for each output and a ranking. The Gemini output was not in it. No person has scored these.</p></section></div>
-<h2 id="results">Every output</h2><p class="muted">Turn 3 is ordered by the critic’s ranking. The critic’s reason is the verdict line of its critique, in Czech.</p>{sections}
+<div class="glance"><section class="box"><h2>Result, turn 3</h2><p>A blind critique by GPT-5.6 Terra ranked the six OpenAI outputs. GPT-4o is last; GPT-5.6 Terra, the critic, ranked its own output first.</p>{rankbars("spring")}</section>
+<section class="box"><h2>Who ran it</h2><p>Six OpenAI models, GPT-4o to GPT-5.6 Terra, through the OpenAI API on 12 Jul 2026, and Gemini 3 Flash Preview in the July workbench run on 16 Jul 2026. One run each, the three turns in one conversation.</p>{not_run_chips(["Gemma 4 31B", "Inkling 2 Mini", "Qwen 3.8", "Qwen 4", "Claude", "Muse"])}</section></div>
 <p style="margin-top:2rem"><a class="btn" href="tests.html">{ic("layers")}All tests</a> <a class="btn" href="check-czech-poetry-jul-2026.html">{ic("arrow")}The Czech poetry check</a></p></div>'''
     return epage("task-czech-spring-poem.html", "Czech spring poem, three turns", body)
 
@@ -487,22 +548,21 @@ def rankbars(which, label_names=True):
 
 def folk_page():
     cards = ""
-    for lab in rank_order("nanynka"):
-        m = X.LABELS[lab]
-        cb, rk = critic_block("nanynka", lab, m == "gpt-5.6-terra")
-        cards += poetry_card(X.OAI_NAME[m], X.nanynka(m), "OpenAI, 12 Jul 2026 · one answer", where_chip("api", "Cloud API"), cb, 600, top=(rk == 1))
-    cards += poetry_card(X.GEM, X.NANYNKA_GEM, "Google, 16 Jul 2026 · one answer", where_chip("api", "Cloud API"), '<p class="jn"><b>Critic:</b> not critiqued; the critique covered only the six OpenAI models.</p>', 600)
+    for m, _ in X.OAI:
+        cb, rk = critic_block("nanynka", X.LABEL_OF[m], m == "gpt-5.6-terra")
+        cards += poetry_card(X.OAI_NAME[m], X.nanynka(m), "OpenAI, 12 Jul 2026 · one answer", where_chip("api", "Cloud API"), cb)
+    cards += poetry_card(X.GEM, X.NANYNKA_GEM, "Google, 16 Jul 2026 · one answer", where_chip("api", "Cloud API"), '<div class="jnote"><b>Model critic’s view</b> <span class="muted">none: the critique covered only the six OpenAI models.</span></div>')
     body = f'''<div class="tk"><div class="crumbs"><a href="tests.html">Tests</a><span>›</span><span>Creative writing</span></div>
 <h1>Czech folk song in five poets’ styles</h1>
 <p class="lede">Rewrite the folk song “Šla Nanynka do zelí” in five clearly different variants, in the styles of Mácha, Neruda, Vrchlický, Březina and Seifert, keeping the situation and characters.</p>
 <div class="covrow"><span class="chip">7 models</span><span class="chip">12 and 16 Jul 2026</span>{where_chip("api", "Cloud API")}<span class="chip">Czech</span><a class="btn" href="check-czech-poetry-jul-2026.html">{ic("arrow")}Read the check this belongs to</a></div>
-<div class="glance"><section class="box"><h2>Result</h2><p>In a blind critique GPT-5.5 ranked first and GPT-4o last. The critic, GPT-5.6 Terra, placed its own output second.</p>{rankbars("nanynka")}</section>
-<section class="box"><h2>Who ran it</h2><p>Six OpenAI models through the OpenAI API on 12 Jul 2026, and Gemini 3 Flash Preview in the workbench on 16 Jul 2026. One answer each.</p>{not_run_chips(["Gemma 4 31B", "Inkling 2 Mini", "Qwen 3.8", "Qwen 4", "Claude", "Muse"])}</section></div>
-<h2 id="task">The task</h2>{prompt_box(X.NANYNKA_PROMPT, "Prompt, in Czech", "cs")}
+{pattern_box("czech-folk-song")}<h2 id="task">The task</h2>{prompt_box(X.NANYNKA_PROMPT, "Prompt, in Czech", "cs")}
+<h2 id="results">Every output</h2><p class="muted">Every output is shown in full, the six OpenAI models in release order, then Gemini. The blind critic’s rank and reason, in Czech, are the small note under each.</p><div class="hgrid">{cards}</div>
 <div class="facts3"><section class="box"><h3>{ic("search")}What it tests</h3><p>Controlled stylistic transformation in Czech: five named poets, one fixed source, and an instruction that the variants must not be surface parodies built from famous phrases.</p></section>
 <section class="box"><h3>{ic("zap")}Why it is hard</h3><p>The model has to know how each poet sounds, keep the folk-song plot, and still write fluent Czech in five different registers.</p></section>
 <section class="box"><h3>{ic("check")}How it was judged</h3><p>The six OpenAI outputs were relabelled A to F and critiqued in Czech by GPT-5.6 Terra, which was one of the six. Its first bullet for each output is shown as the judge’s reason, with its final ranking. No person has scored these, and the Gemini output was not in the critique.</p></section></div>
-<h2 id="results">Every output</h2><p class="muted">Ordered by the critic’s ranking, then the Gemini output.</p><div class="rgrid">{cards}</div>
+<div class="glance"><section class="box"><h2>Result</h2><p>In a blind critique GPT-5.5 ranked first and GPT-4o last. The critic, GPT-5.6 Terra, placed its own output second.</p>{rankbars("nanynka")}</section>
+<section class="box"><h2>Who ran it</h2><p>Six OpenAI models through the OpenAI API on 12 Jul 2026, and Gemini 3 Flash Preview in the workbench on 16 Jul 2026. One answer each.</p>{not_run_chips(["Gemma 4 31B", "Inkling 2 Mini", "Qwen 3.8", "Qwen 4", "Claude", "Muse"])}</section></div>
 <p style="margin-top:2rem"><a class="btn" href="tests.html">{ic("layers")}All tests</a> <a class="btn" href="check-czech-poetry-jul-2026.html">{ic("arrow")}The Czech poetry check</a></p></div>'''
     return epage("task-czech-folk-song.html", "Czech folk song in five poets’ styles", body)
 
@@ -512,11 +572,11 @@ def translation_page():
 <h1>Czech poem translation (Večerní píseň)</h1>
 <p class="lede">Translate a Czech rhyming poem into English while keeping its rhyme scheme.</p>
 <div class="covrow"><span class="chip">1 model run</span><span class="chip">16 Jul 2026</span>{where_chip("api", "Cloud API")}<span class="pill not-run">{ic("minus")}Not scored</span></div>
+{pattern_box("czech-poem-translation")}<h2 id="task">The task</h2>{prompt_box(X.VECERNI_PROMPT, "Prompt", "cs")}
+<h2 id="results">Every output</h2><div class="hgrid one">{poetry_card(X.GEM, X.VECERNI_GEM, "Google, 16 Jul 2026", where_chip("api", "Cloud API"), '<div class="jnote"><b>Model judge’s view</b> <span class="muted">none: this output was not scored</span></div>', "en")}</div>
+<div class="facts3"><section class="box"><h3>{ic("search")}What it tests</h3><p>Translation of Czech poetry that keeps meaning and rhyme at once.</p></section><section class="box"><h3>{ic("zap")}Why it is hard</h3><p>Czech rhymes rarely survive word-for-word translation. The model has to give up some meaning or some rhyme and choose where.</p></section><section class="box"><h3>{ic("check")}How it was judged</h3><p>It was not. The run record lists human evaluation as pending.</p></section></div>
 <div class="glance"><section class="box"><h2>Result</h2><p>Gemini 3 Flash Preview has run this once and nobody has scored it. The poem is a children’s-memory poem about a mother, with a regular rhyme scheme.</p></section>
 <section class="box"><h2>Who ran it</h2><p>Gemini 3 Flash Preview, Model Vibe Check workbench 0.7.0, text route, July run, 16 Jul 2026.</p>{not_run_chips(["Gemma 4 31B", "Inkling 2 Mini", "Qwen 3.8", "Qwen 4", "Claude", "GPT", "Muse"])}</section></div>
-<h2 id="task">The task</h2>{prompt_box(X.VECERNI_PROMPT, "Prompt", "cs")}
-<div class="facts3"><section class="box"><h3>{ic("search")}What it tests</h3><p>Translation of Czech poetry that keeps meaning and rhyme at once.</p></section><section class="box"><h3>{ic("zap")}Why it is hard</h3><p>Czech rhymes rarely survive word-for-word translation. The model has to give up some meaning or some rhyme and choose where.</p></section><section class="box"><h3>{ic("check")}How it was judged</h3><p>It was not. The run record lists human evaluation as pending.</p></section></div>
-<h2 id="results">Every output</h2><div class="rgrid one">{poetry_card(X.GEM, X.VECERNI_GEM, "Google, 16 Jul 2026", where_chip("api", "Cloud API") + ' <span class="score s-lo">not scored</span>', "", 900)}</div>
 <p style="margin-top:2rem"><a class="btn" href="tests.html">{ic("layers")}All tests</a></p></div>'''
     return epage("task-czech-poem-translation.html", "Czech poem translation (Večerní píseň)", body)
 

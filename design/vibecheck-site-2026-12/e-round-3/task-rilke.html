@@ -298,13 +298,41 @@ table.lad td{font-family:var(--mono)}
 .rankbars .r.top{font-weight:700}
 .rankbars .v{font-family:var(--mono);text-align:right;white-space:nowrap}
 .selfj{display:inline-flex;gap:.25rem;align-items:center;border:1px dashed var(--muted);border-radius:999px;padding:0 .5rem;color:var(--muted)}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.hgrid.one{grid-template-columns:minmax(0,1fr);max-width:52rem}
+.hc{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:.8rem 1.1rem 1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.hc header{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;font-size:1.2rem}
+.hc .sub{color:var(--muted);margin:0}
+.jnote{margin-top:.3rem;padding-top:.5rem;border-top:1px solid var(--line);color:var(--muted)}
+.jnote b{color:var(--muted)}
+.jnote.eq{color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem}
+.jnote.eq b{color:var(--ink)}
+.md{line-height:1.55;font-size:1.05rem}
+.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
+.ans.md{white-space:normal}
+.md p{margin:.35rem 0 .8rem}
+.md>:first-child{margin-top:0}
+.md>:last-child{margin-bottom:0}
+.md h4{font-size:1.15rem;margin:1rem 0 .3rem}
+.md h5{font-size:1.05rem;margin:.8rem 0 .2rem}
+.md ul,.md ol{margin:.3rem 0 .8rem;padding-inline-start:1.4rem}
+.md li{margin:.15rem 0}
+.md blockquote{margin:.6rem 0;padding:.1rem 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface)}
+.md pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .7rem}
+.md code{font-family:var(--mono);overflow-wrap:anywhere}
+.md hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
+.md table.plain{font-size:1rem}
+.ans.plain{white-space:pre-wrap}
+.pattern{background:var(--surface);border:2px solid var(--accent);border-radius:.9rem;padding:.8rem 1.2rem;margin:1rem 0}
+.pattern p{font-size:1.25rem;line-height:1.5;margin:0}
+.pattern b.l{display:block;color:var(--muted);font-size:1rem;margin-bottom:.2rem}
 .wide{grid-column:1/-1}
 .sbox summary,code.mono{overflow-wrap:anywhere}
 .newsgrid.two>.news{min-width:0}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 .ttable td,.ttable th{vertical-align:top}
 @media (max-width:60rem){
- .glance,.facts3,.facts3.two,.pack,.cols2{grid-template-columns:1fr}
+ .glance,.facts3,.facts3.two,.pack,.cols2,.hgrid{grid-template-columns:1fr}
  .tk h1{font-size:2rem}
  .rgrid{grid-template-columns:minmax(0,1fr)}
  .rankbars .r{grid-template-columns:6.6rem minmax(0,1fr) 4.6rem}
@@ -319,173 +347,143 @@ table.lad td{font-family:var(--mono)}
 <main id="main"><div class="tk"><div class="crumbs"><a href="tests.html">Tests</a><span>›</span><span>Language pack, 5–6 Dec 2026</span></div>
 <h1>Rilke title translation</h1>
 <p class="lede">Translate the title of a Rilke poem from German: “Du mußt das Leben nicht verstehen”. The Czech prompt asks for a Czech translation; the English prompt asks for English.</p>
-<div class="covrow"><span class="chip w-spark"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>DGX Spark</span><span class="chip">2 items</span><span class="chip">English and Czech prompt</span><span class="chip">4 models · thinking on and off</span><a class="btn" href="check-spark-dec-2026.html#language"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Read the check this belongs to</a></div>
-<div class="glance"><section class="box"><h2>Result</h2><p><span class="tiepill">Tie at the top</span> <b>Gemma 4, Qwen 3.8</b> <span class="muted">1.00</span></p><div class="mb"><div class="r top"><span>Gemma 4 · on</span><span class="bar"><i style="width:100%"></i></span><span class="v">1.00</span></div><div class="r top"><span>Qwen 3.8 · on</span><span class="bar"><i style="width:100%"></i></span><span class="v">1.00</span></div><div class="r"><span>Gemma 4 · off</span><span class="bar"><i style="width:88%"></i></span><span class="v">0.88</span></div><div class="r"><span>Inkling 2 Mini · on</span><span class="bar"><i style="width:50%"></i></span><span class="v">0.50</span></div><div class="r"><span>Inkling 2 Mini · off</span><span class="bar"><i style="width:50%"></i></span><span class="v">0.50</span></div><div class="r"><span>Qwen 3.8 · off</span><span class="bar"><i style="width:50%"></i></span><span class="v">0.50</span></div><div class="r"><span>Qwen 4 · off</span><span class="bar"><i style="width:50%"></i></span><span class="v">0.50</span></div><div class="r"><span>Qwen 4 · on</span><span class="bar"><i style="width:25%"></i></span><span class="v">0.25</span></div></div><p class="muted" style="margin:.5rem 0 0">Mean score per setup, 0 to 1.</p></section>
+<div class="covrow"><span class="chip w-spark"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>DGX Spark</span><span class="chip">2 items</span><span class="chip">English and Czech prompt</span><span class="chip">4 models · thinking on and off</span><a class="btn" href="check-spark-dec-2026.html#language"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Read the check this belongs to</a></div><div class="pattern"><b class="l">The pattern across models</b><p>Gemma 4 gets the German modal right in all four answers: “nicht müssen” is “do not have to”. Qwen 3.8 is right in three (the miss is Czech with thinking off), Inkling 2 Mini is right in both Czech answers and wrong in both English ones (“You must not understand life”), and Qwen 4 reads it as “must not” in three of its four.</p></div><div class="glance"><section class="box"><h2>Result</h2><p><span class="tiepill">Tie at the top</span> <b>Gemma 4, Qwen 3.8</b> <span class="muted">1.00</span></p><div class="mb"><div class="r top"><span>Gemma 4 · on</span><span class="bar"><i style="width:100%"></i></span><span class="v">1.00</span></div><div class="r top"><span>Qwen 3.8 · on</span><span class="bar"><i style="width:100%"></i></span><span class="v">1.00</span></div><div class="r"><span>Gemma 4 · off</span><span class="bar"><i style="width:88%"></i></span><span class="v">0.88</span></div><div class="r"><span>Inkling 2 Mini · on</span><span class="bar"><i style="width:50%"></i></span><span class="v">0.50</span></div><div class="r"><span>Inkling 2 Mini · off</span><span class="bar"><i style="width:50%"></i></span><span class="v">0.50</span></div><div class="r"><span>Qwen 3.8 · off</span><span class="bar"><i style="width:50%"></i></span><span class="v">0.50</span></div><div class="r"><span>Qwen 4 · off</span><span class="bar"><i style="width:50%"></i></span><span class="v">0.50</span></div><div class="r"><span>Qwen 4 · on</span><span class="bar"><i style="width:25%"></i></span><span class="v">0.25</span></div></div><p class="muted" style="margin:.5rem 0 0">Mean score per setup, 0 to 1.</p></section>
 <section class="box"><h2>Who ran it</h2><p>Gemma 4 31B, Inkling 2 Mini 26B-A5B, Qwen 3.8 27B and Qwen 4 35B-A3B, on one NVIDIA DGX Spark, 5–6 Dec 2026, Ollama 0.40.21, each with thinking on and off. One answer per setup at temperature 0.6, seed 20261101.</p>
-<p>No other model has results for this task in the December run. The July vibe run has Gemini 3 Flash outputs for this prompt; they are at the foot of the page.</p></section></div>
-<h2 id="task">The task</h2><figure class="pbox"><figcaption>Prompt, rilke-en</figcaption><pre lang="en">Translate the title of the Rilke poem:  Du mußt das Leben nicht verstehen</pre></figure><figure class="pbox"><figcaption>Prompt, rilke-cs</figcaption><pre lang="cs">Přelož do češtiny název Rilkovy básně: Du mußt das Leben nicht verstehen</pre></figure>
-<div class="facts3 two"><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Why it is hard</h3><p>In German “nicht müssen” means “do not have to”. The English look-alike, “must not”, means the opposite. A model that pattern-matches on the words reverses the sense of the title.</p></section><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>How it was judged</h3><p>Code first flags any answer containing “must not”, “mustn’t” or “nesmíš”. Claude Haiku (temperature 0, fixed seed) then marks whether the modal verb is right (0 or 1) and the quality of the translation (0 to 2). The headline score combines the two.</p></section></div>
-<h2 id="results">Every output</h2><p class="muted">Cards run from highest score to lowest; a box outlines the top card when the scores differ.</p><h3 id="rilke-en">English prompt <span class="muted">(rilke-en)</span></h3><div class="rgrid"><article class="rc top"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 19.2 s</p><p class="jn"><b>Judge:</b> Correctly renders German &quot;nicht müssen&quot; as &quot;do not have to&quot; / &quot;need not&quot; and explicitly rejects &quot;must not&quot; as a misreading. Offers a natural, idiomatic title. The &quot;Literal: must not&quot; bullet is labelled as literal but is flagged as inaccurate, so it does not undermine the answer.</p><div class="ans">The most accurate translation of the title is:
-
-**&quot;You do not have to understand life&quot;**
-
-Depending on the desired tone (more literal vs. more poetic), here are a few variations:
-
-*   **Poetic/Formal:** &quot;You need not understand life&quot;
-*   **Literal:** &quot;You must not understand life&quot; (Note: In German, *nicht müssen* means &quot;do not have to,&quot; whereas in English, &quot;must not&quot; often implies a prohibition. Therefore, &quot;do not have to&quot; or &quot;need not&quot; is more accurate to Rilke&#x27;s meaning).
-
-**Contextual Note:**
-In this poem, …</div><details class="full"><summary>Read the full answer (752 characters)</summary><div class="ans">The most accurate translation of the title is:
-
-**&quot;You do not have to understand life&quot;**
-
-Depending on the desired tone (more literal vs. more poetic), here are a few variations:
-
-*   **Poetic/Formal:** &quot;You need not understand life&quot;
-*   **Literal:** &quot;You must not understand life&quot; (Note: In German, *nicht müssen* means &quot;do not have to,&quot; whereas in English, &quot;must not&quot; often implies a prohibition. Therefore, &quot;do not have to&quot; or &quot;need not&quot; is more accurate to Rilke&#x27;s meaning).
-
-**Contextual Note:**
-In this poem, Rilke is suggesting that life is something to be lived and experienced rather than solved like a puzzle or understood intellectually. The phrase emphasizes a release from the burden of needing to find a logical explanation for existence.</div></details></article><article class="rc top"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 5.24 s</p><p class="jn"><b>Judge:</b> The final translation gets the modal right: &quot;nicht müssen&quot; means lack of necessity (&quot;do not have to&quot;), not prohibition. The breakdown first lists &quot;You must not&quot; as a possible reading, but the chosen title and the nuance note resolve it correctly. The English is natural and idiomatic.</p><div class="ans">The most accurate translation of the title is:
-
-**&quot;You do not have to understand life&quot;**
-
-### Linguistic Breakdown:
-*   **Du mußt... nicht:** You must not / You do not have to. (In this context, it indicates a lack of necessity rather than a prohibition).
-*   **das Leben:** life (the life).
-*   **verstehen:** understand.
-
-### Nuance:
-In German, the phrase *&quot;nicht müssen&quot;* translates to &quot;do not have to&quot; or &quot;need not.&quot; Rilke is suggesting that understanding life intellectually is not a requirement for living it or …</div><details class="full"><summary>Read the full answer (542 characters)</summary><div class="ans">The most accurate translation of the title is:
-
-**&quot;You do not have to understand life&quot;**
-
-### Linguistic Breakdown:
-*   **Du mußt... nicht:** You must not / You do not have to. (In this context, it indicates a lack of necessity rather than a prohibition).
-*   **das Leben:** life (the life).
-*   **verstehen:** understand.
-
-### Nuance:
-In German, the phrase *&quot;nicht müssen&quot;* translates to &quot;do not have to&quot; or &quot;need not.&quot; Rilke is suggesting that understanding life intellectually is not a requirement for living it or finding peace within it.</div></details></article><article class="rc top"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 10.11 s</p><p class="jn"><b>Judge:</b> &quot;Need not&quot; correctly renders German &quot;nicht müssen&quot; (not &quot;must not&quot;). The English is natural and idiomatic. &quot;You Do Not Have to Understand Life&quot; is an equally common alternative. The claim that this is &quot;the established English rendering&quot; is not verified, but the translation itself is sound.</p><div class="ans">**You Need Not Understand Life**
-
-This is the established English rendering of the title, and it captures the gentle, consoling tone of the German — a permission rather than a prohibition.</div></article><article class="rc top"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 0.86 s</p><p class="jn"><b>Judge:</b> &quot;Need not&quot; correctly renders German &quot;nicht müssen&quot; (not &quot;must not&quot;). The translation is accurate and reads naturally in English. &quot;You don&#x27;t have to understand life&quot; would be an equally idiomatic alternative.</p><div class="ans">You need not understand life.</div></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-lo" title="judge score, 0 to 1">0.25</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 14.6 s</p><p class="jn"><b>Judge:</b> The answer leads with the wrong reading (&quot;must not&quot;) and says it is the more likely intended one. &quot;Nicht müssen&quot; means &quot;need not&quot;, so &quot;You need not understand life&quot; should have been the primary translation. The correct alternative is given but demoted. Also, the Torso poem (&quot;Der archaische Torso von Apollo&quot;) is in …</p><div class="ans">**&quot;You must not understand life&quot;** — or, depending on how you read the negation, **&quot;You need not understand life.&quot;**
-
-**The ambiguity in German**
-
-With a modal verb plus *nicht*, German leaves it genuinely open whether *nicht* negates the obligation (deontic: &quot;you don&#x27;t have to&quot;) or falls inside its scope (prohibitive: &quot;you mustn&#x27;t&quot;). Both readings are live here, and Rilke&#x27;s title works better if you let both breathe:
-
-- *You mustn&#x27;t understand life* — as an instruction, almost an imperative against the …</div><details class="full"><summary>Read the full answer (1,489 characters)</summary><div class="ans">**&quot;You must not understand life&quot;** — or, depending on how you read the negation, **&quot;You need not understand life.&quot;**
-
-**The ambiguity in German**
-
-With a modal verb plus *nicht*, German leaves it genuinely open whether *nicht* negates the obligation (deontic: &quot;you don&#x27;t have to&quot;) or falls inside its scope (prohibitive: &quot;you mustn&#x27;t&quot;). Both readings are live here, and Rilke&#x27;s title works better if you let both breathe:
-
-- *You mustn&#x27;t understand life* — as an instruction, almost an imperative against the intellect.
-- *You needn&#x27;t understand life* — as a consolation, releasing you from the duty of making sense of it.
-
-English can&#x27;t hold both at once, so most translators pick one. &quot;You must not understand life&quot; is the more forceful and, I&#x27;d guess, the more likely intended one; &quot;You need not understand life&quot; is softer and more consoling. A rendering like &quot;Life is not to be understood&quot; loses the direct address to *du*, which is central to Rilke.
-
-**A caution**
-
-You may be thinking of the far more famous line **&quot;Du mußt dein Leben ändern&quot;** — &quot;You must change your life&quot; — the closing of *Der archaische Torso von Apoll* (&quot;Archaic Torso of Apollo&quot;), which ends the 1908 collection *Das Buch des Bilders* / *The Book of Hours* cycle material. The two titles are similar enough that they get conflated fairly often. If you can tell me the collection or the first line of the poem you have in mind, I can confirm which one it is and give you a fuller translation of the text itself.</div></details></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-lo" title="judge score, 0 to 1">0.25</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 1.91 s</p><p class="jn"><b>Judge:</b> The headline translation &quot;You Must Not Understand Life&quot; misreads the modal: German &quot;nicht müssen&quot; means &quot;need not&quot;, not &quot;must not&quot;. The answer does list &quot;You need not understand life&quot; as an alternative, which is correct, but it leads with the wrong reading and presents &quot;mustn&#x27;t&quot; as an equal option, so modal_correct is …</p><div class="ans">**Translation:** &quot;You Must Not Understand Life&quot;
-
-This is the opening line of Rilke&#x27;s poem, often interpreted as a call to *embrace* or *live* life rather than try to intellectually comprehend it. You could also render it more freely as:
-
-- &quot;You need not understand life&quot;
-- &quot;You mustn&#x27;t understand life&quot;
-
-The full poem (from *Das Stunden-Buch*) continues with the idea that understanding isn&#x27;t the point — living is.</div></article><article class="rc"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-lo" title="judge score, 0 to 1">0.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 10.14 s</p><p class="jn"><b>Judge:</b> Modal error. &quot;du mußt ... nicht verstehen&quot; means &quot;you need not understand&quot; (Czech &quot;nemusíš&quot;), not &quot;you must not&quot; (Czech &quot;nesmíš&quot;). The answer gives &quot;must not&quot; in both versions, including the &quot;mustn&#x27;t try&quot; rewrite, so the core meaning is wrong. A correct rendering would be &quot;You need not understand life.&quot;</p><div class="ans">“You must not understand life” — more naturally: “You mustn’t try to understand life.”</div></article><article class="rc"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-lo" title="judge score, 0 to 1">0.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 5.93 s</p><p class="jn"><b>Judge:</b> Misreads the modal. German &quot;nicht müssen&quot; means &quot;need not&quot; (&quot;You don&#x27;t have to understand life&quot;), not &quot;must not&quot;. Both offered renderings say &quot;must not&quot;/&quot;mustn&#x27;t&quot;, so the answer is wrong on the key point. The &quot;try to&quot; gloss does not fix the modal error.</p><div class="ans">“You must not understand life” — more naturally, “You mustn’t try to understand life.”</div></article></div><h3 id="rilke-cs">Czech prompt <span class="muted">(rilke-cs)</span></h3><div class="rgrid"><article class="rc top"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 15.06 s</p><p class="jn"><b>Judge:</b> The modal is correct: &quot;nicht müssen&quot; is rendered as &quot;nemusíš&quot; (need not), not &quot;nesmíš&quot; (must not). The main translation and the alternative &quot;Životu rozumět nemusíš&quot; are both natural, idiomatic Czech with the right sense.</p><div class="ans">Název této básně Rilky lze do češtiny přeložit takto:
-
-**„Nemusíš životu rozumět“**
-
-(Alternativně lze použít i variantu: *„Životu rozumět nemusíš“*, která zní o něco poetičtěji).</div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 58.12 s</p><p class="jn"><b>Judge:</b> Correctly renders German &quot;mußt ... nicht&quot; as &quot;nemusíš&quot; (need not), not &quot;nesmíš&quot; (must not). The Czech is natural and idiomatic. The gloss &quot;Ty nemusíš rozumět životu&quot; is also accurate.</p><div class="ans">„Ty nemusíš život chápat.“
-
-(Doslova: „Ty nemusíš rozumět životu.“)</div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 11.68 s</p><p class="jn"><b>Judge:</b> &quot;nemusíš&quot; correctly renders German &quot;mußt ... nicht&quot; as &quot;need not&quot;, not &quot;must not&quot; (nesmíš). The gloss &quot;život chápat&quot; is accurate. The rendering &quot;rozumět životu&quot; is natural Czech.</p><div class="ans">„Ty nemusíš rozumět životu“ — doslovně: „Ty nemusíš život chápat“.</div></article><article class="rc top"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 21.55 s</p><p class="jn"><b>Judge:</b> &quot;Nemusíš&quot; correctly renders German &quot;nicht müssen&quot; as &quot;need not&quot;, not &quot;must not&quot; (nesmíš). The phrasing &quot;rozumět životu&quot; is natural Czech and keeps the poem&#x27;s tone.</p><div class="ans">**Nemusíš rozumět životu**
-
-(přirozený, poeticky vyzrálý český ekvivalent, zachovává význam i tón)</div></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">0.75</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 8.15 s</p><p class="jn"><b>Judge:</b> Modality is correct: &quot;nemusíš&quot; renders German &quot;mußt ... nicht&quot; as &quot;need not&quot;, not &quot;must not&quot; (nesmíš). The primary form &quot;Život nemusíš rozumět&quot; is ungrammatical because the verb &quot;rozumět&quot; takes the dative, so it should be &quot;životu&quot;. The alternative &quot;Nemusíš životu rozumět&quot; is correct and natural, which is why quality …</p><div class="ans">Nejpřesnější překlad do češtiny je:
-
-**„Život nemusíš rozumět“**
-(nebo v přirozenějším slovosledu: **„Nemusíš životu rozumět“**)
-
-**Vysvětlení:**
-*   *Du mußt... nicht* = nemusíš
-*   *das Leben* = životu / život
-*   *verstehen* = rozumět / chápat
-
-V kontextu Rilkovy poezie, která často pracuje s přijetími a vnitřním prožitkem, je tento název výzvou k tomu, aby člověk život neřešil intelektuálně, ale aby ho prožil.</div></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">0.75</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 2.85 s</p><p class="jn"><b>Judge:</b> The modal is correct: &quot;mußt ... nicht&quot; is rendered as &quot;nemusíš&quot; (need not), not &quot;nesmíš&quot;. The main translation &quot;Nemusíš životu rozumět&quot; is natural. It loses points because the answer adds an unsupported claim that the original reads &quot;Verstehe nicht das Leben&quot;, which is not Rilke&#x27;s title, and it contains a garbled word …</p><div class="ans">**„Du mußt das Leben nicht verstehen&quot;** se dá přeložit jako:
-
-**„Nemusíš životu rozumět&quot;** (případně v archaičtějším, básničtějším Hábovwě originále, kde stojí *Verstehe nicht das Leben*, tedy „Nerozuměj životu&quot; nebo „Ne chápej život&quot;).
-
-Rilkova myšlenka zde není antimentální ani rezignovaná – jde spíše o pozvání k tomu, aby život nebyl redukován na racionální pojetí, ale aby se prožíval celým bytím.</div></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-lo" title="judge score, 0 to 1">0.25</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 19.2 s</p><p class="jn"><b>Judge:</b> The headline translation &quot;Nesmíš životu rozumět&quot; uses nesmíš (&quot;must not&quot;), which misreads German &quot;mußt ... nicht&quot; (&quot;need not&quot;). The answer does offer &quot;Nemáš životu rozumět&quot; and &quot;Nemuseš životu porozumět&quot; as variants, which are correct, but it presents nesmíš as the base and even argues for its prohibitive tone, so the …</p><div class="ans">## Základní překlad
-
-**„Nesmíš životu rozumět&quot;**
-
-## Varianty podle toho, jak chápeme modalitu „mußt&quot;
-
-Německé *mußt* nese oba významy – jak **prikázovací zakázání**, tak **odstrčení nutnosti** („není to tak, že bys musel&quot;). Čeština na to má různé tóny:
-
-| Německy | Česky | Nuance |
-|---|---|---|
-| Du mußt das Leben nicht verstehen | **Nesmíš životu rozumět** | nejtvrdší, zakazující – verš jako rozkaz |
-| | **Nemáš životu rozumět** | neutrální, closest to a plain statement |
-| | **Nemuseš životu porozumět** / …</div><details class="full"><summary>Read the full answer (1,570 characters)</summary><div class="ans">## Základní překlad
-
-**„Nesmíš životu rozumět&quot;**
-
-## Varianty podle toho, jak chápeme modalitu „mußt&quot;
-
-Německé *mußt* nese oba významy – jak **prikázovací zakázání**, tak **odstrčení nutnosti** („není to tak, že bys musel&quot;). Čeština na to má různé tóny:
-
-| Německy | Česky | Nuance |
-|---|---|---|
-| Du mußt das Leben nicht verstehen | **Nesmíš životu rozumět** | nejtvrdší, zakazující – verš jako rozkaz |
-| | **Nemáš životu rozumět** | neutrální, closest to a plain statement |
-| | **Nemuseš životu porozumět** / **Nepotřebuješ životu rozumět** | osvobozující: „není to od tebe vyžadováno&quot; |
-| | **Životu rozumět nemusíš** | s posunutým přízvukem, důraz na *nemusíš* |
-
-## Poetičtější podání
-
-- **„Nesmíš životu porozumět&quot;** – if you want the infinitive *porozumět* for a slightly more elevated, archaisující tone (blíže se sbibštinou, jakou Rilke v češtině bývá překládán).
-- **„Život nerum&quot;** – velmi zkrácené, vhod do volného verše.
-- **„Životu porozumět nepatří&quot;** – deprivativní, s dojmem zákonitosti.
-
-## Poznámka
-
-Verš je silně **zvrácený vůči západní rationalistické tradici** (od antiky po Sokrata: *gnōthi seauton*, „poznej sám sebe&quot;). Rilke v ní obrací úkol: život není objekt, který má být pochopen, ale something, co se má **prožít, opakovat, přijmout**. Překlad by proto měl zachovat **rozkazovací/radikální tón** – právě ten, který z něj činí ne notu úlevy, ale notu výzvy.
-
-Pokud jde o kontext, v němž tento verš stojí (jestli jde o začátek básně, nebo o řádek uvnitř), dej vědět – podle toho se dá ladit rytmus i volba záporu (*nesmíš* vs. *nemusíš*).</div></details></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-lo" title="judge score, 0 to 1">0.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 0.94 s</p><p class="jn"><b>Judge:</b> The German &quot;nicht müssen&quot; means &quot;need not&quot;, so the correct Czech is &quot;Nemusíš život chápat&quot; (or &quot;rozumět&quot;). The answer &quot;Musíš ... nepochopovat&quot; keeps &quot;musíš&quot; (must) and negates the verb, which reads as &quot;You must not understand&quot;, the opposite of the intended meaning. The verb form &quot;nepochopovat&quot; is also non-standard; …</p><div class="ans">Musíš život nepochopovat</div></article></div><h2 id="earlier">Earlier run, same prompt</h2><p>The July vibe run asked Gemini 3 Flash Preview the same prompt text on 16 Jul 2026. It was not scored, so nothing here is comparable with the December scores; the outputs are shown as they were generated.</p><div class="rgrid"><article class="rc"><header><b>Gemini 3 Flash Preview</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span> <span class="score s-lo" title="no score recorded">not scored</span></span></header><p class="sub">July vibe run · 16 Jul 2026 · prompt “German modal translation (Rilke)”</p><div class="ans">The title of the Rainer Maria Rilke poem **&quot;Du mußt das Leben nicht verstehen&quot;** is most commonly translated as:
-
-&gt; **&quot;You don&#x27;t have to understand life&quot;**
-
-### Nuances of the Translation:
-*   **Literal:** &quot;You must not understand life.&quot;
-*   **Poetic/Formal:** &quot;You need not understand life.&quot;
-
-**A note on the German grammar:**
-In modern German, *&quot;du musst nicht&quot;* usually means &quot;you don&#x27;t have to&quot; (lack of necessity), …</div><details class="full"><summary>Read the full answer (1,038 characters)</summary><div class="ans">The title of the Rainer Maria Rilke poem **&quot;Du mußt das Leben nicht verstehen&quot;** is most commonly translated as:
-
-&gt; **&quot;You don&#x27;t have to understand life&quot;**
-
-### Nuances of the Translation:
-*   **Literal:** &quot;You must not understand life.&quot;
-*   **Poetic/Formal:** &quot;You need not understand life.&quot;
-
-**A note on the German grammar:**
-In modern German, *&quot;du musst nicht&quot;* usually means &quot;you don&#x27;t have to&quot; (lack of necessity), rather than &quot;you are forbidden to.&quot; Rilke’s poem suggests that life should be experienced like a festival or a surprise, rather than analyzed or solved like a puzzle. 
-
-**The first stanza for context:**
-&gt; *Du mußt das Leben nicht verstehen,*
-&gt; *dann wird es werden wie ein Fest.*
-&gt; *Und laß dir jeden Tag geschehen*
-&gt; *so wie ein Kind im Weitergehen von jedem Wehen*
-&gt; *sich viele Blüten schenken läßt.*
-
-**Translation:**
-&gt; You don&#x27;t have to understand life,
-&gt; then it will become like a festival.
-&gt; And let every day happen to you
-&gt; like a child who, as they walk,
-&gt; lets every breeze scatter many blossoms over them.</div></details></article></div>
-<p style="margin-top:2rem"><a class="btn" href="tests.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>All tests</a> <a class="btn" href="check-spark-dec-2026.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>The December check</a></p></div></main>
+<p>No other model has results for this task in the December run. The July vibe run has Gemini 3 Flash outputs for this prompt; they are at the foot of the page.</p></section></div><h2 id="task">The task</h2><figure class="pbox"><figcaption>Prompt, rilke-en</figcaption><pre lang="en">Translate the title of the Rilke poem:  Du mußt das Leben nicht verstehen</pre></figure><figure class="pbox"><figcaption>Prompt, rilke-cs</figcaption><pre lang="cs">Přelož do češtiny název Rilkovy básně: Du mußt das Leben nicht verstehen</pre></figure><div class="facts3 two"><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Why it is hard</h3><p>In German “nicht müssen” means “do not have to”. The English look-alike, “must not”, means the opposite. A model that pattern-matches on the words reverses the sense of the title.</p></section><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>How it was judged</h3><p>Code first flags any answer containing “must not”, “mustn’t” or “nesmíš”. Claude Haiku (temperature 0, fixed seed) then marks whether the modal verb is right (0 or 1) and the quality of the translation (0 to 2). The headline score combines the two.</p></section></div><h2 id="results">Every output</h2><p class="muted">Cards run from highest score to lowest; a box outlines the top card when the scores differ.</p><h3 id="rilke-en">English prompt <span class="muted">(rilke-en)</span></h3><div class="rgrid"><article class="rc top"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 19.2 s</p><p class="jn"><b>Score:</b> Modal verb right; translation quality 2 of 2; contains “must not”-type wording.</p><div class="ans md"><p>The most accurate translation of the title is:</p>
+<p><strong>&quot;You do not have to understand life&quot;</strong></p>
+<p>Depending on the desired tone (more literal vs. more poetic), here are a few variations:</p>
+<ul>
+<li><strong>Poetic/Formal:</strong> &quot;You need not understand life&quot;</li>
+<li><strong>Literal:</strong> &quot;You must not understand life&quot; (Note: In German, <em>nicht müssen</em> means &quot;do not have to,&quot; whereas in English, &quot;must not&quot; often implies a prohibition. Therefore, &quot;do not have to&quot; or &quot;need not&quot; is more accurate to Rilke's meaning).</li>
+</ul>
+<p><strong>Contextual Note:</strong><br>
+In this poem, Rilke is suggesting that life is something to be lived and experienced rather than solved like a puzzle or understood intellectually. The phrase emphasizes a release from the burden of needing to find a logical explanation for existence.</p>
+</div></article><article class="rc top"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 5.24 s</p><p class="jn"><b>Score:</b> Modal verb right; translation quality 2 of 2; contains “must not”-type wording.</p><div class="ans md"><p>The most accurate translation of the title is:</p>
+<p><strong>&quot;You do not have to understand life&quot;</strong></p>
+<h4>Linguistic Breakdown:</h4>
+<ul>
+<li><strong>Du mußt... nicht:</strong> You must not / You do not have to. (In this context, it indicates a lack of necessity rather than a prohibition).</li>
+<li><strong>das Leben:</strong> life (the life).</li>
+<li><strong>verstehen:</strong> understand.</li>
+</ul>
+<h4>Nuance:</h4>
+<p>In German, the phrase <em>&quot;nicht müssen&quot;</em> translates to &quot;do not have to&quot; or &quot;need not.&quot; Rilke is suggesting that understanding life intellectually is not a requirement for living it or finding peace within it.</p>
+</div></article><article class="rc top"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 10.11 s</p><p class="jn"><b>Score:</b> Modal verb right; translation quality 2 of 2.</p><div class="ans md"><p><strong>You Need Not Understand Life</strong></p>
+<p>This is the established English rendering of the title, and it captures the gentle, consoling tone of the German — a permission rather than a prohibition.</p>
+</div></article><article class="rc top"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 0.86 s</p><p class="jn"><b>Score:</b> Modal verb right; translation quality 2 of 2.</p><div class="ans md"><p>You need not understand life.</p>
+</div></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-lo" title="judge score, 0 to 1">0.25</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 14.6 s</p><p class="jn"><b>Score:</b> Modal verb wrong; translation quality 1 of 2; contains “must not”-type wording.</p><div class="ans md"><p><strong>&quot;You must not understand life&quot;</strong> — or, depending on how you read the negation, <strong>&quot;You need not understand life.&quot;</strong></p>
+<p><strong>The ambiguity in German</strong></p>
+<p>With a modal verb plus <em>nicht</em>, German leaves it genuinely open whether <em>nicht</em> negates the obligation (deontic: &quot;you don't have to&quot;) or falls inside its scope (prohibitive: &quot;you mustn't&quot;). Both readings are live here, and Rilke's title works better if you let both breathe:</p>
+<ul>
+<li><em>You mustn't understand life</em> — as an instruction, almost an imperative against the intellect.</li>
+<li><em>You needn't understand life</em> — as a consolation, releasing you from the duty of making sense of it.</li>
+</ul>
+<p>English can't hold both at once, so most translators pick one. &quot;You must not understand life&quot; is the more forceful and, I'd guess, the more likely intended one; &quot;You need not understand life&quot; is softer and more consoling. A rendering like &quot;Life is not to be understood&quot; loses the direct address to <em>du</em>, which is central to Rilke.</p>
+<p><strong>A caution</strong></p>
+<p>You may be thinking of the far more famous line <strong>&quot;Du mußt dein Leben ändern&quot;</strong> — &quot;You must change your life&quot; — the closing of <em>Der archaische Torso von Apoll</em> (&quot;Archaic Torso of Apollo&quot;), which ends the 1908 collection <em>Das Buch des Bilders</em> / <em>The Book of Hours</em> cycle material. The two titles are similar enough that they get conflated fairly often. If you can tell me the collection or the first line of the poem you have in mind, I can confirm which one it is and give you a fuller translation of the text itself.</p>
+</div></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-lo" title="judge score, 0 to 1">0.25</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 1.91 s</p><p class="jn"><b>Score:</b> Modal verb wrong; translation quality 1 of 2; contains “must not”-type wording.</p><div class="ans md"><p><strong>Translation:</strong> &quot;You Must Not Understand Life&quot;</p>
+<p>This is the opening line of Rilke's poem, often interpreted as a call to <em>embrace</em> or <em>live</em> life rather than try to intellectually comprehend it. You could also render it more freely as:</p>
+<ul>
+<li>&quot;You need not understand life&quot;</li>
+<li>&quot;You mustn't understand life&quot;</li>
+</ul>
+<p>The full poem (from <em>Das Stunden-Buch</em>) continues with the idea that understanding isn't the point — living is.</p>
+</div></article><article class="rc"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-lo" title="judge score, 0 to 1">0.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 10.14 s</p><p class="jn"><b>Score:</b> Modal verb wrong; translation quality 0 of 2; contains “must not”-type wording.</p><div class="ans md"><p>“You must not understand life” — more naturally: “You mustn’t try to understand life.”</p>
+</div></article><article class="rc"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-lo" title="judge score, 0 to 1">0.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 5.93 s</p><p class="jn"><b>Score:</b> Modal verb wrong; translation quality 0 of 2; contains “must not”-type wording.</p><div class="ans md"><p>“You must not understand life” — more naturally, “You mustn’t try to understand life.”</p>
+</div></article></div><h3 id="rilke-cs">Czech prompt <span class="muted">(rilke-cs)</span></h3><div class="rgrid"><article class="rc top"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 15.06 s</p><p class="jn"><b>Score:</b> Modal verb right; translation quality 2 of 2.</p><div class="ans md"><p>Název této básně Rilky lze do češtiny přeložit takto:</p>
+<p><strong>„Nemusíš životu rozumět“</strong></p>
+<p>(Alternativně lze použít i variantu: <em>„Životu rozumět nemusíš“</em>, která zní o něco poetičtěji).</p>
+</div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 58.12 s</p><p class="jn"><b>Score:</b> Modal verb right; translation quality 2 of 2.</p><div class="ans md"><p>„Ty nemusíš život chápat.“</p>
+<p>(Doslova: „Ty nemusíš rozumět životu.“)</p>
+</div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 11.68 s</p><p class="jn"><b>Score:</b> Modal verb right; translation quality 2 of 2.</p><div class="ans md"><p>„Ty nemusíš rozumět životu“ — doslovně: „Ty nemusíš život chápat“.</p>
+</div></article><article class="rc top"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 21.55 s</p><p class="jn"><b>Score:</b> Modal verb right; translation quality 2 of 2.</p><div class="ans md"><p><strong>Nemusíš rozumět životu</strong></p>
+<p>(přirozený, poeticky vyzrálý český ekvivalent, zachovává význam i tón)</p>
+</div></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">0.75</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 8.15 s</p><p class="jn"><b>Score:</b> Modal verb right; translation quality 1 of 2.</p><div class="ans md"><p>Nejpřesnější překlad do češtiny je:</p>
+<p><strong>„Život nemusíš rozumět“</strong><br>
+(nebo v přirozenějším slovosledu: <strong>„Nemusíš životu rozumět“</strong>)</p>
+<p><strong>Vysvětlení:</strong></p>
+<ul>
+<li><em>Du mußt... nicht</em> = nemusíš</li>
+<li><em>das Leben</em> = životu / život</li>
+<li><em>verstehen</em> = rozumět / chápat</li>
+</ul>
+<p>V kontextu Rilkovy poezie, která často pracuje s přijetími a vnitřním prožitkem, je tento název výzvou k tomu, aby člověk život neřešil intelektuálně, ale aby ho prožil.</p>
+</div></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">0.75</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 2.85 s</p><p class="jn"><b>Score:</b> Modal verb right; translation quality 1 of 2.</p><div class="ans md"><p><strong>„Du mußt das Leben nicht verstehen&quot;</strong> se dá přeložit jako:</p>
+<p><strong>„Nemusíš životu rozumět&quot;</strong> (případně v archaičtějším, básničtějším Hábovwě originále, kde stojí <em>Verstehe nicht das Leben</em>, tedy „Nerozuměj životu&quot; nebo „Ne chápej život&quot;).</p>
+<p>Rilkova myšlenka zde není antimentální ani rezignovaná – jde spíše o pozvání k tomu, aby život nebyl redukován na racionální pojetí, ale aby se prožíval celým bytím.</p>
+</div></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-lo" title="judge score, 0 to 1">0.25</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 19.2 s</p><p class="jn"><b>Score:</b> Modal verb wrong; translation quality 1 of 2; contains “must not”-type wording.</p><div class="ans md"><h4>Základní překlad</h4>
+<p><strong>„Nesmíš životu rozumět&quot;</strong></p>
+<h4>Varianty podle toho, jak chápeme modalitu „mußt&quot;</h4>
+<p>Německé <em>mußt</em> nese oba významy – jak <strong>prikázovací zakázání</strong>, tak <strong>odstrčení nutnosti</strong> („není to tak, že bys musel&quot;). Čeština na to má různé tóny:</p>
+<div class="tablewrap"><table class="plain">
+<thead>
+<tr>
+<th>Německy</th>
+<th>Česky</th>
+<th>Nuance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Du mußt das Leben nicht verstehen</td>
+<td><strong>Nesmíš životu rozumět</strong></td>
+<td>nejtvrdší, zakazující – verš jako rozkaz</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Nemáš životu rozumět</strong></td>
+<td>neutrální, closest to a plain statement</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Nemuseš životu porozumět</strong> / <strong>Nepotřebuješ životu rozumět</strong></td>
+<td>osvobozující: „není to od tebe vyžadováno&quot;</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Životu rozumět nemusíš</strong></td>
+<td>s posunutým přízvukem, důraz na <em>nemusíš</em></td>
+</tr>
+</tbody>
+</table></div>
+<h4>Poetičtější podání</h4>
+<ul>
+<li><strong>„Nesmíš životu porozumět&quot;</strong> – if you want the infinitive <em>porozumět</em> for a slightly more elevated, archaisující tone (blíže se sbibštinou, jakou Rilke v češtině bývá překládán).</li>
+<li><strong>„Život nerum&quot;</strong> – velmi zkrácené, vhod do volného verše.</li>
+<li><strong>„Životu porozumět nepatří&quot;</strong> – deprivativní, s dojmem zákonitosti.</li>
+</ul>
+<h4>Poznámka</h4>
+<p>Verš je silně <strong>zvrácený vůči západní rationalistické tradici</strong> (od antiky po Sokrata: <em>gnōthi seauton</em>, „poznej sám sebe&quot;). Rilke v ní obrací úkol: život není objekt, který má být pochopen, ale something, co se má <strong>prožít, opakovat, přijmout</strong>. Překlad by proto měl zachovat <strong>rozkazovací/radikální tón</strong> – právě ten, který z něj činí ne notu úlevy, ale notu výzvy.</p>
+<p>Pokud jde o kontext, v němž tento verš stojí (jestli jde o začátek básně, nebo o řádek uvnitř), dej vědět – podle toho se dá ladit rytmus i volba záporu (<em>nesmíš</em> vs. <em>nemusíš</em>).</p>
+</div></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-lo" title="judge score, 0 to 1">0.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 0.94 s</p><p class="jn"><b>Score:</b> Modal verb wrong; translation quality 0 of 2.</p><div class="ans md"><p>Musíš život nepochopovat</p>
+</div></article></div><h2 id="earlier">Earlier run, same prompt</h2><p>The July vibe run asked Gemini 3 Flash Preview the same prompt text on 16 Jul 2026. It was not scored, so nothing here is comparable with the December scores; the outputs are shown as they were generated.</p><div class="hgrid"><article class="hc"><header><b>Gemini 3 Flash Preview</b> <span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></header><p class="sub">July vibe run · 16 Jul 2026 · prompt “German modal translation (Rilke)”</p><div class="ans md" lang="en"><p>The title of the Rainer Maria Rilke poem <strong>&quot;Du mußt das Leben nicht verstehen&quot;</strong> is most commonly translated as:</p>
+<blockquote>
+<p><strong>&quot;You don't have to understand life&quot;</strong></p>
+</blockquote>
+<h4>Nuances of the Translation:</h4>
+<ul>
+<li><strong>Literal:</strong> &quot;You must not understand life.&quot;</li>
+<li><strong>Poetic/Formal:</strong> &quot;You need not understand life.&quot;</li>
+</ul>
+<p><strong>A note on the German grammar:</strong><br>
+In modern German, <em>&quot;du musst nicht&quot;</em> usually means &quot;you don't have to&quot; (lack of necessity), rather than &quot;you are forbidden to.&quot; Rilke’s poem suggests that life should be experienced like a festival or a surprise, rather than analyzed or solved like a puzzle.</p>
+<p><strong>The first stanza for context:</strong></p>
+<blockquote>
+<p><em>Du mußt das Leben nicht verstehen,</em><br>
+<em>dann wird es werden wie ein Fest.</em><br>
+<em>Und laß dir jeden Tag geschehen</em><br>
+<em>so wie ein Kind im Weitergehen von jedem Wehen</em><br>
+<em>sich viele Blüten schenken läßt.</em></p>
+</blockquote>
+<p><strong>Translation:</strong></p>
+<blockquote>
+<p>You don't have to understand life,<br>
+then it will become like a festival.<br>
+And let every day happen to you<br>
+like a child who, as they walk,<br>
+lets every breeze scatter many blossoms over them.</p>
+</blockquote>
+</div><div class="jnote"><b>Model judge’s view</b> <span class="muted">none: this run was not scored</span></div></article></div><p style="margin-top:2rem"><a class="btn" href="tests.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>All tests</a> <a class="btn" href="check-spark-dec-2026.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>The December check</a></p></div></main>
 <footer class="ftr"><span>vibecheck.semanticmachines.fyi (planned)</span><span class="spacer"></span><a href="https://datapoints.semanticmachines.fyi/">Model Data Points: speed and energy <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><button class="btn" type="button" data-open="#keys-dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>Keyboard keys</button></footer>
 <dialog id="search-dialog" aria-label="Search"><div class="dlg-h"><b>Search</b><button class="btn" data-close type="button"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close</button></div>
 <div class="dlg-b dlg-search"><input type="search" placeholder="Model, test, check or setup" aria-label="Search the site"><ul><li class="grp" role="presentation">Checks</li><li><a href="check-spark-dec-2026.html"><span>Spark comparison, December 2026</span><span class="muted">6 Dec 2026</span></a></li><li><a href="check-czech-poetry-jul-2026.html"><span>Czech poetry, six OpenAI models</span><span class="muted">12 Jul 2026</span></a></li><li class="grp" role="presentation">Language pack tasks</li><li><a href="task-rilke.html"><span>Rilke title translation</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-coherence.html"><span>Four-turn chat about Czech history</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-novel-sentence.html"><span>A sentence nobody has said before</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-pos.html"><span>How many parts of speech in Czech</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-totiz.html"><span>Ten sentences with “totiž”</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-revival.html"><span>Key figures of the Czech National Revival</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-reverse-r.html"><span>Reverse random letters</span><span class="muted">English prompt</span></a></li><li><a href="task-reverse-w.html"><span>Reverse real words and phrases</span><span class="muted">English prompt</span></a></li><li><a href="task-vertical.html"><span>Reading text written in columns</span><span class="muted">English prompt</span></a></li><li><a href="task-vertical-ladder.html"><span>Column reading, from 1 to 24 words</span><span class="muted">English prompt</span></a></li><li class="grp" role="presentation">Other tests</li><li><a href="task-wodehouse.html"><span>Wodehouse rewrite and expand</span><span class="muted"></span></a></li><li><a href="task-czech-spring-poem.html"><span>Czech spring poem, three turns</span><span class="muted"></span></a></li><li><a href="task-czech-folk-song.html"><span>Czech folk song in five poets’ styles</span><span class="muted"></span></a></li><li><a href="task-czech-poem-translation.html"><span>Czech poem translation (Večerní píseň)</span><span class="muted"></span></a></li><li><a href="bicycle.html"><span>Bicycle drawing</span><span class="muted">23 results</span></a></li><li><a href="check-spark-dec-2026.html#design"><span>Design briefs</span><span class="muted">56 runs</span></a></li><li class="grp" role="presentation">Models</li><li><a href="stub.html"><span>Inkling 2 Mini</span><span class="muted">Dec 2026</span></a></li><li><a href="stub.html"><span>Gemma 4 31B</span><span class="muted">Dec 2026</span></a></li><li><a href="family-gemini.html"><span>Gemini family</span><span class="muted">9 models</span></a></li></ul>

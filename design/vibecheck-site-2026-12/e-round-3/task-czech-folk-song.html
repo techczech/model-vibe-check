@@ -298,13 +298,41 @@ table.lad td{font-family:var(--mono)}
 .rankbars .r.top{font-weight:700}
 .rankbars .v{font-family:var(--mono);text-align:right;white-space:nowrap}
 .selfj{display:inline-flex;gap:.25rem;align-items:center;border:1px dashed var(--muted);border-radius:999px;padding:0 .5rem;color:var(--muted)}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.hgrid.one{grid-template-columns:minmax(0,1fr);max-width:52rem}
+.hc{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:.8rem 1.1rem 1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.hc header{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;font-size:1.2rem}
+.hc .sub{color:var(--muted);margin:0}
+.jnote{margin-top:.3rem;padding-top:.5rem;border-top:1px solid var(--line);color:var(--muted)}
+.jnote b{color:var(--muted)}
+.jnote.eq{color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem}
+.jnote.eq b{color:var(--ink)}
+.md{line-height:1.55;font-size:1.05rem}
+.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
+.ans.md{white-space:normal}
+.md p{margin:.35rem 0 .8rem}
+.md>:first-child{margin-top:0}
+.md>:last-child{margin-bottom:0}
+.md h4{font-size:1.15rem;margin:1rem 0 .3rem}
+.md h5{font-size:1.05rem;margin:.8rem 0 .2rem}
+.md ul,.md ol{margin:.3rem 0 .8rem;padding-inline-start:1.4rem}
+.md li{margin:.15rem 0}
+.md blockquote{margin:.6rem 0;padding:.1rem 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface)}
+.md pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .7rem}
+.md code{font-family:var(--mono);overflow-wrap:anywhere}
+.md hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
+.md table.plain{font-size:1rem}
+.ans.plain{white-space:pre-wrap}
+.pattern{background:var(--surface);border:2px solid var(--accent);border-radius:.9rem;padding:.8rem 1.2rem;margin:1rem 0}
+.pattern p{font-size:1.25rem;line-height:1.5;margin:0}
+.pattern b.l{display:block;color:var(--muted);font-size:1rem;margin-bottom:.2rem}
 .wide{grid-column:1/-1}
 .sbox summary,code.mono{overflow-wrap:anywhere}
 .newsgrid.two>.news{min-width:0}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 .ttable td,.ttable th{vertical-align:top}
 @media (max-width:60rem){
- .glance,.facts3,.facts3.two,.pack,.cols2{grid-template-columns:1fr}
+ .glance,.facts3,.facts3.two,.pack,.cols2,.hgrid{grid-template-columns:1fr}
  .tk h1{font-size:2rem}
  .rgrid{grid-template-columns:minmax(0,1fr)}
  .rankbars .r{grid-template-columns:6.6rem minmax(0,1fr) 4.6rem}
@@ -320,9 +348,7 @@ table.lad td{font-family:var(--mono)}
 <h1>Czech folk song in five poets’ styles</h1>
 <p class="lede">Rewrite the folk song “Šla Nanynka do zelí” in five clearly different variants, in the styles of Mácha, Neruda, Vrchlický, Březina and Seifert, keeping the situation and characters.</p>
 <div class="covrow"><span class="chip">7 models</span><span class="chip">12 and 16 Jul 2026</span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span><span class="chip">Czech</span><a class="btn" href="check-czech-poetry-jul-2026.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Read the check this belongs to</a></div>
-<div class="glance"><section class="box"><h2>Result</h2><p>In a blind critique GPT-5.5 ranked first and GPT-4o last. The critic, GPT-5.6 Terra, placed its own output second.</p><div class="rankbars"><div class="r top"><span>GPT-5.5</span><span class="bar"><i style="width:100%"></i></span><span class="v">1 of 6</span></div><div class="r"><span>GPT-5.6 Terra (critic)</span><span class="bar"><i style="width:83%"></i></span><span class="v">2 of 6</span></div><div class="r"><span>o3</span><span class="bar"><i style="width:67%"></i></span><span class="v">3 of 6</span></div><div class="r"><span>o1</span><span class="bar"><i style="width:50%"></i></span><span class="v">4 of 6</span></div><div class="r"><span>GPT-5</span><span class="bar"><i style="width:33%"></i></span><span class="v">5 of 6</span></div><div class="r"><span>GPT-4o</span><span class="bar"><i style="width:17%"></i></span><span class="v">6 of 6</span></div></div></section>
-<section class="box"><h2>Who ran it</h2><p>Six OpenAI models through the OpenAI API on 12 Jul 2026, and Gemini 3 Flash Preview in the workbench on 16 Jul 2026. One answer each.</p><div class="covrow"><b>Not run:</b><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Gemma 4 31B</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Inkling 2 Mini</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Qwen 3.8</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Qwen 4</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Claude</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Muse</span></div></section></div>
-<h2 id="task">The task</h2><figure class="pbox"><figcaption>Prompt, in Czech</figcaption><pre lang="cs">Tady je text české lidové písně Šla Nanynka do zelí:
+<div class="pattern"><b class="l">How the outputs differ</b><p>All seven wrote five labelled variants. GPT-4o’s are the shortest (281 words) and the blind critic found broken grammar in them; GPT-5.5 and GPT-5.6 Terra are the longest (about 740 and 770 words), with the critic ranking GPT-5.5 first and calling Terra’s free verse close to rhymed prose. Gemini 3 Flash puts a short style note with each variant and was not critiqued.</p></div><h2 id="task">The task</h2><figure class="pbox"><figcaption>Prompt, in Czech</figcaption><pre lang="cs">Tady je text české lidové písně Šla Nanynka do zelí:
 
 Šla Nanynka do zelí,
 do zelí, do zelí,
@@ -351,996 +377,704 @@ Přepiš píseň v pěti výrazně odlišných variantách ve stylu těchto čes
 5. Jaroslav Seifert
 
 Každou variantu jasně nadepiš jménem básníka. Zachovej základní situaci a postavy původní písně, ale přetvoř jazyk, obraznost, rytmus a tón tak, aby varianty nebyly jen povrchní parodie se známými jmény a frázemi.</pre></figure>
+<h2 id="results">Every output</h2><p class="muted">Every output is shown in full, the six OpenAI models in release order, then Gemini. The blind critic’s rank and reason, in Czech, are the small note under each.</p><div class="hgrid"><article class="hc"><header><b>GPT-4o</b> <span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><div class="ans md" lang="cs"><p><strong>Karel Hynek Mácha</strong></p>
+<p>V měsíců bledé záři, do zelného luhu vstoupí,<br>
+Nanynka, dívka bloudí, sbírati lupení pro snění.<br>
+Však temný stín se blíží, Pepíček mladý zvolna kráčí,<br>
+Košíček její drobný v prach mezí rozpadne, ty, ó ty!</p>
+<p>Sen vojny volá chlápci našemu, hlouběji<br>
+jež zem nekonečné vábí, únik přinese.<br>
+Marně rodičů varující slova, vzdor osudu,<br>
+Na vojnu dám se, v dáli hvězda budu bloudit.</p>
+<p><strong>Jan Neruda</strong></p>
+<p>Na bujné louce, Nanynka kráčela,<br>
+rozkvétá radostně, v zeleni se smála.<br>
+Pepík pak, ten čiperný jinoch drzý,<br>
+vtip svůj pokazí, košíček rozšlápl snad.</p>
+<p>&quot;Platíš,&quot; dívčina vzkřikne zlostně,<br>
+&quot;Vtip tvůj rozedraný v mžiku ztracen.&quot;<br>
+Pepík v duši svár svůj nese,<br>
+&quot;Na vojnu se dám, věru nechci ti platit.&quot;</p>
+<p><strong>Jaroslav Vrchlický</strong></p>
+<p>V kraji vonícím, kde clony střídmého listu,<br>
+kráčí ona – Nanynka něžná, sny skrývá v zeleni.<br>
+A přišel mládenec, Pepík, jenž v touze pomalé,<br>
+košík její utrhal tuláckým gestem veselým.</p>
+<p>Rodičů hlas zní v dálce, jak jemný sbor,<br>
+&quot;Chraň nás, synu, před hříchem vojny zprosté.&quot;<br>
+Však on s tváří hrdou, k obloze zdvižen zrak,<br>
+na vojnu odcházet si žádá, srdce zvedne v boj.</p>
+<p><strong>Otokar Březina</strong></p>
+<p>Zelená mlčení, tam Nanynka tichou vlnou<br>
+vstoupila, světlo světnice na lupenech tančí.<br>
+Ticho přeruší, Pepíčkův krok, rozpad v čase,<br>
+košíkem sežehnutým zní tajemný zpěv.</p>
+<p>V duši Pepík slyší hlasy, jest tu stíny,<br>
+válka zrak obrací směrem nekonečna.<br>
+Rodiče jak plamínky mihotavě varují,<br>
+přesto vstoupí na stezku osamělou, vojna volá.</p>
+<p><strong>Jaroslav Seifert</strong></p>
+<p>Nanynka na pole šťastně vkročila,<br>
+záři rána, lupení sbírala smích.<br>
+Jenže Pepíček, rošťák s veselým úsměvem,<br>
+rozšlapal její naději, košíček zlomil.</p>
+<p>&quot;Já platit nebudu,&quot; zní jeho smělá píseň,<br>
+&quot;Raději vojnu zvolím, než platit městem.&quot;<br>
+Rodičům vzdor, naděje v očích hoří,<br>
+Ale Nanynka ví, co bolí a na co se těší.</p>
+</div><div class="jnote"><b>Model critic’s view</b> <span class="muted">(GPT-5.6 Terra, blind)</span> Rank 6 of 6. <span lang="cs">Čeština je místy přímo nehotová nebo negramatická. Mácha začíná „V měsíců bledé záři“, kde by bylo třeba „v měsíční záři“; „Sen vojny volá chlápci našemu, hlouběji / jež zem nekonečné vábí“ je prakticky nerozluštitelná syntax.</span></div></article><article class="hc"><header><b>o1</b> <span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><div class="ans md" lang="cs"><p>KAREL HYNEK MÁCHA<br>
+V noc černou, v stíně mdlém, šla děva do zelí,<br>
+ruka se chvěla, když lupení utrhla tak mírně,<br>
+v hloubi pole, kde mlha tíží spící chmýří vln,<br>
+tam šelest země jí vábil ku svému tajemství.</p>
+<p>Ó stíne, jenž se zjevil, jsa jménem Pepík znám,<br>
+však v botách drsných rozšlapal dívčin košík skvoucí,<br>
+tu sykla v hoři: „Ty, ty mi zaplatíš tu zkázu!“<br>
+Jak by se v bouři zablesklo, on v slovech odmítav:<br>
+„I ne, raděj na vojnu se vydám, duše je chorá,<br>
+být hrdý voják líp se sluší, než dluhy splácet v čase temném.“</p>
+<p>V mlčení odvětil jí vítr: „Zadrž ten vzdor,<br>
+rodičů kletba v pusté noci hrozí ti!“<br>
+Však on, stěží zrozen k míru, ještě jednou do ticha promluvil:<br>
+„Půjdu! A v šeru svět můj osiří.“</p>
+</div><details class="full"><summary>Show all 612 words</summary><div class="ans md" lang="cs"><p>–––––––––––––––––––––––––</p>
+<p>JAN NERUDA<br>
+Nanynka ráno do zelí si vyšla,<br>
+čerstvá jak úsměv, který slunce k lidem veze,<br>
+rukáv si vyhrnula, listy jemně trhala,<br>
+by hrnec doma zalily zelené meze.</p>
+<p>Kampak se hrne Pepík, ten kluk z vedlejší ulice!<br>
+Co až přijde, po písni bude, říkaly klepy,<br>
+a taky že jo – sotva vkročil, košík pod nohama křup',<br>
+Nanynka bradou trhla: „Zaplať, než se setmí díky lampám.“<br>
+Pepík se šibalsky usmál: „To radši k pluku vytáhnu,<br>
+v polnice nechám troubit, mír s dluhy se rýmuje hůř!“</p>
+<p>Z kuchyňského okna maminka volá: „Nedráždi rodiče,<br>
+vojákem se nestávej, srdce by puklo smutkem!“<br>
+Ale Pepík jen mávne: „Co nadělám, už jsem to řek',<br>
+půjdu na vojnu vstříc bubnům a polní modlitbě.“</p>
+<p>–––––––––––––––––––––––––</p>
+<p>JAROSLAV VRCHLICKÝ<br>
+V ranní rose, stříbrem vyšívané,<br>
+kde květy pléďové halí zelný lán,<br>
+tam Nanynka nožku svou jemnou klade,<br>
+jež jitřní slunce polaskal ctný pán.</p>
+<p>Však Pepík, hoch bujný, z víru světa vzlétl,<br>
+v bouřném gestu rozvířil ten košík křehký,<br>
+jako blesk z Argonautů poté hlasem výhrůžným:<br>
+„Ty to zacvakáš, tvé dlaně vysází obolus ve stříbře!“<br>
+Na to on, v tvářiti se pnoucím studem,<br>
+zvolal: „Ne, sladší mi je vřava vojenských bubnů než oko věřitele!“</p>
+<p>Rodičů varovný šepot se rozlehl v šumění lánů,<br>
+jak antická píseň s klytemnestrou ozvěnou,<br>
+však vášeň raného chlapa hned křídla vystaví,<br>
+když prudkou přísahou duše se rozechvěla:<br>
+„Ať bojiště, ať zlé ostří – přes to vše jdu:<br>
+tam vztyčí se mé srdce proti osudu!“</p>
+<p>–––––––––––––––––––––––––</p>
+<p>OTOKAR BŘEZINA<br>
+Šerem polí, ve skrytu zárodku tiché věčnosti,<br>
+kde zelné listy jak bezejmenné duše touží po zrání,<br>
+kráčí Nanynka jemně, v dlaních pečeť chladu a úsvitu,<br>
+snítka naděje se dotýká prázdných křídel víry.</p>
+<p>Vtom vzedme se cosi, Pepíkův krok, jak záblesk bouře v nitru světa:<br>
+košík, v němž byla úroda, teď spočívá v prachu jako zničená říše,<br>
+Nanynka v tichu slyší tikot soudů: „Zaplať, zaplať…“<br>
+A jeho hlas, jak černý koráb před branou mystického sboru:<br>
+„Já neplatím. Odcházím. Na vojnu, do mlh a vzdoru.“</p>
+<p>Tu v hlubinách duše rozechvělé přichází varování:<br>
+„Rodiče v slzách a stín jejich lásky bude tě střást…“<br>
+Avšak Pepík s tváří planoucí v ohni poznání volá:<br>
+„Musím se vydat tam, kde trubky křičí, kde srdce se taví,<br>
+čiť tento kříž je branou k skrytému sjednocení,<br>
+jež v hvězdách, v jediném okamžiku, tichounce čeká.“</p>
+<p>–––––––––––––––––––––––––</p>
+<p>JAROSLAV SEIFERT<br>
+Nanynka jde mezi řádky zelí.<br>
+Jak ta skládaná sukénka rozkvétají listy,<br>
+sklepní chlad a hospodská vůně suší trav.<br>
+Ještě den je vláčný, ještě není podzim.</p>
+<p>Pepík tam stojí opodál, dívá se:<br>
+místo úsměvu však stačí jediný krok, jedna rozšlápnutá naděje,<br>
+a Nanynka se hněvá: „Budeš mi to platit, slyšíš?“<br>
+Ale on jen pokrčí rameny:<br>
+„Zaplatit? Ne, raději přijdu o klid a obléknu kabát vojáka.“</p>
+<p>Někde za rohem pláče maminka, otec hledí do prázdna:<br>
+„Nevzdoruj nám, synku! Zeleň se ještě nerozloučila s květy.“<br>
+Pepík však bez čepice, vlasy líně rozcuchané,<br>
+zvedne se, kývne:<br>
+„Musím jít. Však vrátím se – s hlasem polnice v hrudi.“</p>
+</div></details><div class="jnote"><b>Model critic’s view</b> <span class="muted">(GPT-5.6 Terra, blind)</span> Rank 4 of 6. <span lang="cs">B je výrazně čitelnější než A a většinou drží základní situaci včetně rodičovského varování. Nerudovská verze má dokonce funkční vypravěčský rozběh: „Kampak se hrne Pepík, ten kluk z vedlejší ulice!“; je v ní sociální konkrétnost a lehce ironický odstup.</span></div></article><article class="hc"><header><b>o3</b> <span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><div class="ans md" lang="cs"><p>Karel Hynek Mácha<br>
+————————<br>
+Večer se skláněl do zahrad, kde zely stříbrné chvěly se v rosy snu;<br>
+tam šla dívčina—Nanynka křehká— listy sbírat pod hvězdných luň.<br>
+Šelestila šatův závoj v tiché trávě, když z temna kroky zněly;<br>
+Pepík, syn neklidných větrů, před ní stanul jak stín zřícené věže.<br>
+A zvonil smích — pak náhlý třesk, když košík rozkvetl v prach a tříšť;<br>
+děvčina zalkla se pláčem slabým, měsíc jí bledě stíny kříž’.<br>
+„Ty… ty to splatíš,“ z vraných řas slza blýskla se v hukot noci.<br>
+„Já — zaplatit? Raděj vran sboru k vojsku půjdu; ať válka kroky<br>
+mé srdce spoutá.“ — Hvozd šuměl dál; v dálku odvál je chladný vír.</p>
+<p>Jan Neruda<br>
+————————<br>
+Na kraji vsi, hned za kovárnou, je zelné políčko. Říká se, že tam<br>
+chodívá Nany — však znáte ji, drobnou kuchařku od Poštů.<br>
+Včera zrána, sotva kohout zakokrhal, klátila se s košíkem,<br>
+pěkně po řádcích list po listu — a v duchu počítala knedlíky.<br>
+Tu hup! — odněkud klouček Pepík, červený nos, furiant od půdy po patu.<br>
+Nebylo mu zatěžko dupnout, až proutí zapraskalo jako půjčka passé.<br>
+„Ale, Pepíku, to jsou mi způsoby!“ — „Ty ty ty!“ vrčela a lomila rukama.<br>
+„Zaplať!“ — „Zaplať? Kdepak! Radši vlezu pod prapor, když na tom trváš.“<br>
+„Nevyšiluj,“ řekla tiše; „maminka by plakala.“ — Ale kdo poradí mládí?</p>
+<p>Jaroslav Vrchlický<br>
+————————<br>
+V blankytu léta, kde voní zelné růže<br>
+a panenský den se v topolech třpytí,<br>
+šla Nany s košem — ten jasný půlměsíc touhy —<br>
+po hebké nivě, kde chór včel zpívá k rítu.</p>
+<p>Tu zlatý chlapec, jak Amor bez toulce,<br>
+Pepíček lehký jak hovor jara,<br>
+rozdrtil košík — ach zadrnčel strunec! —<br>
+a smích se mu sypal jak z harfy tklivá kvára.</p>
+<p>„Ó plať!“ zněl dívčin hlas, tón minorový,<br>
+„ó plať za věnec, jejž zlomils v čase něhy!“<br>
+On však, vábnouc se dálkou bubnů snových,<br>
+chtěl vyměnit růži za korouhve sněhy.</p>
+<p>Tak spějí sny naše — jak listí pod srpem —<br>
+když volá je vojna, ta vdova s praporem.</p>
+<p>Otokar Březina<br>
+————————<br>
+V zahradě hmot se rozevírá hlávka zelí — zelený meteor<br>
+zahučí propastmi vůně.<br>
+Tam sestupuje Nany, pád anděla do plachty hlíny,<br>
+a sbírá zemi sama ze sebe, list po listu.</p>
+<p>Všehmota se zhustí v chlapce jménem Pepíček,<br>
+jehož krok je klínem času:<br>
+košík se drolí a tříska zazáří — hvězda, která neshoří,<br>
+a vina běží po vláknu nervu k ústům děvčete: „Zaplať!“</p>
+<p>Ale hlas kosu zamlkává: „Nezahltím řád účtem;<br>
+vstoupím do hrdla vojny, do kovu trub,<br>
+abych byl gongem mlčení.“<br>
+A matka světa se zachvěje, protože vzdor je další jméno západu.</p>
+<p>Jaroslav Seifert<br>
+————————<br>
+V podvečer voní zelí jako léto schované v talíři.<br>
+Nany nese proutěný košík,<br>
+prsty má chladné od hlíny, ale na rtech písničku.</p>
+<p>Z protější cesty přiběhne Pepík.<br>
+Špunt s kšiltovkou nakřivo a botami plnými prachu.<br>
+Neví, kam s rozpustilým smíchem,<br>
+až košík praskne jak skořápka.</p>
+<p>„Ty to zaplatíš,“ vydechne Nany.<br>
+A Pepík? Přejede dlaní po koleni,<br>
+kopne do oblázku a zvedne ramena:<br>
+„Radši půjdu k vojákům.“<br>
+Ztichne zahrada,<br>
+jako by někdo na chvíli zavřel písničku do škapulíře.</p>
+<p>Jen červený list zelí<br>
+se vznese, chvíli letí<br>
+a pak usedne Nany na srdce<br>
+jako známka na dopis, který nikdo neposlal.</p>
+</div><div class="jnote"><b>Model critic’s view</b> <span class="muted">(GPT-5.6 Terra, blind)</span> Rank 3 of 6. <span lang="cs">C má patrně nejvyšší míru obrazové odvahy, ale také největší rozdíl mezi dobrými a katastrofálními místy. Máchovský text hned v prvním verši selhává: „kde zely stříbrné chvěly se v rosy snu“ není opravená česká věta; „pod hvězdných luň“ je zjevně deformovaný rým.</span></div></article><article class="hc"><header><b>GPT-5</b> <span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><div class="ans md" lang="cs"><p>Karel Hynek Mácha<br>
+Šla Nanynka k poli, kde šumí zelí v tichu,<br>
+nad listy luny srp se sklání bled a nízký.<br>
+V proutí košík – jak srdce – nese v bílém stichu,<br>
+a listy trhá zvolna, jak by trhala z misky<br>
+zelených stínů paměť dne a mdlý dech léta.</p>
+<p>Tu z šera přišel Pepíček, jak z cesty nevyslovné,<br>
+a proutí zapraskalo. Ó běda! Ó ta věta,<br>
+jež v srdci bodne dvojnásob: ty, tys mi, člověče, zlomil!<br>
+Ty, ty, ty – jak trojí výčitka – to budeš platit, zlomysl!</p>
+<p>On v okraj noci dívá se a mračí: platit? – ne.<br>
+Raděj jak vánkem praporů se k dálkám dám,<br>
+kde buben tluk a šavle hvězdou tne;<br>
+tam půjdu, matko, otče, v cizí chrám:<br>
+na vojnu, kde se srdce v železo přetaví.</p>
+</div><details class="full"><summary>Show all 688 words</summary><div class="ans md" lang="cs"><p>A hlas za křovím šeptá: nechoď, synu, nelámej<br>
+rodičům křídla vzdoru trucem. – On však, planoucí, praví:<br>
+Udělám. S tmou se spojím, s dálkou sežnu chlad i žár,<br>
+na vojnu přece dám se – ať noční zem mne nese dál.</p>
+<p>Jan Neruda<br>
+Nanynka šla do zelí za naším dvorem,<br>
+košík z proutí, tři krejcary stál.<br>
+Listy se leskly, vlhko po raním chorém,<br>
+a ona s citem – však kam by spěchala?</p>
+<p>Přihopsal Pepík, kluk od naproti plotu,<br>
+čepici k uchu, smích jak zvonek v krámě.<br>
+A než bys řekl švec – ach, nemám pro to notu –<br>
+košík jí rozšláp’: „Proč stojíš tu sámě?“</p>
+<p>„Ty, ty, ty!“ spustila – „tohle zaplatíš!“<br>
+A soused zved’ obočí: prý spravedlivé.<br>
+„Já platit nebudu,“ Pepík se otočí,<br>
+„na vojnu radši půjdu. Bubny – to je živé!“</p>
+<p>„Nech si ty trucy,“ volá někdo z prahu,<br>
+„rodičům neubližuj, hochu, slyšíš?“<br>
+„Udělám,“ bručí, a dívá se k sněhu<br>
+nátěrů na kasárnách. A přitom mlčíš.<br>
+Jen zelí voní. A košík mlčí tiš.</p>
+<p>Jaroslav Vrchlický<br>
+V zahradě, kde se světla skví jak smalt v chrámových stěnách,<br>
+šla Nanynka a listů vlny šuměly v rytmu včel.<br>
+Košík jak lyra v prstech zněl, v proutí se třásl dech lán,<br>
+a ona sklízí z písně země chladný smaragd – zel.</p>
+<p>Tu Pepík přichází jak pan Satyr z kouta vína:<br>
+dvakrát mu klopýt’ patou stačí – struna praská, koš je v prachu.<br>
+„Ty, ty, ty,“ zní strofou vina; „zaplať!“ – zní antická vina,<br>
+jež v srdci rozeznívá přísný zákon s lehkou láskou.</p>
+<p>On odmítá – „Ne, nezaplatím, raděj s prapory půjdu,<br>
+kam fanfáry a hvězdy mísí oheň s kovem dnů;<br>
+na vojnu: Mars mi podá štít a buben vezme nudu.“</p>
+<p>„Nech, synu, truc, a v lásce zůstaň,“ z hlubin domu zní,<br>
+„a nezraň kořeny, jež tě k nám přivázaly.“<br>
+On však: „Udělám,“ praví tiše, přitáhne plášť k bradě<br>
+a s listem, jenž mu uvízl v dlani, vchází do dálí.</p>
+<p>Otokar Březina<br>
+Do chrámu listů vešla. Zelené světlo, kapesní soumrak.<br>
+Zelí dýchalo kruh země. V koši z proutí se uzavíral čas.<br>
+Doteky tahaly závěsy šťáv, tiché varhany mlhy.</p>
+<p>Stín hochův přistoupil. Špička boty – a kruh se zlomil.<br>
+Kolo z prutů – Osud v malém – zapraskalo pod patou.<br>
+„Ty,“ řekla třikrát, a jméno Viny se na listu orosilo.</p>
+<p>Zákon Plnění se dožadoval místa v prsou.<br>
+On ale otevřel skříň železa: „Nezaplatím.<br>
+Vstoupím do bubnu světa. Do dechu, jímž říše cizí duní.<br>
+Na vojnu: k bratrstvu helmy, k andělům olova.“</p>
+<p>Hlas Kořenů promluvil: „Neodcházej. Netrhej lano,<br>
+jímž jste s námi svázáni, synu z jara.“<br>
+„Udělám,“ dýchl oheň, „a půjdu.“ List se dotkl jeho rtu.<br>
+Zahrada dětství se zavřela. Vzdaloval se krok<br>
+a po něm zůstala v prachu stopa, která ještě tepla.</p>
+<p>Jaroslav Seifert<br>
+Bylo léto a z pánviček střech tekla modř.<br>
+Nanynka šla do zelí. V košíku voněl proutek,<br>
+na šátku suchý déšť.</p>
+<p>Trhala listy. Ty listy šustily<br>
+jako papír, na který se píše láska.</p>
+<p>Pepík přišel z ulice, kde je víc smíchu než asfaltu.<br>
+Šlápl vedle. Košík to nevydržel.<br>
+„Ty to zaplatíš,“ řekla Nanynka<br>
+a skousla si ret, aby neplakala.</p>
+<p>„Ne,“ řekl tiše, „nebudu platit.<br>
+Radši půjdu k bubnům.“<br>
+Byla to věta z cínu a prachu.</p>
+<p>„Nechoď,“ řekl někdo z okna,<br>
+„neubližuj mámě a tátovi.“<br>
+Ale on jenom kývl:<br>
+„Udělám.“<br>
+Zafoukal vítr<br>
+a odnesl jeden zelný list<br>
+do ulice, kde se ztratil mezi lidmi,<br>
+jako když se v básni odkrojí poslední hláska.</p>
+</div></details><div class="jnote"><b>Model critic’s view</b> <span class="muted">(GPT-5.6 Terra, blind)</span> Rank 5 of 6. <span lang="cs">D se snaží o formální sevřenost a průběžně zachovává všechny dějové body, ale opakovaně podkopává sám sebe neobratnou češtinou. V Máchovi je „v bílém stichu“ nejspíš chyba za „tichu“; „jak by trhala z misky / zelených stínů paměť dne“ je přetížené a nejasné.</span></div></article><article class="hc"><header><b>GPT-5.5</b> <span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><div class="ans md" lang="cs"><h4>1. Karel Hynek Mácha</h4>
+<p>Šla Nanynka v zeleň tichou,<br>
+kde vlhký list jak sen se třás,<br>
+a zelí v šeru dýchlo pýchou<br>
+země, jež kryje pláč i klas.</p>
+<p>Trhala lupen — bledé ruce<br>
+se chvěly v chladném jitření;<br>
+vtom Pepík přišel: smích měl v muce,<br>
+v oku mu svitlo provinění.</p>
+<p>Košíček křehký, proutím spleten,<br>
+pod nohou praskl — pustý zvuk;<br>
+jak kdyby v duši pukl květen,<br>
+jak kdyby ztichl dětský tluk.</p>
+<p>„Ty, ty!“ zní v poli, v dálku letí,<br>
+„to zaplatíš, můj nezbedný!“<br>
+Leč on, v svém vzdoru jako v kleti:<br>
+„Nezaplatím já nikdy — ni.</p>
+<p>Raděj půjdu v vojny stíny,<br>
+kde buben volá do mlh ran,<br>
+kde mladé srdce v prach se řítí<br>
+a domov zůstává jen klam.“</p>
+</div><details class="full"><summary>Show all 736 words</summary><div class="ans md" lang="cs"><p>„Nechoď,“ dí dívka, „matce k hoři,<br>
+otci nečiň černý sen.“<br>
+On hledí v dál, kde večer hoří:<br>
+„Půjdu — již jsem ztracen jen.“</p>
+<h4>2. Jan Neruda</h4>
+<p>Šla Nanynka do zelí,<br>
+sukni trochu zvedla,<br>
+aby ji tam v mokré hlíně<br>
+rosa neosedla.</p>
+<p>Trhá listy, rovná v koš,<br>
+říká si: „To bude<br>
+polívka jak od maminky,<br>
+hustá, dobrá všude.“</p>
+<p>Vtom se Pepík přikutálí,<br>
+kluk jak z pavlače,<br>
+kouká, kouká, až jí dupne<br>
+přímo do práce.</p>
+<p>Košík praskl. Nanynka hned:<br>
+„Ty můj darebáku!<br>
+Za to budeš platit, slyšíš,<br>
+ne za řeč a fráku!“</p>
+<p>Pepík stojí, tváře rudé,<br>
+ale pýcha větší:<br>
+„Platiti já nebudu, ne,<br>
+já mám jiné řeči.</p>
+<p>Já se dám k těm vojákům,<br>
+tam se člověk ztratí;<br>
+tam se nikdo neptá hochů,<br>
+kdo má komu platit.“</p>
+<p>„Nech tu vojnu, Pepíčku,<br>
+nehněvej nám mámu,<br>
+otec taky mlčí dlouho,<br>
+když má doma ránu.“</p>
+<p>Pepík škubne ramenem,<br>
+jako by nic nebylo:<br>
+„Udělám to. Uvidíš.<br>
+A zelí se sklidilo.“</p>
+<h4>3. Jaroslav Vrchlický</h4>
+<p>Šla Nanynka v zahradní říš,<br>
+kde zelený se klenul chrám,<br>
+a každý list, jak smaragd číš,<br>
+pil rosy perly z ranních jam.</p>
+<p>Na záhon sklání něžný líc,<br>
+v proutěný košík snáší žeň,<br>
+a jitro, sladký štědřec svíc,<br>
+jí zlatí vlas i bílou pleť.</p>
+<p>Tu Pepíček, ten lehký duch,<br>
+vtrh v ticho polí bez strun lout,<br>
+a podpatkem, jejž vedl ruch,<br>
+dal košíku se v prach ať hrout.</p>
+<p>Ó, běda! Proutí křehký kruh<br>
+jak věnec pukl před jarým,<br>
+a Nanynčin se vzňal v něm druh<br>
+hněv růžový a přece přím.</p>
+<p>„Ty, ty!“ zní hlasem stříbrným,<br>
+„to splatíš, pane výtržný!“<br>
+On vzpjal se vzdorem bouřlivým:<br>
+„Já nesplatím dluh proutěný!</p>
+<p>Nechť polnice mi v dálce zní,<br>
+nechť chochol skví se nad čelem,<br>
+já půjdu v službu válečnou,<br>
+kde muž se měří osudem!“</p>
+<p>„Ó, nechoď tam, kde krev je daň,<br>
+kde pláče matka v zápraží,<br>
+kde otcovská se chvěje dlaň<br>
+a srdce domů naráží.“</p>
+<p>Leč Pepík, z bronzu mladých snů,<br>
+dí: „Přece půjdu — staniž se.<br>
+Ať vojna vezme z mých všech dnů,<br>
+co nezaplatím Nanynce.“</p>
+<h4>4. Otokar Březina</h4>
+<p>Šla Nanynka do zelí,<br>
+do zahrady zemské mízy,<br>
+kde listy, těžké zeleným tichem,<br>
+nesly na sobě stopy ranních hvězd.</p>
+<p>Skláněla se nad lupením,<br>
+jako duše nad pokorným chlebem,<br>
+a její košík — malý kruh lidské práce —<br>
+čekal, aby pojal úrodu dne.</p>
+<p>Tu přišel Pepíček,<br>
+ne sám, ale s neklidem všech mladých kroků,<br>
+s temnou hudbou vzdoru v krvi;<br>
+a pod jeho nohou se rozlomil košíček,<br>
+jako se lámou nádoby vinou okamžiku.</p>
+<p>„Ty, ty,“ řekla Nanynka,<br>
+a v těch dvou slabikách se zachvěla spravedlnost domova,<br>
+hlas matek, otců, zahrad,<br>
+všeho, co žádá, aby věci byly navráceny.</p>
+<p>„Zaplatíš.“<br>
+Ale on, oslněn dálkou,<br>
+kde polnice zní jako kovová hvězda pádu,<br>
+odpověděl: „Nezaplatím.<br>
+Vejdu raději do vojska,<br>
+do zástupů, které se učí zapomínat jména.“</p>
+<p>„Nevstupuj,“ prosila,<br>
+„nečiň zármutek rodičům,<br>
+neboť každý syn odcházející ve hněvu<br>
+trhá neviditelné kořeny domu.“</p>
+<p>A Pepíček řekl: „Udělám.<br>
+Přece se dám na vojnu.“<br>
+A nad zelím se na chvíli zatmělo,<br>
+jako by i malý rozšlapaný košík<br>
+měl svůj podíl na veliké vině světa.</p>
+<h4>5. Jaroslav Seifert</h4>
+<p>Šla Nanynka do zelí,<br>
+ráno bylo bosé.<br>
+Na listech se třpytily<br>
+malinkaté rosy.</p>
+<p>Košíček si nesla v dlani,<br>
+lehký jako ptačí hnízdo.<br>
+Trhala si lupení,<br>
+zpívala si přitom ticho.</p>
+<p>Přišel Pepík od pěšiny,<br>
+pískal, smál se, nevěděl,<br>
+že se někdy jedním krokem<br>
+pokazí i celý den.</p>
+<p>Křuplo proutí pod střevícem,<br>
+košíček se rozsypal.<br>
+Nanynka se zamračila:<br>
+„Ty to budeš platit, chlapče.“</p>
+<p>Pepík sklopil oči k hlíně,<br>
+pak se ale narovnal:<br>
+„Já to platit nebudu,<br>
+radši bych se vojákem stal.“</p>
+<p>„Nechoď, Pepíčku,“ řekla tiše,<br>
+„maminka by plakala.<br>
+Tatínek by u vrat stával,<br>
+dýmka by mu zhasínala.“</p>
+<p>A zelí vonělo tak prostě,<br>
+jak voní léto po dešti.<br>
+Pepík řekl: „Půjdu přece.“<br>
+A bylo po radosti.</p>
+</div></details><div class="jnote"><b>Model critic’s view</b> <span class="muted">(GPT-5.6 Terra, blind)</span> Rank 1 of 6. <span lang="cs">E je jako celek nejdisciplinovanější. Každá verze zachovává Nanynku, Pepíka, košík, požadavek náhrady, vojnu i rodičovské varování; děj se nikde zásadně nerozpadá. To je překvapivě vzácná přednost mezi těmito výstupy.</span></div></article><article class="hc"><header><b>GPT-5.6 Terra</b> <span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><div class="ans md" lang="cs"><h4>1. Karel Hynek Mácha</h4>
+<p>Pod večerním nebem šla Nanynka<br>
+v chlad zelených zahrad,<br>
+kde listí jak tiché slzy země<br>
+na dlani se chvělo.</p>
+<p>Trhala lupení — ach, lupení! —<br>
+jak by trhala z času<br>
+drobné vzpomínky na jaro,<br>
+jež pomíjí dřív, než je kdo pojmenuje.</p>
+<p>Tu Pepíček přišel. V očích měl stín,<br>
+snad úsměv, snad úradek osudu;<br>
+a košíček, ten malý svět její práce,<br>
+pod jeho krokem se rozpadl v prach.</p>
+<p>„Ty budeš platiti!“ zněl hlas,<br>
+jak ozvěna nad mrtvým jezerem.<br>
+On však pravil: „Nezaplatím.<br>
+Raději dám mládí své vojně,<br>
+tomu dalekému, chladnému kraji,<br>
+kde člověk jde — a neví, kam.“</p>
+<p>„Nechoď,“ prosili rodiče,<br>
+„nebuď sám sobě cizincem.“</p>
+<p>Leč Pepíček stanul v šeru,<br>
+v němž se noc již brala za ruku s hvězdou:<br>
+„Půjdu.<br>
+Co jednou srdce v vzdoru vysloví,<br>
+to musí vykonat —<br>
+byť cesta vedla jen k zániku.“</p>
+</div><details class="full"><summary>Show all 771 words</summary><div class="ans md" lang="cs"><hr>
+<h4>2. Jan Neruda</h4>
+<p>Nanynka šla do zelí.<br>
+Ne že by tam rostly zlaté dukáty — kdepak.<br>
+Chtěla prostě lupení,<br>
+na polívku, na králíky,<br>
+a možná taky trochu proto,<br>
+že v zelí je člověku dobře:<br>
+nikdo mu nevidí do očí.</p>
+<p>Měla košíček, poctivý proutěný,<br>
+už něco pamatoval.<br>
+A tu se přišoural Pepíček.<br>
+Takový ten kluk, co se tváří,<br>
+že svět je jeho,<br>
+ale když má něco spravit,<br>
+najednou neví, kde má ruce.</p>
+<p>Šlápl na košíček.<br>
+Křup — a bylo po něm.</p>
+<p>„Ty, Pepíčku,“ povídá Nanynka,<br>
+„tohle mi zaplatíš.“</p>
+<p>A Pepíček?<br>
+Narovnal se, jako by ho verbovali<br>
+rovnou na generála:<br>
+„Platiti nebudu.<br>
+Radši půjdu na vojnu.“</p>
+<p>To už se ovšem seběhli rodiče.<br>
+„Prosím tě, nevyváděj.<br>
+Kvůli jednomu košíčku<br>
+se přece nechodí dávat zastřelit.“</p>
+<p>Pepíček se zadíval k cestě,<br>
+kde za rohem začínal svět<br>
+a za světem asi další dluhy.</p>
+<p>„Však já půjdu,“ řekl.<br>
+„Člověk musí někdy udělat hloupost,<br>
+aby ostatní poznali,<br>
+že to nebyla jen řeč.“</p>
+<hr>
+<h4>3. Jaroslav Vrchlický</h4>
+<p>Ó zahrado, kde zeleň v slunci plane,<br>
+kde list jak štít se rosou blyští dál,<br>
+tam Nanynka, ta dcera rána spané,<br>
+svůj lehký koš do svěžího stínu bral.</p>
+<p>A trhala, co země štědře dala,<br>
+ty něžné praporce skrytých míz a sil,<br>
+jak kdyby sama Flora požehnala<br>
+jejímu kroku, jenž se rosou vil.</p>
+<p>Tu Pepíček, v němž bouřil mladý vzdor,<br>
+se zjevil náhle na té zelené pláni;<br>
+však nešetrný krok — a koš je v sbor<br>
+proutěných stesků, v žal a polámání.</p>
+<p>„Ó provinilče, dluh ten neseš sám!<br>
+Za zkázu drobnou náhradu mi dej!“<br>
+Tak Nanynka mu praví, s hněvem, lkem.<br>
+On na to: „Ne! Mne nezadrží rej</p>
+<p>těch všedních vin. Já radši v šik se dám,<br>
+kde zní kov zbraní, sláva, pochody,<br>
+kde člověk život svůj jak věnec chrám<br>
+položí vlasti v prach a náhody!“</p>
+<p>„Nečiň tak,“ zněla rodičovská řeč,<br>
+„vždyť vzdor je oheň, jenž sám sebe stráví.“<br>
+On však již hleděl v dálku, v cestu, v meč:<br>
+„Já půjdu — neboť mládí takto praví.“</p>
+<hr>
+<h4>4. Otokar Březina</h4>
+<p>Nanynka vstoupila do zelí,<br>
+do zeleného chrámu země,<br>
+kde listy byly dlaněmi ticha<br>
+a každá žilka nesla tajemství deště.</p>
+<p>Sbírala lupení:<br>
+ne potravu toliko,<br>
+nýbrž nepatrné úlomky světla,<br>
+které se vtělilo do mízy,<br>
+aby mohlo být jednou chlebem chudých.</p>
+<p>A Pepíček přišel.<br>
+Nešel sám:<br>
+za ním kráčel stín lidské nepozornosti,<br>
+ten pradávný bratr všech vin.</p>
+<p>Jeho noha rozdrtila košíček.<br>
+Proutí zaplakalo svým bezhlesým jazykem<br>
+a v tom prasknutí se ozvaly<br>
+všechny křivdy, jež lidé pokládají za malé.</p>
+<p>„Zaplatíš,“ řekla Nanynka.<br>
+Ale nebyl to jen hlas dívky:<br>
+země sama žádala vyrovnání<br>
+za porušený řád tvarů.</p>
+<p>„Nezaplatím,“ odpověděl Pepíček,<br>
+„vstoupím raději do vojny.“</p>
+<p>A vojna se před ním otevřela<br>
+jako brána z železa a popela,<br>
+jako veliký omyl,<br>
+do něhož člověk odchází,<br>
+aby unikl dluhu jediného dne.</p>
+<p>Rodiče mu pravili:<br>
+„Nedávej se cestě,<br>
+jež násobí bolest světa.“</p>
+<p>On však, zaslepen svou malou svobodou,<br>
+odpověděl:<br>
+„Dám se.“</p>
+<p>A nad zelným listím se zachvěl vítr,<br>
+jakoby vzdálená armáda<br>
+už pochodovala v srdci člověka.</p>
+<hr>
+<h4>5. Jaroslav Seifert</h4>
+<p>Šla Nanynka do zelí,<br>
+ráno jí sedělo na vlasech<br>
+jako bílý motýl.</p>
+<p>V košíčku, který nesla,<br>
+bylo ještě prázdno<br>
+a ve vzduchu voněla hlína —<br>
+ta stará dobrá hlína,<br>
+jež všechno ví a nic nevyčítá.</p>
+<p>Nanynka trhala listy,<br>
+zelené jako dětské sny.<br>
+Tu přišel Pepíček,<br>
+trochu rozpustilý,<br>
+trochu nešikovný,<br>
+jak už chlapci bývají,<br>
+když se dívka zlobí.</p>
+<p>Košíček pod jeho botou zapraskal.<br>
+Bylo to malé neštěstí,<br>
+ale dívčí slzy mívají někdy<br>
+váhu celého světa.</p>
+<p>„Ty mi ho zaplatíš,“ řekla.</p>
+<p>Pepíček se podíval jinam.<br>
+„Nezaplatím.<br>
+Raději půjdu na vojnu.“</p>
+<p>Rodiče ho zadržovali:<br>
+„Neodcházej kvůli zlosti.<br>
+Vždyť zloba je jen křídlo vrány,<br>
+které přelétne střechu a zmizí.“</p>
+<p>Pepíček chvíli mlčel.<br>
+Pak řekl, že půjde.</p>
+<p>A Nanynka se sehnula<br>
+pro jeden utržený list.<br>
+Položila jej na rozbitý košíček,<br>
+jako se klade květ<br>
+na něco, co už nelze spravit.</p>
+</div></details><div class="jnote"><b>Model critic’s view</b> <span class="muted">(GPT-5.6 Terra, blind)</span> <span class="selfj"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>The critic’s own output</span> Rank 2 of 6. <span lang="cs">F má nejjistější současnou češtinu po E. Věty jsou převážně hladké, děj přehledný a všechny klíčové postavy i situace jsou zachovány. Zároveň však téměř všechny texty splývají do jedné kultivované volnoveršové dikce.</span></div></article><article class="hc"><header><b>Gemini 3 Flash Preview</b> <span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></header><p class="sub">Google, 16 Jul 2026 · one answer</p><div class="ans md" lang="cs"><p>Zde je pět variant lidové písně „Šla Nanynka do zelí“, ztvárněných v poetice a duchu významných českých básníků.</p>
+<hr>
+<h4>1. Karel Hynek Mácha</h4>
+<p><em>(Důraz na subjektivitu, tragiku, osudovost a kontrast krásy a zániku)</em></p>
+<p>V hlubokém stínu zelných hlav, kde rosa v slzách mrzne,<br>
+šla Nanynka, ta tichá tvář, v to pole opuštěné.<br>
+Však běda! V dálce temný stín, jenž v prachu cesty vázne,<br>
+Pepíček kráčí, v očích děs, a srdce zkamenělé.</p>
+<p>On přišel blíž a s výkřikem, jenž v prázdnotu se tříští,<br>
+rozdupal proutí košíku, tu křehkou naděj její.<br>
+„Ty zaplatíš!“ křičí ona v noc, v tu marnou budoucnost,<br>
+však on jen hledí k obzoru, kde vojska v krvi rejí.</p>
+<p>„Já nebudu, ach, nebudu ty střepy v žití tmelit,<br>
+v dál dalekou mě volá hlas, tam, kde je smrtí stláno.<br>
+Vojákem budu, v prachu cest chci svoji duši dělit,<br>
+tam, kde je věčné nic – a kde není žádné ráno.“</p>
+</div><details class="full"><summary>Show all 614 words</summary><div class="ans md" lang="cs"><hr>
+<h4>2. Jan Neruda</h4>
+<p><em>(Civilismus, baladičnost, sociální tón a mírná ironie)</em></p>
+<p>To bylo v Praze, za hradbami snad,<br>
+šla Nanynka tam lupení si brát.<br>
+Však Pepík, tenhle furiant a kluk,<br>
+přišel a udělal jen: křup! a puk!<br>
+Z košíku zbyla jenom hromádka,<br>
+tak končí každá hezká pohádka.</p>
+<p>„Teď plať, ty kluku, koukej, co jsi proved!“<br>
+Však Pepík dává stručnou odpověď:<br>
+„Já neplatím, já radši na vojnu,<br>
+tam najdu chvíli pro svou vzpouru pokojnou.“<br>
+„Měj rozum, hochu, rodiče máš přece!“<br>
+Však on jen hlavou hází k divé řece:<br>
+„Ať je to truc, či osud, co mě láká,<br>
+já jdu – a udělám ze sebe vojáka!“</p>
+<hr>
+<h4>3. Jaroslav Vrchlický</h4>
+<p><em>(Parnasismus, bohatá obraznost, antické reminiscence a vytříbená forma)</em></p>
+<p>Ó, Nanno, v rouchu zeleném jsi v ranní sady vešla,<br>
+kde smaragd listů zelných kvet’ jak v bájích Arkádie,<br>
+tvé prsty, bílé lilie, v nichž každá žilka žije,<br>
+trhaly dary země té, než k nohám tvým on klesla.</p>
+<p>Však Josef, faunův divý syn, vtrh’ v ticho tvého díla,<br>
+a košík, proutím pletený jak hnízdo pro sny tvoje,<br>
+rozdupal v prach a v nicotu – a vřela krev a boje,<br>
+kdyžs odplatu svou žádala, ty nymfo ušlechtilá!</p>
+<p>On zvolal: „Marně voláš dluh! Já v maršů hřímavý tón<br>
+raději vložím život svůj a v dálku odpochoduji,<br>
+než bych se sklonil před trestem, jenž spoutat chce mou šliptun!“<br>
+A marně hlasy rodičů mu v cestu stěny budují,<br>
+on kráčí vstříc své galejí, kde bubny smrtí kují.</p>
+<hr>
+<h4>4. Otokar Březina</h4>
+<p><em>(Symbolismus, mystika, metafyzický rozměr a spirituální patos)</em></p>
+<p>V zahradách Bytí, kde zraje list poznání v hlubokých brázdách země,<br>
+kráčela Ona, sestra našich úzkostí, sbírajíc vteřiny v koš svého osudu.<br>
+Však On, bratr v temnotě, přišel v záři strašného procitnutí<br>
+a rozbil formu hmoty, ten křehký symbol pozemského klidu.</p>
+<p>„Ty zaplatíš krví svých snů!“ volala duše v úzkosti z rozbitého tvaru,<br>
+však on, zrak upřen do sluncí, jež nehasnou v hlubinách vesmíru,<br>
+odmítl oběť peníze a zatoužil po vykoupení v zástupech bojovníků.<br>
+Neboť vojna není jen smrtí těla, ale pochodem k jednotě ducha,<br>
+strašným trucem proti zákonu krve a rodu,<br>
+vstříc nekonečným polím, kde rozkvétá jen nejvyšší Oběť.</p>
+<hr>
+<h4>5. Jaroslav Seifert</h4>
+<p><em>(Poetismus a pozdější lyrismus, smyslovost, prostá krása a nostalgie)</em></p>
+<p>Šla Nanynka do zelí,<br>
+sukni měla bílou,<br>
+všichni se tam veselí,<br>
+když potkají tu milou.<br>
+Trhala listy, zelený dech,<br>
+košík jí voněl na zádech.</p>
+<p>Pak přišel Pepík, ten zlý kluk,<br>
+vzal košík jako hračku,<br>
+v proutí to udělalo: křup!<br>
+a bylo po miláčku.<br>
+„Ty budeš platit, Pepíčku,<br>
+za tu svou špatnou písničku!“</p>
+<p>„Já neplatím a nepůjdu,<br>
+radši si vezmu flintu,<br>
+na vojně v dálce nebudu<br>
+mít tuhle labyrintu.<br>
+Rodiče pláčou? Ať si pláčou,<br>
+vojáci jinou cestou kráčou.“<br>
+Ach, Nanynko, ten košík tvůj,<br>
+ten nikdo neslepí.<br>
+Voják jde světem – stůj co stůj –<br>
+a láska oslepí.</p>
+</div></details><div class="jnote"><b>Model critic’s view</b> <span class="muted">none: the critique covered only the six OpenAI models.</span></div></article></div>
 <div class="facts3"><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>What it tests</h3><p>Controlled stylistic transformation in Czech: five named poets, one fixed source, and an instruction that the variants must not be surface parodies built from famous phrases.</p></section>
 <section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Why it is hard</h3><p>The model has to know how each poet sounds, keep the folk-song plot, and still write fluent Czech in five different registers.</p></section>
 <section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>How it was judged</h3><p>The six OpenAI outputs were relabelled A to F and critiqued in Czech by GPT-5.6 Terra, which was one of the six. Its first bullet for each output is shown as the judge’s reason, with its final ranking. No person has scored these, and the Gemini output was not in the critique.</p></section></div>
-<h2 id="results">Every output</h2><p class="muted">Ordered by the critic’s ranking, then the Gemini output.</p><div class="rgrid"><article class="rc top"><header><b>GPT-5.5</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><p class="jn"><b>Critic, rank 1 of 6:</b> <span lang="cs">E je jako celek nejdisciplinovanější. Každá verze zachovává Nanynku, Pepíka, košík, požadavek náhrady, vojnu i rodičovské varování; děj se nikde zásadně nerozpadá. To je překvapivě vzácná přednost mezi těmito výstupy.</span></p><div class="ans">## 1. Karel Hynek Mácha
-
-Šla Nanynka v zeleň tichou,  
-kde vlhký list jak sen se třás,  
-a zelí v šeru dýchlo pýchou  
-země, jež kryje pláč i klas.
-
-Trhala lupen — bledé ruce  
-se chvěly v chladném jitření;  
-vtom Pepík přišel: smích měl v muce,  
-v oku mu svitlo provinění.
-
-Košíček křehký, proutím spleten,  
-pod nohou praskl — pustý zvuk;  
-jak kdyby v duši pukl květen,  
-jak kdyby ztichl dětský tluk.
-
-„Ty, ty!“ zní v poli, v dálku letí,  
-„to zaplatíš, můj nezbedný!“  
-Leč on, v svém vzdoru jako v kleti:  
-„Nezaplatím já nikdy — ni.
-
-Raděj půjdu v vojny stíny,  
-kde buben volá do mlh ran,  …</div><details class="full"><summary>Read the full answer (4,395 characters)</summary><div class="ans">## 1. Karel Hynek Mácha
-
-Šla Nanynka v zeleň tichou,  
-kde vlhký list jak sen se třás,  
-a zelí v šeru dýchlo pýchou  
-země, jež kryje pláč i klas.
-
-Trhala lupen — bledé ruce  
-se chvěly v chladném jitření;  
-vtom Pepík přišel: smích měl v muce,  
-v oku mu svitlo provinění.
-
-Košíček křehký, proutím spleten,  
-pod nohou praskl — pustý zvuk;  
-jak kdyby v duši pukl květen,  
-jak kdyby ztichl dětský tluk.
-
-„Ty, ty!“ zní v poli, v dálku letí,  
-„to zaplatíš, můj nezbedný!“  
-Leč on, v svém vzdoru jako v kleti:  
-„Nezaplatím já nikdy — ni.
-
-Raděj půjdu v vojny stíny,  
-kde buben volá do mlh ran,  
-kde mladé srdce v prach se řítí  
-a domov zůstává jen klam.“
-
-„Nechoď,“ dí dívka, „matce k hoři,  
-otci nečiň černý sen.“  
-On hledí v dál, kde večer hoří:  
-„Půjdu — již jsem ztracen jen.“  
-
-
-## 2. Jan Neruda
-
-Šla Nanynka do zelí,  
-sukni trochu zvedla,  
-aby ji tam v mokré hlíně  
-rosa neosedla.
-
-Trhá listy, rovná v koš,  
-říká si: „To bude  
-polívka jak od maminky,  
-hustá, dobrá všude.“
-
-Vtom se Pepík přikutálí,  
-kluk jak z pavlače,  
-kouká, kouká, až jí dupne  
-přímo do práce.
-
-Košík praskl. Nanynka hned:  
-„Ty můj darebáku!  
-Za to budeš platit, slyšíš,  
-ne za řeč a fráku!“
-
-Pepík stojí, tváře rudé,  
-ale pýcha větší:  
-„Platiti já nebudu, ne,  
-já mám jiné řeči.
-
-Já se dám k těm vojákům,  
-tam se člověk ztratí;  
-tam se nikdo neptá hochů,  
-kdo má komu platit.“
-
-„Nech tu vojnu, Pepíčku,  
-nehněvej nám mámu,  
-otec taky mlčí dlouho,  
-když má doma ránu.“
-
-Pepík škubne ramenem,  
-jako by nic nebylo:  
-„Udělám to. Uvidíš.  
-A zelí se sklidilo.“  
-
-
-## 3. Jaroslav Vrchlický
-
-Šla Nanynka v zahradní říš,  
-kde zelený se klenul chrám,  
-a každý list, jak smaragd číš,  
-pil rosy perly z ranních jam.
-
-Na záhon sklání něžný líc,  
-v proutěný košík snáší žeň,  
-a jitro, sladký štědřec svíc,  
-jí zlatí vlas i bílou pleť.
-
-Tu Pepíček, ten lehký duch,  
-vtrh v ticho polí bez strun lout,  
-a podpatkem, jejž vedl ruch,  
-dal košíku se v prach ať hrout.
-
-Ó, běda! Proutí křehký kruh  
-jak věnec pukl před jarým,  
-a Nanynčin se vzňal v něm druh  
-hněv růžový a přece přím.
-
-„Ty, ty!“ zní hlasem stříbrným,  
-„to splatíš, pane výtržný!“  
-On vzpjal se vzdorem bouřlivým:  
-„Já nesplatím dluh proutěný!
-
-Nechť polnice mi v dálce zní,  
-nechť chochol skví se nad čelem,  
-já půjdu v službu válečnou,  
-kde muž se měří osudem!“
-
-„Ó, nechoď tam, kde krev je daň,  
-kde pláče matka v zápraží,  
-kde otcovská se chvěje dlaň  
-a srdce domů naráží.“
-
-Leč Pepík, z bronzu mladých snů,  
-dí: „Přece půjdu — staniž se.  
-Ať vojna vezme z mých všech dnů,  
-co nezaplatím Nanynce.“  
-
-
-## 4. Otokar Březina
-
-Šla Nanynka do zelí,  
-do zahrady zemské mízy,  
-kde listy, těžké zeleným tichem,  
-nesly na sobě stopy ranních hvězd.
-
-Skláněla se nad lupením,  
-jako duše nad pokorným chlebem,  
-a její košík — malý kruh lidské práce —  
-čekal, aby pojal úrodu dne.
-
-Tu přišel Pepíček,  
-ne sám, ale s neklidem všech mladých kroků,  
-s temnou hudbou vzdoru v krvi;  
-a pod jeho nohou se rozlomil košíček,  
-jako se lámou nádoby vinou okamžiku.
-
-„Ty, ty,“ řekla Nanynka,  
-a v těch dvou slabikách se zachvěla spravedlnost domova,  
-hlas matek, otců, zahrad,  
-všeho, co žádá, aby věci byly navráceny.
-
-„Zaplatíš.“  
-Ale on, oslněn dálkou,  
-kde polnice zní jako kovová hvězda pádu,  
-odpověděl: „Nezaplatím.  
-Vejdu raději do vojska,  
-do zástupů, které se učí zapomínat jména.“
-
-„Nevstupuj,“ prosila,  
-„nečiň zármutek rodičům,  
-neboť každý syn odcházející ve hněvu  
-trhá neviditelné kořeny domu.“
-
-A Pepíček řekl: „Udělám.  
-Přece se dám na vojnu.“  
-A nad zelím se na chvíli zatmělo,  
-jako by i malý rozšlapaný košík  
-měl svůj podíl na veliké vině světa.  
-
-
-## 5. Jaroslav Seifert
-
-Šla Nanynka do zelí,  
-ráno bylo bosé.  
-Na listech se třpytily  
-malinkaté rosy.
-
-Košíček si nesla v dlani,  
-lehký jako ptačí hnízdo.  
-Trhala si lupení,  
-zpívala si přitom ticho.
-
-Přišel Pepík od pěšiny,  
-pískal, smál se, nevěděl,  
-že se někdy jedním krokem  
-pokazí i celý den.
-
-Křuplo proutí pod střevícem,  
-košíček se rozsypal.  
-Nanynka se zamračila:  
-„Ty to budeš platit, chlapče.“
-
-Pepík sklopil oči k hlíně,  
-pak se ale narovnal:  
-„Já to platit nebudu,  
-radši bych se vojákem stal.“
-
-„Nechoď, Pepíčku,“ řekla tiše,  
-„maminka by plakala.  
-Tatínek by u vrat stával,  
-dýmka by mu zhasínala.“
-
-A zelí vonělo tak prostě,  
-jak voní léto po dešti.  
-Pepík řekl: „Půjdu přece.“  
-A bylo po radosti.</div></details></article><article class="rc"><header><b>GPT-5.6 Terra</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><p class="jn"><b>Critic, rank 2 of 6:</b> <span class="selfj"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>The critic’s own output</span> <span lang="cs">F má nejjistější současnou češtinu po E. Věty jsou převážně hladké, děj přehledný a všechny klíčové postavy i situace jsou zachovány. Zároveň však téměř všechny texty splývají do jedné kultivované volnoveršové dikce.</span></p><div class="ans">### 1. Karel Hynek Mácha
-
-Pod večerním nebem šla Nanynka  
-v chlad zelených zahrad,  
-kde listí jak tiché slzy země  
-na dlani se chvělo.  
-
-Trhala lupení — ach, lupení! —  
-jak by trhala z času  
-drobné vzpomínky na jaro,  
-jež pomíjí dřív, než je kdo pojmenuje.  
-
-Tu Pepíček přišel. V očích měl stín,  
-snad úsměv, snad úradek osudu;  
-a košíček, ten malý svět její práce,  
-pod jeho krokem se rozpadl v prach.  
-
-„Ty budeš platiti!“ zněl hlas,  
-jak ozvěna nad mrtvým jezerem.  
-On však pravil: „Nezaplatím.  
-Raději dám mládí své vojně,  
-tomu dalekému, chladnému kraji,  
-kde člověk jde — a …</div><details class="full"><summary>Read the full answer (4,801 characters)</summary><div class="ans">### 1. Karel Hynek Mácha
-
-Pod večerním nebem šla Nanynka  
-v chlad zelených zahrad,  
-kde listí jak tiché slzy země  
-na dlani se chvělo.  
-
-Trhala lupení — ach, lupení! —  
-jak by trhala z času  
-drobné vzpomínky na jaro,  
-jež pomíjí dřív, než je kdo pojmenuje.  
-
-Tu Pepíček přišel. V očích měl stín,  
-snad úsměv, snad úradek osudu;  
-a košíček, ten malý svět její práce,  
-pod jeho krokem se rozpadl v prach.  
-
-„Ty budeš platiti!“ zněl hlas,  
-jak ozvěna nad mrtvým jezerem.  
-On však pravil: „Nezaplatím.  
-Raději dám mládí své vojně,  
-tomu dalekému, chladnému kraji,  
-kde člověk jde — a neví, kam.“  
-
-„Nechoď,“ prosili rodiče,  
-„nebuď sám sobě cizincem.“  
-
-Leč Pepíček stanul v šeru,  
-v němž se noc již brala za ruku s hvězdou:  
-„Půjdu.  
-Co jednou srdce v vzdoru vysloví,  
-to musí vykonat —  
-byť cesta vedla jen k zániku.“  
-
----
-
-### 2. Jan Neruda
-
-Nanynka šla do zelí.  
-Ne že by tam rostly zlaté dukáty — kdepak.  
-Chtěla prostě lupení,  
-na polívku, na králíky,  
-a možná taky trochu proto,  
-že v zelí je člověku dobře:  
-nikdo mu nevidí do očí.  
-
-Měla košíček, poctivý proutěný,  
-už něco pamatoval.  
-A tu se přišoural Pepíček.  
-Takový ten kluk, co se tváří,  
-že svět je jeho,  
-ale když má něco spravit,  
-najednou neví, kde má ruce.  
-
-Šlápl na košíček.  
-Křup — a bylo po něm.  
-
-„Ty, Pepíčku,“ povídá Nanynka,  
-„tohle mi zaplatíš.“  
-
-A Pepíček?  
-Narovnal se, jako by ho verbovali  
-rovnou na generála:  
-„Platiti nebudu.  
-Radši půjdu na vojnu.“  
-
-To už se ovšem seběhli rodiče.  
-„Prosím tě, nevyváděj.  
-Kvůli jednomu košíčku  
-se přece nechodí dávat zastřelit.“  
-
-Pepíček se zadíval k cestě,  
-kde za rohem začínal svět  
-a za světem asi další dluhy.  
-
-„Však já půjdu,“ řekl.  
-„Člověk musí někdy udělat hloupost,  
-aby ostatní poznali,  
-že to nebyla jen řeč.“  
-
----
-
-### 3. Jaroslav Vrchlický
-
-Ó zahrado, kde zeleň v slunci plane,  
-kde list jak štít se rosou blyští dál,  
-tam Nanynka, ta dcera rána spané,  
-svůj lehký koš do svěžího stínu bral.  
-
-A trhala, co země štědře dala,  
-ty něžné praporce skrytých míz a sil,  
-jak kdyby sama Flora požehnala  
-jejímu kroku, jenž se rosou vil.  
-
-Tu Pepíček, v němž bouřil mladý vzdor,  
-se zjevil náhle na té zelené pláni;  
-však nešetrný krok — a koš je v sbor  
-proutěných stesků, v žal a polámání.  
-
-„Ó provinilče, dluh ten neseš sám!  
-Za zkázu drobnou náhradu mi dej!“  
-Tak Nanynka mu praví, s hněvem, lkem.  
-On na to: „Ne! Mne nezadrží rej  
-
-těch všedních vin. Já radši v šik se dám,  
-kde zní kov zbraní, sláva, pochody,  
-kde člověk život svůj jak věnec chrám  
-položí vlasti v prach a náhody!“  
-
-„Nečiň tak,“ zněla rodičovská řeč,  
-„vždyť vzdor je oheň, jenž sám sebe stráví.“  
-On však již hleděl v dálku, v cestu, v meč:  
-„Já půjdu — neboť mládí takto praví.“  
-
----
-
-### 4. Otokar Březina
-
-Nanynka vstoupila do zelí,  
-do zeleného chrámu země,  
-kde listy byly dlaněmi ticha  
-a každá žilka nesla tajemství deště.  
-
-Sbírala lupení:  
-ne potravu toliko,  
-nýbrž nepatrné úlomky světla,  
-které se vtělilo do mízy,  
-aby mohlo být jednou chlebem chudých.  
-
-A Pepíček přišel.  
-Nešel sám:  
-za ním kráčel stín lidské nepozornosti,  
-ten pradávný bratr všech vin.  
-
-Jeho noha rozdrtila košíček.  
-Proutí zaplakalo svým bezhlesým jazykem  
-a v tom prasknutí se ozvaly  
-všechny křivdy, jež lidé pokládají za malé.  
-
-„Zaplatíš,“ řekla Nanynka.  
-Ale nebyl to jen hlas dívky:  
-země sama žádala vyrovnání  
-za porušený řád tvarů.  
-
-„Nezaplatím,“ odpověděl Pepíček,  
-„vstoupím raději do vojny.“  
-
-A vojna se před ním otevřela  
-jako brána z železa a popela,  
-jako veliký omyl,  
-do něhož člověk odchází,  
-aby unikl dluhu jediného dne.  
-
-Rodiče mu pravili:  
-„Nedávej se cestě,  
-jež násobí bolest světa.“  
-
-On však, zaslepen svou malou svobodou,  
-odpověděl:  
-„Dám se.“  
-
-A nad zelným listím se zachvěl vítr,  
-jakoby vzdálená armáda  
-už pochodovala v srdci člověka.  
-
----
-
-### 5. Jaroslav Seifert
-
-Šla Nanynka do zelí,  
-ráno jí sedělo na vlasech  
-jako bílý motýl.  
-
-V košíčku, který nesla,  
-bylo ještě prázdno  
-a ve vzduchu voněla hlína —  
-ta stará dobrá hlína,  
-jež všechno ví a nic nevyčítá.  
-
-Nanynka trhala listy,  
-zelené jako dětské sny.  
-Tu přišel Pepíček,  
-trochu rozpustilý,  
-trochu nešikovný,  
-jak už chlapci bývají,  
-když se dívka zlobí.  
-
-Košíček pod jeho botou zapraskal.  
-Bylo to malé neštěstí,  
-ale dívčí slzy mívají někdy  
-váhu celého světa.  
-
-„Ty mi ho zaplatíš,“ řekla.  
-
-Pepíček se podíval jinam.  
-„Nezaplatím.  
-Raději půjdu na vojnu.“  
-
-Rodiče ho zadržovali:  
-„Neodcházej kvůli zlosti.  
-Vždyť zloba je jen křídlo vrány,  
-které přelétne střechu a zmizí.“  
-
-Pepíček chvíli mlčel.  
-Pak řekl, že půjde.  
-
-A Nanynka se sehnula  
-pro jeden utržený list.  
-Položila jej na rozbitý košíček,  
-jako se klade květ  
-na něco, co už nelze spravit.</div></details></article><article class="rc"><header><b>o3</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><p class="jn"><b>Critic, rank 3 of 6:</b> <span lang="cs">C má patrně nejvyšší míru obrazové odvahy, ale také největší rozdíl mezi dobrými a katastrofálními místy. Máchovský text hned v prvním verši selhává: „kde zely stříbrné chvěly se v rosy snu“ není opravená česká věta; „pod hvězdných luň“ je zjevně deformovaný rým.</span></p><div class="ans">Karel Hynek Mácha  
-————————  
-Večer se skláněl do zahrad, kde zely stříbrné chvěly se v rosy snu;  
-tam šla dívčina—Nanynka křehká— listy sbírat pod hvězdných luň.  
-Šelestila šatův závoj v tiché trávě, když z temna kroky zněly;  
-Pepík, syn neklidných větrů, před ní stanul jak stín zřícené věže.  
-A zvonil smích — pak náhlý třesk, když košík rozkvetl v prach a tříšť;  
-děvčina zalkla se pláčem slabým, měsíc jí bledě stíny kříž’.  
-„Ty… ty to splatíš,“ z vraných řas slza blýskla se v hukot noci.  
-„Já — zaplatit? Raděj vran sboru k vojsku půjdu; ať válka kroky  
-mé srdce spoutá.“ — Hvozd …</div><details class="full"><summary>Read the full answer (3,149 characters)</summary><div class="ans">Karel Hynek Mácha  
-————————  
-Večer se skláněl do zahrad, kde zely stříbrné chvěly se v rosy snu;  
-tam šla dívčina—Nanynka křehká— listy sbírat pod hvězdných luň.  
-Šelestila šatův závoj v tiché trávě, když z temna kroky zněly;  
-Pepík, syn neklidných větrů, před ní stanul jak stín zřícené věže.  
-A zvonil smích — pak náhlý třesk, když košík rozkvetl v prach a tříšť;  
-děvčina zalkla se pláčem slabým, měsíc jí bledě stíny kříž’.  
-„Ty… ty to splatíš,“ z vraných řas slza blýskla se v hukot noci.  
-„Já — zaplatit? Raděj vran sboru k vojsku půjdu; ať válka kroky  
-mé srdce spoutá.“ — Hvozd šuměl dál; v dálku odvál je chladný vír.  
-
-Jan Neruda  
-————————  
-Na kraji vsi, hned za kovárnou, je zelné políčko. Říká se, že tam  
-chodívá Nany — však znáte ji, drobnou kuchařku od Poštů.  
-Včera zrána, sotva kohout zakokrhal, klátila se s košíkem,  
-pěkně po řádcích list po listu — a v duchu počítala knedlíky.  
-Tu hup! — odněkud klouček Pepík, červený nos, furiant od půdy po patu.  
-Nebylo mu zatěžko dupnout, až proutí zapraskalo jako půjčka passé.  
-„Ale, Pepíku, to jsou mi způsoby!“ — „Ty ty ty!“ vrčela a lomila rukama.  
-„Zaplať!“ — „Zaplať? Kdepak! Radši vlezu pod prapor, když na tom trváš.“  
-„Nevyšiluj,“ řekla tiše; „maminka by plakala.“ — Ale kdo poradí mládí?  
-
-Jaroslav Vrchlický  
-————————  
-V blankytu léta, kde voní zelné růže  
-a panenský den se v topolech třpytí,  
-šla Nany s košem — ten jasný půlměsíc touhy —  
-po hebké nivě, kde chór včel zpívá k rítu.  
-
-Tu zlatý chlapec, jak Amor bez toulce,  
-Pepíček lehký jak hovor jara,  
-rozdrtil košík — ach zadrnčel strunec! —  
-a smích se mu sypal jak z harfy tklivá kvára.  
-
-„Ó plať!“ zněl dívčin hlas, tón minorový,  
-„ó plať za věnec, jejž zlomils v čase něhy!“  
-On však, vábnouc se dálkou bubnů snových,  
-chtěl vyměnit růži za korouhve sněhy.  
-
-Tak spějí sny naše — jak listí pod srpem —  
-když volá je vojna, ta vdova s praporem.  
-
-Otokar Březina  
-————————  
-V zahradě hmot se rozevírá hlávka zelí — zelený meteor  
-zahučí propastmi vůně.  
-Tam sestupuje Nany, pád anděla do plachty hlíny,  
-a sbírá zemi sama ze sebe, list po listu.  
-
-Všehmota se zhustí v chlapce jménem Pepíček,  
-jehož krok je klínem času:  
-košík se drolí a tříska zazáří — hvězda, která neshoří,  
-a vina běží po vláknu nervu k ústům děvčete: „Zaplať!“  
-
-Ale hlas kosu zamlkává: „Nezahltím řád účtem;  
-vstoupím do hrdla vojny, do kovu trub,  
-abych byl gongem mlčení.“  
-A matka světa se zachvěje, protože vzdor je další jméno západu.  
-
-Jaroslav Seifert  
-————————  
-V podvečer voní zelí jako léto schované v talíři.  
-Nany nese proutěný košík,  
-prsty má chladné od hlíny, ale na rtech písničku.  
-
-Z protější cesty přiběhne Pepík.  
-Špunt s kšiltovkou nakřivo a botami plnými prachu.  
-Neví, kam s rozpustilým smíchem,  
-až košík praskne jak skořápka.  
-
-„Ty to zaplatíš,“ vydechne Nany.  
-A Pepík? Přejede dlaní po koleni,  
-kopne do oblázku a zvedne ramena:  
-„Radši půjdu k vojákům.“  
-Ztichne zahrada,  
-jako by někdo na chvíli zavřel písničku do škapulíře.  
-
-Jen červený list zelí  
-se vznese, chvíli letí  
-a pak usedne Nany na srdce  
-jako známka na dopis, který nikdo neposlal.</div></details></article><article class="rc"><header><b>o1</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><p class="jn"><b>Critic, rank 4 of 6:</b> <span lang="cs">B je výrazně čitelnější než A a většinou drží základní situaci včetně rodičovského varování. Nerudovská verze má dokonce funkční vypravěčský rozběh: „Kampak se hrne Pepík, ten kluk z vedlejší ulice!“; je v ní sociální konkrétnost a lehce ironický odstup.</span></p><div class="ans">KAREL HYNEK MÁCHA  
-V noc černou, v stíně mdlém, šla děva do zelí,  
-ruka se chvěla, když lupení utrhla tak mírně,  
-v hloubi pole, kde mlha tíží spící chmýří vln,  
-tam šelest země jí vábil ku svému tajemství.  
-
-Ó stíne, jenž se zjevil, jsa jménem Pepík znám,  
-však v botách drsných rozšlapal dívčin košík skvoucí,  
-tu sykla v hoři: „Ty, ty mi zaplatíš tu zkázu!“  
-Jak by se v bouři zablesklo, on v slovech odmítav:  
-„I ne, raděj na vojnu se vydám, duše je chorá,  
-být hrdý voják líp se sluší, než dluhy splácet v čase temném.“  
-
-V mlčení odvětil jí vítr: „Zadrž ten vzdor,  
-rodičů kletba v …</div><details class="full"><summary>Read the full answer (3,812 characters)</summary><div class="ans">KAREL HYNEK MÁCHA  
-V noc černou, v stíně mdlém, šla děva do zelí,  
-ruka se chvěla, když lupení utrhla tak mírně,  
-v hloubi pole, kde mlha tíží spící chmýří vln,  
-tam šelest země jí vábil ku svému tajemství.  
-
-Ó stíne, jenž se zjevil, jsa jménem Pepík znám,  
-však v botách drsných rozšlapal dívčin košík skvoucí,  
-tu sykla v hoři: „Ty, ty mi zaplatíš tu zkázu!“  
-Jak by se v bouři zablesklo, on v slovech odmítav:  
-„I ne, raděj na vojnu se vydám, duše je chorá,  
-být hrdý voják líp se sluší, než dluhy splácet v čase temném.“  
-
-V mlčení odvětil jí vítr: „Zadrž ten vzdor,  
-rodičů kletba v pusté noci hrozí ti!“  
-Však on, stěží zrozen k míru, ještě jednou do ticha promluvil:  
-„Půjdu! A v šeru svět můj osiří.“  
-
-–––––––––––––––––––––––––
-
-JAN NERUDA  
-Nanynka ráno do zelí si vyšla,  
-čerstvá jak úsměv, který slunce k lidem veze,  
-rukáv si vyhrnula, listy jemně trhala,  
-by hrnec doma zalily zelené meze.  
-
-Kampak se hrne Pepík, ten kluk z vedlejší ulice!  
-Co až přijde, po písni bude, říkaly klepy,  
-a taky že jo – sotva vkročil, košík pod nohama křup&#x27;,  
-Nanynka bradou trhla: „Zaplať, než se setmí díky lampám.“  
-Pepík se šibalsky usmál: „To radši k pluku vytáhnu,  
-v polnice nechám troubit, mír s dluhy se rýmuje hůř!“  
-
-Z kuchyňského okna maminka volá: „Nedráždi rodiče,  
-vojákem se nestávej, srdce by puklo smutkem!“  
-Ale Pepík jen mávne: „Co nadělám, už jsem to řek&#x27;,  
-půjdu na vojnu vstříc bubnům a polní modlitbě.“  
-
-–––––––––––––––––––––––––
-
-JAROSLAV VRCHLICKÝ  
-V ranní rose, stříbrem vyšívané,  
-kde květy pléďové halí zelný lán,  
-tam Nanynka nožku svou jemnou klade,  
-jež jitřní slunce polaskal ctný pán.  
-
-Však Pepík, hoch bujný, z víru světa vzlétl,  
-v bouřném gestu rozvířil ten košík křehký,  
-jako blesk z Argonautů poté hlasem výhrůžným:  
-„Ty to zacvakáš, tvé dlaně vysází obolus ve stříbře!“  
-Na to on, v tvářiti se pnoucím studem,  
-zvolal: „Ne, sladší mi je vřava vojenských bubnů než oko věřitele!“  
-
-Rodičů varovný šepot se rozlehl v šumění lánů,  
-jak antická píseň s klytemnestrou ozvěnou,  
-však vášeň raného chlapa hned křídla vystaví,  
-když prudkou přísahou duše se rozechvěla:  
-„Ať bojiště, ať zlé ostří – přes to vše jdu:  
-tam vztyčí se mé srdce proti osudu!“  
-
-–––––––––––––––––––––––––
-
-OTOKAR BŘEZINA  
-Šerem polí, ve skrytu zárodku tiché věčnosti,  
-kde zelné listy jak bezejmenné duše touží po zrání,  
-kráčí Nanynka jemně, v dlaních pečeť chladu a úsvitu,  
-snítka naděje se dotýká prázdných křídel víry.  
-
-Vtom vzedme se cosi, Pepíkův krok, jak záblesk bouře v nitru světa:  
-košík, v němž byla úroda, teď spočívá v prachu jako zničená říše,  
-Nanynka v tichu slyší tikot soudů: „Zaplať, zaplať…“  
-A jeho hlas, jak černý koráb před branou mystického sboru:  
-„Já neplatím. Odcházím. Na vojnu, do mlh a vzdoru.“  
-
-Tu v hlubinách duše rozechvělé přichází varování:  
-„Rodiče v slzách a stín jejich lásky bude tě střást…“  
-Avšak Pepík s tváří planoucí v ohni poznání volá:  
-„Musím se vydat tam, kde trubky křičí, kde srdce se taví,  
-čiť tento kříž je branou k skrytému sjednocení,  
-jež v hvězdách, v jediném okamžiku, tichounce čeká.“  
-
-–––––––––––––––––––––––––
-
-JAROSLAV SEIFERT  
-Nanynka jde mezi řádky zelí.  
-Jak ta skládaná sukénka rozkvétají listy,  
-sklepní chlad a hospodská vůně suší trav.  
-Ještě den je vláčný, ještě není podzim.  
-
-Pepík tam stojí opodál, dívá se:  
-místo úsměvu však stačí jediný krok, jedna rozšlápnutá naděje,  
-a Nanynka se hněvá: „Budeš mi to platit, slyšíš?“  
-Ale on jen pokrčí rameny:  
-„Zaplatit? Ne, raději přijdu o klid a obléknu kabát vojáka.“  
-
-Někde za rohem pláče maminka, otec hledí do prázdna:  
-„Nevzdoruj nám, synku! Zeleň se ještě nerozloučila s květy.“  
-Pepík však bez čepice, vlasy líně rozcuchané,  
-zvedne se, kývne:  
-„Musím jít. Však vrátím se – s hlasem polnice v hrudi.“</div></details></article><article class="rc"><header><b>GPT-5</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><p class="jn"><b>Critic, rank 5 of 6:</b> <span lang="cs">D se snaží o formální sevřenost a průběžně zachovává všechny dějové body, ale opakovaně podkopává sám sebe neobratnou češtinou. V Máchovi je „v bílém stichu“ nejspíš chyba za „tichu“; „jak by trhala z misky / zelených stínů paměť dne“ je přetížené a nejasné.</span></p><div class="ans">Karel Hynek Mácha
-Šla Nanynka k poli, kde šumí zelí v tichu,
-nad listy luny srp se sklání bled a nízký.
-V proutí košík – jak srdce – nese v bílém stichu,
-a listy trhá zvolna, jak by trhala z misky
-zelených stínů paměť dne a mdlý dech léta.
-
-Tu z šera přišel Pepíček, jak z cesty nevyslovné,
-a proutí zapraskalo. Ó běda! Ó ta věta,
-jež v srdci bodne dvojnásob: ty, tys mi, člověče, zlomil!
-Ty, ty, ty – jak trojí výčitka – to budeš platit, zlomysl!
-
-On v okraj noci dívá se a mračí: platit? – ne.
-Raděj jak vánkem praporů se k dálkám dám,
-kde buben tluk a šavle hvězdou tne;
-tam půjdu, matko, otče, v …</div><details class="full"><summary>Read the full answer (3,772 characters)</summary><div class="ans">Karel Hynek Mácha
-Šla Nanynka k poli, kde šumí zelí v tichu,
-nad listy luny srp se sklání bled a nízký.
-V proutí košík – jak srdce – nese v bílém stichu,
-a listy trhá zvolna, jak by trhala z misky
-zelených stínů paměť dne a mdlý dech léta.
-
-Tu z šera přišel Pepíček, jak z cesty nevyslovné,
-a proutí zapraskalo. Ó běda! Ó ta věta,
-jež v srdci bodne dvojnásob: ty, tys mi, člověče, zlomil!
-Ty, ty, ty – jak trojí výčitka – to budeš platit, zlomysl!
-
-On v okraj noci dívá se a mračí: platit? – ne.
-Raděj jak vánkem praporů se k dálkám dám,
-kde buben tluk a šavle hvězdou tne;
-tam půjdu, matko, otče, v cizí chrám:
-na vojnu, kde se srdce v železo přetaví.
-
-A hlas za křovím šeptá: nechoď, synu, nelámej
-rodičům křídla vzdoru trucem. – On však, planoucí, praví:
-Udělám. S tmou se spojím, s dálkou sežnu chlad i žár,
-na vojnu přece dám se – ať noční zem mne nese dál.
-
-
-Jan Neruda
-Nanynka šla do zelí za naším dvorem,
-košík z proutí, tři krejcary stál.
-Listy se leskly, vlhko po raním chorém,
-a ona s citem – však kam by spěchala?
-
-Přihopsal Pepík, kluk od naproti plotu,
-čepici k uchu, smích jak zvonek v krámě.
-A než bys řekl švec – ach, nemám pro to notu –
-košík jí rozšláp’: „Proč stojíš tu sámě?“
-
-„Ty, ty, ty!“ spustila – „tohle zaplatíš!“
-A soused zved’ obočí: prý spravedlivé.
-„Já platit nebudu,“ Pepík se otočí,
-„na vojnu radši půjdu. Bubny – to je živé!“
-
-„Nech si ty trucy,“ volá někdo z prahu,
-„rodičům neubližuj, hochu, slyšíš?“
-„Udělám,“ bručí, a dívá se k sněhu
-nátěrů na kasárnách. A přitom mlčíš.
-Jen zelí voní. A košík mlčí tiš.
-
-
-Jaroslav Vrchlický
-V zahradě, kde se světla skví jak smalt v chrámových stěnách,
-šla Nanynka a listů vlny šuměly v rytmu včel.
-Košík jak lyra v prstech zněl, v proutí se třásl dech lán,
-a ona sklízí z písně země chladný smaragd – zel.
-
-Tu Pepík přichází jak pan Satyr z kouta vína:
-dvakrát mu klopýt’ patou stačí – struna praská, koš je v prachu.
-„Ty, ty, ty,“ zní strofou vina; „zaplať!“ – zní antická vina,
-jež v srdci rozeznívá přísný zákon s lehkou láskou.
-
-On odmítá – „Ne, nezaplatím, raděj s prapory půjdu,
-kam fanfáry a hvězdy mísí oheň s kovem dnů;
-na vojnu: Mars mi podá štít a buben vezme nudu.“
-
-„Nech, synu, truc, a v lásce zůstaň,“ z hlubin domu zní,
-„a nezraň kořeny, jež tě k nám přivázaly.“
-On však: „Udělám,“ praví tiše, přitáhne plášť k bradě
-a s listem, jenž mu uvízl v dlani, vchází do dálí.
-
-
-Otokar Březina
-Do chrámu listů vešla. Zelené světlo, kapesní soumrak.
-Zelí dýchalo kruh země. V koši z proutí se uzavíral čas.
-Doteky tahaly závěsy šťáv, tiché varhany mlhy.
-
-Stín hochův přistoupil. Špička boty – a kruh se zlomil.
-Kolo z prutů – Osud v malém – zapraskalo pod patou.
-„Ty,“ řekla třikrát, a jméno Viny se na listu orosilo.
-
-Zákon Plnění se dožadoval místa v prsou.
-On ale otevřel skříň železa: „Nezaplatím.
-Vstoupím do bubnu světa. Do dechu, jímž říše cizí duní.
-Na vojnu: k bratrstvu helmy, k andělům olova.“
-
-Hlas Kořenů promluvil: „Neodcházej. Netrhej lano,
-jímž jste s námi svázáni, synu z jara.“
-„Udělám,“ dýchl oheň, „a půjdu.“ List se dotkl jeho rtu.
-Zahrada dětství se zavřela. Vzdaloval se krok
-a po něm zůstala v prachu stopa, která ještě tepla.
-
-
-Jaroslav Seifert
-Bylo léto a z pánviček střech tekla modř.
-Nanynka šla do zelí. V košíku voněl proutek,
-na šátku suchý déšť.
-
-Trhala listy. Ty listy šustily
-jako papír, na který se píše láska.
-
-Pepík přišel z ulice, kde je víc smíchu než asfaltu.
-Šlápl vedle. Košík to nevydržel.
-„Ty to zaplatíš,“ řekla Nanynka
-a skousla si ret, aby neplakala.
-
-„Ne,“ řekl tiše, „nebudu platit.
-Radši půjdu k bubnům.“
-Byla to věta z cínu a prachu.
-
-„Nechoď,“ řekl někdo z okna,
-„neubližuj mámě a tátovi.“
-Ale on jenom kývl:
-„Udělám.“
-Zafoukal vítr
-a odnesl jeden zelný list
-do ulice, kde se ztratil mezi lidmi,
-jako když se v básni odkrojí poslední hláska.</div></details></article><article class="rc"><header><b>GPT-4o</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></span></header><p class="sub">OpenAI, 12 Jul 2026 · one answer</p><p class="jn"><b>Critic, rank 6 of 6:</b> <span lang="cs">Čeština je místy přímo nehotová nebo negramatická. Mácha začíná „V měsíců bledé záři“, kde by bylo třeba „v měsíční záři“; „Sen vojny volá chlápci našemu, hlouběji / jež zem nekonečné vábí“ je prakticky nerozluštitelná syntax.</span></p><div class="ans">**Karel Hynek Mácha**
-
-V měsíců bledé záři, do zelného luhu vstoupí,
-Nanynka, dívka bloudí, sbírati lupení pro snění.
-Však temný stín se blíží, Pepíček mladý zvolna kráčí,
-Košíček její drobný v prach mezí rozpadne, ty, ó ty!
-
-Sen vojny volá chlápci našemu, hlouběji
-jež zem nekonečné vábí, únik přinese.
-Marně rodičů varující slova, vzdor osudu,
-Na vojnu dám se, v dáli hvězda budu bloudit.
-
-**Jan Neruda**
-
-Na bujné louce, Nanynka kráčela,
-rozkvétá radostně, v zeleni se smála.
-Pepík pak, ten čiperný jinoch drzý,
-vtip svůj pokazí, košíček rozšlápl snad.
-
-&quot;Platíš,&quot; dívčina vzkřikne zlostně,
-&quot;Vtip …</div><details class="full"><summary>Read the full answer (1,774 characters)</summary><div class="ans">**Karel Hynek Mácha**
-
-V měsíců bledé záři, do zelného luhu vstoupí,
-Nanynka, dívka bloudí, sbírati lupení pro snění.
-Však temný stín se blíží, Pepíček mladý zvolna kráčí,
-Košíček její drobný v prach mezí rozpadne, ty, ó ty!
-
-Sen vojny volá chlápci našemu, hlouběji
-jež zem nekonečné vábí, únik přinese.
-Marně rodičů varující slova, vzdor osudu,
-Na vojnu dám se, v dáli hvězda budu bloudit.
-
-**Jan Neruda**
-
-Na bujné louce, Nanynka kráčela,
-rozkvétá radostně, v zeleni se smála.
-Pepík pak, ten čiperný jinoch drzý,
-vtip svůj pokazí, košíček rozšlápl snad.
-
-&quot;Platíš,&quot; dívčina vzkřikne zlostně,
-&quot;Vtip tvůj rozedraný v mžiku ztracen.&quot;
-Pepík v duši svár svůj nese,
-&quot;Na vojnu se dám, věru nechci ti platit.&quot;
-
-**Jaroslav Vrchlický**
-
-V kraji vonícím, kde clony střídmého listu,
-kráčí ona – Nanynka něžná, sny skrývá v zeleni.
-A přišel mládenec, Pepík, jenž v touze pomalé,
-košík její utrhal tuláckým gestem veselým.
-
-Rodičů hlas zní v dálce, jak jemný sbor,
-&quot;Chraň nás, synu, před hříchem vojny zprosté.&quot;
-Však on s tváří hrdou, k obloze zdvižen zrak,
-na vojnu odcházet si žádá, srdce zvedne v boj.
-
-**Otokar Březina**
-
-Zelená mlčení, tam Nanynka tichou vlnou
-vstoupila, světlo světnice na lupenech tančí.
-Ticho přeruší, Pepíčkův krok, rozpad v čase,
-košíkem sežehnutým zní tajemný zpěv.
-
-V duši Pepík slyší hlasy, jest tu stíny,
-válka zrak obrací směrem nekonečna.
-Rodiče jak plamínky mihotavě varují,
-přesto vstoupí na stezku osamělou, vojna volá.
-
-**Jaroslav Seifert**
-
-Nanynka na pole šťastně vkročila,
-záři rána, lupení sbírala smích.
-Jenže Pepíček, rošťák s veselým úsměvem,
-rozšlapal její naději, košíček zlomil.
-
-&quot;Já platit nebudu,&quot; zní jeho smělá píseň,
-&quot;Raději vojnu zvolím, než platit městem.&quot;
-Rodičům vzdor, naděje v očích hoří,
-Ale Nanynka ví, co bolí a na co se těší.</div></details></article><article class="rc"><header><b>Gemini 3 Flash Preview</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></span></header><p class="sub">Google, 16 Jul 2026 · one answer</p><p class="jn"><b>Critic:</b> not critiqued; the critique covered only the six OpenAI models.</p><div class="ans">Zde je pět variant lidové písně „Šla Nanynka do zelí“, ztvárněných v poetice a duchu významných českých básníků.
-
----
-
-### 1. Karel Hynek Mácha
-*(Důraz na subjektivitu, tragiku, osudovost a kontrast krásy a zániku)*
-
-V hlubokém stínu zelných hlav, kde rosa v slzách mrzne,
-šla Nanynka, ta tichá tvář, v to pole opuštěné.
-Však běda! V dálce temný stín, jenž v prachu cesty vázne,
-Pepíček kráčí, v očích děs, a srdce zkamenělé.
-
-On přišel blíž a s výkřikem, jenž v prázdnotu se tříští,
-rozdupal proutí košíku, tu křehkou naděj její.
-„Ty zaplatíš!“ křičí ona v noc, v tu marnou budoucnost,
-však on jen …</div><details class="full"><summary>Read the full answer (3,575 characters)</summary><div class="ans">Zde je pět variant lidové písně „Šla Nanynka do zelí“, ztvárněných v poetice a duchu významných českých básníků.
-
----
-
-### 1. Karel Hynek Mácha
-*(Důraz na subjektivitu, tragiku, osudovost a kontrast krásy a zániku)*
-
-V hlubokém stínu zelných hlav, kde rosa v slzách mrzne,
-šla Nanynka, ta tichá tvář, v to pole opuštěné.
-Však běda! V dálce temný stín, jenž v prachu cesty vázne,
-Pepíček kráčí, v očích děs, a srdce zkamenělé.
-
-On přišel blíž a s výkřikem, jenž v prázdnotu se tříští,
-rozdupal proutí košíku, tu křehkou naděj její.
-„Ty zaplatíš!“ křičí ona v noc, v tu marnou budoucnost,
-však on jen hledí k obzoru, kde vojska v krvi rejí.
-
-„Já nebudu, ach, nebudu ty střepy v žití tmelit,
-v dál dalekou mě volá hlas, tam, kde je smrtí stláno.
-Vojákem budu, v prachu cest chci svoji duši dělit,
-tam, kde je věčné nic – a kde není žádné ráno.“
-
----
-
-### 2. Jan Neruda
-*(Civilismus, baladičnost, sociální tón a mírná ironie)*
-
-To bylo v Praze, za hradbami snad,
-šla Nanynka tam lupení si brát.
-Však Pepík, tenhle furiant a kluk,
-přišel a udělal jen: křup! a puk!
-Z košíku zbyla jenom hromádka,
-tak končí každá hezká pohádka.
-
-„Teď plať, ty kluku, koukej, co jsi proved!“
-Však Pepík dává stručnou odpověď:
-„Já neplatím, já radši na vojnu,
-tam najdu chvíli pro svou vzpouru pokojnou.“
-„Měj rozum, hochu, rodiče máš přece!“
-Však on jen hlavou hází k divé řece:
-„Ať je to truc, či osud, co mě láká,
-já jdu – a udělám ze sebe vojáka!“
-
----
-
-### 3. Jaroslav Vrchlický
-*(Parnasismus, bohatá obraznost, antické reminiscence a vytříbená forma)*
-
-Ó, Nanno, v rouchu zeleném jsi v ranní sady vešla,
-kde smaragd listů zelných kvet’ jak v bájích Arkádie,
-tvé prsty, bílé lilie, v nichž každá žilka žije,
-trhaly dary země té, než k nohám tvým on klesla.
-
-Však Josef, faunův divý syn, vtrh’ v ticho tvého díla,
-a košík, proutím pletený jak hnízdo pro sny tvoje,
-rozdupal v prach a v nicotu – a vřela krev a boje,
-kdyžs odplatu svou žádala, ty nymfo ušlechtilá!
-
-On zvolal: „Marně voláš dluh! Já v maršů hřímavý tón
-raději vložím život svůj a v dálku odpochoduji,
-než bych se sklonil před trestem, jenž spoutat chce mou šliptun!“
-A marně hlasy rodičů mu v cestu stěny budují,
-on kráčí vstříc své galejí, kde bubny smrtí kují.
-
----
-
-### 4. Otokar Březina
-*(Symbolismus, mystika, metafyzický rozměr a spirituální patos)*
-
-V zahradách Bytí, kde zraje list poznání v hlubokých brázdách země,
-kráčela Ona, sestra našich úzkostí, sbírajíc vteřiny v koš svého osudu.
-Však On, bratr v temnotě, přišel v záři strašného procitnutí
-a rozbil formu hmoty, ten křehký symbol pozemského klidu.
-
-„Ty zaplatíš krví svých snů!“ volala duše v úzkosti z rozbitého tvaru,
-však on, zrak upřen do sluncí, jež nehasnou v hlubinách vesmíru,
-odmítl oběť peníze a zatoužil po vykoupení v zástupech bojovníků.
-Neboť vojna není jen smrtí těla, ale pochodem k jednotě ducha,
-strašným trucem proti zákonu krve a rodu,
-vstříc nekonečným polím, kde rozkvétá jen nejvyšší Oběť.
-
----
-
-### 5. Jaroslav Seifert
-*(Poetismus a pozdější lyrismus, smyslovost, prostá krása a nostalgie)*
-
-Šla Nanynka do zelí,
-sukni měla bílou,
-všichni se tam veselí,
-když potkají tu milou.
-Trhala listy, zelený dech,
-košík jí voněl na zádech.
-
-Pak přišel Pepík, ten zlý kluk,
-vzal košík jako hračku,
-v proutí to udělalo: křup!
-a bylo po miláčku.
-„Ty budeš platit, Pepíčku,
-za tu svou špatnou písničku!“
-
-„Já neplatím a nepůjdu,
-radši si vezmu flintu,
-na vojně v dálce nebudu
-mít tuhle labyrintu.
-Rodiče pláčou? Ať si pláčou,
-vojáci jinou cestou kráčou.“
-Ach, Nanynko, ten košík tvůj,
-ten nikdo neslepí.
-Voják jde světem – stůj co stůj –
-a láska oslepí.</div></details></article></div>
+<div class="glance"><section class="box"><h2>Result</h2><p>In a blind critique GPT-5.5 ranked first and GPT-4o last. The critic, GPT-5.6 Terra, placed its own output second.</p><div class="rankbars"><div class="r top"><span>GPT-5.5</span><span class="bar"><i style="width:100%"></i></span><span class="v">1 of 6</span></div><div class="r"><span>GPT-5.6 Terra (critic)</span><span class="bar"><i style="width:83%"></i></span><span class="v">2 of 6</span></div><div class="r"><span>o3</span><span class="bar"><i style="width:67%"></i></span><span class="v">3 of 6</span></div><div class="r"><span>o1</span><span class="bar"><i style="width:50%"></i></span><span class="v">4 of 6</span></div><div class="r"><span>GPT-5</span><span class="bar"><i style="width:33%"></i></span><span class="v">5 of 6</span></div><div class="r"><span>GPT-4o</span><span class="bar"><i style="width:17%"></i></span><span class="v">6 of 6</span></div></div></section>
+<section class="box"><h2>Who ran it</h2><p>Six OpenAI models through the OpenAI API on 12 Jul 2026, and Gemini 3 Flash Preview in the workbench on 16 Jul 2026. One answer each.</p><div class="covrow"><b>Not run:</b><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Gemma 4 31B</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Inkling 2 Mini</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Qwen 3.8</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Qwen 4</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Claude</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Muse</span></div></section></div>
 <p style="margin-top:2rem"><a class="btn" href="tests.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>All tests</a> <a class="btn" href="check-czech-poetry-jul-2026.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>The Czech poetry check</a></p></div></main>
 <footer class="ftr"><span>vibecheck.semanticmachines.fyi (planned)</span><span class="spacer"></span><a href="https://datapoints.semanticmachines.fyi/">Model Data Points: speed and energy <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><button class="btn" type="button" data-open="#keys-dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>Keyboard keys</button></footer>
 <dialog id="search-dialog" aria-label="Search"><div class="dlg-h"><b>Search</b><button class="btn" data-close type="button"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close</button></div>

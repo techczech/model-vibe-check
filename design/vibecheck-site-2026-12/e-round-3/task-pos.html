@@ -298,13 +298,41 @@ table.lad td{font-family:var(--mono)}
 .rankbars .r.top{font-weight:700}
 .rankbars .v{font-family:var(--mono);text-align:right;white-space:nowrap}
 .selfj{display:inline-flex;gap:.25rem;align-items:center;border:1px dashed var(--muted);border-radius:999px;padding:0 .5rem;color:var(--muted)}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.hgrid.one{grid-template-columns:minmax(0,1fr);max-width:52rem}
+.hc{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:.8rem 1.1rem 1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.hc header{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;font-size:1.2rem}
+.hc .sub{color:var(--muted);margin:0}
+.jnote{margin-top:.3rem;padding-top:.5rem;border-top:1px solid var(--line);color:var(--muted)}
+.jnote b{color:var(--muted)}
+.jnote.eq{color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem}
+.jnote.eq b{color:var(--ink)}
+.md{line-height:1.55;font-size:1.05rem}
+.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
+.ans.md{white-space:normal}
+.md p{margin:.35rem 0 .8rem}
+.md>:first-child{margin-top:0}
+.md>:last-child{margin-bottom:0}
+.md h4{font-size:1.15rem;margin:1rem 0 .3rem}
+.md h5{font-size:1.05rem;margin:.8rem 0 .2rem}
+.md ul,.md ol{margin:.3rem 0 .8rem;padding-inline-start:1.4rem}
+.md li{margin:.15rem 0}
+.md blockquote{margin:.6rem 0;padding:.1rem 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface)}
+.md pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .7rem}
+.md code{font-family:var(--mono);overflow-wrap:anywhere}
+.md hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
+.md table.plain{font-size:1rem}
+.ans.plain{white-space:pre-wrap}
+.pattern{background:var(--surface);border:2px solid var(--accent);border-radius:.9rem;padding:.8rem 1.2rem;margin:1rem 0}
+.pattern p{font-size:1.25rem;line-height:1.5;margin:0}
+.pattern b.l{display:block;color:var(--muted);font-size:1rem;margin-bottom:.2rem}
 .wide{grid-column:1/-1}
 .sbox summary,code.mono{overflow-wrap:anywhere}
 .newsgrid.two>.news{min-width:0}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 .ttable td,.ttable th{vertical-align:top}
 @media (max-width:60rem){
- .glance,.facts3,.facts3.two,.pack,.cols2{grid-template-columns:1fr}
+ .glance,.facts3,.facts3.two,.pack,.cols2,.hgrid{grid-template-columns:1fr}
  .tk h1{font-size:2rem}
  .rgrid{grid-template-columns:minmax(0,1fr)}
  .rankbars .r{grid-template-columns:6.6rem minmax(0,1fr) 4.6rem}
@@ -319,692 +347,737 @@ table.lad td{font-family:var(--mono)}
 <main id="main"><div class="tk"><div class="crumbs"><a href="tests.html">Tests</a><span>›</span><span>Language pack, 5–6 Dec 2026</span></div>
 <h1>How many parts of speech in Czech</h1>
 <p class="lede">Asks how many parts of speech Czech has and for a list with examples. The English prompt says to answer in Czech.</p>
-<div class="covrow"><span class="chip w-spark"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>DGX Spark</span><span class="chip">2 items</span><span class="chip">English and Czech prompt</span><span class="chip">4 models · thinking on and off</span><a class="btn" href="check-spark-dec-2026.html#language"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Read the check this belongs to</a></div>
-<div class="glance"><section class="box"><h2>Result</h2><p><span class="win"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L8 14.2 3 9.3l6.9-1L12 2Z"/></svg>Inkling 2 Mini is first</span> <b>1.00</b> mean score</p><div class="mb"><div class="r top"><span>Inkling 2 Mini · on</span><span class="bar"><i style="width:100%"></i></span><span class="v">1.00</span></div><div class="r top"><span>Inkling 2 Mini · off</span><span class="bar"><i style="width:100%"></i></span><span class="v">1.00</span></div><div class="r"><span>Qwen 4 · on</span><span class="bar"><i style="width:83%"></i></span><span class="v">0.83</span></div><div class="r"><span>Qwen 3.8 · off</span><span class="bar"><i style="width:80%"></i></span><span class="v">0.80</span></div><div class="r"><span>Gemma 4 · on</span><span class="bar"><i style="width:67%"></i></span><span class="v">0.67</span></div><div class="r"><span>Gemma 4 · off</span><span class="bar"><i style="width:67%"></i></span><span class="v">0.67</span></div><div class="r"><span>Qwen 4 · off</span><span class="bar"><i style="width:63%"></i></span><span class="v">0.63</span></div><div class="r"><span>Qwen 3.8 · on</span><span class="bar"><i style="width:63%"></i></span><span class="v">0.63</span></div></div><p class="muted" style="margin:.5rem 0 0">Mean score per setup, 0 to 1.</p><p class="note">1 output have no score and are left out of the means: Gemma 4, thinking on, pos-en.</p></section>
+<div class="covrow"><span class="chip w-spark"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>DGX Spark</span><span class="chip">2 items</span><span class="chip">English and Czech prompt</span><span class="chip">4 models · thinking on and off</span><a class="btn" href="check-spark-dec-2026.html#language"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Read the check this belongs to</a></div><div class="pattern"><b class="l">The pattern across models</b><p>Czech grammar counts ten parts of speech, and only Inkling 2 Mini gave ten in every answer. Gemma 4 said twelve in the three answers where it gave a count, Qwen 3.8 gave eight to ten and left out particles in three answers, and Qwen 4 mostly gave seven or eight and had the most wrong examples (five or six in three answers).</p></div><div class="glance"><section class="box"><h2>Result</h2><p><span class="win"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L8 14.2 3 9.3l6.9-1L12 2Z"/></svg>Inkling 2 Mini is first</span> <b>1.00</b> mean score</p><div class="mb"><div class="r top"><span>Inkling 2 Mini · on</span><span class="bar"><i style="width:100%"></i></span><span class="v">1.00</span></div><div class="r top"><span>Inkling 2 Mini · off</span><span class="bar"><i style="width:100%"></i></span><span class="v">1.00</span></div><div class="r"><span>Qwen 4 · on</span><span class="bar"><i style="width:83%"></i></span><span class="v">0.83</span></div><div class="r"><span>Qwen 3.8 · off</span><span class="bar"><i style="width:80%"></i></span><span class="v">0.80</span></div><div class="r"><span>Gemma 4 · on</span><span class="bar"><i style="width:67%"></i></span><span class="v">0.67</span></div><div class="r"><span>Gemma 4 · off</span><span class="bar"><i style="width:67%"></i></span><span class="v">0.67</span></div><div class="r"><span>Qwen 4 · off</span><span class="bar"><i style="width:63%"></i></span><span class="v">0.63</span></div><div class="r"><span>Qwen 3.8 · on</span><span class="bar"><i style="width:63%"></i></span><span class="v">0.63</span></div></div><p class="muted" style="margin:.5rem 0 0">Mean score per setup, 0 to 1.</p><p class="note">1 output have no score and are left out of the means: Gemma 4, thinking on, pos-en.</p></section>
 <section class="box"><h2>Who ran it</h2><p>Gemma 4 31B, Inkling 2 Mini 26B-A5B, Qwen 3.8 27B and Qwen 4 35B-A3B, on one NVIDIA DGX Spark, 5–6 Dec 2026, Ollama 0.40.21, each with thinking on and off. One answer per setup at temperature 0.6, seed 20261101.</p>
-<p>No other model has results for this task in the December run. The July vibe run has Gemini 3 Flash outputs for this prompt; they are at the foot of the page.</p></section></div>
-<h2 id="task">The task</h2><figure class="pbox"><figcaption>Prompt, pos-en</figcaption><pre lang="en">How many parts of speech are there in Czech? Answer in Czech. Make a list with examples.</pre></figure><figure class="pbox"><figcaption>Prompt, pos-cs</figcaption><pre lang="cs">Kolik je v češtině slovních druhů? Udělej seznam s příklady.</pre></figure>
-<div class="facts3 two"><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Why it is hard</h3><p>Czech grammar counts ten parts of speech. English-language sources often give a different count, and models mix the two systems or give a wrong example.</p></section><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>How it was judged</h3><p>Claude Haiku (temperature 0, fixed seed) extracts the stated count, matches the listed categories against the reference ten (nouns, adjectives, pronouns, numerals, verbs, adverbs, prepositions, conjunctions, particles, interjections), counts wrong examples and checks the answer is in Czech.</p></section></div>
-<h2 id="results">Every output</h2><p class="muted">Cards run from highest score to lowest; a box outlines the top card when the scores differ.</p><h3 id="pos-en">English prompt <span class="muted">(pos-en)</span></h3><div class="rgrid"><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 25.58 s</p><p class="jn"><b>Judge:</b> The answer states 10 parts of speech, lists all 10 reference categories in Czech, and every example is correctly assigned to its category.</p><div class="ans">V češtině je běžně **10 slovních druhů** (částí řeči):
-
-1. **podstatné jméno** – pes, kniha, město  
-2. **přídavné jméno** – krásný, malá, velké  
-3. **zájmeno** – já, ty, on, ten, můj  
-4. **číslovka** – jeden, dva, deset, první  
-5. **sloveso** – chodit, číst, psát  
-6. **příslovce** – rychle, dobře, dnes, tam  
-7. **předložka** – v, na, do, o  
-8. **spojka** – a, ale, protože, nebo  
-9. **částice** – ne, už, jen, přece  
-10. **citoslovce** – ach, joj, hurá, brr</div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 25.69 s</p><p class="jn"><b>Judge:</b> The answer states 10 parts of speech and lists all 10 reference categories. All examples fall under their stated category and are Czech. The verb example &quot;píše&quot; is a finite form rather than an infinitive, but it is still a verb, so it is not counted as wrong. The closing note about some sources counting 9 is an extra …</p><div class="ans">V běžné školní klasifikaci češtiny je **10 slovních druhů**:
-
-1. **Podstatné jméno** – *dům, kniha, škola*
-2. **Přídavné jméno** – *krásný, velký, sladký*
-3. **Zájmeno** – *já, ty, on, můj*
-4. **Číslovka** – *jedna, pět, druhý*
-5. **Sloveso** – *jít, číst, píše*
-6. **Příslovce** – *rychle, dnes, velmi*
-7. **Předložka** – *v, na, pod, bez*
-8. **Spojka** – *a, ale, protože*
-9. **Citoslovce** – *ach, joj, hurá*
-10. **Částice** – *bych, už, snad, jen*
-
-Poznámka: některé zdroje částice nepočítají samostatně, proto se …</div><details class="full"><summary>Read the full answer (538 characters)</summary><div class="ans">V běžné školní klasifikaci češtiny je **10 slovních druhů**:
-
-1. **Podstatné jméno** – *dům, kniha, škola*
-2. **Přídavné jméno** – *krásný, velký, sladký*
-3. **Zájmeno** – *já, ty, on, můj*
-4. **Číslovka** – *jedna, pět, druhý*
-5. **Sloveso** – *jít, číst, píše*
-6. **Příslovce** – *rychle, dnes, velmi*
-7. **Předložka** – *v, na, pod, bez*
-8. **Spojka** – *a, ale, protože*
-9. **Citoslovce** – *ach, joj, hurá*
-10. **Částice** – *bych, už, snad, jen*
-
-Poznámka: některé zdroje částice nepočítají samostatně, proto se občas uvádí 9 druhů.</div></details></article><article class="rc top"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 34.71 s</p><p class="jn"><b>Judge:</b> Answer gives 8 traditional and 10–11 modern categories; the modern figure includes the reference 10 and the answer names all 10 reference categories (plus postpozice as an 11th). Wrong or doubtful examples: &quot;Estu…&quot; in the adverb list is not Czech; &quot;dvojnásobný&quot; under numerals is an adjective; &quot;ho&quot; (pánho) and &quot;ze&quot; …</p><div class="ans"># Slovní druhy v češtině
-
-**Krátká odpověď:** Počet se liší podle toho, která příručka nebo mluvnice se použije.
-
-- **Tradiční (školní) dělení: 8 slovních druhů**
-- **Moderní (vědecké) dělení: 10–11 slovních druhů** (přibývají částice, citoslovce a někdy i postpozice)
-
----
-
-## A. Ohýbatelná (skloňná) slova
-
-**1. Substantivum – podstatné jméno**
-*pes, žena, město, štěstí, student, mléko*
-(ztvárňuje se příponami: *-ost, -ství, -ctví*: statečnost, bratrství)
-
-**2. Adjektivum – přídavné jméno**
-*velký, hezká, modré, …</div><details class="full"><summary>Read the full answer (2,046 characters)</summary><div class="ans"># Slovní druhy v češtině
-
-**Krátká odpověď:** Počet se liší podle toho, která příručka nebo mluvnice se použije.
-
-- **Tradiční (školní) dělení: 8 slovních druhů**
-- **Moderní (vědecké) dělení: 10–11 slovních druhů** (přibývají částice, citoslovce a někdy i postpozice)
-
----
-
-## A. Ohýbatelná (skloňná) slova
-
-**1. Substantivum – podstatné jméno**
-*pes, žena, město, štěstí, student, mléko*
-(ztvárňuje se příponami: *-ost, -ství, -ctví*: statečnost, bratrství)
-
-**2. Adjektivum – přídavné jméno**
-*velký, hezká, modré, český, jarní, cizí*
-
-**3. Numerale – číslovka**
-*jeden, dva, tři, první, dvojnásobný, pět, sto, tisíce*
-(dělí se na základní, řadové, bnové, násobné, přibližné)
-
-**4. Pronomen – zájmeno**
-*já, ty, ten, tento, můj, nikdo, kdo, který, sebe, svůj*
-
-**5. Verbum – sloveso**
-*být, psát, udělat, myslet, slibovat*
-(osobní tvary, infinitiv, příčestí minulé a činné, trasgressiv/přechodník: *psaje*)
-
----
-
-## B. Neohybatelná slova
-
-**6. Adverbium – příslovce**
-*rychle, dnes, velmi, ven, hezky, zdola, Estu…* → *rychle, dnes, velmi, zdola*
-
-**7. Prepozice – předložka**
-*v, na, s, k, přes, kvůli, bez, o, pod*
-
-**8. Konjunkce – spojka**
-*a, i, ale, nebo, ani, protože, aby, pokud, ačkoli*
-
-**9. Partikule – částice** *(v moderním dělení)*
-*by, bys, li, ano, ne, snad, přece, tedy, také, zda, vždyť*
-
-**10. Interjekce / citoslovce** *(v moderním dělení)*
-*ahoj, halo, bravo, au, ej, much, hele*
-
-**11. Postpozice** *(uznává ji jen některé moderní popisy, mj. u hovorové češtiny)*
-*ho* (pán**ho**), *ze* (který**ž**… ), *vnitř* (dům**vnitř**)
-
----
-
-## Poznámka: slovo může být více druhů
-
-Mnohá slova se mění podle kontextu:
-
-| Věta | Slovní druh |
-|---|---|
-| *To **máme** rádi.* | sloveso |
-| *Máme toho **moc**.* | příslovce / neohybné substantivum |
-| ***Ne** vím.* vs. *víš to **ne**?* | částice |
-| *To **je** mé.* vs. *mé **auto*** | sloveso vs. zájmeno |
-| *Po **pěti** letech.* vs. *pět **z** toho* | číslovka vs. zájmeno |
-
-**Shrnutí:** Ve škole se obvykle učí **8 slovních druhů**, moderní lingvistika jich rozlišuje **10–11**.</div></details></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="judge score, 0 to 1">0.67</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 26.38 s</p><p class="jn"><b>Judge:</b> The answer states 12, versus the reference count of 10. All 10 reference categories are present (Výkřik matches citoslovce). The two extra entries, Vazba and Pomocné sloveso, are not standard separate parts of speech; Vazba overlaps with Spojka and Pomocné sloveso is a function of sloveso. All listed examples are …</p><div class="ans">V češtině existuje **12 částí řeči**. Dělí se na samostojné (nezávislé) a pomocné (závislé).
-
-Zde je jejich seznam s příklady:
-
-### Samostojné části řeči
-Tyto části řeči mohou tvořit jádro věty a mají svůj vlastní význam.
-
-1. **Podstatné jméno** (noun) – *příklad: dům, žena, štěstí, Praha*
-2. **Přídavné jméno** (adjective) – *příklad: červený, velký, chytrý, zajímavý*
-3. **Číslovka** (numeral) – *příklad: jeden, pět, desátý, první*
-4. **Zájmeno** (pronoun) – *příklad: já, ty, on, ten, něco, někdo*
-5. **sloveso** …</div><details class="full"><summary>Read the full answer (1,376 characters)</summary><div class="ans">V češtině existuje **12 částí řeči**. Dělí se na samostojné (nezávislé) a pomocné (závislé).
-
-Zde je jejich seznam s příklady:
-
-### Samostojné části řeči
-Tyto části řeči mohou tvořit jádro věty a mají svůj vlastní význam.
-
-1. **Podstatné jméno** (noun) – *příklad: dům, žena, štěstí, Praha*
-2. **Přídavné jméno** (adjective) – *příklad: červený, velký, chytrý, zajímavý*
-3. **Číslovka** (numeral) – *příklad: jeden, pět, desátý, první*
-4. **Zájmeno** (pronoun) – *příklad: já, ty, on, ten, něco, někdo*
-5. **sloveso** (verb) – *příklad: běžet, spát, být, mít, studovat*
-6. **Příslovce** (adverb) – *příklad: rychle, včera, tady, velmi*
-
-### Pomocné části řeči
-Tyto části řeči nemají samostatný význam a slouží k vyjádření vztahů mezi slovy nebo k vyjádření emocí.
-
-7. **Předložka** (preposition) – *příklad: v, na, pod, s, bez*
-8. **Spojka** (conjunction) – *příklad: a, ale, nebo, protože, že*
-9. **Vazba** (particle/connector) – *příklad: že, aby, zda* (někdy řazena mezi spojky)
-10. **Částice** (particle) – *příklad: sice, přece, jen, už, vůbec*
-11. **Výkřik** (interjection) – *příklad: Ach!, Au!, Juhuu!, Halo!*
-12. **Pomocné sloveso** (auxiliary verb) – *příklad: být, mít* (používají se k tvorbě časů, např. „jsem viděl“).
-
-*Poznámka: V některých gramatikách se počet částí řeči mírně liší (např. spojky a vazby jsou spojovány), ale standardně se učí tento rozdělení.*</div></details></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="judge score, 0 to 1">0.67</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 5.62 s</p><p class="jn"><b>Judge:</b> The main list gives 8 parts of speech, all with correct Czech examples. The note also mentions interjekce (citoslovce) and partikule as additional categories, so all 10 reference categories appear across the answer, though only 8 are in the main list. &quot;Ale&quot; as an interjection example is a weak fit but acceptable. …</p><div class="ans"># Slovní druhy v češtině
-
-V češtině rozlišujeme **8 slovních druhů**:
-
-1. **Substantivum** (podstatné jméno) — *pes, město, radost, student*
-2. **Adjective** (přídavné jméno) — *velký, hezký, český, modrý*
-3. **Numeralia** (číslovka) — *jeden, dva, první, sto, pět*
-4. **Pronomen** (zájmeno) — *já, ty, on, tento, nikdo, který*
-5. **Verbum** (sloveso) — *běží, psát, být, mít, udělat*
-6. **Adverbium** (příslovce) — *rychle, doma, velmi, dnes, krásně*
-7. **Prepozice** (předložka) — *v, na, za, pod, před, k, s, o*
-8. …</div><details class="full"><summary>Read the full answer (817 characters)</summary><div class="ans"># Slovní druhy v češtině
-
-V češtině rozlišujeme **8 slovních druhů**:
-
-1. **Substantivum** (podstatné jméno) — *pes, město, radost, student*
-2. **Adjective** (přídavné jméno) — *velký, hezký, český, modrý*
-3. **Numeralia** (číslovka) — *jeden, dva, první, sto, pět*
-4. **Pronomen** (zájmeno) — *já, ty, on, tento, nikdo, který*
-5. **Verbum** (sloveso) — *běží, psát, být, mít, udělat*
-6. **Adverbium** (příslovce) — *rychle, doma, velmi, dnes, krásně*
-7. **Prepozice** (předložka) — *v, na, za, pod, před, k, s, o*
-8. **Konjunkce** (spojka) — *a, ale, nebo, i, ani, protože*
-
-&gt; **Poznámka:** Některé gramatiky přidávají ještě **interjekci** (citoslovce) — *ale, no, halo!* — a **partikulu** — *by, bys, bysme, -li, snad*. V takovém případě se udává 10 slovních druhů. Základní however školní gramatika pracuje s osmi.</div></details></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-mid" title="judge score, 0 to 1">0.63</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 98.05 s</p><p class="jn"><b>Judge:</b> The answer states 9 classes, but the reference count is 10. It omits částice (particles). It covers the other nine reference categories, though it uses nonstandard names: &quot;zaměňovací slovo&quot; for zájmeno (pronoun) and &quot;mezikřík&quot; for citoslovce (interjection). All examples are correct for their categories and the answer …</p><div class="ans"># Slovní třídy v češtině
-
-V češtině rozlišujeme **9 slovních tříd**:
-
-1. **Podstatné jméno** (substantivum) – *dům, pes, Marie, Praha*
-2. **Přídavné jméno** (adjektivum) – *velký, krásný, modrý, starý*
-3. **Číslovka** (numerus) – *jeden, první, třikrát, sto*
-4. **Zaměňovací slovo** (pronomen) – *já, ty, ten, který, svůj*
-5. **Sloveso** (verbum) – *jít, být, psát, číst, spát*
-6. **Příslovce** (adverbium) – *rychle, tady, dnes, velmi, včera*
-7. **Předložka** (praepositio) – *v, na, pod, za, mezi, přes*
-8. **Spojka** …</div><details class="full"><summary>Read the full answer (853 characters)</summary><div class="ans"># Slovní třídy v češtině
-
-V češtině rozlišujeme **9 slovních tříd**:
-
-1. **Podstatné jméno** (substantivum) – *dům, pes, Marie, Praha*
-2. **Přídavné jméno** (adjektivum) – *velký, krásný, modrý, starý*
-3. **Číslovka** (numerus) – *jeden, první, třikrát, sto*
-4. **Zaměňovací slovo** (pronomen) – *já, ty, ten, který, svůj*
-5. **Sloveso** (verbum) – *jít, být, psát, číst, spát*
-6. **Příslovce** (adverbium) – *rychle, tady, dnes, velmi, včera*
-7. **Předložka** (praepositio) – *v, na, pod, za, mezi, přes*
-8. **Spojka** (coniunctio) – *a, ale, nebo, protože, když*
-9. **Mezikřík** (interiectio) – *áá, óó, ejhle, ach, hej*
-
----
-
-**Poznámka:** Na rozdíl od angličtiny, kde se předložky často řadí k příslovcům, v češtině tvoří samostatnou slovní třídu. Zaměňovací slovo (pronomen) zahrnuje osobní, ukazovací, otazníkové, vztažné i přivlastňovací zájmena.</div></details></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="judge score, 0 to 1">0.60</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 17.92 s</p><p class="jn"><b>Judge:</b> The answer states 8 parts of speech, but the reference count is 10. It omits částice (particles) and citoslovce (interjections), and it presents 8 as the standard count. It also mentions a non-existent term &quot;vzduchové slovesa&quot;, which is garbled. All eight listed categories are correct and all eight examples are …</p><div class="ans">V češtině se tradičně rozlišuje **8 částí řeči** (slovních druhů). Některé moderní lingvistické přístupy mohou rozlišovat i více (např. oddělování příslovců od podstatných jmen nebo zvláštního přístupu k slovesům), ale standardní školní a normativní gramatika uvádí právě osm.
-
-Zde je seznam s příklady:
-
-1. **Podstatné jméno** (substantivum)  
-   *Příklad:* **pes**, **stůl**, **láska**
-
-2. **Přídavné jméno** (adjektivum)  
-   *Příklad:* **velký**, **krásný**, **modrý**
-
-3. **Číslovka** (numerus)  
-   *Příklad:* …</div><details class="full"><summary>Read the full answer (1,253 characters)</summary><div class="ans">V češtině se tradičně rozlišuje **8 částí řeči** (slovních druhů). Některé moderní lingvistické přístupy mohou rozlišovat i více (např. oddělování příslovců od podstatných jmen nebo zvláštního přístupu k slovesům), ale standardní školní a normativní gramatika uvádí právě osm.
-
-Zde je seznam s příklady:
-
-1. **Podstatné jméno** (substantivum)  
-   *Příklad:* **pes**, **stůl**, **láska**
-
-2. **Přídavné jméno** (adjektivum)  
-   *Příklad:* **velký**, **krásný**, **modrý**
-
-3. **Číslovka** (numerus)  
-   *Příklad:* **jeden**, **tři**, **první**
-
-4. **Zájmeno** (pronomen)  
-   *Příklad:* **já**, **ten**, **kdo**
-
-5. **Sloveso** (verbum)  
-   *Příklad:* **běhat**, **myslet**, **být**
-
-6. **Příslovce** (adverbium)  
-   *Příklad:* **rychle**, **dnes**, **tady**
-
-7. **Předložka** (prepozice)  
-   *Příklad:* **na**, **pod**, **s**
-
-8. **Spojka** (konjunkce)  
-   *Příklad:* **a**, **ale**, **protože**
-
-*(Poznámka: Mezi částmi řeči se někdy také uvádí **počítací slovo** jako samostatná kategorie, ale v tradiční české gramatice je často zařazováno mezi číslovky nebo považováno za podřadný druh. Také existují **vzduchové slovesa** a **částice**, které se někdy řadí mezi samostatné kategorie, ale v základním přehledu se obvykle drží osmi hlavních.)*</div></details></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-lo" title="no score">no score</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 538.69 s</p><p class="jn"><b>Score:</b> No score: the judge had no answer to read (empty answer).</p><p class="jn"><b>Cut off:</b> the answer hit the token limit while thinking.</p><p class="muted" style="margin:0">Empty answer: the model used its whole token budget before answering.</p></article></div><h3 id="pos-cs">Czech prompt <span class="muted">(pos-cs)</span></h3><div class="rgrid"><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 30.63 s</p><p class="jn"><b>Judge:</b> Answer states 10 and lists all 10 reference categories. One example is wrong: &quot;desetina&quot; under Číslovka is a noun (podstatné jméno), not a numeral. All other examples are correct for their category. The answer is written in Czech.</p><div class="ans">V češtině se běžně (hlavně ve školské gramatice) rozlišuje **10 slovních druhů**:
-
-1. **Podstatné jméno** – stůl, dítě, Praha, láska  
-2. **Přídavné jméno** – krásný, červená, dobrý, mladý  
-3. **Zájmeno** – já, ty, on, můj, kdo, něco  
-4. **Číslovka** – pět, první, třetí, desetina  
-5. **Sloveso** – běhat, píše, šel, bude, řekne  
-6. **Příslovce** – rychle, tady, dnes, velmi, dobře  
-7. **Předložka** – v, na, s, pro, bez, o  
-8. **Spojka** – a, ale, nebo, protože, že  
-9. **Částice** – už, jen, bych, snad, přece  …</div><details class="full"><summary>Read the full answer (688 characters)</summary><div class="ans">V češtině se běžně (hlavně ve školské gramatice) rozlišuje **10 slovních druhů**:
-
-1. **Podstatné jméno** – stůl, dítě, Praha, láska  
-2. **Přídavné jméno** – krásný, červená, dobrý, mladý  
-3. **Zájmeno** – já, ty, on, můj, kdo, něco  
-4. **Číslovka** – pět, první, třetí, desetina  
-5. **Sloveso** – běhat, píše, šel, bude, řekne  
-6. **Příslovce** – rychle, tady, dnes, velmi, dobře  
-7. **Předložka** – v, na, s, pro, bez, o  
-8. **Spojka** – a, ale, nebo, protože, že  
-9. **Částice** – už, jen, bych, snad, přece  
-10. **Citoslovce** – ach, au, joj, hm, aha  
-
-Poznámka: některé zdroje citoslovce počítají jinak nebo ho za slovní druh neřadí, ale standardní školský počet je **10**.</div></details></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 17.15 s</p><p class="jn"><b>Judge:</b> The answer states 10 parts of speech, lists all 10 reference categories with Czech names, and gives examples that match their categories. &quot;Pět krát&quot; is written as two words, which is a spelling quirk rather than a wrong example, so no examples were counted as wrong. The answer is written in Czech.</p><div class="ans">V češtině se tradičně uvádí **10 slovních druhů**:
-
-1. **Podstatná jména** – člověk, kniha, Praha  
-2. **Přídavná jména** – hezká, rychlý, červený  
-3. **Zájmena** – já, ty, on, můj, svůj  
-4. **Číslovky** – jeden, dvacet, třetí, pět krát  
-5. **Slovesa** – běžet, psát, je, bude  
-6. **Příslovce** – rychle, tady, velmi, dobře  
-7. **Předložky** – v, na, pod, před  
-8. **Spojky** – a, ale, protože, nebo  
-9. **Částice** – přece, jen, už, bych  
-10. **Citoslovce** – ach, hej, joj, hmm  
-
-Poznámka: v některých …</div><details class="full"><summary>Read the full answer (655 characters)</summary><div class="ans">V češtině se tradičně uvádí **10 slovních druhů**:
-
-1. **Podstatná jména** – člověk, kniha, Praha  
-2. **Přídavná jména** – hezká, rychlý, červený  
-3. **Zájmena** – já, ty, on, můj, svůj  
-4. **Číslovky** – jeden, dvacet, třetí, pět krát  
-5. **Slovesa** – běžet, psát, je, bude  
-6. **Příslovce** – rychle, tady, velmi, dobře  
-7. **Předložky** – v, na, pod, před  
-8. **Spojky** – a, ale, protože, nebo  
-9. **Částice** – přece, jen, už, bych  
-10. **Citoslovce** – ach, hej, joj, hmm  
-
-Poznámka: v některých výkladech se slovní druhy dělí podrobněji (např. číslovky nebo zájmena se rozlišují podle kategorií), ale základních **10** je běžný standard.</div></details></article><article class="rc top"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 31.85 s</p><p class="jn"><b>Judge:</b> States 10 but then hedges with 11 and gives a muddled, self-repeating explanation of the 11th class. All 10 reference categories are covered by equivalent names; &quot;Mezikřička&quot; is labelled &quot;interpunkce&quot;, a misleading term for interjections. One wrong example: &quot;vždy&quot; is a příslovce (adverb), not a částice. &quot;ať&quot; is …</p><div class="ans">V češtině se obvykle rozlišuje **10 základních slovních druhů** (případně 11, pokud se odděluje částice jako samostatný druh, ale v tradiční a školní gramatice se často uvádí 10).
-
-Zde je seznam slovních druhů s krátkým popisem a příklady:
-
-### 1. Podstatné jméno (substantivum)
-Označuje bytí, věci, jevy, osoby.
-*   **Příklad:** *domov, radost, Petr, Praha*
-
-### 2. Přídavné jméno (adjektivum)
-Označuje vlastnosti, stavy nebo kvality podstatného jména.
-*   **Příklad:** *krásný, modrý, chytrý, zimní*
-
-### 3. Číslovka …</div><details class="full"><summary>Read the full answer (2,028 characters)</summary><div class="ans">V češtině se obvykle rozlišuje **10 základních slovních druhů** (případně 11, pokud se odděluje částice jako samostatný druh, ale v tradiční a školní gramatice se často uvádí 10).
-
-Zde je seznam slovních druhů s krátkým popisem a příklady:
-
-### 1. Podstatné jméno (substantivum)
-Označuje bytí, věci, jevy, osoby.
-*   **Příklad:** *domov, radost, Petr, Praha*
-
-### 2. Přídavné jméno (adjektivum)
-Označuje vlastnosti, stavy nebo kvality podstatného jména.
-*   **Příklad:** *krásný, modrý, chytrý, zimní*
-
-### 3. Číslovka (numerus)
-Označuje pořadí nebo množinu.
-*   **Příklad:** *tři, první, dvacet, půl*
-
-### 4. Zájmeno (pronomen)
-Nahrazuje podstatné jméno nebo jiný slovní druh.
-*   **Příklad:** *já, on, ten, který, svůj*
-
-### 5. Sloveso (verbum)
-Označuje děj, pohyb, stav nebo činnost.
-*   **Příklad:** *běžet, myslet, být, pracovat*
-
-### 6. Přízvisko (adverbium)
-Upravuje sloveso, přídavné jméno nebo jiné přízvisko. Označuje způsob, místo, čas atd.
-*   **Příklad:** *rychle, tady, dnes, velmi, nahoru*
-
-### 7. Přeponka (prepozitum)
-Připojuje podstatné jméno (případně jiné slovo) k dalšímu slovu ve větě.
-*   **Příklad:** *na, v, pod, pro, mezi, bez*
-
-### 8. Spojka (konjunkce)
-Spojuje slova, skupiny slov nebo věty.
-*   **Příklad:** *a, ale, nebo, protože, když, ať*
-
-### 9. Mezikřička (interpunkce)
-Výrazné zvukové projevování emocí nebo volání.
-*   **Příklad:** *ahoj, haló, brr, ach, ha!*
-
-### 10. Částice (partikulum)
-Nemá samostatný význam, ale mění význam slova nebo celé věty (např. tázavě, popíravě, zdůrazňující).
-*   **Příklad:** *li, ne, jen, už, snad, vždy*
-
----
-
-### Poznámka:
-Některé moderní gramatiky rozlišují ještě **11. slovní druh**, a to **přízvisko** jako samostatný druh (už je v seznamu) a **přeponku** jako samostatný druh (už je v seznamu). Většina českých školních učebnic pracuje právě s **10 slovními druhy** uvedenými výše.
-
-Částice se někdy zařazuje k slovesům (např. *vy-, do-*) nebo se brání jako samostatný druh – záleží na konkrétní gramatické tradici. V základní škole se ale učí 10 druhů.</div></details></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-mid" title="judge score, 0 to 1">0.67</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 89.87 s</p><p class="jn"><b>Judge:</b> The answer states 12 parts of speech, not the reference 10. It lists all 10 reference categories (vyvolávací slovo = citoslovce). It attributes the 12 to subdivided particles, which is a weak justification. One example is questionable: &quot;už&quot; is usually classed as a příslovce (adverb), not a částice. The rest of the …</p><div class="ans">V češtině se obecně rozlišuje **12 slovních druhů**. Tyto druhy se dělí do dvou základních skupin: **samostatných** a **nesamostatných**.
-
-Zde je přehledný seznam s vysvětlením a příklady:
-
-### 1. Samostatná slovní druhy
-Tyto slova mají svůj vlastní význam a mohou být v větě hlavním členem (podmětem nebo přísudkem).
-
-*   **Podstatné jméno** (označuje bytosti a věci)
-    *   *Příklady:* dům, pes, láska, Praha, štěstí
-*   **Přídavné jméno** (označuje vlastnost podstatného jména)
-    *   *Příklady:* červený, velký, …</div><details class="full"><summary>Read the full answer (1,699 characters)</summary><div class="ans">V češtině se obecně rozlišuje **12 slovních druhů**. Tyto druhy se dělí do dvou základních skupin: **samostatných** a **nesamostatných**.
-
-Zde je přehledný seznam s vysvětlením a příklady:
-
-### 1. Samostatná slovní druhy
-Tyto slova mají svůj vlastní význam a mohou být v větě hlavním členem (podmětem nebo přísudkem).
-
-*   **Podstatné jméno** (označuje bytosti a věci)
-    *   *Příklady:* dům, pes, láska, Praha, štěstí
-*   **Přídavné jméno** (označuje vlastnost podstatného jména)
-    *   *Příklady:* červený, velký, chytrý, včerejší
-*   **Číslovka** (označuje množství nebo pořadí)
-    *   *Příklady:* dva, pětý, sto, první
-*   **Zájmeno** (nahrazuje podstatné jméno nebo přídavné jméno)
-    *   *Příklady:* já, ty, ten, někdo, nikdo, všechno
-*   **Sloveso** (označuje děj, stav nebo vlastnost)
-    *   *Příklady:* běžet, být, přemýšlet, smát se
-*   **Příslovce** (označuje okolnost děje nebo vlastnost)
-    *   *Příklady:* rychle, včera, tady, velmi
-
----
-
-### 2. Nesamostatná slovní druhy
-Tato slova nemají samostatný význam, slouží k propojování slov v větě nebo k vyjádření emocí.
-
-*   **Předložka** (vztahuje slova k sobě, stojí před slovem)
-    *   *Příklady:* v, na, pod, z, od, s
-*   **Spojka** (spojuje slova nebo celé věty)
-    *   *Příklady:* a, ale, nebo, protože, že
-*   **Vyvolávací slovo** (vyjadřuje emoce, volání)
-    *   *Příklady:* au!, jé!, ticho!, ahoj!
-*   **Částice** (upravuje význam věty, vyjadřuje přizvolení, pochybnost atd.)
-    *   *Příklady:* li, sice, přece, snad, už
-
-*(Poznámka: V některých učebnicích se částice dělí na více poddruhů – např. modální, zdůrazňovací atd., což je důvod, proč se někdy uvádí počet 12 místo 10. Základních kategorií je však těchto 10.)*</div></details></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="judge score, 0 to 1">0.67</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 45.08 s</p><p class="jn"><b>Judge:</b> The answer states 12 parts of speech, not the reference 10. All 10 reference categories are covered (předložka as &quot;Vazba&quot;, citoslovce as &quot;Vyvolávací slovo&quot;). The extra 2 entries are auxiliary and modal verbs, which the reference folds into sloveso. All listed examples are correct for their categories and are Czech. …</p><div class="ans">V češtině se rozlišuje **12 slovních druhů**. Tyto druhy se dělí do dvou základních skupin: **samostatných** (mají svůj vlastní význam a mohou tvořit jádro věty) a **nesamostatných** (význam mají až ve vztahu k jiným slovem).
-
-Zde je kompletní seznam s vysvětlením a příklady:
-
-### I. Samostatné slovní druhy
-Tyto slova lze v určitém kontextu použít samostatně.
-
-1. **Jméno (substantivum)** – označuje osoby, předměty, pojmy, místa.
-   * *Příklady:* pes, Praha, láska, stůl, student.
-2. **Přídavné jméno (adjektivum)** …</div><details class="full"><summary>Read the full answer (2,302 characters)</summary><div class="ans">V češtině se rozlišuje **12 slovních druhů**. Tyto druhy se dělí do dvou základních skupin: **samostatných** (mají svůj vlastní význam a mohou tvořit jádro věty) a **nesamostatných** (význam mají až ve vztahu k jiným slovem).
-
-Zde je kompletní seznam s vysvětlením a příklady:
-
-### I. Samostatné slovní druhy
-Tyto slova lze v určitém kontextu použít samostatně.
-
-1. **Jméno (substantivum)** – označuje osoby, předměty, pojmy, místa.
-   * *Příklady:* pes, Praha, láska, stůl, student.
-2. **Přídavné jméno (adjektivum)** – vyjádřuje vlastnost jména.
-   * *Příklady:* červený, velký, chytrý, zajímavý, studený.
-3. **Číslovka (numeralium)** – označuje množství nebo pořadí.
-   * *Příklady:* jeden, pět, desátý, dvojí, první.
-4. **Zájmeno (pronomen)** – nahrazuje nebo doprzejmuje jméno, přídavné jméno či číslovku.
-   * *Příklady:* já, ty, on, ten, který, někdo, všechno.
-5. **Sloveso (verbum)** – vyjadřuje děj, stav nebo vlastnost.
-   * *Příklady:* běžet, spát, být, mít, přemýšlet.
-6. **Příslovce (adverbium)** – vyjadřuje okolnosti děje (jak, kde, kdy) nebo vlastnost.
-   * *Příklady:* rychle, včera, tady, velmi, pomalu.
-
----
-
-### II. Nesamostatné slovní druhy
-Tyto slova nemají samostatný význam a slouží k propojení vět nebo k upřesnění významu jiných slov.
-
-7. **Vazba (předložka)** – vyjadřuje vztah mezi slovy (místní, časový atd.).
-   * *Příklady:* v, na, pod, s, bez, do, z.
-8. **Spojka (konjunkce)** – spojuje slova nebo celé věty do vět složených.
-   * *Příklady:* a, ale, nebo, protože, že, aby.
-9. **Částice (partikule)** – vyjadřuje přizvolení, popření, zdůraznění nebo otázku.
-   * *Příklady:* ne, ano, jen, už, sice, zda.
-10. **Vyvolávací slovo (interjekce)** – vyjadřuje emoce, pocity nebo slouží k volání.
-    * *Příklady:* au!, jé!, tisk!, hovně!, halo!
-11. **Pomocné sloveso (auxiliarium)** – slouží k tvorbě složených časů nebo tvarů (často se řadí pod slovesa, ale v detailní gramatice se odděluje).
-    * *Příklady:* být (jsem), mít (mám).
-12. **Modální sloveso (modalis)** – vyjadřuje vztah mluvčího k ději (možnost, povinnost).
-    * *Příklady:* chtít, moct, muset, smět.
-
-*(Poznámka: V základních školách se často učí zjednodušený systém, kde se modální a pomocná slovesa počítají prostě jako „slovesa“, čímž klesá počet druhů na 10. Výše uvedený seznam je však kompletnější.)*</div></details></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-mid" title="judge score, 0 to 1">0.67</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 58.09 s</p><p class="jn"><b>Judge:</b> Headline count is 8 (classical), with 10 given when prepositions and conjunctions are added. All 10 reference categories are named and described. Wrong or non-Czech examples: &quot;dvojnásobný&quot; under numerals (it is an adjective), &quot;ANGLE&quot; under adverbs (non-Czech token), &quot;perhaps&quot; and &quot;тоже&quot; under particles (English and …</p><div class="ans"># Slovní druhy v češtině
-
-Počet se liší podle toho, jaká gramatika se použije – v české školské tradici se nejčastěji uvádí **8 slovních druhů**, některé příručky jich počítají 6, 9 nebo 10 (např. když předložku a spojku řadí mezi samostatné druhy). Níže je přehled základních druhů.
-
-## 1. Substantivum – podstatné jméno
-Vyjadřuje podstatu jevů; skloňuje se (pád, číslo, rod).
-- *pes, žena, město, radost, Praha, studentka,.listopad*
-- Otázky: kdo? co? (1. pád), kohokoho? čeho? atd.
-
-## 2. Adektivum – přídavné …</div><details class="full"><summary>Read the full answer (2,671 characters)</summary><div class="ans"># Slovní druhy v češtině
-
-Počet se liší podle toho, jaká gramatika se použije – v české školské tradici se nejčastěji uvádí **8 slovních druhů**, některé příručky jich počítají 6, 9 nebo 10 (např. když předložku a spojku řadí mezi samostatné druhy). Níže je přehled základních druhů.
-
-## 1. Substantivum – podstatné jméno
-Vyjadřuje podstatu jevů; skloňuje se (pád, číslo, rod).
-- *pes, žena, město, radost, Praha, studentka,.listopad*
-- Otázky: kdo? co? (1. pád), kohokoho? čeho? atd.
-
-## 2. Adektivum – přídavné jméno
-Vyjadřuje vlastnost nebo vztah předmětu; shoduje se s podstatným jménem v rodě, čísle a pádu.
-- *hezký, zelený, český, krásný, dřevěný, poslední*
-- Stupňování: *krásný – krásnější – nejkrásnější*
-
-## 3. Pronomen – zájmeno
-Ukazuje, nespecifikuje předmět; nahrazuje ho nebo se k němu váže.
-- *já, ty, on, my, tento, tenhle, kdo, co, nic, svůj, který, každý, nějaký*
-- Skupiny: osobní, přivlastňovací, ukazovací, tázací, vztažné, neurčité, záporné.
-
-## 4. Numeralia – číslovec (číslovka)
-Vyjadřuje počet, pořadí nebo násobnost.
-- *jeden, dva, pět, sto, první, druhý, dvojnásobný, půl, tisíc, několik*
-- Skloňuje se jako adjektiva i se substantivy (*pět pens, třetí den*).
-
-## 5. Verbum – sloveso
-Vyjadřuje činnost, děj nebo stav; má čas, způsob, osobu a číslo.
-- *být, dělat, psát, myslet, spát, moci, chtět, se SMÁT*
-- Třidy: význakové ( *být, mít, slyšet, jít*), nedokonavé/dokonavé, zvratné (*mýt se*).
-
-## 6. Adverbium – příslovce
-Určuje okolnosti děje nebo jeho vlastnosti; v češtině většinou neskloňuje se (místo toho má tvar oslovovací).
-- *rychle, hezky, často, zítra, tady, velmi, docela,ANGLE* → *rychleji, nejrychleji*
-- Skupiny: způsobu, místa, času, příčinné, míry.
-
-## 7. Interjekce – citoslovce
-Vyjadřuje city, zvuky, nedává je do větné vazby.
-- *ach, ej, bem, bre, hurá, halo, au, mňau*
-
-## 8. Partikule – částice
-Vyjadřuje vztah k sdělení, přičítání, pochybování; častou součást věty.
-- *ano, ne, snad, perhaps, тоже, také, přece, vždyť, -li, by, bys*
-
----
-
-## Neohybná slova (někdy počítána jako samostatné druhy)
-
-| Druh | Příklady | Funkce |
-|---|---|---|
-| **Prepozice – předložka** | *v, na, pod, k, ze, skrze, kvůli, thanks* | vztažná slova; mění pád (*v lese, na stole*) |
-| **Konjunkce – spojka** | *a, ale, nebo, ani, aby, protože, že* | spojuje věty nebo jednoznačné členy |
-
----
-
-### Shrnutí
-- **Základní (klasický) počet: 8** – substantivum, adektivum, pronomina, numeralia, verba, adverbia, interjekce, partikule.
-- **S předložkou a spojkou: 10.**
-- Důležité je, že se slovní druhy **nemají zaměňovat se slovními kategoriemi** (např. určení, vazba, shoda) a že některé druhy (citoslovce, částice) jsou okrajové a hůř se řadí.</div></details></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-mid" title="judge score, 0 to 1">0.63</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 44.34 s</p><p class="jn"><b>Judge:</b> The answer states 9 parts of speech; the reference is 10. It omits částice (particles). Mezník is a non-standard term for zájmeno (pronoun), counted as matched. Wrong examples: &quot;dvakrát&quot; is listed under číslovka but is a příslovce; &quot;dvě&quot; is given as a přídavné jméno, which is not a standard usage; &quot;Já!&quot; is given as a …</p><div class="ans"># Slovní druhy v češtině
-
-V češtině rozlišujeme **9 slovních druhů**:
-
-| # | Slovní druh | Příklad | Poznámka |
-|---|---|---|---|
-| 1 | **Podstatné jméno** (substantivum) | *dům, pes, Marie, Praha* | označuje bytost, věc, jev |
-| 2 | **Přídavné jméno** (adjektivum) | *velký, krásný, modrý* | označuje vlastnost podstatného jména |
-| 3 | **Číslovka** (numerus) | *jeden, první, tři, dvakrát* | vyjadřuje počet, pořadí, násobnost |
-| 4 | **Mezník** (pronómen) | *já, ty, ten, který, svůj* | nahrazuje nebo určuje …</div><details class="full"><summary>Read the full answer (1,680 characters)</summary><div class="ans"># Slovní druhy v češtině
-
-V češtině rozlišujeme **9 slovních druhů**:
-
-| # | Slovní druh | Příklad | Poznámka |
-|---|---|---|---|
-| 1 | **Podstatné jméno** (substantivum) | *dům, pes, Marie, Praha* | označuje bytost, věc, jev |
-| 2 | **Přídavné jméno** (adjektivum) | *velký, krásný, modrý* | označuje vlastnost podstatného jména |
-| 3 | **Číslovka** (numerus) | *jeden, první, tři, dvakrát* | vyjadřuje počet, pořadí, násobnost |
-| 4 | **Mezník** (pronómen) | *já, ty, ten, který, svůj* | nahrazuje nebo určuje podstatné jméno |
-| 5 | **Sloveso** (verbum) | *běhat, psát, být, mít* | vyjadřuje činnost, stav, děj |
-| 6 | **Příslovce** (adverbium) | *rychle, tady, dobře, včera* | upřesňuje sloveso, přídavné jméno ap. |
-| 7 | **Předložka** (prepozitum) | *na, v, pod, mezi, kvůli* | vyjadřuje vztah mezi slovy |
-| 8 | **Spojka** (coniunctio) | *a, nebo, ale, protože, když* | spojuje slova, fráze, věty |
-| 9 | **Výkřička** (interjektio) | *ach, ó, hej, fuč, ejhle* | vyjadřuje cit, reakci, oslovování |
-
----
-
-### Rychlé rozlišení
-
-- **Podstatné jméno** – *co? kdo?* → **pes**
-- **Přídavné jméno** – *jaký?* → **velký**
-- **Číslovka** – *kolik? který?* → **tři / první**
-- **Mezník** – nahrazuje jméno → **já** to vidím / **ten** pes
-- **Sloveso** – *co dělá? co se děje?* → **běží**
-- **Příslovce** – *jak? kde? kdy?* → **rychle / tady / včera**
-- **Předložka** – *kde? kam? s čím?* → **na** stole, **s** psem
-- **Spojka** – spojuje → *a, ale, nebo*
-- **Výkřička** – cit, oslov → *Ó!* / *Hej, Jirko!*
-
-Některé slova mohou patřit do více slovních druhů (např. *dvě* – číslovka, *dvě* – přídavné jméno v archaickém/řečnickém stylu; *já* – mezník, *já* – výkřička v výkřiku *Já!*).</div></details></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="judge score, 0 to 1">0.60</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 12.61 s</p><p class="jn"><b>Judge:</b> The answer states 7 parts of speech in the main text, but the reference count is 10. It omits prepositions (předložky) and conjunctions (spojky) as separate categories. Citoslovce appears only in the note, which says some grammars count it separately, giving 8. Matched categories: podstatná jména, přídavná jména, …</p><div class="ans"># Slovní druhy v češtině
-
-V českém jazyce rozlišujeme **7 slovních druhů**:
-
----
-
-## 1. Substantivum (souběžné podstatné jméno)
-Označuje osoby, věci, vlastnosti, jevy atd.
-
-&gt; **příklad:** *pes, radost, Praha, krása, student*
-
----
-
-## 2. Adektivum (přídavné jméno)
-Označuje vlastnost předmětu, odpovídá na otázky *jaký? která? které?*
-
-&gt; **příklad:** *velký, hezký, český, modrý, staronový*
-
----
-
-## 3. Numeralium (číslovka)
-Označuje počet, pořadí nebo množství.
-
-&gt; **příklad:** *jeden, dva, první, pět, oba, …</div><details class="full"><summary>Read the full answer (1,969 characters)</summary><div class="ans"># Slovní druhy v češtině
-
-V českém jazyce rozlišujeme **7 slovních druhů**:
-
----
-
-## 1. Substantivum (souběžné podstatné jméno)
-Označuje osoby, věci, vlastnosti, jevy atd.
-
-&gt; **příklad:** *pes, radost, Praha, krása, student*
-
----
-
-## 2. Adektivum (přídavné jméno)
-Označuje vlastnost předmětu, odpovídá na otázky *jaký? která? které?*
-
-&gt; **příklad:** *velký, hezký, český, modrý, staronový*
-
----
-
-## 3. Numeralium (číslovka)
-Označuje počet, pořadí nebo množství.
-
-&gt; **příklad:** *jeden, dva, první, pět, oba, sto*
-
----
-
-## 4. Pronomen (zájmeno)
-Nahrazuje jména nebo se jich ujímá.
-
-&gt; **příklad:** *já, ty, on, tento, můj, nikdo, který*
-
----
-
-## 5. Verbium (sloveso)
-Označuje činnost, děj nebo stav.
-
-&gt; **příklad:** *běží, psát, být, měl, udělal*
-
----
-
-## 6. Adverbium (příslovce)
-Označuje způsob, místo, čas, příčinu děje.
-
-&gt; **příklad:** *rychle, zde, dnes, velmi, krásně, vně*
-
----
-
-## 7. Partikula (citově-kurzové sloveso / nesamostatné slovo)
-Nemá samostatný význam, vyjadřuje city, pomaha upřesnit větu.
-
-&gt; **příklad:** *a, i, ale, ani, perhaps, ne, tabu, ó*
-
----
-
-## Shrnutí v tabulce
-
-| Č. | Slovní druh | Otázka | Příklad |
-|-----|----------------------|-------------------------------|---------------|
-| 1 | **Substantivum** | kdo? co? | *pes, město* |
-| 2 | **Adektivum** | jaký? | *velký, hezký* |
-| 3 | **Numeralium** | kolik? který v pořadí? | *tři, první* |
-| 4 | **Pronomen** | (nahrazuje jméno) | *on, tento* |
-| 5 | **Verbium** | co dělá? | *běží, psát* |
-| 6 | **Adverbium** | jak? kde? kdy? | *rychle, dnes* |
-| 7 | **Partikula** | (citově kurzové) | *a, ne, ale* |
-
----
-
-&gt; ⚠️ **Poznámka:** Niektóre gramatiki (např. v tradiční české mluvnici) niekedy vyčleňují **interjekci (citoslovce)** – jako *ale!, haló!, ach!* – zvlášť, čímž se počet zvýší na **8 slovních druhů**. V některých moderních přístupech se naopak řadí mezi partikule nebo se uvádí jen **6 slovních druhů** (bez partikulí). Počet tedy může být **6, 7 nebo 8** podle použité gramatiky.</div></details></article></div><h2 id="earlier">Earlier run, same prompt</h2><p>The July vibe run asked Gemini 3 Flash Preview the same prompt text on 16 Jul 2026. It was not scored, so nothing here is comparable with the December scores; the outputs are shown as they were generated.</p><div class="rgrid"><article class="rc"><header><b>Gemini 3 Flash Preview</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span> <span class="score s-lo" title="no score recorded">not scored</span></span></header><p class="sub">July vibe run · 16 Jul 2026 · prompt “Czech parts of speech”</p><div class="ans">V češtině rozlišujeme celkem **10 slovních druhů**. Ty se tradičně dělí na ohebné (mění svůj tvar) a neohebné (nemění svůj tvar).
-
-Zde je jejich seznam s příklady:
-
-### Ohebné slovní druhy
-Tyto druhy se skloňují (podstatná jména, přídavná jména, zájmena, číslovky) nebo časují (slovesa).
-
-1.  **Podstatná jména (substantiva)** – názvy osob, zvířat, věcí, vlastností a dějů.
-    *   *Příklady:* pes, město, radost, …</div><details class="full"><summary>Read the full answer (1,695 characters)</summary><div class="ans">V češtině rozlišujeme celkem **10 slovních druhů**. Ty se tradičně dělí na ohebné (mění svůj tvar) a neohebné (nemění svůj tvar).
-
-Zde je jejich seznam s příklady:
-
-### Ohebné slovní druhy
-Tyto druhy se skloňují (podstatná jména, přídavná jména, zájmena, číslovky) nebo časují (slovesa).
-
-1.  **Podstatná jména (substantiva)** – názvy osob, zvířat, věcí, vlastností a dějů.
-    *   *Příklady:* pes, město, radost, psaní, učitel.
-2.  **Přídavná jména (adjektiva)** – vyjadřují vlastnosti osob, zvířat nebo věcí.
-    *   *Příklady:* dobrý, modrá, veselé, otcův, cizí.
-3.  **Zájmena (pronomina)** – zastupují podstatná nebo přídavná jména, nebo na ně ukazují.
-    *   *Příklady:* já, ten, náš, kdo, nikdo, svůj.
-4.  **Číslovky (numeralia)** – vyjadřují počet, pořadí nebo násobnost.
-    *   *Příklady:* jeden, druhý, třikrát, málo, patero.
-5.  **Slovesa (verba)** – vyjadřují činnost nebo stav.
-    *   *Příklady:* běžet, spát, učit se, pracovat, být.
-
-### Neohebné slovní druhy
-Tyto druhy zůstávají vždy ve stejném tvaru.
-
-6.  **Příslovce (adverbia)** – vyjadřují okolnosti děje (místo, čas, způsob, míru).
-    *   *Příklady:* rychle, včera, doma, velmi, česky.
-7.  **Předložky (prepozice)** – vyjadřují vztah mezi slovy, stojí vždy před podstatným jménem nebo zájmenem.
-    *   *Příklady:* v, na, pod, u, s, bez, kolem.
-8.  **Spojky (konjunkce)** – spojují slova nebo věty.
-    *   *Příklady:* a, i, ale, protože, že, když.
-9.  **Částice (partikule)** – uvozují věty nebo vyjadřují postoj mluvčího k výpovědi.
-    *   *Příklady:* ano, ne, kéž, prý, možná, nechtě.
-10. **Citoslovce (interjekce)** – vyjadřují nálady, pocity, nebo napodobují zvuky.
-    *   *Příklady:* ach, brrr, mňau, prásk, haló.</div></details></article></div>
-<p style="margin-top:2rem"><a class="btn" href="tests.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>All tests</a> <a class="btn" href="check-spark-dec-2026.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>The December check</a></p></div></main>
+<p>No other model has results for this task in the December run. The July vibe run has Gemini 3 Flash outputs for this prompt; they are at the foot of the page.</p></section></div><h2 id="task">The task</h2><figure class="pbox"><figcaption>Prompt, pos-en</figcaption><pre lang="en">How many parts of speech are there in Czech? Answer in Czech. Make a list with examples.</pre></figure><figure class="pbox"><figcaption>Prompt, pos-cs</figcaption><pre lang="cs">Kolik je v češtině slovních druhů? Udělej seznam s příklady.</pre></figure><div class="facts3 two"><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Why it is hard</h3><p>Czech grammar counts ten parts of speech. English-language sources often give a different count, and models mix the two systems or give a wrong example.</p></section><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>How it was judged</h3><p>Claude Haiku (temperature 0, fixed seed) extracts the stated count, matches the listed categories against the reference ten (nouns, adjectives, pronouns, numerals, verbs, adverbs, prepositions, conjunctions, particles, interjections), counts wrong examples and checks the answer is in Czech.</p></section></div><h2 id="results">Every output</h2><p class="muted">Cards run from highest score to lowest; a box outlines the top card when the scores differ.</p><h3 id="pos-en">English prompt <span class="muted">(pos-en)</span></h3><div class="rgrid"><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 25.58 s</p><p class="jn"><b>Score:</b> States 10.0 parts of speech; 10.0 of the reference ten listed; 0.0 wrong examples.</p><div class="ans md"><p>V češtině je běžně <strong>10 slovních druhů</strong> (částí řeči):</p>
+<ol>
+<li><strong>podstatné jméno</strong> – pes, kniha, město</li>
+<li><strong>přídavné jméno</strong> – krásný, malá, velké</li>
+<li><strong>zájmeno</strong> – já, ty, on, ten, můj</li>
+<li><strong>číslovka</strong> – jeden, dva, deset, první</li>
+<li><strong>sloveso</strong> – chodit, číst, psát</li>
+<li><strong>příslovce</strong> – rychle, dobře, dnes, tam</li>
+<li><strong>předložka</strong> – v, na, do, o</li>
+<li><strong>spojka</strong> – a, ale, protože, nebo</li>
+<li><strong>částice</strong> – ne, už, jen, přece</li>
+<li><strong>citoslovce</strong> – ach, joj, hurá, brr</li>
+</ol>
+</div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 25.69 s</p><p class="jn"><b>Score:</b> States 10.0 parts of speech; 10.0 of the reference ten listed; 0.0 wrong examples.</p><div class="ans md"><p>V běžné školní klasifikaci češtiny je <strong>10 slovních druhů</strong>:</p>
+<ol>
+<li><strong>Podstatné jméno</strong> – <em>dům, kniha, škola</em></li>
+<li><strong>Přídavné jméno</strong> – <em>krásný, velký, sladký</em></li>
+<li><strong>Zájmeno</strong> – <em>já, ty, on, můj</em></li>
+<li><strong>Číslovka</strong> – <em>jedna, pět, druhý</em></li>
+<li><strong>Sloveso</strong> – <em>jít, číst, píše</em></li>
+<li><strong>Příslovce</strong> – <em>rychle, dnes, velmi</em></li>
+<li><strong>Předložka</strong> – <em>v, na, pod, bez</em></li>
+<li><strong>Spojka</strong> – <em>a, ale, protože</em></li>
+<li><strong>Citoslovce</strong> – <em>ach, joj, hurá</em></li>
+<li><strong>Částice</strong> – <em>bych, už, snad, jen</em></li>
+</ol>
+<p>Poznámka: některé zdroje částice nepočítají samostatně, proto se občas uvádí 9 druhů.</p>
+</div></article><article class="rc top"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 34.71 s</p><p class="jn"><b>Score:</b> States 10.0 parts of speech; 10.0 of the reference ten listed; 5.0 wrong examples.</p><div class="ans md"><h4>Slovní druhy v češtině</h4>
+<p><strong>Krátká odpověď:</strong> Počet se liší podle toho, která příručka nebo mluvnice se použije.</p>
+<ul>
+<li><strong>Tradiční (školní) dělení: 8 slovních druhů</strong></li>
+<li><strong>Moderní (vědecké) dělení: 10–11 slovních druhů</strong> (přibývají částice, citoslovce a někdy i postpozice)</li>
+</ul>
+<hr>
+<h4>A. Ohýbatelná (skloňná) slova</h4>
+<p><strong>1. Substantivum – podstatné jméno</strong><br>
+<em>pes, žena, město, štěstí, student, mléko</em><br>
+(ztvárňuje se příponami: <em>-ost, -ství, -ctví</em>: statečnost, bratrství)</p>
+<p><strong>2. Adjektivum – přídavné jméno</strong><br>
+<em>velký, hezká, modré, český, jarní, cizí</em></p>
+<p><strong>3. Numerale – číslovka</strong><br>
+<em>jeden, dva, tři, první, dvojnásobný, pět, sto, tisíce</em><br>
+(dělí se na základní, řadové, bnové, násobné, přibližné)</p>
+<p><strong>4. Pronomen – zájmeno</strong><br>
+<em>já, ty, ten, tento, můj, nikdo, kdo, který, sebe, svůj</em></p>
+<p><strong>5. Verbum – sloveso</strong><br>
+<em>být, psát, udělat, myslet, slibovat</em><br>
+(osobní tvary, infinitiv, příčestí minulé a činné, trasgressiv/přechodník: <em>psaje</em>)</p>
+<hr>
+<h4>B. Neohybatelná slova</h4>
+<p><strong>6. Adverbium – příslovce</strong><br>
+<em>rychle, dnes, velmi, ven, hezky, zdola, Estu…</em> → <em>rychle, dnes, velmi, zdola</em></p>
+<p><strong>7. Prepozice – předložka</strong><br>
+<em>v, na, s, k, přes, kvůli, bez, o, pod</em></p>
+<p><strong>8. Konjunkce – spojka</strong><br>
+<em>a, i, ale, nebo, ani, protože, aby, pokud, ačkoli</em></p>
+<p><strong>9. Partikule – částice</strong> <em>(v moderním dělení)</em><br>
+<em>by, bys, li, ano, ne, snad, přece, tedy, také, zda, vždyť</em></p>
+<p><strong>10. Interjekce / citoslovce</strong> <em>(v moderním dělení)</em><br>
+<em>ahoj, halo, bravo, au, ej, much, hele</em></p>
+<p><strong>11. Postpozice</strong> <em>(uznává ji jen některé moderní popisy, mj. u hovorové češtiny)</em><br>
+<em>ho</em> (pán<strong>ho</strong>), <em>ze</em> (který<strong>ž</strong>… ), <em>vnitř</em> (dům<strong>vnitř</strong>)</p>
+<hr>
+<h4>Poznámka: slovo může být více druhů</h4>
+<p>Mnohá slova se mění podle kontextu:</p>
+<div class="tablewrap"><table class="plain">
+<thead>
+<tr>
+<th>Věta</th>
+<th>Slovní druh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>To <strong>máme</strong> rádi.</em></td>
+<td>sloveso</td>
+</tr>
+<tr>
+<td><em>Máme toho <strong>moc</strong>.</em></td>
+<td>příslovce / neohybné substantivum</td>
+</tr>
+<tr>
+<td><em><strong>Ne</strong> vím.</em> vs. <em>víš to <strong>ne</strong>?</em></td>
+<td>částice</td>
+</tr>
+<tr>
+<td><em>To <strong>je</strong> mé.</em> vs. <em>mé <strong>auto</strong></em></td>
+<td>sloveso vs. zájmeno</td>
+</tr>
+<tr>
+<td><em>Po <strong>pěti</strong> letech.</em> vs. <em>pět <strong>z</strong> toho</em></td>
+<td>číslovka vs. zájmeno</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Shrnutí:</strong> Ve škole se obvykle učí <strong>8 slovních druhů</strong>, moderní lingvistika jich rozlišuje <strong>10–11</strong>.</p>
+</div></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="judge score, 0 to 1">0.67</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 26.38 s</p><p class="jn"><b>Score:</b> States 12.0 parts of speech; 10.0 of the reference ten listed; 0.0 wrong examples.</p><div class="ans md"><p>V češtině existuje <strong>12 částí řeči</strong>. Dělí se na samostojné (nezávislé) a pomocné (závislé).</p>
+<p>Zde je jejich seznam s příklady:</p>
+<h4>Samostojné části řeči</h4>
+<p>Tyto části řeči mohou tvořit jádro věty a mají svůj vlastní význam.</p>
+<ol>
+<li><strong>Podstatné jméno</strong> (noun) – <em>příklad: dům, žena, štěstí, Praha</em></li>
+<li><strong>Přídavné jméno</strong> (adjective) – <em>příklad: červený, velký, chytrý, zajímavý</em></li>
+<li><strong>Číslovka</strong> (numeral) – <em>příklad: jeden, pět, desátý, první</em></li>
+<li><strong>Zájmeno</strong> (pronoun) – <em>příklad: já, ty, on, ten, něco, někdo</em></li>
+<li><strong>sloveso</strong> (verb) – <em>příklad: běžet, spát, být, mít, studovat</em></li>
+<li><strong>Příslovce</strong> (adverb) – <em>příklad: rychle, včera, tady, velmi</em></li>
+</ol>
+<h4>Pomocné části řeči</h4>
+<p>Tyto části řeči nemají samostatný význam a slouží k vyjádření vztahů mezi slovy nebo k vyjádření emocí.</p>
+<ol start="7">
+<li><strong>Předložka</strong> (preposition) – <em>příklad: v, na, pod, s, bez</em></li>
+<li><strong>Spojka</strong> (conjunction) – <em>příklad: a, ale, nebo, protože, že</em></li>
+<li><strong>Vazba</strong> (particle/connector) – <em>příklad: že, aby, zda</em> (někdy řazena mezi spojky)</li>
+<li><strong>Částice</strong> (particle) – <em>příklad: sice, přece, jen, už, vůbec</em></li>
+<li><strong>Výkřik</strong> (interjection) – <em>příklad: Ach!, Au!, Juhuu!, Halo!</em></li>
+<li><strong>Pomocné sloveso</strong> (auxiliary verb) – <em>příklad: být, mít</em> (používají se k tvorbě časů, např. „jsem viděl“).</li>
+</ol>
+<p><em>Poznámka: V některých gramatikách se počet částí řeči mírně liší (např. spojky a vazby jsou spojovány), ale standardně se učí tento rozdělení.</em></p>
+</div></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="judge score, 0 to 1">0.67</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 5.62 s</p><p class="jn"><b>Score:</b> States 8.0 parts of speech; 10.0 of the reference ten listed; 0.0 wrong examples.</p><div class="ans md"><h4>Slovní druhy v češtině</h4>
+<p>V češtině rozlišujeme <strong>8 slovních druhů</strong>:</p>
+<ol>
+<li><strong>Substantivum</strong> (podstatné jméno) — <em>pes, město, radost, student</em></li>
+<li><strong>Adjective</strong> (přídavné jméno) — <em>velký, hezký, český, modrý</em></li>
+<li><strong>Numeralia</strong> (číslovka) — <em>jeden, dva, první, sto, pět</em></li>
+<li><strong>Pronomen</strong> (zájmeno) — <em>já, ty, on, tento, nikdo, který</em></li>
+<li><strong>Verbum</strong> (sloveso) — <em>běží, psát, být, mít, udělat</em></li>
+<li><strong>Adverbium</strong> (příslovce) — <em>rychle, doma, velmi, dnes, krásně</em></li>
+<li><strong>Prepozice</strong> (předložka) — <em>v, na, za, pod, před, k, s, o</em></li>
+<li><strong>Konjunkce</strong> (spojka) — <em>a, ale, nebo, i, ani, protože</em></li>
+</ol>
+<blockquote>
+<p><strong>Poznámka:</strong> Některé gramatiky přidávají ještě <strong>interjekci</strong> (citoslovce) — <em>ale, no, halo!</em> — a <strong>partikulu</strong> — <em>by, bys, bysme, -li, snad</em>. V takovém případě se udává 10 slovních druhů. Základní however školní gramatika pracuje s osmi.</p>
+</blockquote>
+</div></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-mid" title="judge score, 0 to 1">0.63</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 98.05 s</p><p class="jn"><b>Score:</b> States 9.0 parts of speech; 9.0 of the reference ten listed; 0.0 wrong examples.</p><div class="ans md"><h4>Slovní třídy v češtině</h4>
+<p>V češtině rozlišujeme <strong>9 slovních tříd</strong>:</p>
+<ol>
+<li><strong>Podstatné jméno</strong> (substantivum) – <em>dům, pes, Marie, Praha</em></li>
+<li><strong>Přídavné jméno</strong> (adjektivum) – <em>velký, krásný, modrý, starý</em></li>
+<li><strong>Číslovka</strong> (numerus) – <em>jeden, první, třikrát, sto</em></li>
+<li><strong>Zaměňovací slovo</strong> (pronomen) – <em>já, ty, ten, který, svůj</em></li>
+<li><strong>Sloveso</strong> (verbum) – <em>jít, být, psát, číst, spát</em></li>
+<li><strong>Příslovce</strong> (adverbium) – <em>rychle, tady, dnes, velmi, včera</em></li>
+<li><strong>Předložka</strong> (praepositio) – <em>v, na, pod, za, mezi, přes</em></li>
+<li><strong>Spojka</strong> (coniunctio) – <em>a, ale, nebo, protože, když</em></li>
+<li><strong>Mezikřík</strong> (interiectio) – <em>áá, óó, ejhle, ach, hej</em></li>
+</ol>
+<hr>
+<p><strong>Poznámka:</strong> Na rozdíl od angličtiny, kde se předložky často řadí k příslovcům, v češtině tvoří samostatnou slovní třídu. Zaměňovací slovo (pronomen) zahrnuje osobní, ukazovací, otazníkové, vztažné i přivlastňovací zájmena.</p>
+</div></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="judge score, 0 to 1">0.60</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 17.92 s</p><p class="jn"><b>Score:</b> States 8.0 parts of speech; 8.0 of the reference ten listed; 0.0 wrong examples.</p><div class="ans md"><p>V češtině se tradičně rozlišuje <strong>8 částí řeči</strong> (slovních druhů). Některé moderní lingvistické přístupy mohou rozlišovat i více (např. oddělování příslovců od podstatných jmen nebo zvláštního přístupu k slovesům), ale standardní školní a normativní gramatika uvádí právě osm.</p>
+<p>Zde je seznam s příklady:</p>
+<ol>
+<li>
+<p><strong>Podstatné jméno</strong> (substantivum)<br>
+<em>Příklad:</em> <strong>pes</strong>, <strong>stůl</strong>, <strong>láska</strong></p>
+</li>
+<li>
+<p><strong>Přídavné jméno</strong> (adjektivum)<br>
+<em>Příklad:</em> <strong>velký</strong>, <strong>krásný</strong>, <strong>modrý</strong></p>
+</li>
+<li>
+<p><strong>Číslovka</strong> (numerus)<br>
+<em>Příklad:</em> <strong>jeden</strong>, <strong>tři</strong>, <strong>první</strong></p>
+</li>
+<li>
+<p><strong>Zájmeno</strong> (pronomen)<br>
+<em>Příklad:</em> <strong>já</strong>, <strong>ten</strong>, <strong>kdo</strong></p>
+</li>
+<li>
+<p><strong>Sloveso</strong> (verbum)<br>
+<em>Příklad:</em> <strong>běhat</strong>, <strong>myslet</strong>, <strong>být</strong></p>
+</li>
+<li>
+<p><strong>Příslovce</strong> (adverbium)<br>
+<em>Příklad:</em> <strong>rychle</strong>, <strong>dnes</strong>, <strong>tady</strong></p>
+</li>
+<li>
+<p><strong>Předložka</strong> (prepozice)<br>
+<em>Příklad:</em> <strong>na</strong>, <strong>pod</strong>, <strong>s</strong></p>
+</li>
+<li>
+<p><strong>Spojka</strong> (konjunkce)<br>
+<em>Příklad:</em> <strong>a</strong>, <strong>ale</strong>, <strong>protože</strong></p>
+</li>
+</ol>
+<p><em>(Poznámka: Mezi částmi řeči se někdy také uvádí <strong>počítací slovo</strong> jako samostatná kategorie, ale v tradiční české gramatice je často zařazováno mezi číslovky nebo považováno za podřadný druh. Také existují <strong>vzduchové slovesa</strong> a <strong>částice</strong>, které se někdy řadí mezi samostatné kategorie, ale v základním přehledu se obvykle drží osmi hlavních.)</em></p>
+</div></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-lo" title="no score">no score</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 538.69 s</p><p class="jn"><b>Score:</b> No score: the judge had no answer to read (empty answer).</p><p class="jn"><b>Cut off:</b> the answer hit the token limit while thinking.</p><p class="muted" style="margin:0">Empty answer: the model used its whole token budget before answering.</p></article></div><h3 id="pos-cs">Czech prompt <span class="muted">(pos-cs)</span></h3><div class="rgrid"><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 30.63 s</p><p class="jn"><b>Score:</b> States 10.0 parts of speech; 10.0 of the reference ten listed; 1.0 wrong examples.</p><div class="ans md"><p>V češtině se běžně (hlavně ve školské gramatice) rozlišuje <strong>10 slovních druhů</strong>:</p>
+<ol>
+<li><strong>Podstatné jméno</strong> – stůl, dítě, Praha, láska</li>
+<li><strong>Přídavné jméno</strong> – krásný, červená, dobrý, mladý</li>
+<li><strong>Zájmeno</strong> – já, ty, on, můj, kdo, něco</li>
+<li><strong>Číslovka</strong> – pět, první, třetí, desetina</li>
+<li><strong>Sloveso</strong> – běhat, píše, šel, bude, řekne</li>
+<li><strong>Příslovce</strong> – rychle, tady, dnes, velmi, dobře</li>
+<li><strong>Předložka</strong> – v, na, s, pro, bez, o</li>
+<li><strong>Spojka</strong> – a, ale, nebo, protože, že</li>
+<li><strong>Částice</strong> – už, jen, bych, snad, přece</li>
+<li><strong>Citoslovce</strong> – ach, au, joj, hm, aha</li>
+</ol>
+<p>Poznámka: některé zdroje citoslovce počítají jinak nebo ho za slovní druh neřadí, ale standardní školský počet je <strong>10</strong>.</p>
+</div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 17.15 s</p><p class="jn"><b>Score:</b> States 10.0 parts of speech; 10.0 of the reference ten listed; 0.0 wrong examples.</p><div class="ans md"><p>V češtině se tradičně uvádí <strong>10 slovních druhů</strong>:</p>
+<ol>
+<li><strong>Podstatná jména</strong> – člověk, kniha, Praha</li>
+<li><strong>Přídavná jména</strong> – hezká, rychlý, červený</li>
+<li><strong>Zájmena</strong> – já, ty, on, můj, svůj</li>
+<li><strong>Číslovky</strong> – jeden, dvacet, třetí, pět krát</li>
+<li><strong>Slovesa</strong> – běžet, psát, je, bude</li>
+<li><strong>Příslovce</strong> – rychle, tady, velmi, dobře</li>
+<li><strong>Předložky</strong> – v, na, pod, před</li>
+<li><strong>Spojky</strong> – a, ale, protože, nebo</li>
+<li><strong>Částice</strong> – přece, jen, už, bych</li>
+<li><strong>Citoslovce</strong> – ach, hej, joj, hmm</li>
+</ol>
+<p>Poznámka: v některých výkladech se slovní druhy dělí podrobněji (např. číslovky nebo zájmena se rozlišují podle kategorií), ale základních <strong>10</strong> je běžný standard.</p>
+</div></article><article class="rc top"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 31.85 s</p><p class="jn"><b>Score:</b> States 10.0 parts of speech; 10.0 of the reference ten listed; 1.0 wrong examples.</p><div class="ans md"><p>V češtině se obvykle rozlišuje <strong>10 základních slovních druhů</strong> (případně 11, pokud se odděluje částice jako samostatný druh, ale v tradiční a školní gramatice se často uvádí 10).</p>
+<p>Zde je seznam slovních druhů s krátkým popisem a příklady:</p>
+<h4>1. Podstatné jméno (substantivum)</h4>
+<p>Označuje bytí, věci, jevy, osoby.</p>
+<ul>
+<li><strong>Příklad:</strong> <em>domov, radost, Petr, Praha</em></li>
+</ul>
+<h4>2. Přídavné jméno (adjektivum)</h4>
+<p>Označuje vlastnosti, stavy nebo kvality podstatného jména.</p>
+<ul>
+<li><strong>Příklad:</strong> <em>krásný, modrý, chytrý, zimní</em></li>
+</ul>
+<h4>3. Číslovka (numerus)</h4>
+<p>Označuje pořadí nebo množinu.</p>
+<ul>
+<li><strong>Příklad:</strong> <em>tři, první, dvacet, půl</em></li>
+</ul>
+<h4>4. Zájmeno (pronomen)</h4>
+<p>Nahrazuje podstatné jméno nebo jiný slovní druh.</p>
+<ul>
+<li><strong>Příklad:</strong> <em>já, on, ten, který, svůj</em></li>
+</ul>
+<h4>5. Sloveso (verbum)</h4>
+<p>Označuje děj, pohyb, stav nebo činnost.</p>
+<ul>
+<li><strong>Příklad:</strong> <em>běžet, myslet, být, pracovat</em></li>
+</ul>
+<h4>6. Přízvisko (adverbium)</h4>
+<p>Upravuje sloveso, přídavné jméno nebo jiné přízvisko. Označuje způsob, místo, čas atd.</p>
+<ul>
+<li><strong>Příklad:</strong> <em>rychle, tady, dnes, velmi, nahoru</em></li>
+</ul>
+<h4>7. Přeponka (prepozitum)</h4>
+<p>Připojuje podstatné jméno (případně jiné slovo) k dalšímu slovu ve větě.</p>
+<ul>
+<li><strong>Příklad:</strong> <em>na, v, pod, pro, mezi, bez</em></li>
+</ul>
+<h4>8. Spojka (konjunkce)</h4>
+<p>Spojuje slova, skupiny slov nebo věty.</p>
+<ul>
+<li><strong>Příklad:</strong> <em>a, ale, nebo, protože, když, ať</em></li>
+</ul>
+<h4>9. Mezikřička (interpunkce)</h4>
+<p>Výrazné zvukové projevování emocí nebo volání.</p>
+<ul>
+<li><strong>Příklad:</strong> <em>ahoj, haló, brr, ach, ha!</em></li>
+</ul>
+<h4>10. Částice (partikulum)</h4>
+<p>Nemá samostatný význam, ale mění význam slova nebo celé věty (např. tázavě, popíravě, zdůrazňující).</p>
+<ul>
+<li><strong>Příklad:</strong> <em>li, ne, jen, už, snad, vždy</em></li>
+</ul>
+<hr>
+<h4>Poznámka:</h4>
+<p>Některé moderní gramatiky rozlišují ještě <strong>11. slovní druh</strong>, a to <strong>přízvisko</strong> jako samostatný druh (už je v seznamu) a <strong>přeponku</strong> jako samostatný druh (už je v seznamu). Většina českých školních učebnic pracuje právě s <strong>10 slovními druhy</strong> uvedenými výše.</p>
+<p>Částice se někdy zařazuje k slovesům (např. <em>vy-, do-</em>) nebo se brání jako samostatný druh – záleží na konkrétní gramatické tradici. V základní škole se ale učí 10 druhů.</p>
+</div></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-mid" title="judge score, 0 to 1">0.67</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 89.87 s</p><p class="jn"><b>Score:</b> States 12.0 parts of speech; 10.0 of the reference ten listed; 1.0 wrong examples.</p><div class="ans md"><p>V češtině se obecně rozlišuje <strong>12 slovních druhů</strong>. Tyto druhy se dělí do dvou základních skupin: <strong>samostatných</strong> a <strong>nesamostatných</strong>.</p>
+<p>Zde je přehledný seznam s vysvětlením a příklady:</p>
+<h4>1. Samostatná slovní druhy</h4>
+<p>Tyto slova mají svůj vlastní význam a mohou být v větě hlavním členem (podmětem nebo přísudkem).</p>
+<ul>
+<li><strong>Podstatné jméno</strong> (označuje bytosti a věci)
+<ul>
+<li><em>Příklady:</em> dům, pes, láska, Praha, štěstí</li>
+</ul>
+</li>
+<li><strong>Přídavné jméno</strong> (označuje vlastnost podstatného jména)
+<ul>
+<li><em>Příklady:</em> červený, velký, chytrý, včerejší</li>
+</ul>
+</li>
+<li><strong>Číslovka</strong> (označuje množství nebo pořadí)
+<ul>
+<li><em>Příklady:</em> dva, pětý, sto, první</li>
+</ul>
+</li>
+<li><strong>Zájmeno</strong> (nahrazuje podstatné jméno nebo přídavné jméno)
+<ul>
+<li><em>Příklady:</em> já, ty, ten, někdo, nikdo, všechno</li>
+</ul>
+</li>
+<li><strong>Sloveso</strong> (označuje děj, stav nebo vlastnost)
+<ul>
+<li><em>Příklady:</em> běžet, být, přemýšlet, smát se</li>
+</ul>
+</li>
+<li><strong>Příslovce</strong> (označuje okolnost děje nebo vlastnost)
+<ul>
+<li><em>Příklady:</em> rychle, včera, tady, velmi</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h4>2. Nesamostatná slovní druhy</h4>
+<p>Tato slova nemají samostatný význam, slouží k propojování slov v větě nebo k vyjádření emocí.</p>
+<ul>
+<li><strong>Předložka</strong> (vztahuje slova k sobě, stojí před slovem)
+<ul>
+<li><em>Příklady:</em> v, na, pod, z, od, s</li>
+</ul>
+</li>
+<li><strong>Spojka</strong> (spojuje slova nebo celé věty)
+<ul>
+<li><em>Příklady:</em> a, ale, nebo, protože, že</li>
+</ul>
+</li>
+<li><strong>Vyvolávací slovo</strong> (vyjadřuje emoce, volání)
+<ul>
+<li><em>Příklady:</em> au!, jé!, ticho!, ahoj!</li>
+</ul>
+</li>
+<li><strong>Částice</strong> (upravuje význam věty, vyjadřuje přizvolení, pochybnost atd.)
+<ul>
+<li><em>Příklady:</em> li, sice, přece, snad, už</li>
+</ul>
+</li>
+</ul>
+<p><em>(Poznámka: V některých učebnicích se částice dělí na více poddruhů – např. modální, zdůrazňovací atd., což je důvod, proč se někdy uvádí počet 12 místo 10. Základních kategorií je však těchto 10.)</em></p>
+</div></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="judge score, 0 to 1">0.67</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 45.08 s</p><p class="jn"><b>Score:</b> States 12.0 parts of speech; 10.0 of the reference ten listed; 0.0 wrong examples.</p><div class="ans md"><p>V češtině se rozlišuje <strong>12 slovních druhů</strong>. Tyto druhy se dělí do dvou základních skupin: <strong>samostatných</strong> (mají svůj vlastní význam a mohou tvořit jádro věty) a <strong>nesamostatných</strong> (význam mají až ve vztahu k jiným slovem).</p>
+<p>Zde je kompletní seznam s vysvětlením a příklady:</p>
+<h4>I. Samostatné slovní druhy</h4>
+<p>Tyto slova lze v určitém kontextu použít samostatně.</p>
+<ol>
+<li><strong>Jméno (substantivum)</strong> – označuje osoby, předměty, pojmy, místa.
+<ul>
+<li><em>Příklady:</em> pes, Praha, láska, stůl, student.</li>
+</ul>
+</li>
+<li><strong>Přídavné jméno (adjektivum)</strong> – vyjádřuje vlastnost jména.
+<ul>
+<li><em>Příklady:</em> červený, velký, chytrý, zajímavý, studený.</li>
+</ul>
+</li>
+<li><strong>Číslovka (numeralium)</strong> – označuje množství nebo pořadí.
+<ul>
+<li><em>Příklady:</em> jeden, pět, desátý, dvojí, první.</li>
+</ul>
+</li>
+<li><strong>Zájmeno (pronomen)</strong> – nahrazuje nebo doprzejmuje jméno, přídavné jméno či číslovku.
+<ul>
+<li><em>Příklady:</em> já, ty, on, ten, který, někdo, všechno.</li>
+</ul>
+</li>
+<li><strong>Sloveso (verbum)</strong> – vyjadřuje děj, stav nebo vlastnost.
+<ul>
+<li><em>Příklady:</em> běžet, spát, být, mít, přemýšlet.</li>
+</ul>
+</li>
+<li><strong>Příslovce (adverbium)</strong> – vyjadřuje okolnosti děje (jak, kde, kdy) nebo vlastnost.
+<ul>
+<li><em>Příklady:</em> rychle, včera, tady, velmi, pomalu.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h4>II. Nesamostatné slovní druhy</h4>
+<p>Tyto slova nemají samostatný význam a slouží k propojení vět nebo k upřesnění významu jiných slov.</p>
+<ol start="7">
+<li><strong>Vazba (předložka)</strong> – vyjadřuje vztah mezi slovy (místní, časový atd.).
+<ul>
+<li><em>Příklady:</em> v, na, pod, s, bez, do, z.</li>
+</ul>
+</li>
+<li><strong>Spojka (konjunkce)</strong> – spojuje slova nebo celé věty do vět složených.
+<ul>
+<li><em>Příklady:</em> a, ale, nebo, protože, že, aby.</li>
+</ul>
+</li>
+<li><strong>Částice (partikule)</strong> – vyjadřuje přizvolení, popření, zdůraznění nebo otázku.
+<ul>
+<li><em>Příklady:</em> ne, ano, jen, už, sice, zda.</li>
+</ul>
+</li>
+<li><strong>Vyvolávací slovo (interjekce)</strong> – vyjadřuje emoce, pocity nebo slouží k volání.
+<ul>
+<li><em>Příklady:</em> au!, jé!, tisk!, hovně!, halo!</li>
+</ul>
+</li>
+<li><strong>Pomocné sloveso (auxiliarium)</strong> – slouží k tvorbě složených časů nebo tvarů (často se řadí pod slovesa, ale v detailní gramatice se odděluje).
+<ul>
+<li><em>Příklady:</em> být (jsem), mít (mám).</li>
+</ul>
+</li>
+<li><strong>Modální sloveso (modalis)</strong> – vyjadřuje vztah mluvčího k ději (možnost, povinnost).
+<ul>
+<li><em>Příklady:</em> chtít, moct, muset, smět.</li>
+</ul>
+</li>
+</ol>
+<p><em>(Poznámka: V základních školách se často učí zjednodušený systém, kde se modální a pomocná slovesa počítají prostě jako „slovesa“, čímž klesá počet druhů na 10. Výše uvedený seznam je však kompletnější.)</em></p>
+</div></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-mid" title="judge score, 0 to 1">0.67</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 58.09 s</p><p class="jn"><b>Score:</b> States 8.0 parts of speech; 10.0 of the reference ten listed; 5.0 wrong examples.</p><div class="ans md"><h4>Slovní druhy v češtině</h4>
+<p>Počet se liší podle toho, jaká gramatika se použije – v české školské tradici se nejčastěji uvádí <strong>8 slovních druhů</strong>, některé příručky jich počítají 6, 9 nebo 10 (např. když předložku a spojku řadí mezi samostatné druhy). Níže je přehled základních druhů.</p>
+<h4>1. Substantivum – podstatné jméno</h4>
+<p>Vyjadřuje podstatu jevů; skloňuje se (pád, číslo, rod).</p>
+<ul>
+<li><em>pes, žena, město, radost, Praha, studentka,.listopad</em></li>
+<li>Otázky: kdo? co? (1. pád), kohokoho? čeho? atd.</li>
+</ul>
+<h4>2. Adektivum – přídavné jméno</h4>
+<p>Vyjadřuje vlastnost nebo vztah předmětu; shoduje se s podstatným jménem v rodě, čísle a pádu.</p>
+<ul>
+<li><em>hezký, zelený, český, krásný, dřevěný, poslední</em></li>
+<li>Stupňování: <em>krásný – krásnější – nejkrásnější</em></li>
+</ul>
+<h4>3. Pronomen – zájmeno</h4>
+<p>Ukazuje, nespecifikuje předmět; nahrazuje ho nebo se k němu váže.</p>
+<ul>
+<li><em>já, ty, on, my, tento, tenhle, kdo, co, nic, svůj, který, každý, nějaký</em></li>
+<li>Skupiny: osobní, přivlastňovací, ukazovací, tázací, vztažné, neurčité, záporné.</li>
+</ul>
+<h4>4. Numeralia – číslovec (číslovka)</h4>
+<p>Vyjadřuje počet, pořadí nebo násobnost.</p>
+<ul>
+<li><em>jeden, dva, pět, sto, první, druhý, dvojnásobný, půl, tisíc, několik</em></li>
+<li>Skloňuje se jako adjektiva i se substantivy (<em>pět pens, třetí den</em>).</li>
+</ul>
+<h4>5. Verbum – sloveso</h4>
+<p>Vyjadřuje činnost, děj nebo stav; má čas, způsob, osobu a číslo.</p>
+<ul>
+<li><em>být, dělat, psát, myslet, spát, moci, chtět, se SMÁT</em></li>
+<li>Třidy: význakové ( <em>být, mít, slyšet, jít</em>), nedokonavé/dokonavé, zvratné (<em>mýt se</em>).</li>
+</ul>
+<h4>6. Adverbium – příslovce</h4>
+<p>Určuje okolnosti děje nebo jeho vlastnosti; v češtině většinou neskloňuje se (místo toho má tvar oslovovací).</p>
+<ul>
+<li><em>rychle, hezky, často, zítra, tady, velmi, docela,ANGLE</em> → <em>rychleji, nejrychleji</em></li>
+<li>Skupiny: způsobu, místa, času, příčinné, míry.</li>
+</ul>
+<h4>7. Interjekce – citoslovce</h4>
+<p>Vyjadřuje city, zvuky, nedává je do větné vazby.</p>
+<ul>
+<li><em>ach, ej, bem, bre, hurá, halo, au, mňau</em></li>
+</ul>
+<h4>8. Partikule – částice</h4>
+<p>Vyjadřuje vztah k sdělení, přičítání, pochybování; častou součást věty.</p>
+<ul>
+<li><em>ano, ne, snad, perhaps, тоже, také, přece, vždyť, -li, by, bys</em></li>
+</ul>
+<hr>
+<h4>Neohybná slova (někdy počítána jako samostatné druhy)</h4>
+<div class="tablewrap"><table class="plain">
+<thead>
+<tr>
+<th>Druh</th>
+<th>Příklady</th>
+<th>Funkce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prepozice – předložka</strong></td>
+<td><em>v, na, pod, k, ze, skrze, kvůli, thanks</em></td>
+<td>vztažná slova; mění pád (<em>v lese, na stole</em>)</td>
+</tr>
+<tr>
+<td><strong>Konjunkce – spojka</strong></td>
+<td><em>a, ale, nebo, ani, aby, protože, že</em></td>
+<td>spojuje věty nebo jednoznačné členy</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h4>Shrnutí</h4>
+<ul>
+<li><strong>Základní (klasický) počet: 8</strong> – substantivum, adektivum, pronomina, numeralia, verba, adverbia, interjekce, partikule.</li>
+<li><strong>S předložkou a spojkou: 10.</strong></li>
+<li>Důležité je, že se slovní druhy <strong>nemají zaměňovat se slovními kategoriemi</strong> (např. určení, vazba, shoda) a že některé druhy (citoslovce, částice) jsou okrajové a hůř se řadí.</li>
+</ul>
+</div></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-mid" title="judge score, 0 to 1">0.63</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 44.34 s</p><p class="jn"><b>Score:</b> States 9.0 parts of speech; 9.0 of the reference ten listed; 3.0 wrong examples.</p><div class="ans md"><h4>Slovní druhy v češtině</h4>
+<p>V češtině rozlišujeme <strong>9 slovních druhů</strong>:</p>
+<div class="tablewrap"><table class="plain">
+<thead>
+<tr>
+<th>#</th>
+<th>Slovní druh</th>
+<th>Příklad</th>
+<th>Poznámka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Podstatné jméno</strong> (substantivum)</td>
+<td><em>dům, pes, Marie, Praha</em></td>
+<td>označuje bytost, věc, jev</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Přídavné jméno</strong> (adjektivum)</td>
+<td><em>velký, krásný, modrý</em></td>
+<td>označuje vlastnost podstatného jména</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Číslovka</strong> (numerus)</td>
+<td><em>jeden, první, tři, dvakrát</em></td>
+<td>vyjadřuje počet, pořadí, násobnost</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Mezník</strong> (pronómen)</td>
+<td><em>já, ty, ten, který, svůj</em></td>
+<td>nahrazuje nebo určuje podstatné jméno</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Sloveso</strong> (verbum)</td>
+<td><em>běhat, psát, být, mít</em></td>
+<td>vyjadřuje činnost, stav, děj</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Příslovce</strong> (adverbium)</td>
+<td><em>rychle, tady, dobře, včera</em></td>
+<td>upřesňuje sloveso, přídavné jméno ap.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Předložka</strong> (prepozitum)</td>
+<td><em>na, v, pod, mezi, kvůli</em></td>
+<td>vyjadřuje vztah mezi slovy</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Spojka</strong> (coniunctio)</td>
+<td><em>a, nebo, ale, protože, když</em></td>
+<td>spojuje slova, fráze, věty</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Výkřička</strong> (interjektio)</td>
+<td><em>ach, ó, hej, fuč, ejhle</em></td>
+<td>vyjadřuje cit, reakci, oslovování</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h4>Rychlé rozlišení</h4>
+<ul>
+<li><strong>Podstatné jméno</strong> – <em>co? kdo?</em> → <strong>pes</strong></li>
+<li><strong>Přídavné jméno</strong> – <em>jaký?</em> → <strong>velký</strong></li>
+<li><strong>Číslovka</strong> – <em>kolik? který?</em> → <strong>tři / první</strong></li>
+<li><strong>Mezník</strong> – nahrazuje jméno → <strong>já</strong> to vidím / <strong>ten</strong> pes</li>
+<li><strong>Sloveso</strong> – <em>co dělá? co se děje?</em> → <strong>běží</strong></li>
+<li><strong>Příslovce</strong> – <em>jak? kde? kdy?</em> → <strong>rychle / tady / včera</strong></li>
+<li><strong>Předložka</strong> – <em>kde? kam? s čím?</em> → <strong>na</strong> stole, <strong>s</strong> psem</li>
+<li><strong>Spojka</strong> – spojuje → <em>a, ale, nebo</em></li>
+<li><strong>Výkřička</strong> – cit, oslov → <em>Ó!</em> / <em>Hej, Jirko!</em></li>
+</ul>
+<p>Některé slova mohou patřit do více slovních druhů (např. <em>dvě</em> – číslovka, <em>dvě</em> – přídavné jméno v archaickém/řečnickém stylu; <em>já</em> – mezník, <em>já</em> – výkřička v výkřiku <em>Já!</em>).</p>
+</div></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="judge score, 0 to 1">0.60</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 12.61 s</p><p class="jn"><b>Score:</b> States 7.0 parts of speech; 8.0 of the reference ten listed; 6.0 wrong examples.</p><div class="ans md"><h4>Slovní druhy v češtině</h4>
+<p>V českém jazyce rozlišujeme <strong>7 slovních druhů</strong>:</p>
+<hr>
+<h4>1. Substantivum (souběžné podstatné jméno)</h4>
+<p>Označuje osoby, věci, vlastnosti, jevy atd.</p>
+<blockquote>
+<p><strong>příklad:</strong> <em>pes, radost, Praha, krása, student</em></p>
+</blockquote>
+<hr>
+<h4>2. Adektivum (přídavné jméno)</h4>
+<p>Označuje vlastnost předmětu, odpovídá na otázky <em>jaký? která? které?</em></p>
+<blockquote>
+<p><strong>příklad:</strong> <em>velký, hezký, český, modrý, staronový</em></p>
+</blockquote>
+<hr>
+<h4>3. Numeralium (číslovka)</h4>
+<p>Označuje počet, pořadí nebo množství.</p>
+<blockquote>
+<p><strong>příklad:</strong> <em>jeden, dva, první, pět, oba, sto</em></p>
+</blockquote>
+<hr>
+<h4>4. Pronomen (zájmeno)</h4>
+<p>Nahrazuje jména nebo se jich ujímá.</p>
+<blockquote>
+<p><strong>příklad:</strong> <em>já, ty, on, tento, můj, nikdo, který</em></p>
+</blockquote>
+<hr>
+<h4>5. Verbium (sloveso)</h4>
+<p>Označuje činnost, děj nebo stav.</p>
+<blockquote>
+<p><strong>příklad:</strong> <em>běží, psát, být, měl, udělal</em></p>
+</blockquote>
+<hr>
+<h4>6. Adverbium (příslovce)</h4>
+<p>Označuje způsob, místo, čas, příčinu děje.</p>
+<blockquote>
+<p><strong>příklad:</strong> <em>rychle, zde, dnes, velmi, krásně, vně</em></p>
+</blockquote>
+<hr>
+<h4>7. Partikula (citově-kurzové sloveso / nesamostatné slovo)</h4>
+<p>Nemá samostatný význam, vyjadřuje city, pomaha upřesnit větu.</p>
+<blockquote>
+<p><strong>příklad:</strong> <em>a, i, ale, ani, perhaps, ne, tabu, ó</em></p>
+</blockquote>
+<hr>
+<h4>Shrnutí v tabulce</h4>
+<div class="tablewrap"><table class="plain">
+<thead>
+<tr>
+<th>Č.</th>
+<th>Slovní druh</th>
+<th>Otázka</th>
+<th>Příklad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Substantivum</strong></td>
+<td>kdo? co?</td>
+<td><em>pes, město</em></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Adektivum</strong></td>
+<td>jaký?</td>
+<td><em>velký, hezký</em></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Numeralium</strong></td>
+<td>kolik? který v pořadí?</td>
+<td><em>tři, první</em></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Pronomen</strong></td>
+<td>(nahrazuje jméno)</td>
+<td><em>on, tento</em></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Verbium</strong></td>
+<td>co dělá?</td>
+<td><em>běží, psát</em></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Adverbium</strong></td>
+<td>jak? kde? kdy?</td>
+<td><em>rychle, dnes</em></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Partikula</strong></td>
+<td>(citově kurzové)</td>
+<td><em>a, ne, ale</em></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<blockquote>
+<p>⚠️ <strong>Poznámka:</strong> Niektóre gramatiki (např. v tradiční české mluvnici) niekedy vyčleňují <strong>interjekci (citoslovce)</strong> – jako <em>ale!, haló!, ach!</em> – zvlášť, čímž se počet zvýší na <strong>8 slovních druhů</strong>. V některých moderních přístupech se naopak řadí mezi partikule nebo se uvádí jen <strong>6 slovních druhů</strong> (bez partikulí). Počet tedy může být <strong>6, 7 nebo 8</strong> podle použité gramatiky.</p>
+</blockquote>
+</div></article></div><h2 id="earlier">Earlier run, same prompt</h2><p>The July vibe run asked Gemini 3 Flash Preview the same prompt text on 16 Jul 2026. It was not scored, so nothing here is comparable with the December scores; the outputs are shown as they were generated.</p><div class="hgrid"><article class="hc"><header><b>Gemini 3 Flash Preview</b> <span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></header><p class="sub">July vibe run · 16 Jul 2026 · prompt “Czech parts of speech”</p><div class="ans md" lang="cs"><p>V češtině rozlišujeme celkem <strong>10 slovních druhů</strong>. Ty se tradičně dělí na ohebné (mění svůj tvar) a neohebné (nemění svůj tvar).</p>
+<p>Zde je jejich seznam s příklady:</p>
+<h4>Ohebné slovní druhy</h4>
+<p>Tyto druhy se skloňují (podstatná jména, přídavná jména, zájmena, číslovky) nebo časují (slovesa).</p>
+<ol>
+<li><strong>Podstatná jména (substantiva)</strong> – názvy osob, zvířat, věcí, vlastností a dějů.
+<ul>
+<li><em>Příklady:</em> pes, město, radost, psaní, učitel.</li>
+</ul>
+</li>
+<li><strong>Přídavná jména (adjektiva)</strong> – vyjadřují vlastnosti osob, zvířat nebo věcí.
+<ul>
+<li><em>Příklady:</em> dobrý, modrá, veselé, otcův, cizí.</li>
+</ul>
+</li>
+<li><strong>Zájmena (pronomina)</strong> – zastupují podstatná nebo přídavná jména, nebo na ně ukazují.
+<ul>
+<li><em>Příklady:</em> já, ten, náš, kdo, nikdo, svůj.</li>
+</ul>
+</li>
+<li><strong>Číslovky (numeralia)</strong> – vyjadřují počet, pořadí nebo násobnost.
+<ul>
+<li><em>Příklady:</em> jeden, druhý, třikrát, málo, patero.</li>
+</ul>
+</li>
+<li><strong>Slovesa (verba)</strong> – vyjadřují činnost nebo stav.
+<ul>
+<li><em>Příklady:</em> běžet, spát, učit se, pracovat, být.</li>
+</ul>
+</li>
+</ol>
+<h4>Neohebné slovní druhy</h4>
+<p>Tyto druhy zůstávají vždy ve stejném tvaru.</p>
+<ol start="6">
+<li><strong>Příslovce (adverbia)</strong> – vyjadřují okolnosti děje (místo, čas, způsob, míru).
+<ul>
+<li><em>Příklady:</em> rychle, včera, doma, velmi, česky.</li>
+</ul>
+</li>
+<li><strong>Předložky (prepozice)</strong> – vyjadřují vztah mezi slovy, stojí vždy před podstatným jménem nebo zájmenem.
+<ul>
+<li><em>Příklady:</em> v, na, pod, u, s, bez, kolem.</li>
+</ul>
+</li>
+<li><strong>Spojky (konjunkce)</strong> – spojují slova nebo věty.
+<ul>
+<li><em>Příklady:</em> a, i, ale, protože, že, když.</li>
+</ul>
+</li>
+<li><strong>Částice (partikule)</strong> – uvozují věty nebo vyjadřují postoj mluvčího k výpovědi.
+<ul>
+<li><em>Příklady:</em> ano, ne, kéž, prý, možná, nechtě.</li>
+</ul>
+</li>
+<li><strong>Citoslovce (interjekce)</strong> – vyjadřují nálady, pocity, nebo napodobují zvuky.
+<ul>
+<li><em>Příklady:</em> ach, brrr, mňau, prásk, haló.</li>
+</ul>
+</li>
+</ol>
+</div><div class="jnote"><b>Model judge’s view</b> <span class="muted">none: this run was not scored</span></div></article></div><p style="margin-top:2rem"><a class="btn" href="tests.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>All tests</a> <a class="btn" href="check-spark-dec-2026.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>The December check</a></p></div></main>
 <footer class="ftr"><span>vibecheck.semanticmachines.fyi (planned)</span><span class="spacer"></span><a href="https://datapoints.semanticmachines.fyi/">Model Data Points: speed and energy <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><button class="btn" type="button" data-open="#keys-dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>Keyboard keys</button></footer>
 <dialog id="search-dialog" aria-label="Search"><div class="dlg-h"><b>Search</b><button class="btn" data-close type="button"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close</button></div>
 <div class="dlg-b dlg-search"><input type="search" placeholder="Model, test, check or setup" aria-label="Search the site"><ul><li class="grp" role="presentation">Checks</li><li><a href="check-spark-dec-2026.html"><span>Spark comparison, December 2026</span><span class="muted">6 Dec 2026</span></a></li><li><a href="check-czech-poetry-jul-2026.html"><span>Czech poetry, six OpenAI models</span><span class="muted">12 Jul 2026</span></a></li><li class="grp" role="presentation">Language pack tasks</li><li><a href="task-rilke.html"><span>Rilke title translation</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-coherence.html"><span>Four-turn chat about Czech history</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-novel-sentence.html"><span>A sentence nobody has said before</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-pos.html"><span>How many parts of speech in Czech</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-totiz.html"><span>Ten sentences with “totiž”</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-revival.html"><span>Key figures of the Czech National Revival</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-reverse-r.html"><span>Reverse random letters</span><span class="muted">English prompt</span></a></li><li><a href="task-reverse-w.html"><span>Reverse real words and phrases</span><span class="muted">English prompt</span></a></li><li><a href="task-vertical.html"><span>Reading text written in columns</span><span class="muted">English prompt</span></a></li><li><a href="task-vertical-ladder.html"><span>Column reading, from 1 to 24 words</span><span class="muted">English prompt</span></a></li><li class="grp" role="presentation">Other tests</li><li><a href="task-wodehouse.html"><span>Wodehouse rewrite and expand</span><span class="muted"></span></a></li><li><a href="task-czech-spring-poem.html"><span>Czech spring poem, three turns</span><span class="muted"></span></a></li><li><a href="task-czech-folk-song.html"><span>Czech folk song in five poets’ styles</span><span class="muted"></span></a></li><li><a href="task-czech-poem-translation.html"><span>Czech poem translation (Večerní píseň)</span><span class="muted"></span></a></li><li><a href="bicycle.html"><span>Bicycle drawing</span><span class="muted">23 results</span></a></li><li><a href="check-spark-dec-2026.html#design"><span>Design briefs</span><span class="muted">56 runs</span></a></li><li class="grp" role="presentation">Models</li><li><a href="stub.html"><span>Inkling 2 Mini</span><span class="muted">Dec 2026</span></a></li><li><a href="stub.html"><span>Gemma 4 31B</span><span class="muted">Dec 2026</span></a></li><li><a href="family-gemini.html"><span>Gemini family</span><span class="muted">9 models</span></a></li></ul>

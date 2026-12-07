@@ -298,13 +298,41 @@ table.lad td{font-family:var(--mono)}
 .rankbars .r.top{font-weight:700}
 .rankbars .v{font-family:var(--mono);text-align:right;white-space:nowrap}
 .selfj{display:inline-flex;gap:.25rem;align-items:center;border:1px dashed var(--muted);border-radius:999px;padding:0 .5rem;color:var(--muted)}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.hgrid.one{grid-template-columns:minmax(0,1fr);max-width:52rem}
+.hc{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:.8rem 1.1rem 1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.hc header{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;font-size:1.2rem}
+.hc .sub{color:var(--muted);margin:0}
+.jnote{margin-top:.3rem;padding-top:.5rem;border-top:1px solid var(--line);color:var(--muted)}
+.jnote b{color:var(--muted)}
+.jnote.eq{color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem}
+.jnote.eq b{color:var(--ink)}
+.md{line-height:1.55;font-size:1.05rem}
+.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
+.ans.md{white-space:normal}
+.md p{margin:.35rem 0 .8rem}
+.md>:first-child{margin-top:0}
+.md>:last-child{margin-bottom:0}
+.md h4{font-size:1.15rem;margin:1rem 0 .3rem}
+.md h5{font-size:1.05rem;margin:.8rem 0 .2rem}
+.md ul,.md ol{margin:.3rem 0 .8rem;padding-inline-start:1.4rem}
+.md li{margin:.15rem 0}
+.md blockquote{margin:.6rem 0;padding:.1rem 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface)}
+.md pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .7rem}
+.md code{font-family:var(--mono);overflow-wrap:anywhere}
+.md hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
+.md table.plain{font-size:1rem}
+.ans.plain{white-space:pre-wrap}
+.pattern{background:var(--surface);border:2px solid var(--accent);border-radius:.9rem;padding:.8rem 1.2rem;margin:1rem 0}
+.pattern p{font-size:1.25rem;line-height:1.5;margin:0}
+.pattern b.l{display:block;color:var(--muted);font-size:1rem;margin-bottom:.2rem}
 .wide{grid-column:1/-1}
 .sbox summary,code.mono{overflow-wrap:anywhere}
 .newsgrid.two>.news{min-width:0}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 .ttable td,.ttable th{vertical-align:top}
 @media (max-width:60rem){
- .glance,.facts3,.facts3.two,.pack,.cols2{grid-template-columns:1fr}
+ .glance,.facts3,.facts3.two,.pack,.cols2,.hgrid{grid-template-columns:1fr}
  .tk h1{font-size:2rem}
  .rgrid{grid-template-columns:minmax(0,1fr)}
  .rankbars .r{grid-template-columns:6.6rem minmax(0,1fr) 4.6rem}

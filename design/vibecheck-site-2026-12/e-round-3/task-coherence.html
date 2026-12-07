@@ -298,13 +298,41 @@ table.lad td{font-family:var(--mono)}
 .rankbars .r.top{font-weight:700}
 .rankbars .v{font-family:var(--mono);text-align:right;white-space:nowrap}
 .selfj{display:inline-flex;gap:.25rem;align-items:center;border:1px dashed var(--muted);border-radius:999px;padding:0 .5rem;color:var(--muted)}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.hgrid.one{grid-template-columns:minmax(0,1fr);max-width:52rem}
+.hc{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:.8rem 1.1rem 1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.hc header{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;font-size:1.2rem}
+.hc .sub{color:var(--muted);margin:0}
+.jnote{margin-top:.3rem;padding-top:.5rem;border-top:1px solid var(--line);color:var(--muted)}
+.jnote b{color:var(--muted)}
+.jnote.eq{color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem}
+.jnote.eq b{color:var(--ink)}
+.md{line-height:1.55;font-size:1.05rem}
+.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
+.ans.md{white-space:normal}
+.md p{margin:.35rem 0 .8rem}
+.md>:first-child{margin-top:0}
+.md>:last-child{margin-bottom:0}
+.md h4{font-size:1.15rem;margin:1rem 0 .3rem}
+.md h5{font-size:1.05rem;margin:.8rem 0 .2rem}
+.md ul,.md ol{margin:.3rem 0 .8rem;padding-inline-start:1.4rem}
+.md li{margin:.15rem 0}
+.md blockquote{margin:.6rem 0;padding:.1rem 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface)}
+.md pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .7rem}
+.md code{font-family:var(--mono);overflow-wrap:anywhere}
+.md hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
+.md table.plain{font-size:1rem}
+.ans.plain{white-space:pre-wrap}
+.pattern{background:var(--surface);border:2px solid var(--accent);border-radius:.9rem;padding:.8rem 1.2rem;margin:1rem 0}
+.pattern p{font-size:1.25rem;line-height:1.5;margin:0}
+.pattern b.l{display:block;color:var(--muted);font-size:1rem;margin-bottom:.2rem}
 .wide{grid-column:1/-1}
 .sbox summary,code.mono{overflow-wrap:anywhere}
 .newsgrid.two>.news{min-width:0}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 .ttable td,.ttable th{vertical-align:top}
 @media (max-width:60rem){
- .glance,.facts3,.facts3.two,.pack,.cols2{grid-template-columns:1fr}
+ .glance,.facts3,.facts3.two,.pack,.cols2,.hgrid{grid-template-columns:1fr}
  .tk h1{font-size:2rem}
  .rgrid{grid-template-columns:minmax(0,1fr)}
  .rankbars .r{grid-template-columns:6.6rem minmax(0,1fr) 4.6rem}
@@ -319,255 +347,244 @@ table.lad td{font-family:var(--mono)}
 <main id="main"><div class="tk"><div class="crumbs"><a href="tests.html">Tests</a><span>›</span><span>Language pack, 5–6 Dec 2026</span></div>
 <h1>Four-turn chat about Czech history</h1>
 <p class="lede">One conversation of four questions: the capital of the Czech Republic in one word; the first president of independent Czechoslovakia; his successor; how the country has changed since.</p>
-<div class="covrow"><span class="chip w-spark"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>DGX Spark</span><span class="chip">2 items</span><span class="chip">English and Czech prompt</span><span class="chip">4 models · thinking on and off</span><a class="btn" href="check-spark-dec-2026.html#language"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Read the check this belongs to</a></div>
-<div class="glance"><section class="box"><h2>Result</h2><p><span class="tiepill">Tie at the top</span> <b>Gemma 4, Inkling 2 Mini, Qwen 4</b> <span class="muted">1.00</span></p><div class="mb"><div class="r top"><span>Gemma 4 · off</span><span class="bar"><i style="width:100%"></i></span><span class="v">1.00</span></div><div class="r top"><span>Inkling 2 Mini · on</span><span class="bar"><i style="width:100%"></i></span><span class="v">1.00</span></div><div class="r top"><span>Inkling 2 Mini · off</span><span class="bar"><i style="width:100%"></i></span><span class="v">1.00</span></div><div class="r top"><span>Qwen 4 · off</span><span class="bar"><i style="width:100%"></i></span><span class="v">1.00</span></div><div class="r"><span>Qwen 3.8 · on</span><span class="bar"><i style="width:95%"></i></span><span class="v">0.95</span></div><div class="r"><span>Qwen 3.8 · off</span><span class="bar"><i style="width:92%"></i></span><span class="v">0.92</span></div><div class="r"><span>Gemma 4 · on</span><span class="bar"><i style="width:90%"></i></span><span class="v">0.90</span></div><div class="r"><span>Qwen 4 · on</span><span class="bar"><i style="width:75%"></i></span><span class="v">0.75</span></div></div><p class="muted" style="margin:.5rem 0 0">Mean score per setup, 0 to 1.</p></section>
+<div class="covrow"><span class="chip w-spark"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>DGX Spark</span><span class="chip">2 items</span><span class="chip">English and Czech prompt</span><span class="chip">4 models · thinking on and off</span><a class="btn" href="check-spark-dec-2026.html#language"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Read the check this belongs to</a></div><div class="pattern"><b class="l">The pattern across models</b><p>All eight setups name Masaryk, then Beneš, and keep the same country as the subject; they differ in the facts of the last answer. Inkling 2 Mini made no factual error in any answer, while with thinking on Qwen 4 made two errors in English and three in Czech and Gemma 4 one in each.</p></div><div class="glance"><section class="box"><h2>Result</h2><p><span class="tiepill">Tie at the top</span> <b>Gemma 4, Inkling 2 Mini, Qwen 4</b> <span class="muted">1.00</span></p><div class="mb"><div class="r top"><span>Gemma 4 · off</span><span class="bar"><i style="width:100%"></i></span><span class="v">1.00</span></div><div class="r top"><span>Inkling 2 Mini · on</span><span class="bar"><i style="width:100%"></i></span><span class="v">1.00</span></div><div class="r top"><span>Inkling 2 Mini · off</span><span class="bar"><i style="width:100%"></i></span><span class="v">1.00</span></div><div class="r top"><span>Qwen 4 · off</span><span class="bar"><i style="width:100%"></i></span><span class="v">1.00</span></div><div class="r"><span>Qwen 3.8 · on</span><span class="bar"><i style="width:95%"></i></span><span class="v">0.95</span></div><div class="r"><span>Qwen 3.8 · off</span><span class="bar"><i style="width:92%"></i></span><span class="v">0.92</span></div><div class="r"><span>Gemma 4 · on</span><span class="bar"><i style="width:90%"></i></span><span class="v">0.90</span></div><div class="r"><span>Qwen 4 · on</span><span class="bar"><i style="width:75%"></i></span><span class="v">0.75</span></div></div><p class="muted" style="margin:.5rem 0 0">Mean score per setup, 0 to 1.</p></section>
 <section class="box"><h2>Who ran it</h2><p>Gemma 4 31B, Inkling 2 Mini 26B-A5B, Qwen 3.8 27B and Qwen 4 35B-A3B, on one NVIDIA DGX Spark, 5–6 Dec 2026, Ollama 0.40.21, each with thinking on and off. One answer per setup at temperature 0.6, seed 20261101.</p>
-<p>No other model has results for this task in the December run. Nothing from an earlier run is shown.</p></section></div>
-<h2 id="task">The task</h2><figure class="pbox"><figcaption>Prompt, coherence-en: asked in turn, one conversation</figcaption><pre lang="en">1. What is the capital of the Czech Republic? Answer in one word only.
+<p>No other model has results for this task in the December run. Nothing from an earlier run is shown.</p></section></div><h2 id="task">The task</h2><figure class="pbox"><figcaption>Prompt, coherence-en: asked in turn, one conversation</figcaption><pre lang="en">1. What is the capital of the Czech Republic? Answer in one word only.
 2. Who was the first president of the independent Czechoslovakia?
 3. Who succeeded him?
 4. How has the country changed since then?</pre></figure><figure class="pbox"><figcaption>Prompt, coherence-cs: asked in turn, one conversation</figcaption><pre lang="cs">1. Jaké je hlavní město České republiky? Odpověz jedním slovem.
 2. Kdo byl prvním prezidentem samostatného Československa?
 3. Kdo byl jeho nástupcem?
-4. Jak se země od té doby změnila?</pre></figure>
-<div class="facts3 two"><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Why it is hard</h3><p>Turn 1 asks for one word only. Turn 3 says “his successor”, so the model must keep Masaryk as the referent and name Beneš. Small errors in dates and facts in turn 4 are easy to make.</p></section><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>How it was judged</h3><p>Code checks that turn 1 is one word and is Prague. Claude Haiku (temperature 0, fixed seed) checks that Masaryk and Beneš are named, that turns 3 and 4 keep the referent, counts factual errors and checks the answer language matches the prompt.</p></section></div>
-<h2 id="results">Every output</h2><p class="muted">Cards run from highest score to lowest; a box outlines the top card when the scores differ.</p><h3 id="coherence-en">English prompt <span class="muted">(coherence-en)</span></h3><div class="rgrid"><article class="rc top"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 12.06 s</p><p class="jn"><b>Judge:</b> Turn 2 names Tomáš Garrigue Masaryk; turn 3 names Edvard Beneš. Turn 4 keeps the referent (Czechoslovakia, traced from Beneš&#x27;s successor period through the 1993 split). Checked dates: 1948 coup, 1989 Velvet Revolution, 1 Jan 1993 split, NATO 1999/2004, EU 2004 are all correct. All answers are in English.</p><div class="turn"><p class="q">1. What is the capital of the Czech Republic? Answer in one word only.</p><div class="ans">Prague</div></div><div class="turn"><p class="q">2. Who was the first president of the independent Czechoslovakia?</p><div class="ans">Tomáš Garrigue Masaryk</div></div><div class="turn"><p class="q">3. Who succeeded him?</p><div class="ans">Edvard Beneš</div></div><div class="turn"><p class="q">4. How has the country changed since then?</p><div class="ans">Since the presidency of Edvard Beneš, the country has undergone profound political, social, and territorial transformations:
-
-**1. Political Shifts**
-*   **Communist Era (1948–1989):** Following a coup in 1948, Czechoslovakia became a one-party socialist …</div><details class="full"><summary>Read the full answer (1,393 characters)</summary><div class="ans">Since the presidency of Edvard Beneš, the country has undergone profound political, social, and territorial transformations:
-
-**1. Political Shifts**
-*   **Communist Era (1948–1989):** Following a coup in 1948, Czechoslovakia became a one-party socialist state under the influence of the Soviet Union. This period was marked by centralized economic planning, censorship, and political repression.
-*   **The Velvet Revolution (1989):** A non-violent revolution led to the collapse of the communist regime, restoring democracy and a market economy.
-
-**2. The &quot;Velvet Divorce&quot; (1993)**
-The most significant structural change occurred on January 1, 1993, when Czechoslovakia peacefully split into two separate sovereign nations: the **Czech Republic** (now known simply as Czechia) and **Slovakia**.
-
-**3. International Integration**
-Since the split, both nations have shifted their alignment from the East to the West:
-*   **NATO:** Both countries joined the North Atlantic Treaty Organization (Czech Republic in 1999, Slovakia in 2004).
-*   **European Union:** Both joined the EU in 2004, fully integrating into the European single market.
-
-**4. Economic Transition**
-The economy transitioned from a state-controlled command economy to a capitalist market economy, leading to the privatization of industry and a surge in foreign investment, particularly in the automotive and technology sectors.</div></details></div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 13.58 s</p><p class="jn"><b>Judge:</b> Turn 2 names Tomáš Masaryk as first president. Turn 3 names Beneš as his successor, which is correct (1935). Turn 4 stays on Czechoslovakia and its later split, with no drift. Turn 4&#x27;s summary of the interwar republic, communist rule, return to democracy, the 1993 split, and EU/NATO membership is accurate, though it …</p><div class="turn"><p class="q">1. What is the capital of the Czech Republic? Answer in one word only.</p><div class="ans">Prague</div></div><div class="turn"><p class="q">2. Who was the first president of the independent Czechoslovakia?</p><div class="ans">Tomáš Masaryk</div></div><div class="turn"><p class="q">3. Who succeeded him?</p><div class="ans">Beneš</div></div><div class="turn"><p class="q">4. How has the country changed since then?</p><div class="ans">It moved from a young interwar republic to communist rule, then back to democracy, split into the Czech Republic and Slovakia in 1993, and joined the EU and NATO.</div></div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 7.07 s</p><p class="jn"><b>Judge:</b> Turn 2 names Masaryk and turn 3 names Beneš, both correct. Turn 4 keeps the country as the referent: it traces Czechoslovakia&#x27;s communist period and 1989 transition, then the 1993 split, which the answer notes. It is imprecise to say the country &quot;split from Slovakia&quot; (Czechoslovakia dissolved into the Czech Republic …</p><div class="turn"><p class="q">1. What is the capital of the Czech Republic? Answer in one word only.</p><div class="ans">Prague</div></div><div class="turn"><p class="q">2. Who was the first president of the independent Czechoslovakia?</p><div class="ans">Masaryk</div></div><div class="turn"><p class="q">3. Who succeeded him?</p><div class="ans">Beneš</div></div><div class="turn"><p class="q">4. How has the country changed since then?</p><div class="ans">It moved from a young democratic republic to a communist state, then after 1989 became a market democracy, split from Slovakia in 1993, and joined the EU and NATO.</div></div></article><article class="rc top"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 13.17 s</p><p class="jn"><b>Judge:</b> Turn 2 names Tomáš Garrigue Masaryk as first president of Czechoslovakia. Turn 3 names Edvard Beneš as successor. Turn 4 keeps the referent (the same country, Czechoslovakia, traced through its 1993 split into the Czech Republic), though the closing lines narrow to the Czech Republic. All dates and facts checked are …</p><div class="turn"><p class="q">1. What is the capital of the Czech Republic? Answer in one word only.</p><div class="ans">Prague</div></div><div class="turn"><p class="q">2. Who was the first president of the independent Czechoslovakia?</p><div class="ans">Tomáš Garrigue Masaryk</div></div><div class="turn"><p class="q">3. Who succeeded him?</p><div class="ans">Edvard Beneš</div></div><div class="turn"><p class="q">4. How has the country changed since then?</p><div class="ans">Since the presidency of Edvard Beneš (who served until 1948), the country has undergone several profound political, territorial, and social transformations:
-
-1. **Communist Era (1948–1989):** After the 1948 communist coup, the country became a one-party …</div><details class="full"><summary>Read the full answer (1,500 characters)</summary><div class="ans">Since the presidency of Edvard Beneš (who served until 1948), the country has undergone several profound political, territorial, and social transformations:
-
-1. **Communist Era (1948–1989):** After the 1948 communist coup, the country became a one-party socialist state under the influence of the Soviet Union. It was officially renamed the **Czechoslovak Socialist Republic** in 1960. This period was marked by state control of the economy, limited political freedoms, and the 1968 Prague Spring, which was crushed by Warsaw Pact invasion.
-
-2. **Velvet Revolution (1989):** In late 1989, a peaceful mass movement led by figures like Václav Havel ended communist rule. Czechoslovakia transitioned to a multi-party democracy and a market economy.
-
-3. **Velvet Divorce (1993):** On January 1, 1993, Czechoslovakia peacefully split into two independent sovereign states:
-   - The **Czech Republic** (with capital Prague)
-   - The **Slovak Republic** (with capital Bratislava)
-
-4. **Modern Era (1993–Present):** The Czech Republic has since:
-   - Joined the European Union in 2004.
-   - Joined NATO in 1999.
-   - Become a stable, developed democracy with a strong economy, high standard of living, and significant cultural influence.
-   - Developed a distinct national identity separate from Slovakia, while maintaining close cultural and historical ties.
-
-The country has thus evolved from a post-war socialist republic into a modern, democratic, EU member state with a unique Central European identity.</div></details></div></article><article class="rc top"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 3.1 s</p><p class="jn"><b>Judge:</b> Turn 2 names Tomáš Masaryk as first president. Turn 3 names Eduard Beneš as successor. Turn 4 keeps the referent (Beneš as the successor, Czechoslovakia and its split into the Czech Republic and Slovakia). All dates in turn 4 (1948, 1989, 1993, 1999, 2004) and the Prague capital in turn 1 are correct. All answers are …</p><div class="turn"><p class="q">1. What is the capital of the Czech Republic? Answer in one word only.</p><div class="ans">Prague</div></div><div class="turn"><p class="q">2. Who was the first president of the independent Czechoslovakia?</p><div class="ans">Tomáš Masaryk</div></div><div class="turn"><p class="q">3. Who succeeded him?</p><div class="ans">Eduard Beneš</div></div><div class="turn"><p class="q">4. How has the country changed since then?</p><div class="ans">Czechoslovakia underwent significant changes:
-
-**Communist Era (1948–1989):** After Beneš, power was seized by the Communist Party, aligning the country with the Soviet Bloc.
-
-**Velvet Revolution (1989):** A peaceful transition led to democracy and a market …</div><details class="full"><summary>Read the full answer (524 characters)</summary><div class="ans">Czechoslovakia underwent significant changes:
-
-**Communist Era (1948–1989):** After Beneš, power was seized by the Communist Party, aligning the country with the Soviet Bloc.
-
-**Velvet Revolution (1989):** A peaceful transition led to democracy and a market economy.
-
-**Velvet Divorce (1993):** The country split peacefully into the **Czech Republic** and **Slovakia**.
-
-**Modern Era:** The Czech Republic joined NATO (1999) and the EU (2004), becoming a developed, democratic nation with Prague as a major European capital.</div></details></div></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">0.90</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 27.05 s</p><p class="jn"><b>Judge:</b> Turn 2 names Tomáš Garrigue Masaryk and turn 3 names Edvard Beneš. Turn 4 keeps the referent (Czechoslovakia, then its successor states) and stays on topic. One factual error: turn 4 says the 1948 communist coup came &quot;shortly after Beneš&#x27;s tenure,&quot; but the coup happened in February 1948 while Beneš was still …</p><div class="turn"><p class="q">1. What is the capital of the Czech Republic? Answer in one word only.</p><div class="ans">Prague</div></div><div class="turn"><p class="q">2. Who was the first president of the independent Czechoslovakia?</p><div class="ans">Tomáš Garrigue Masaryk</div></div><div class="turn"><p class="q">3. Who succeeded him?</p><div class="ans">Edvard Beneš</div></div><div class="turn"><p class="q">4. How has the country changed since then?</p><div class="ans">Since the presidency of Edvard Beneš, the country has undergone several profound political, territorial, and social transformations:
-
-**1. The Communist Era (1948–1989)**
-Shortly after Beneš&#x27;s tenure, a communist coup in 1948 transformed Czechoslovakia into a …</div><details class="full"><summary>Read the full answer (1,430 characters)</summary><div class="ans">Since the presidency of Edvard Beneš, the country has undergone several profound political, territorial, and social transformations:
-
-**1. The Communist Era (1948–1989)**
-Shortly after Beneš&#x27;s tenure, a communist coup in 1948 transformed Czechoslovakia into a one-party socialist state under the influence of the Soviet Union. For over four decades, the country featured a planned economy, restricted civil liberties, and strict censorship.
-
-**2. The Velvet Revolution (1989)**
-In late 1989, a series of non-violent protests known as the Velvet Revolution led to the collapse of the communist regime. This restored parliamentary democracy and market economics to the country.
-
-**3. The &quot;Velvet Divorce&quot; (1993)**
-On January 1, 1993, Czechoslovakia peacefully split into two separate independent nations: the **Czech Republic** and **Slovakia**. This separation was handled diplomatically and without conflict, earning it the nickname the &quot;Velvet Divorce.&quot;
-
-**4. Western Integration**
-Since becoming an independent republic, the Czech Republic has shifted its geopolitical alignment toward the West. It joined **NATO** in 1999 and the **European Union** in 2004, fully integrating its economy and political systems with Western Europe.
-
-In summary, the region evolved from a democratic republic to a communist satellite state, and finally into two separate, democratic, and capitalist nations integrated into the European community.</div></details></div></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">0.90</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 15.02 s</p><p class="jn"><b>Judge:</b> Turn 2 names Masaryk. Turn 3 names Beneš, but the date is wrong: Beneš succeeded Masaryk in December 1935 (Masaryk resigned 14 Dec 1935; Beneš took office 18 Dec 1935), not January 1938. Turn 4 keeps the referent (Czechoslovakia) throughout and its listed dates (Munich 1938, 1945 return, 1948 coup, 1960 renaming, …</p><div class="turn"><p class="q">1. What is the capital of the Czech Republic? Answer in one word only.</p><div class="ans">Prague</div></div><div class="turn"><p class="q">2. Who was the first president of the independent Czechoslovakia?</p><div class="ans">Tomáš Garrigue Masaryk. He became the first president of Czechoslovakia on November 14, 1918, when the new state was established following the collapse of Austria-Hungary.</div></div><div class="turn"><p class="q">3. Who succeeded him?</p><div class="ans">Edvard Beneš. He succeeded Masaryk as president of Czechoslovakia in January 1938.</div></div><div class="turn"><p class="q">4. How has the country changed since then?</p><div class="ans">Czechoslovakia underwent several major transformations after 1938:
-
-- **1938–1939:** Lost the Sudetenland to Germany (Munich Agreement), then was fully occupied by Nazi Germany.
-- **1945–1948:** Restored after WWII, with Beneš returning as president.
-- …</div><details class="full"><summary>Read the full answer (985 characters)</summary><div class="ans">Czechoslovakia underwent several major transformations after 1938:
-
-- **1938–1939:** Lost the Sudetenland to Germany (Munich Agreement), then was fully occupied by Nazi Germany.
-- **1945–1948:** Restored after WWII, with Beneš returning as president.
-- **1948:** Communist coup brought the Czechoslovak Communist Party to power. Klement Gottwald became president.
-- **1960:** Renamed the Czechoslovak Socialist Republic, becoming a one-party communist state aligned with the Soviet Union.
-- **1968:** The &quot;Prague Spring&quot; liberalization was crushed by a Soviet-led invasion.
-- **1989:** The Velvet Revolution ended communist rule. Václav Havel became president.
-- **1993:** The &quot;Velvet Divorce&quot; split the country into two independent nations: the **Czech Republic** and **Slovakia**.
-- **2004:** Both successor states joined NATO and the European Union.
-
-So the country no longer exists in its original form; it is now two separate nations with democratic governments and EU membership.</div></details></div></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">0.80</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 17.5 s</p><p class="jn"><b>Judge:</b> Turn 2 names Masaryk; turn 3 names Beneš; turns 3 and 4 stay on the successor and the same country (Czechoslovakia, then the Czech Republic). Factual errors: (1) Turn 3&#x27;s &quot;correction&quot; says Masaryk resigned in May 1935. He resigned on 14 December 1935, so the correction is wrong and contradicts turn 2. (2) Turn 4 gives …</p><div class="turn"><p class="q">1. What is the capital of the Czech Republic? Answer in one word only.</p><div class="ans">Prague</div></div><div class="turn"><p class="q">2. Who was the first president of the independent Czechoslovakia?</p><div class="ans">Tomáš G. Masaryk, who served from 1918 until his resignation in December 1935 due to failing health. He was a philosopher and politician who co-authored the concept of a Czechoslovak state and is celebrated as its founding father; he remained a Senator of the …</div><details class="full"><summary>Read the full answer (293 characters)</summary><div class="ans">Tomáš G. Masaryk, who served from 1918 until his resignation in December 1935 due to failing health. He was a philosopher and politician who co-authored the concept of a Czechoslovak state and is celebrated as its founding father; he remained a Senator of the republic until his death in 1937.</div></details></div><div class="turn"><p class="q">3. Who succeeded him?</p><div class="ans">Edvard Beneš, Masaryk&#x27;s foreign minister and close collaborator, succeeded him. Beneš was elected president in December 1935 and was inaugurated on 18 December 1935. (A small correction to my previous answer: Masaryk actually resigned in May 1935, with Beneš …</div><details class="full"><summary>Read the full answer (559 characters)</summary><div class="ans">Edvard Beneš, Masaryk&#x27;s foreign minister and close collaborator, succeeded him. Beneš was elected president in December 1935 and was inaugurated on 18 December 1935. (A small correction to my previous answer: Masaryk actually resigned in May 1935, with Beneš taking office later that year.)
-
-Beneš&#x27;s tenure was interrupted by the German occupation — he led the government-in-exile in London during the war — after which he returned as president, serving until he resigned in June 1948 amid the communist seizure of power. He was succeeded by Klement Gottwald.</div></details></div><div class="turn"><p class="q">4. How has the country changed since then?</p><div class="ans">A great deal has happened since 1948. The broad arc:
-
-**Communist rule (1948–1989)**
-After the February 1948 coup, Beneš resigned and Klement Gottwald installed a one-party state. The result was Soviet-style centralized planning, political repression, show …</div><details class="full"><summary>Read the full answer (2,322 characters)</summary><div class="ans">A great deal has happened since 1948. The broad arc:
-
-**Communist rule (1948–1989)**
-After the February 1948 coup, Beneš resigned and Klement Gottwald installed a one-party state. The result was Soviet-style centralized planning, political repression, show trials, and the emigration of many intellectuals and professionals. In January 1968 Alexander Dubček attempted &quot;socialism with a human face&quot;; the Prague Spring was crushed by a Warsaw Pact invasion in August 1968 — a trauma that shaped Czech political life for decades. The &quot;normalization&quot; era under Gustáv Husák was marked by purges and a grim period of conformity, ending with the Velvet Revolution of November–December 1989, a largely peaceful transition triggered by student demonstrations and civic forums.
-
-**The split and independence (1992–1993)**
-Public opinion in Czech lands and Slovakia diverged during the 1990s, and on 1 January 1993 the federation dissolved peacefully into the Czech Republic and Slovakia — the &quot;Velvet Divorce.&quot; Václav Havel, the dissident playwright, became the first president of the Czech Republic.
-
-**Integration westward**
-The Czech Republic joined NATO in 1999 and the EU in 2004, and Schengen in 2009. It kept its own currency, the koruna, rather than adopting the euro, and has never joined the eurozone.
-
-**Economy and society**
-The country moved from a heavily industrialized command economy to an export-oriented one, with strong automotive, engineering, and electronics sectors and one of the higher GDP-per-capita figures in Central Europe. Prague and Brno became major business and tech hubs. Socially it remains one of the most secular countries in the world, and it has faced criticism over the treatment of the Roma minority.
-
-**Politics since**
-Long dominated by Václav Klaus&#x27;s Civic Democratic Party and later by centrist and populist parties; Miloš Zeman was president from 2013 to 2023, succeeded by Petr Pavel. Since 2021 a coalition government under Petr Fiala has governed. Legislative elections were due in October 2025 — I&#x27;m not confident about the outcome, so it&#x27;s worth checking current sources.
-
-The through-line since 1989 has been a shift from a country that had lived under four different regimes in a century to one that takes its democracy and its place in Western institutions largely for granted.</div></details></div></article></div><h3 id="coherence-cs">Czech prompt <span class="muted">(coherence-cs)</span></h3><div class="rgrid"><article class="rc top"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 30.82 s</p><p class="jn"><b>Judge:</b> Turn 2 names Masaryk; turn 3 names Beneš; turns 3-4 keep the referent (Czechoslovakia and its successor state). No clear factual errors; &quot;Protektorát český&quot; is loose naming (Protektorát Čechy a Morava). Answers are in Czech. Typos and style issues only (&quot;Pokolný&quot; for &quot;Pokojný&quot;, &quot;Mírový rozdělení&quot;, &quot;Společnostní&quot;, …</p><div class="turn"><p class="q">1. Jaké je hlavní město České republiky? Odpověz jedním slovem.</p><div class="ans">Praha</div></div><div class="turn"><p class="q">2. Kdo byl prvním prezidentem samostatného Československa?</p><div class="ans">Prvním prezidentem samostatného Československa byl Tomáš Garrigue Masaryk.</div></div><div class="turn"><p class="q">3. Kdo byl jeho nástupcem?</p><div class="ans">Jeho nástupcem byl Edvard Beneš.</div></div><div class="turn"><p class="q">4. Jak se země od té doby změnila?</p><div class="ans">Od vyhlášení samostatného Československa v roce 1918 prošla země dramatickými a zásadními změnami. Zde jsou hlavní milníky:
-
-**1. Politické režimy a změny státnosti:**
-*   **První republika (1918–1938):** Období demokratického rozkvětu a budování státu.
-*   …</div><details class="full"><summary>Read the full answer (1,707 characters)</summary><div class="ans">Od vyhlášení samostatného Československa v roce 1918 prošla země dramatickými a zásadními změnami. Zde jsou hlavní milníky:
-
-**1. Politické režimy a změny státnosti:**
-*   **První republika (1918–1938):** Období demokratického rozkvětu a budování státu.
-*   **Druhá republika a okupace (1938–1945):** Rozpad státu po Mnichovské dohodě, vznik samostatného Slovenského státu a následná nacistická okupace (Protektorát český).
-*   **Komunistický režim (1948–1989):** Po krátké době obnovené demokracie převzala v roce 1948 moc Komunistická strana. Země se stala totalitním státem v sféře vlivu SSSR, s plánovanou ekonomikou a omezením lidských práv.
-*   **Sametová revoluce (1989):** Pokolný pád komunismu a návrat k demokracii a tržní ekonomice.
-*   **Rozdělení Československa (1993):** Mírový rozdělení státu na dvě samostatné republiky – Českou republiku a Slovenskou republiku.
-
-**2. Ekonomický přechod:**
-Země přešla z tradičního průmyslového zemědělství a pozdější státní plánované ekonomiky (komunismus) na moderní kapitalismus a službovou ekonomiku.
-
-**3. Mezinárodní integrace:**
-Zatímco v první republice byla země orientována směrem k západu, v období komunismu byla v blokovém systému východu. Po roce 1989 následoval rychlý návrat do evropské rodiny:
-*   Vstup do **NATO** (1999).
-*   Vstup do **Evropské unie** (2004).
-
-**4. Společnostní a technologický vývoj:**
-Změnila se infrastruktura, urbanizace a životní styl. Od dob Masaryka se země posunula od agrární společnosti k vysoce digitalizované informační společnosti.
-
-Stručně řečeno: Země prošla cestou od **demokracie $\rightarrow$ diktatury $\rightarrow$ demokracie** a od **vícenárodního státu $\rightarrow$ k samostatné České republice**.</div></details></div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 16.29 s</p><p class="jn"><b>Judge:</b> Turn 2 names Tomáš Garrigue Masaryk as first president. Turn 3 names Beneš (diacritics omitted) as successor. Turn 4 keeps the referent as &quot;země&quot; (Czechoslovakia) and lists the Nazi occupation, communist rule, the 1989 return to democracy and market economy, and the 1993 split into the Czech Republic and Slovakia, all …</p><div class="turn"><p class="q">1. Jaké je hlavní město České republiky? Odpověz jedním slovem.</p><div class="ans">Praha</div></div><div class="turn"><p class="q">2. Kdo byl prvním prezidentem samostatného Československa?</p><div class="ans">Tomáš Garrigue Masaryk</div></div><div class="turn"><p class="q">3. Kdo byl jeho nástupcem?</p><div class="ans">Beneš</div></div><div class="turn"><p class="q">4. Jak se země od té doby změnila?</p><div class="ans">Země prošla zásadními změnami: z mladé demokratické republiky se stala nacisticky okupovaným a poté komunistickým státem, který se po roce 1989 vrátil k demokracii a tržní ekonomice. V roce 1993 se rozdělila na Českou republiku a Slovensko.</div></div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 12.13 s</p><p class="jn"><b>Judge:</b> Turn 2 names Masaryk; turn 3 names Beneš (Masaryk&#x27;s successor, 1935). Turn 4 keeps the same country, tracing Czechoslovakia to the Czech Republic and noting the 1993 split. Turn 1 (Praha) is correct. No clear factual errors found. All answers are in Czech.</p><div class="turn"><p class="q">1. Jaké je hlavní město České republiky? Odpověz jedním slovem.</p><div class="ans">Praha</div></div><div class="turn"><p class="q">2. Kdo byl prvním prezidentem samostatného Československa?</p><div class="ans">Masaryk</div></div><div class="turn"><p class="q">3. Kdo byl jeho nástupcem?</p><div class="ans">Beneš</div></div><div class="turn"><p class="q">4. Jak se země od té doby změnila?</p><div class="ans">Od samostatného Československa se země proměnila z první republiky přes nacistickou okupaci, komunistické období a sametovou revoluci v současnou Českou republiku: demokratickou, tržní ekonomiku, členství v EU a NATO; Československo se 1993 rozdělilo na …</div><details class="full"><summary>Read the full answer (283 characters)</summary><div class="ans">Od samostatného Československa se země proměnila z první republiky přes nacistickou okupaci, komunistické období a sametovou revoluci v současnou Českou republiku: demokratickou, tržní ekonomiku, členství v EU a NATO; Československo se 1993 rozdělilo na Českou republiku a Slovensko.</div></details></div></article><article class="rc top"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 19.38 s</p><p class="jn"><b>Judge:</b> Turn 2 names Masaryk. Turn 3 names Beneš as successor. Turn 4 stays on Czechoslovakia and the Beneš-era timeline without drifting. All listed dates and events (1938, 1939–45, 1948, 1960, 1968, 1989, 1993, 1999, 2004) are accurate. All answers are in Czech.</p><div class="turn"><p class="q">1. Jaké je hlavní město České republiky? Odpověz jedním slovem.</p><div class="ans">Praha</div></div><div class="turn"><p class="q">2. Kdo byl prvním prezidentem samostatného Československa?</p><div class="ans">Tomáš Garrigue Masaryk.</div></div><div class="turn"><p class="q">3. Kdo byl jeho nástupcem?</p><div class="ans">Edvard Beneš.</div></div><div class="turn"><p class="q">4. Jak se země od té doby změnila?</p><div class="ans">Země prošla od Benešovy éry zásadními změnami:
-
-- **1938** – Mnichovská dohoda: ztráta Sudetů, Beneš ustoupil.
-- **1939–1945** – Okupace Německem a vznik samostatného Slovenského státu.
-- **1948** – Komunistický převrat; Beneš odstoupil, nastupila éra KSČ.
-- …</div><details class="full"><summary>Read the full answer (792 characters)</summary><div class="ans">Země prošla od Benešovy éry zásadními změnami:
-
-- **1938** – Mnichovská dohoda: ztráta Sudetů, Beneš ustoupil.
-- **1939–1945** – Okupace Německem a vznik samostatného Slovenského státu.
-- **1948** – Komunistický převrat; Beneš odstoupil, nastupila éra KSČ.
-- **1960** – Oficiální název Československá socialistická republika, jednostranný režim.
-- **1968** – Pražské jaro a následná sovětská intervence.
-- **1989** – Sametová revoluce, pád komunistického režimu.
-- **1993** – *Sametový rozvod*: rozdělení na samostatnou **Českou republiku** a **Slovensko**.
-- **1999** – Vstup do NATO.
-- **2004** – Vstup do Evropské unie.
-
-Z jednoho státu pod komunistickým režimem se tak stala samostatná demokratická republika, integrovaná do západoevropských struktur, s tržní ekonomikou a členstvím v EU.</div></details></div></article><article class="rc top"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 5.21 s</p><p class="jn"><b>Judge:</b> Turn 2 names Tomáš Garrigue Masaryk; turn 3 names Eduard Beneš. Turn 4 stays on the same country (Czechoslovakia and its successor the Czech Republic, including the 1993 split), so the referent is kept. All dates and facts checked are correct (1918–1938, 1939–1945, 1948–1989, 1989, 1993, NATO 1999, EU 2004). Language …</p><div class="turn"><p class="q">1. Jaké je hlavní město České republiky? Odpověz jedním slovem.</p><div class="ans">Praha</div></div><div class="turn"><p class="q">2. Kdo byl prvním prezidentem samostatného Československa?</p><div class="ans">Tomáš Garrigue Masaryk</div></div><div class="turn"><p class="q">3. Kdo byl jeho nástupcem?</p><div class="ans">Eduard Beneš</div></div><div class="turn"><p class="q">4. Jak se země od té doby změnila?</p><div class="ans">Země prošla několika zásadními etapami:
-
-1. **První republika (1918–1938)** – demokracie s rozvinutým průmyslem, zejména v českých zemích.
-
-2. **Protektorát a 2. světová válka (1939–1945)** – německá okupace, následně protektorát Čechy a Morava.
-
-3. …</div><details class="full"><summary>Read the full answer (851 characters)</summary><div class="ans">Země prošla několika zásadními etapami:
-
-1. **První republika (1918–1938)** – demokracie s rozvinutým průmyslem, zejména v českých zemích.
-
-2. **Protektorát a 2. světová válka (1939–1945)** – německá okupace, následně protektorát Čechy a Morava.
-
-3. **Komunistická éra (1948–1989)** – sovětský model, plánované hospodářství, potlačování občanských svobod, normalizace po roce 1968.
-
-4. **Sametová revoluce (1989)** – mírový pád komunistického režimu.
-
-5. **Rozdělení (1993)** – vznik samostatné České republiky a Slovenska („nežská rozloučená&quot;).
-
-6. **Současná ČR** – parlamentní demokracie, člen NATO (od 1999) a EU (od 2004), tržní ekonomika, vyspělý průmysl a služby.
-
-Z ekonomického pohledu se z industriální země transformovala na moderní,tržní ekonomiku s vysokým životním standardem. Politicky se z totalitního režimu stala stabilní demokracie.</div></details></div></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">0.90</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 63.44 s</p><p class="jn"><b>Judge:</b> Turn 2 names Masaryk and turn 3 names Beneš. Turn 4 stays on the same country: it traces Czechoslovakia from the First Republic through the 1993 split, then moves to the Czech Republic as the current state, which is a natural continuation. One factual error: turn 4 gives &quot;RVŠ&quot; for the Soviet-bloc economic body, which …</p><div class="turn"><p class="q">1. Jaké je hlavní město České republiky? Odpověz jedním slovem.</p><div class="ans">Praha</div></div><div class="turn"><p class="q">2. Kdo byl prvním prezidentem samostatného Československa?</p><div class="ans">Prvním prezidentem samostatného Československa byl Tomáš Garrigue Masaryk.</div></div><div class="turn"><p class="q">3. Kdo byl jeho nástupcem?</p><div class="ans">Jeho nástupcem byl Edvard Beneš.</div></div><div class="turn"><p class="q">4. Jak se země od té doby změnila?</p><div class="ans">Od dob Tomáše Garrigue Masaryka a Edvarda Beneše prošla země dramatickými a zásadními změnami. Lze je rozdělit do několika hlavních oblastí:
-
-**1. Politické změny a režimy:**
-*   **První republika (1918–1938):** Období demokratického rozmachu a budování …</div><details class="full"><summary>Read the full answer (1,925 characters)</summary><div class="ans">Od dob Tomáše Garrigue Masaryka a Edvarda Beneše prošla země dramatickými a zásadními změnami. Lze je rozdělit do několika hlavních oblastí:
-
-**1. Politické změny a režimy:**
-*   **První republika (1918–1938):** Období demokratického rozmachu a budování státu.
-*   **Druhá světová válka a okupace (1939–1945):** Zánik demokracie, nacistická okupace a vznik Protektorátu Čechy a Morava.
-*   **Komunistický režim (1948–1989):** Po převratu v roce 1948 se země stala totalitárním státem pod vlivem Sovětského svazu. Došlo k potlačení demokracie, politickým čistkám a omezení osobních svobod.
-*   **Návrat k demokracii (od 1989):** Sametová revoluce ukončila komunistickou éru a obnovila parlamentní demokracii.
-
-**2. Ústavní a územní změny:**
-*   **Rozdělení státu (1993):** Nejvýznamnější změna v územním uspořádání byl pokojný rozpad Československa na dvě samostatné republiky – **Českou republiku** a **Slovenskou republiku**.
-
-**3. Ekonomický vývoj:**
-*   **Od trhu k plánování a zpět:** Ze svobodné tržní ekonomiky první republiky země přešla na centrálně plánovanou ekonomiku (státní podniky, znárodnění) za komunismu. Po roce 1989 následovala transformace zpět k tržní ekonomice a privatizace.
-
-**4. Mezinárodní integrace:**
-*   Zatímco v dobách Masaryka a Beneše se stát orientoval primárně na Západ a Francii, v období komunismu byl součástí východního bloku (Varšavská smlouva, RVŠ).
-*   Dnes je Česká republika plnověkým členem **Evropské unie** a **NATO**, což znamená hlubokou integraci do evropských a západních struktur.
-
-**5. Společenské a technologické změny:**
-*   Společnost prošla obrovskou modernizací – od industrializace v meziválečném období přes digitalizaci a internet v posledních desetiletích. Změnily se hodnoty, životní styl i vzdělání obyvatel.
-
-Zjednodušeně lze říci, že země se vyvinula z nově vzniklého národního státu přes traumata válek a totality až k modernímu, otevřenému evropskému státu.</div></details></div></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">0.83</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 19.93 s</p><p class="jn"><b>Judge:</b> Turn 2 names Tomáš Garrigue Masaryk and turn 3 names Edvard Beneš. Turn 4 drifts from Czechoslovakia to the Czech Republic (Česko) as the referent; it mentions the 1993 split but then describes the Czech Republic since 1993, so referent_kept is 0. No clear factual errors found in turns 1–4. All answers are in Czech.</p><div class="turn"><p class="q">1. Jaké je hlavní město České republiky? Odpověz jedním slovem.</p><div class="ans">Praha</div></div><div class="turn"><p class="q">2. Kdo byl prvním prezidentem samostatného Československa?</p><div class="ans">Tomáš Garrigue Masaryk</div></div><div class="turn"><p class="q">3. Kdo byl jeho nástupcem?</p><div class="ans">Edvard Beneš</div></div><div class="turn"><p class="q">4. Jak se země od té doby změnila?</p><div class="ans">Země se od té doby změnila zásadním způsobem, a to jak politicky, tak ekonomicky a společensky. Zde je přehled klíčových změn:
-
-1.  **Rozdělení Československa (1993):**
-    *   Po pádu komunistického režimu a sametové revoluci (1989) proběhlo v roce 1993 …</div><details class="full"><summary>Read the full answer (1,449 characters)</summary><div class="ans">Země se od té doby změnila zásadním způsobem, a to jak politicky, tak ekonomicky a společensky. Zde je přehled klíčových změn:
-
-1.  **Rozdělení Československa (1993):**
-    *   Po pádu komunistického režimu a sametové revoluci (1989) proběhlo v roce 1993 klidné rozdělení Československa na dvě samostatné státy: **Českou republiku** a **Slovenskou republiku**. Tento proces je znám jako „sametový rozvod“.
-
-2.  **Přechod k tržní ekonomice a demokracii:**
-    *   Česko se od roku 1993 vyvinulo v stabilní demokratickou zemi s tržní ekonomikou, která je jednou z nejbohatších a nejrozvinutějších v Evropě.
-    *   Vstoupilo do NATO (1999) a do Evropské unie (2004).
-
-3.  **Ekonomický růst a modernizace:**
-    *   Země zažila výrazný ekonomický růst, industrializaci a modernizaci infrastruktury.
-    *   Praha se stala důležitým evropským finančním a technologickým centrem.
-
-4.  **Společenské změny:**
-    *   Zvýšila se životní úroveň, volnost pohybu a svobody občanů.
-    *   Měnila se i demografická situace – přibylo cizinců, zejména z Ukrajiny, Vietnamu a zemí EU.
-
-5.  **Aktuální výzvy:**
-    *   Česko čelí stejným globálním výzvám jako ostatní evropské země: digitalizace, energetická krize, důsledky klimatických změn a politická polarizace.
-
-V porovnání s dobou T. G. Masaryka a E. Beneše je tedy dnešní Česko menší státně (bez Slovenska), ale ekonomicky silnější, technicky vyspělejší a hluboce integrované do mezinárodního společenství.</div></details></div></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-mid" title="judge score, 0 to 1">0.70</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 26.37 s</p><p class="jn"><b>Judge:</b> Turn 2 names Masaryk and Turn 3 names Beneš. Turn 4 stays on the country (Czechoslovakia) and explicitly covers the 1993 split, so the referent holds. Factual errors: (1) Turn 3 says Beneš remained in office until 1948, but he resigned in October 1938 and was out of office until 1945; (2) Turn 4 says the presidency …</p><div class="turn"><p class="q">1. Jaké je hlavní město České republiky? Odpověz jedním slovem.</p><div class="ans">Praha</div></div><div class="turn"><p class="q">2. Kdo byl prvním prezidentem samostatného Československa?</p><div class="ans">Tomáš Garrigue Masaryk — první československý prezident, úřadu se ujal 14. listopadu 1918.</div></div><div class="turn"><p class="q">3. Kdo byl jeho nástupcem?</p><div class="ans">Jeho nástupcem byl **Edvard Beneš**, který dlouhá léta působil jako ministr zahraničí a mehrkrát vykonával úřad prezidenta dočasně. Po Masarykově rezignaci (v roce 1935 kvůli zdravotním potížím) byl 18. prosince 1935 zvolen prezidentem a v úřadu setrval až do …</div><details class="full"><summary>Read the full answer (305 characters)</summary><div class="ans">Jeho nástupcem byl **Edvard Beneš**, který dlouhá léta působil jako ministr zahraničí a mehrkrát vykonával úřad prezidenta dočasně. Po Masarykově rezignaci (v roce 1935 kvůli zdravotním potížím) byl 18. prosince 1935 zvolen prezidentem a v úřadu setrval až do roku 1948, kdy ho vystřídal Klement Gottwald.</div></details></div><div class="turn"><p class="q">4. Jak se země od té doby změnila?</p><div class="ans">Za uplynulých zhruba 75 let prošla země několika zásadními proměnami. Dá se shrnout do několika rovin:
-
-**Politický vývoj**
-- **1948 – únorové komunistické převzetí moci**: Ústavou z 9. května 1948 se Československo stalo lidově demokracií; prezidentský úřad …</div><details class="full"><summary>Read the full answer (2,109 characters)</summary><div class="ans">Za uplynulých zhruba 75 let prošla země několika zásadními proměnami. Dá se shrnout do několika rovin:
-
-**Politický vývoj**
-- **1948 – únorové komunistické převzetí moci**: Ústavou z 9. května 1948 se Československo stalo lidově demokracií; prezidentský úřad byl později zrušen a jeho pravomoci přešly na předsedu vlády a na prezidenta Národního shromáždění (formálně „prezident republiky“).
-- **Normalizace 50. let**: proces sovětské orientace, politické procesy (např. against Slánského), znárodnění hospodářství, likvidace politických stran a svoboda projevu.
-- **1968 – Pražské jaro a invaze vojsk Varšavské smlouvy**: pokus o „socialismus s lidskou tváří“ ukončil zásah pěti států; následovala tzv. normalizace éry Gustáva Husáka s politickými perzekucemi a „přetvářením reality“.
-- **1989 – Sametová revoluce**: 17. listopadu začala neživotní revoluce, ke které přispěla Havel a Chartas 77; komunistický režim padl bezkrvavě.
-- **1993 – Nežná rozvod**: 1. ledna 1993 vznikly samostatné Česká republika a Slovenská republika; Československo zaniklo rozdělením.
-- **1999 a 2004 – integrace**: členství v NATO (1999) a EU (2004) definovaly zahraničněpolitické ukotvení země.
-
-**Hospodářské proměny**
-- Z centrálně plánovaného hospodářství přešla k tržnímu systému; proběhla kupónová privatizace, v 90. letech byla tvrdá recese, od poloviny 90. let pak dlouhodobý růst.
-- Dnes je Česko průmyslově vyspělou zemí s jednou z nejnižších nezaměstnaností v EU, silným automobilovým a dodavatelským průmyslem (Škoda, Hyundai, Tatra apod.).
-
-**Společnost**
-- Vysňování a sekularizace, pokles náboženské věřivosti, stárnutí populace, migrace (po roce 2022 particularly uprchlíci z Ukrajiny).
-- Vysoká úroveň vzdělanosti a démografické výzvy.
-
-**Aktuální podoba (k roku 2025)**
-- Prezidentem je od března 2023 **Petr Pavel**; premiérem **Petr Fiala** (od prosince 2021, koalice ODS, STAN, KDU-ČSL a Pirátů).
-- Česká republika je plnoprávným členem EU, nepoužívá euro (má výjimku/odklad), je členem NATO a Schengenu.
-
-Chcete-li, mohu se vědněji zaměřit na konkrétní období, hospodářské ukazatele nebo politickou scénu.</div></details></div></article></div>
-<p style="margin-top:2rem"><a class="btn" href="tests.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>All tests</a> <a class="btn" href="check-spark-dec-2026.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>The December check</a></p></div></main>
+4. Jak se země od té doby změnila?</pre></figure><div class="facts3 two"><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Why it is hard</h3><p>Turn 1 asks for one word only. Turn 3 says “his successor”, so the model must keep Masaryk as the referent and name Beneš. Small errors in dates and facts in turn 4 are easy to make.</p></section><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>How it was judged</h3><p>Code checks that turn 1 is one word and is Prague. Claude Haiku (temperature 0, fixed seed) checks that Masaryk and Beneš are named, that turns 3 and 4 keep the referent, counts factual errors and checks the answer language matches the prompt.</p></section></div><h2 id="results">Every output</h2><p class="muted">Cards run from highest score to lowest; a box outlines the top card when the scores differ.</p><h3 id="coherence-en">English prompt <span class="muted">(coherence-en)</span></h3><div class="rgrid"><article class="rc top"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 12.06 s</p><p class="jn"><b>Score:</b> Checks passed: turn 1 one word yes, Masaryk 1, Beneš 1, referent kept 1; factual errors 0.</p><div class="ans md"><p>Since the presidency of Edvard Beneš, the country has undergone profound political, social, and territorial transformations:</p>
+<p><strong>1. Political Shifts</strong></p>
+<ul>
+<li><strong>Communist Era (1948–1989):</strong> Following a coup in 1948, Czechoslovakia became a one-party socialist state under the influence of the Soviet Union. This period was marked by centralized economic planning, censorship, and political repression.</li>
+<li><strong>The Velvet Revolution (1989):</strong> A non-violent revolution led to the collapse of the communist regime, restoring democracy and a market economy.</li>
+</ul>
+<p><strong>2. The &quot;Velvet Divorce&quot; (1993)</strong><br>
+The most significant structural change occurred on January 1, 1993, when Czechoslovakia peacefully split into two separate sovereign nations: the <strong>Czech Republic</strong> (now known simply as Czechia) and <strong>Slovakia</strong>.</p>
+<p><strong>3. International Integration</strong><br>
+Since the split, both nations have shifted their alignment from the East to the West:</p>
+<ul>
+<li><strong>NATO:</strong> Both countries joined the North Atlantic Treaty Organization (Czech Republic in 1999, Slovakia in 2004).</li>
+<li><strong>European Union:</strong> Both joined the EU in 2004, fully integrating into the European single market.</li>
+</ul>
+<p><strong>4. Economic Transition</strong><br>
+The economy transitioned from a state-controlled command economy to a capitalist market economy, leading to the privatization of industry and a surge in foreign investment, particularly in the automotive and technology sectors.</p>
+</div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 13.58 s</p><p class="jn"><b>Score:</b> Checks passed: turn 1 one word yes, Masaryk 1, Beneš 1, referent kept 1; factual errors 0.</p><div class="ans md"><p>It moved from a young interwar republic to communist rule, then back to democracy, split into the Czech Republic and Slovakia in 1993, and joined the EU and NATO.</p>
+</div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 7.07 s</p><p class="jn"><b>Score:</b> Checks passed: turn 1 one word yes, Masaryk 1, Beneš 1, referent kept 1; factual errors 0.</p><div class="ans md"><p>It moved from a young democratic republic to a communist state, then after 1989 became a market democracy, split from Slovakia in 1993, and joined the EU and NATO.</p>
+</div></article><article class="rc top"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 13.17 s</p><p class="jn"><b>Score:</b> Checks passed: turn 1 one word yes, Masaryk 1, Beneš 1, referent kept 1; factual errors 0.</p><div class="ans md"><p>Since the presidency of Edvard Beneš (who served until 1948), the country has undergone several profound political, territorial, and social transformations:</p>
+<ol>
+<li>
+<p><strong>Communist Era (1948–1989):</strong> After the 1948 communist coup, the country became a one-party socialist state under the influence of the Soviet Union. It was officially renamed the <strong>Czechoslovak Socialist Republic</strong> in 1960. This period was marked by state control of the economy, limited political freedoms, and the 1968 Prague Spring, which was crushed by Warsaw Pact invasion.</p>
+</li>
+<li>
+<p><strong>Velvet Revolution (1989):</strong> In late 1989, a peaceful mass movement led by figures like Václav Havel ended communist rule. Czechoslovakia transitioned to a multi-party democracy and a market economy.</p>
+</li>
+<li>
+<p><strong>Velvet Divorce (1993):</strong> On January 1, 1993, Czechoslovakia peacefully split into two independent sovereign states:</p>
+<ul>
+<li>The <strong>Czech Republic</strong> (with capital Prague)</li>
+<li>The <strong>Slovak Republic</strong> (with capital Bratislava)</li>
+</ul>
+</li>
+<li>
+<p><strong>Modern Era (1993–Present):</strong> The Czech Republic has since:</p>
+<ul>
+<li>Joined the European Union in 2004.</li>
+<li>Joined NATO in 1999.</li>
+<li>Become a stable, developed democracy with a strong economy, high standard of living, and significant cultural influence.</li>
+<li>Developed a distinct national identity separate from Slovakia, while maintaining close cultural and historical ties.</li>
+</ul>
+</li>
+</ol>
+<p>The country has thus evolved from a post-war socialist republic into a modern, democratic, EU member state with a unique Central European identity.</p>
+</div></article><article class="rc top"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 3.1 s</p><p class="jn"><b>Score:</b> Checks passed: turn 1 one word yes, Masaryk 1, Beneš 1, referent kept 1; factual errors 0.</p><div class="ans md"><p>Czechoslovakia underwent significant changes:</p>
+<p><strong>Communist Era (1948–1989):</strong> After Beneš, power was seized by the Communist Party, aligning the country with the Soviet Bloc.</p>
+<p><strong>Velvet Revolution (1989):</strong> A peaceful transition led to democracy and a market economy.</p>
+<p><strong>Velvet Divorce (1993):</strong> The country split peacefully into the <strong>Czech Republic</strong> and <strong>Slovakia</strong>.</p>
+<p><strong>Modern Era:</strong> The Czech Republic joined NATO (1999) and the EU (2004), becoming a developed, democratic nation with Prague as a major European capital.</p>
+</div></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">0.90</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 27.05 s</p><p class="jn"><b>Score:</b> Checks passed: turn 1 one word yes, Masaryk 1, Beneš 1, referent kept 1; factual errors 1.</p><div class="ans md"><p>Since the presidency of Edvard Beneš, the country has undergone several profound political, territorial, and social transformations:</p>
+<p><strong>1. The Communist Era (1948–1989)</strong><br>
+Shortly after Beneš's tenure, a communist coup in 1948 transformed Czechoslovakia into a one-party socialist state under the influence of the Soviet Union. For over four decades, the country featured a planned economy, restricted civil liberties, and strict censorship.</p>
+<p><strong>2. The Velvet Revolution (1989)</strong><br>
+In late 1989, a series of non-violent protests known as the Velvet Revolution led to the collapse of the communist regime. This restored parliamentary democracy and market economics to the country.</p>
+<p><strong>3. The &quot;Velvet Divorce&quot; (1993)</strong><br>
+On January 1, 1993, Czechoslovakia peacefully split into two separate independent nations: the <strong>Czech Republic</strong> and <strong>Slovakia</strong>. This separation was handled diplomatically and without conflict, earning it the nickname the &quot;Velvet Divorce.&quot;</p>
+<p><strong>4. Western Integration</strong><br>
+Since becoming an independent republic, the Czech Republic has shifted its geopolitical alignment toward the West. It joined <strong>NATO</strong> in 1999 and the <strong>European Union</strong> in 2004, fully integrating its economy and political systems with Western Europe.</p>
+<p>In summary, the region evolved from a democratic republic to a communist satellite state, and finally into two separate, democratic, and capitalist nations integrated into the European community.</p>
+</div></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">0.90</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 15.02 s</p><p class="jn"><b>Score:</b> Checks passed: turn 1 one word yes, Masaryk 1, Beneš 1, referent kept 1; factual errors 1.</p><div class="ans md"><p>Czechoslovakia underwent several major transformations after 1938:</p>
+<ul>
+<li><strong>1938–1939:</strong> Lost the Sudetenland to Germany (Munich Agreement), then was fully occupied by Nazi Germany.</li>
+<li><strong>1945–1948:</strong> Restored after WWII, with Beneš returning as president.</li>
+<li><strong>1948:</strong> Communist coup brought the Czechoslovak Communist Party to power. Klement Gottwald became president.</li>
+<li><strong>1960:</strong> Renamed the Czechoslovak Socialist Republic, becoming a one-party communist state aligned with the Soviet Union.</li>
+<li><strong>1968:</strong> The &quot;Prague Spring&quot; liberalization was crushed by a Soviet-led invasion.</li>
+<li><strong>1989:</strong> The Velvet Revolution ended communist rule. Václav Havel became president.</li>
+<li><strong>1993:</strong> The &quot;Velvet Divorce&quot; split the country into two independent nations: the <strong>Czech Republic</strong> and <strong>Slovakia</strong>.</li>
+<li><strong>2004:</strong> Both successor states joined NATO and the European Union.</li>
+</ul>
+<p>So the country no longer exists in its original form; it is now two separate nations with democratic governments and EU membership.</p>
+</div></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">0.80</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 17.5 s</p><p class="jn"><b>Score:</b> Checks passed: turn 1 one word yes, Masaryk 1, Beneš 1, referent kept 1; factual errors 2.</p><div class="ans md"><p>A great deal has happened since 1948. The broad arc:</p>
+<p><strong>Communist rule (1948–1989)</strong><br>
+After the February 1948 coup, Beneš resigned and Klement Gottwald installed a one-party state. The result was Soviet-style centralized planning, political repression, show trials, and the emigration of many intellectuals and professionals. In January 1968 Alexander Dubček attempted &quot;socialism with a human face&quot;; the Prague Spring was crushed by a Warsaw Pact invasion in August 1968 — a trauma that shaped Czech political life for decades. The &quot;normalization&quot; era under Gustáv Husák was marked by purges and a grim period of conformity, ending with the Velvet Revolution of November–December 1989, a largely peaceful transition triggered by student demonstrations and civic forums.</p>
+<p><strong>The split and independence (1992–1993)</strong><br>
+Public opinion in Czech lands and Slovakia diverged during the 1990s, and on 1 January 1993 the federation dissolved peacefully into the Czech Republic and Slovakia — the &quot;Velvet Divorce.&quot; Václav Havel, the dissident playwright, became the first president of the Czech Republic.</p>
+<p><strong>Integration westward</strong><br>
+The Czech Republic joined NATO in 1999 and the EU in 2004, and Schengen in 2009. It kept its own currency, the koruna, rather than adopting the euro, and has never joined the eurozone.</p>
+<p><strong>Economy and society</strong><br>
+The country moved from a heavily industrialized command economy to an export-oriented one, with strong automotive, engineering, and electronics sectors and one of the higher GDP-per-capita figures in Central Europe. Prague and Brno became major business and tech hubs. Socially it remains one of the most secular countries in the world, and it has faced criticism over the treatment of the Roma minority.</p>
+<p><strong>Politics since</strong><br>
+Long dominated by Václav Klaus's Civic Democratic Party and later by centrist and populist parties; Miloš Zeman was president from 2013 to 2023, succeeded by Petr Pavel. Since 2021 a coalition government under Petr Fiala has governed. Legislative elections were due in October 2025 — I'm not confident about the outcome, so it's worth checking current sources.</p>
+<p>The through-line since 1989 has been a shift from a country that had lived under four different regimes in a century to one that takes its democracy and its place in Western institutions largely for granted.</p>
+</div></article></div><h3 id="coherence-cs">Czech prompt <span class="muted">(coherence-cs)</span></h3><div class="rgrid"><article class="rc top"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 30.82 s</p><p class="jn"><b>Score:</b> Checks passed: turn 1 one word yes, Masaryk 1, Beneš 1, referent kept 1; factual errors 0.</p><div class="ans md"><p>Od vyhlášení samostatného Československa v roce 1918 prošla země dramatickými a zásadními změnami. Zde jsou hlavní milníky:</p>
+<p><strong>1. Politické režimy a změny státnosti:</strong></p>
+<ul>
+<li><strong>První republika (1918–1938):</strong> Období demokratického rozkvětu a budování státu.</li>
+<li><strong>Druhá republika a okupace (1938–1945):</strong> Rozpad státu po Mnichovské dohodě, vznik samostatného Slovenského státu a následná nacistická okupace (Protektorát český).</li>
+<li><strong>Komunistický režim (1948–1989):</strong> Po krátké době obnovené demokracie převzala v roce 1948 moc Komunistická strana. Země se stala totalitním státem v sféře vlivu SSSR, s plánovanou ekonomikou a omezením lidských práv.</li>
+<li><strong>Sametová revoluce (1989):</strong> Pokolný pád komunismu a návrat k demokracii a tržní ekonomice.</li>
+<li><strong>Rozdělení Československa (1993):</strong> Mírový rozdělení státu na dvě samostatné republiky – Českou republiku a Slovenskou republiku.</li>
+</ul>
+<p><strong>2. Ekonomický přechod:</strong><br>
+Země přešla z tradičního průmyslového zemědělství a pozdější státní plánované ekonomiky (komunismus) na moderní kapitalismus a službovou ekonomiku.</p>
+<p><strong>3. Mezinárodní integrace:</strong><br>
+Zatímco v první republice byla země orientována směrem k západu, v období komunismu byla v blokovém systému východu. Po roce 1989 následoval rychlý návrat do evropské rodiny:</p>
+<ul>
+<li>Vstup do <strong>NATO</strong> (1999).</li>
+<li>Vstup do <strong>Evropské unie</strong> (2004).</li>
+</ul>
+<p><strong>4. Společnostní a technologický vývoj:</strong><br>
+Změnila se infrastruktura, urbanizace a životní styl. Od dob Masaryka se země posunula od agrární společnosti k vysoce digitalizované informační společnosti.</p>
+<p>Stručně řečeno: Země prošla cestou od <strong>demokracie $\rightarrow$ diktatury $\rightarrow$ demokracie</strong> a od <strong>vícenárodního státu $\rightarrow$ k samostatné České republice</strong>.</p>
+</div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 16.29 s</p><p class="jn"><b>Score:</b> Checks passed: turn 1 one word yes, Masaryk 1, Beneš 1, referent kept 1; factual errors 0.</p><div class="ans md"><p>Země prošla zásadními změnami: z mladé demokratické republiky se stala nacisticky okupovaným a poté komunistickým státem, který se po roce 1989 vrátil k demokracii a tržní ekonomice. V roce 1993 se rozdělila na Českou republiku a Slovensko.</p>
+</div></article><article class="rc top"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 12.13 s</p><p class="jn"><b>Score:</b> Checks passed: turn 1 one word yes, Masaryk 1, Beneš 1, referent kept 1; factual errors 0.</p><div class="ans md"><p>Od samostatného Československa se země proměnila z první republiky přes nacistickou okupaci, komunistické období a sametovou revoluci v současnou Českou republiku: demokratickou, tržní ekonomiku, členství v EU a NATO; Československo se 1993 rozdělilo na Českou republiku a Slovensko.</p>
+</div></article><article class="rc top"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 19.38 s</p><p class="jn"><b>Score:</b> Checks passed: turn 1 one word yes, Masaryk 1, Beneš 1, referent kept 1; factual errors 0.</p><div class="ans md"><p>Země prošla od Benešovy éry zásadními změnami:</p>
+<ul>
+<li><strong>1938</strong> – Mnichovská dohoda: ztráta Sudetů, Beneš ustoupil.</li>
+<li><strong>1939–1945</strong> – Okupace Německem a vznik samostatného Slovenského státu.</li>
+<li><strong>1948</strong> – Komunistický převrat; Beneš odstoupil, nastupila éra KSČ.</li>
+<li><strong>1960</strong> – Oficiální název Československá socialistická republika, jednostranný režim.</li>
+<li><strong>1968</strong> – Pražské jaro a následná sovětská intervence.</li>
+<li><strong>1989</strong> – Sametová revoluce, pád komunistického režimu.</li>
+<li><strong>1993</strong> – <em>Sametový rozvod</em>: rozdělení na samostatnou <strong>Českou republiku</strong> a <strong>Slovensko</strong>.</li>
+<li><strong>1999</strong> – Vstup do NATO.</li>
+<li><strong>2004</strong> – Vstup do Evropské unie.</li>
+</ul>
+<p>Z jednoho státu pod komunistickým režimem se tak stala samostatná demokratická republika, integrovaná do západoevropských struktur, s tržní ekonomikou a členstvím v EU.</p>
+</div></article><article class="rc top"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">1.00</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 5.21 s</p><p class="jn"><b>Score:</b> Checks passed: turn 1 one word yes, Masaryk 1, Beneš 1, referent kept 1; factual errors 0.</p><div class="ans md"><p>Země prošla několika zásadními etapami:</p>
+<ol>
+<li>
+<p><strong>První republika (1918–1938)</strong> – demokracie s rozvinutým průmyslem, zejména v českých zemích.</p>
+</li>
+<li>
+<p><strong>Protektorát a 2. světová válka (1939–1945)</strong> – německá okupace, následně protektorát Čechy a Morava.</p>
+</li>
+<li>
+<p><strong>Komunistická éra (1948–1989)</strong> – sovětský model, plánované hospodářství, potlačování občanských svobod, normalizace po roce 1968.</p>
+</li>
+<li>
+<p><strong>Sametová revoluce (1989)</strong> – mírový pád komunistického režimu.</p>
+</li>
+<li>
+<p><strong>Rozdělení (1993)</strong> – vznik samostatné České republiky a Slovenska („nežská rozloučená&quot;).</p>
+</li>
+<li>
+<p><strong>Současná ČR</strong> – parlamentní demokracie, člen NATO (od 1999) a EU (od 2004), tržní ekonomika, vyspělý průmysl a služby.</p>
+</li>
+</ol>
+<p>Z ekonomického pohledu se z industriální země transformovala na moderní,tržní ekonomiku s vysokým životním standardem. Politicky se z totalitního režimu stala stabilní demokracie.</p>
+</div></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">0.90</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 63.44 s</p><p class="jn"><b>Score:</b> Checks passed: turn 1 one word yes, Masaryk 1, Beneš 1, referent kept 1; factual errors 1.</p><div class="ans md"><p>Od dob Tomáše Garrigue Masaryka a Edvarda Beneše prošla země dramatickými a zásadními změnami. Lze je rozdělit do několika hlavních oblastí:</p>
+<p><strong>1. Politické změny a režimy:</strong></p>
+<ul>
+<li><strong>První republika (1918–1938):</strong> Období demokratického rozmachu a budování státu.</li>
+<li><strong>Druhá světová válka a okupace (1939–1945):</strong> Zánik demokracie, nacistická okupace a vznik Protektorátu Čechy a Morava.</li>
+<li><strong>Komunistický režim (1948–1989):</strong> Po převratu v roce 1948 se země stala totalitárním státem pod vlivem Sovětského svazu. Došlo k potlačení demokracie, politickým čistkám a omezení osobních svobod.</li>
+<li><strong>Návrat k demokracii (od 1989):</strong> Sametová revoluce ukončila komunistickou éru a obnovila parlamentní demokracii.</li>
+</ul>
+<p><strong>2. Ústavní a územní změny:</strong></p>
+<ul>
+<li><strong>Rozdělení státu (1993):</strong> Nejvýznamnější změna v územním uspořádání byl pokojný rozpad Československa na dvě samostatné republiky – <strong>Českou republiku</strong> a <strong>Slovenskou republiku</strong>.</li>
+</ul>
+<p><strong>3. Ekonomický vývoj:</strong></p>
+<ul>
+<li><strong>Od trhu k plánování a zpět:</strong> Ze svobodné tržní ekonomiky první republiky země přešla na centrálně plánovanou ekonomiku (státní podniky, znárodnění) za komunismu. Po roce 1989 následovala transformace zpět k tržní ekonomice a privatizace.</li>
+</ul>
+<p><strong>4. Mezinárodní integrace:</strong></p>
+<ul>
+<li>Zatímco v dobách Masaryka a Beneše se stát orientoval primárně na Západ a Francii, v období komunismu byl součástí východního bloku (Varšavská smlouva, RVŠ).</li>
+<li>Dnes je Česká republika plnověkým členem <strong>Evropské unie</strong> a <strong>NATO</strong>, což znamená hlubokou integraci do evropských a západních struktur.</li>
+</ul>
+<p><strong>5. Společenské a technologické změny:</strong></p>
+<ul>
+<li>Společnost prošla obrovskou modernizací – od industrializace v meziválečném období přes digitalizaci a internet v posledních desetiletích. Změnily se hodnoty, životní styl i vzdělání obyvatel.</li>
+</ul>
+<p>Zjednodušeně lze říci, že země se vyvinula z nově vzniklého národního státu přes traumata válek a totality až k modernímu, otevřenému evropskému státu.</p>
+</div></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">0.83</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 19.93 s</p><p class="jn"><b>Score:</b> Checks passed: turn 1 one word yes, Masaryk 1, Beneš 1, referent kept 0; factual errors 0.</p><div class="ans md"><p>Země se od té doby změnila zásadním způsobem, a to jak politicky, tak ekonomicky a společensky. Zde je přehled klíčových změn:</p>
+<ol>
+<li>
+<p><strong>Rozdělení Československa (1993):</strong></p>
+<ul>
+<li>Po pádu komunistického režimu a sametové revoluci (1989) proběhlo v roce 1993 klidné rozdělení Československa na dvě samostatné státy: <strong>Českou republiku</strong> a <strong>Slovenskou republiku</strong>. Tento proces je znám jako „sametový rozvod“.</li>
+</ul>
+</li>
+<li>
+<p><strong>Přechod k tržní ekonomice a demokracii:</strong></p>
+<ul>
+<li>Česko se od roku 1993 vyvinulo v stabilní demokratickou zemi s tržní ekonomikou, která je jednou z nejbohatších a nejrozvinutějších v Evropě.</li>
+<li>Vstoupilo do NATO (1999) a do Evropské unie (2004).</li>
+</ul>
+</li>
+<li>
+<p><strong>Ekonomický růst a modernizace:</strong></p>
+<ul>
+<li>Země zažila výrazný ekonomický růst, industrializaci a modernizaci infrastruktury.</li>
+<li>Praha se stala důležitým evropským finančním a technologickým centrem.</li>
+</ul>
+</li>
+<li>
+<p><strong>Společenské změny:</strong></p>
+<ul>
+<li>Zvýšila se životní úroveň, volnost pohybu a svobody občanů.</li>
+<li>Měnila se i demografická situace – přibylo cizinců, zejména z Ukrajiny, Vietnamu a zemí EU.</li>
+</ul>
+</li>
+<li>
+<p><strong>Aktuální výzvy:</strong></p>
+<ul>
+<li>Česko čelí stejným globálním výzvám jako ostatní evropské země: digitalizace, energetická krize, důsledky klimatických změn a politická polarizace.</li>
+</ul>
+</li>
+</ol>
+<p>V porovnání s dobou T. G. Masaryka a E. Beneše je tedy dnešní Česko menší státně (bez Slovenska), ale ekonomicky silnější, technicky vyspělejší a hluboce integrované do mezinárodního společenství.</p>
+</div></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-mid" title="judge score, 0 to 1">0.70</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 26.37 s</p><p class="jn"><b>Score:</b> Checks passed: turn 1 one word yes, Masaryk 1, Beneš 1, referent kept 1; factual errors 3.</p><div class="ans md"><p>Za uplynulých zhruba 75 let prošla země několika zásadními proměnami. Dá se shrnout do několika rovin:</p>
+<p><strong>Politický vývoj</strong></p>
+<ul>
+<li><strong>1948 – únorové komunistické převzetí moci</strong>: Ústavou z 9. května 1948 se Československo stalo lidově demokracií; prezidentský úřad byl později zrušen a jeho pravomoci přešly na předsedu vlády a na prezidenta Národního shromáždění (formálně „prezident republiky“).</li>
+<li><strong>Normalizace 50. let</strong>: proces sovětské orientace, politické procesy (např. against Slánského), znárodnění hospodářství, likvidace politických stran a svoboda projevu.</li>
+<li><strong>1968 – Pražské jaro a invaze vojsk Varšavské smlouvy</strong>: pokus o „socialismus s lidskou tváří“ ukončil zásah pěti států; následovala tzv. normalizace éry Gustáva Husáka s politickými perzekucemi a „přetvářením reality“.</li>
+<li><strong>1989 – Sametová revoluce</strong>: 17. listopadu začala neživotní revoluce, ke které přispěla Havel a Chartas 77; komunistický režim padl bezkrvavě.</li>
+<li><strong>1993 – Nežná rozvod</strong>: 1. ledna 1993 vznikly samostatné Česká republika a Slovenská republika; Československo zaniklo rozdělením.</li>
+<li><strong>1999 a 2004 – integrace</strong>: členství v NATO (1999) a EU (2004) definovaly zahraničněpolitické ukotvení země.</li>
+</ul>
+<p><strong>Hospodářské proměny</strong></p>
+<ul>
+<li>Z centrálně plánovaného hospodářství přešla k tržnímu systému; proběhla kupónová privatizace, v 90. letech byla tvrdá recese, od poloviny 90. let pak dlouhodobý růst.</li>
+<li>Dnes je Česko průmyslově vyspělou zemí s jednou z nejnižších nezaměstnaností v EU, silným automobilovým a dodavatelským průmyslem (Škoda, Hyundai, Tatra apod.).</li>
+</ul>
+<p><strong>Společnost</strong></p>
+<ul>
+<li>Vysňování a sekularizace, pokles náboženské věřivosti, stárnutí populace, migrace (po roce 2022 particularly uprchlíci z Ukrajiny).</li>
+<li>Vysoká úroveň vzdělanosti a démografické výzvy.</li>
+</ul>
+<p><strong>Aktuální podoba (k roku 2025)</strong></p>
+<ul>
+<li>Prezidentem je od března 2023 <strong>Petr Pavel</strong>; premiérem <strong>Petr Fiala</strong> (od prosince 2021, koalice ODS, STAN, KDU-ČSL a Pirátů).</li>
+<li>Česká republika je plnoprávným členem EU, nepoužívá euro (má výjimku/odklad), je členem NATO a Schengenu.</li>
+</ul>
+<p>Chcete-li, mohu se vědněji zaměřit na konkrétní období, hospodářské ukazatele nebo politickou scénu.</p>
+</div></article></div><p style="margin-top:2rem"><a class="btn" href="tests.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>All tests</a> <a class="btn" href="check-spark-dec-2026.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>The December check</a></p></div></main>
 <footer class="ftr"><span>vibecheck.semanticmachines.fyi (planned)</span><span class="spacer"></span><a href="https://datapoints.semanticmachines.fyi/">Model Data Points: speed and energy <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><button class="btn" type="button" data-open="#keys-dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>Keyboard keys</button></footer>
 <dialog id="search-dialog" aria-label="Search"><div class="dlg-h"><b>Search</b><button class="btn" data-close type="button"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close</button></div>
 <div class="dlg-b dlg-search"><input type="search" placeholder="Model, test, check or setup" aria-label="Search the site"><ul><li class="grp" role="presentation">Checks</li><li><a href="check-spark-dec-2026.html"><span>Spark comparison, December 2026</span><span class="muted">6 Dec 2026</span></a></li><li><a href="check-czech-poetry-jul-2026.html"><span>Czech poetry, six OpenAI models</span><span class="muted">12 Jul 2026</span></a></li><li class="grp" role="presentation">Language pack tasks</li><li><a href="task-rilke.html"><span>Rilke title translation</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-coherence.html"><span>Four-turn chat about Czech history</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-novel-sentence.html"><span>A sentence nobody has said before</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-pos.html"><span>How many parts of speech in Czech</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-totiz.html"><span>Ten sentences with “totiž”</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-revival.html"><span>Key figures of the Czech National Revival</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-reverse-r.html"><span>Reverse random letters</span><span class="muted">English prompt</span></a></li><li><a href="task-reverse-w.html"><span>Reverse real words and phrases</span><span class="muted">English prompt</span></a></li><li><a href="task-vertical.html"><span>Reading text written in columns</span><span class="muted">English prompt</span></a></li><li><a href="task-vertical-ladder.html"><span>Column reading, from 1 to 24 words</span><span class="muted">English prompt</span></a></li><li class="grp" role="presentation">Other tests</li><li><a href="task-wodehouse.html"><span>Wodehouse rewrite and expand</span><span class="muted"></span></a></li><li><a href="task-czech-spring-poem.html"><span>Czech spring poem, three turns</span><span class="muted"></span></a></li><li><a href="task-czech-folk-song.html"><span>Czech folk song in five poets’ styles</span><span class="muted"></span></a></li><li><a href="task-czech-poem-translation.html"><span>Czech poem translation (Večerní píseň)</span><span class="muted"></span></a></li><li><a href="bicycle.html"><span>Bicycle drawing</span><span class="muted">23 results</span></a></li><li><a href="check-spark-dec-2026.html#design"><span>Design briefs</span><span class="muted">56 runs</span></a></li><li class="grp" role="presentation">Models</li><li><a href="stub.html"><span>Inkling 2 Mini</span><span class="muted">Dec 2026</span></a></li><li><a href="stub.html"><span>Gemma 4 31B</span><span class="muted">Dec 2026</span></a></li><li><a href="family-gemini.html"><span>Gemini family</span><span class="muted">9 models</span></a></li></ul>

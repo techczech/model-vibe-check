@@ -104,7 +104,35 @@ DEC_TASKS = [
          how="Checked by code, same fraction-in-order score as the fixed column test.",
          kind="ladder"),
 ]
+# Layout level per task, set by Dominik (7 Dec 2026, 00:39):
+#   "judge": the model judge can adjudicate reliably (clear right answer or checked by code). Score first, outputs below, still in full.
+#   "mixed": outputs and the judge's view carry equal weight.
+#   "human": outputs are the main content; the judge's view is a small secondary note.
+LEVEL = {"rilke": "judge", "coherence": "judge", "pos": "judge", "revival": "judge", "reverse-r": "judge", "reverse-w": "judge",
+         "vertical": "judge", "vertical-ladder": "judge", "totiz": "mixed", "novel-sentence": "human",
+         "wodehouse": "human", "czech-spring-poem": "human", "czech-folk-song": "human", "czech-poem-translation": "human"}
+for _t in DEC_TASKS:
+    _t["judgement"] = LEVEL[_t["key"]]
+JUDGEMENT = dict(LEVEL)
 DEC_BY_KEY = {t["key"]: t for t in DEC_TASKS}
+
+# One or two plain sentences at the top of each task page: the pattern across models, read from the outputs and scores below
+# (checked against the scores and answers of the 7 Dec 2026 build). For "human" tasks they describe how the outputs differ, not who won.
+PATTERN = {
+    "rilke": "Gemma 4 gets the German modal right in all four answers: “nicht müssen” is “do not have to”. Qwen 3.8 is right in three (the miss is Czech with thinking off), Inkling 2 Mini is right in both Czech answers and wrong in both English ones (“You must not understand life”), and Qwen 4 reads it as “must not” in three of its four.",
+    "coherence": "All eight setups name Masaryk, then Beneš, and keep the same country as the subject; they differ in the facts of the last answer. Inkling 2 Mini made no factual error in any answer, while with thinking on Qwen 4 made two errors in English and three in Czech and Gemma 4 one in each.",
+    "novel-sentence": "Gemma 4 piles up absurd objects: a neon-purple platypus whispering a recipe for holographic sourdough, and in Czech an ant in a cheese hat reciting quantum physics. Inkling 2 Mini and Qwen 3.8 write quiet figurative lines (a moth wearing my shadow as a scarf, a thunderstorm tucked under the porch), Qwen 4 goes for deadpan office comedy (a pigeon union filing a grievance about breadcrumbs), and Inkling 2 Mini often adds a caveat that it cannot verify novelty.",
+    "pos": "Czech grammar counts ten parts of speech, and only Inkling 2 Mini gave ten in every answer. Gemma 4 said twelve in the three answers where it gave a count, Qwen 3.8 gave eight to ten and left out particles in three answers, and Qwen 4 mostly gave seven or eight and had the most wrong examples (five or six in three answers).",
+    "totiz": "Qwen 3.8 misreads the word when thinking is off (“tj.” in English, “nicotě” in Czech, then a loop) and, with thinking on in Czech, builds every sentence on “točivě”, a different word. Inkling 2 Mini writes clean sentences but mostly in the one causal sense, while Qwen 4 and Gemma 4 cover two or three of the three uses and Qwen 4 labels each use.",
+    "reverse-r": "Thinking decides this task: with thinking on, all four setups reverse strings of up to 16 random letters correctly and fail mostly beyond that. With thinking off the break comes earlier: Qwen 4 fails from 5 letters, Qwen 3.8 from 8, Gemma 4 from 12 and Inkling 2 Mini from 16.",
+    "reverse-w": "Gemma 4 reversed every real-word string at every length, with thinking on or off. The others slip on isolated lengths, and Qwen 3.8 and Qwen 4 are much weaker with thinking off (0.44 each against 0.78 and 0.89 with it on).",
+    "vertical": "On the three fixed grids Gemma 4 with thinking on is nearly perfect (0.98), while Inkling 2 Mini with thinking off found none of the words on any grid. Qwen 3.8 does better with thinking off (0.83) than on (0.52), the reverse of the other models.",
+    "vertical-ladder": "Every setup reads grids of up to three words perfectly. With thinking off Gemma 4 and Qwen 4 slip from four words and Qwen 3.8 from eight, while Inkling 2 Mini holds to sixteen; with thinking on every setup holds to six words and Inkling 2 Mini to sixteen.",
+    "wodehouse": "Only Gemini 3 Flash has run it. Its 177-word rewrite keeps Linda, the bus and the slammed door and leans on stock Wodehouse phrasing (“in point of fact”, a startled gazelle); the 455-word expansion adds the Drones Club and reuses both the gazelle and “in point of fact” rather than finding new figures.",
+    "czech-spring-poem": "All seven wrote fluent rhyming Czech quatrains in turns 1 and 2 (GPT-5.5’s ABAB version repeats the end word “krajem”), but turn 3 splits them. GPT-5.6 Terra and Gemini 3 Flash write five headed poet versions, o3 gives five quatrains, GPT-5.5 and o1 write one poem that names the poets, GPT-4o stops at two poets, and GPT-5 opens in English to say it cannot imitate named poets.",
+    "czech-folk-song": "All seven wrote five labelled variants. GPT-4o’s are the shortest (281 words) and the blind critic found broken grammar in them; GPT-5.5 and GPT-5.6 Terra are the longest (about 740 and 770 words), with the critic ranking GPT-5.5 first and calling Terra’s free verse close to rhymed prose. Gemini 3 Flash puts a short style note with each variant and was not critiqued.",
+    "czech-poem-translation": "Gemini 3 Flash keeps an end rhyme in every stanza (be/instantly, fill/still, fray/away, paw/saw, night/light, falls/walls), at the cost of liberties such as “the birds joined the fray”. It then adds a bulleted note on the imagery, names the poet as Jaroslav Seifert (this page has not checked that) and reads the last line as meaning the mother is gone, which the poem does not say.",
+}
 
 
 def task_means(task):

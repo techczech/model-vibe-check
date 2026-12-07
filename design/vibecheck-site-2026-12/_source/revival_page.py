@@ -1,4 +1,5 @@
 """Render the Revival profiles and the matched English comparison for round 3."""
+import md
 from html import escape as E
 
 import data_e as X
@@ -73,30 +74,8 @@ def profile_table(item):
 
 
 def full_answer(text, lang):
-    # Render the simple Markdown used in the matched pair, with all source text escaped.
-    import re
-
-    def inline(value):
-        value = E(value)
-        value = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", value)
-        return re.sub(r"\*([^*]+?)\*", r"<em>\1</em>", value)
-
-    blocks = []
-    lines = []
-    for line in text.splitlines():
-        if line.startswith("- ") or line.lstrip().startswith("- "):
-            lines.append(f'<li>{inline(line.strip()[2:])}</li>')
-            continue
-        if lines:
-            blocks.append(f'<ul>{"".join(lines)}</ul>')
-            lines.clear()
-        if line.startswith("### "):
-            blocks.append(f'<h4>{inline(line[4:])}</h4>')
-        elif line.strip():
-            blocks.append(f'<p>{inline(line)}</p>')
-    if lines:
-        blocks.append(f'<ul>{"".join(lines)}</ul>')
-    return f'<div class="ans" style="white-space:normal" lang="{lang}">{"".join(blocks)}</div>'
+    # Outputs are rendered as Markdown at build time (md.py: sanitised, think blocks removed) and shown in full.
+    return md.block(text, lang)
 
 
 def compare_card(row, name, label):
@@ -140,7 +119,7 @@ def evidence_card(row, k, lang):
             f'<p>{E(summary(row))}</p><p>{row["verified_count"]} verified / {row["names_given"]} given = {raw:.0%}. '
             f'Penalty {penalty} percentage points. Earlier score {row["earlier_score"]:.2f}.</p>'
             f'{errors}<details class="full"><summary>Sources and both judges’ ratings</summary>{offlist}{gaps}{judges}</details>'
-            f'<details class="full"><summary>Read the answer</summary><div class="ans" lang="{lang}">{E(row["answer"])}</div></details></article>')
+            f'{md.block(row["answer"], lang)}</article>')
 
 
 def body(task):

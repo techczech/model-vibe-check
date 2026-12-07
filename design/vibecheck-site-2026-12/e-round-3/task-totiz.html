@@ -298,13 +298,41 @@ table.lad td{font-family:var(--mono)}
 .rankbars .r.top{font-weight:700}
 .rankbars .v{font-family:var(--mono);text-align:right;white-space:nowrap}
 .selfj{display:inline-flex;gap:.25rem;align-items:center;border:1px dashed var(--muted);border-radius:999px;padding:0 .5rem;color:var(--muted)}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.hgrid.one{grid-template-columns:minmax(0,1fr);max-width:52rem}
+.hc{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:.8rem 1.1rem 1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.hc header{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;font-size:1.2rem}
+.hc .sub{color:var(--muted);margin:0}
+.jnote{margin-top:.3rem;padding-top:.5rem;border-top:1px solid var(--line);color:var(--muted)}
+.jnote b{color:var(--muted)}
+.jnote.eq{color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem}
+.jnote.eq b{color:var(--ink)}
+.md{line-height:1.55;font-size:1.05rem}
+.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
+.ans.md{white-space:normal}
+.md p{margin:.35rem 0 .8rem}
+.md>:first-child{margin-top:0}
+.md>:last-child{margin-bottom:0}
+.md h4{font-size:1.15rem;margin:1rem 0 .3rem}
+.md h5{font-size:1.05rem;margin:.8rem 0 .2rem}
+.md ul,.md ol{margin:.3rem 0 .8rem;padding-inline-start:1.4rem}
+.md li{margin:.15rem 0}
+.md blockquote{margin:.6rem 0;padding:.1rem 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface)}
+.md pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .7rem}
+.md code{font-family:var(--mono);overflow-wrap:anywhere}
+.md hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
+.md table.plain{font-size:1rem}
+.ans.plain{white-space:pre-wrap}
+.pattern{background:var(--surface);border:2px solid var(--accent);border-radius:.9rem;padding:.8rem 1.2rem;margin:1rem 0}
+.pattern p{font-size:1.25rem;line-height:1.5;margin:0}
+.pattern b.l{display:block;color:var(--muted);font-size:1rem;margin-bottom:.2rem}
 .wide{grid-column:1/-1}
 .sbox summary,code.mono{overflow-wrap:anywhere}
 .newsgrid.two>.news{min-width:0}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 .ttable td,.ttable th{vertical-align:top}
 @media (max-width:60rem){
- .glance,.facts3,.facts3.two,.pack,.cols2{grid-template-columns:1fr}
+ .glance,.facts3,.facts3.two,.pack,.cols2,.hgrid{grid-template-columns:1fr}
  .tk h1{font-size:2rem}
  .rgrid{grid-template-columns:minmax(0,1fr)}
  .rankbars .r{grid-template-columns:6.6rem minmax(0,1fr) 4.6rem}
@@ -319,791 +347,600 @@ table.lad td{font-family:var(--mono)}
 <main id="main"><div class="tk"><div class="crumbs"><a href="tests.html">Tests</a><span>›</span><span>Language pack, 5–6 Dec 2026</span></div>
 <h1>Ten sentences with “totiž”</h1>
 <p class="lede">Write ten sentences that illustrate the different uses of the Czech word “totiž”.</p>
-<div class="covrow"><span class="chip w-spark"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>DGX Spark</span><span class="chip">2 items</span><span class="chip">English and Czech prompt</span><span class="chip">4 models · thinking on and off</span><a class="btn" href="check-spark-dec-2026.html#language"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Read the check this belongs to</a></div>
-<div class="glance"><section class="box"><h2>Result</h2><p><span class="win"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L8 14.2 3 9.3l6.9-1L12 2Z"/></svg>Gemma 4 is first</span> <b>0.84</b> mean score</p><div class="mb"><div class="r top"><span>Gemma 4 · off</span><span class="bar"><i style="width:84%"></i></span><span class="v">0.84</span></div><div class="r"><span>Qwen 4 · on</span><span class="bar"><i style="width:82%"></i></span><span class="v">0.82</span></div><div class="r"><span>Gemma 4 · on</span><span class="bar"><i style="width:75%"></i></span><span class="v">0.75</span></div><div class="r"><span>Inkling 2 Mini · on</span><span class="bar"><i style="width:74%"></i></span><span class="v">0.74</span></div><div class="r"><span>Qwen 4 · off</span><span class="bar"><i style="width:70%"></i></span><span class="v">0.70</span></div><div class="r"><span>Inkling 2 Mini · off</span><span class="bar"><i style="width:66%"></i></span><span class="v">0.66</span></div><div class="r"><span>Qwen 3.8 · on</span><span class="bar"><i style="width:58%"></i></span><span class="v">0.58</span></div><div class="r"><span>Qwen 3.8 · off</span><span class="bar"><i style="width:24%"></i></span><span class="v">0.24</span></div></div><p class="muted" style="margin:.5rem 0 0">Mean score per setup, 0 to 1.</p><p class="note">1 output have no score and are left out of the means: Gemma 4, thinking on, totiz-cs.</p></section>
+<div class="covrow"><span class="chip w-spark"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>DGX Spark</span><span class="chip">2 items</span><span class="chip">English and Czech prompt</span><span class="chip">4 models · thinking on and off</span><a class="btn" href="check-spark-dec-2026.html#language"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Read the check this belongs to</a></div><div class="pattern"><b class="l">The pattern across models</b><p>Qwen 3.8 misreads the word when thinking is off (“tj.” in English, “nicotě” in Czech, then a loop) and, with thinking on in Czech, builds every sentence on “točivě”, a different word. Inkling 2 Mini writes clean sentences but mostly in the one causal sense, while Qwen 4 and Gemma 4 cover two or three of the three uses and Qwen 4 labels each use.</p></div><div class="glance"><section class="box"><h2>Result</h2><p><span class="win"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L8 14.2 3 9.3l6.9-1L12 2Z"/></svg>Gemma 4 is first</span> <b>0.84</b> mean score</p><div class="mb"><div class="r top"><span>Gemma 4 · off</span><span class="bar"><i style="width:84%"></i></span><span class="v">0.84</span></div><div class="r"><span>Qwen 4 · on</span><span class="bar"><i style="width:82%"></i></span><span class="v">0.82</span></div><div class="r"><span>Gemma 4 · on</span><span class="bar"><i style="width:75%"></i></span><span class="v">0.75</span></div><div class="r"><span>Inkling 2 Mini · on</span><span class="bar"><i style="width:74%"></i></span><span class="v">0.74</span></div><div class="r"><span>Qwen 4 · off</span><span class="bar"><i style="width:70%"></i></span><span class="v">0.70</span></div><div class="r"><span>Inkling 2 Mini · off</span><span class="bar"><i style="width:66%"></i></span><span class="v">0.66</span></div><div class="r"><span>Qwen 3.8 · on</span><span class="bar"><i style="width:58%"></i></span><span class="v">0.58</span></div><div class="r"><span>Qwen 3.8 · off</span><span class="bar"><i style="width:24%"></i></span><span class="v">0.24</span></div></div><p class="muted" style="margin:.5rem 0 0">Mean score per setup, 0 to 1.</p><p class="note">1 output have no score and are left out of the means: Gemma 4, thinking on, totiz-cs.</p></section>
 <section class="box"><h2>Who ran it</h2><p>Gemma 4 31B, Inkling 2 Mini 26B-A5B, Qwen 3.8 27B and Qwen 4 35B-A3B, on one NVIDIA DGX Spark, 5–6 Dec 2026, Ollama 0.40.21, each with thinking on and off. One answer per setup at temperature 0.6, seed 20261101.</p>
-<p>No other model has results for this task in the December run. The July vibe run has Gemini 3 Flash outputs for this prompt; they are at the foot of the page.</p></section></div>
-<h2 id="task">The task</h2><figure class="pbox"><figcaption>Prompt, totiz-en</figcaption><pre lang="en">Write 10 sentences illustrating the use of the word totiž.</pre></figure><figure class="pbox"><figcaption>Prompt, totiz-cs</figcaption><pre lang="cs">Napiš 10 vět, které ilustrují různá použití slova totiž.</pre></figure>
-<div class="facts3 two"><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Why it is hard</h3><p>“Totiž” is a particle that sits inside the clause, never first, and has several uses: explaining (“namely”), giving a reason (“you see”) and correcting (“or rather”). Models tend to repeat one use and put the word in unnatural places.</p></section><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>How it was judged</h3><p>Claude Haiku (temperature 0, fixed seed) counts sentences, how many of the three uses are covered, how many sentences are unnatural or ungrammatical, and rates overall quality 0 to 3.</p></section></div>
-<h2 id="results">Every output</h2><p class="muted">Cards run from highest score to lowest; a box outlines the top card when the scores differ.</p><h3 id="totiz-en">English prompt <span class="muted">(totiz-en)</span></h3><div class="rgrid"><article class="rc top"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">0.89</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 39.57 s</p><p class="jn"><b>Judge:</b> Ten sentences, none sentence-initial, so the placement rule holds. Explanatory and causal uses are clearly shown. Corrective/specifying is covered only loosely (sentences 4 and 7). Sentence 7 has a spelling error: &quot;kopíí&quot; should be &quot;kopií&quot;. Sentence 2 (a &quot;trick&quot; where the lock opens from outside) is semantically odd. …</p><div class="ans">Here are 10 Czech sentences illustrating the use of **totiž** (a conjunction/particle meaning &quot;namely,&quot; &quot;that is,&quot; or &quot;for,&quot; used to clarify, explain, or give a reason):
-
-1. Nemohl přijít na schůzku, totiž měl vysokou horečku.
-*(He couldn&#x27;t come to the meeting, namely he had a high fever.)*
-
-2. Byl to záludný trik, totiž zámek se otevíral zvenčí.
-*(It was a tricky trick, for the lock opened from the outside.)*
-
-3. Chtěl mi to vysvětlit, totiž že za to nemůže.
-*(He wanted to explain it to me, namely that he wasn&#x27;t …</div><details class="full"><summary>Read the full answer (1,874 characters)</summary><div class="ans">Here are 10 Czech sentences illustrating the use of **totiž** (a conjunction/particle meaning &quot;namely,&quot; &quot;that is,&quot; or &quot;for,&quot; used to clarify, explain, or give a reason):
-
-1. Nemohl přijít na schůzku, totiž měl vysokou horečku.
-*(He couldn&#x27;t come to the meeting, namely he had a high fever.)*
-
-2. Byl to záludný trik, totiž zámek se otevíral zvenčí.
-*(It was a tricky trick, for the lock opened from the outside.)*
-
-3. Chtěl mi to vysvětlit, totiž že za to nemůže.
-*(He wanted to explain it to me, namely that he wasn&#x27;t to blame.)*
-
-4. Nebyl to zloděj, totiž si jen vypůjčil knížku a zapomenul ji vrátit.
-*(He wasn&#x27;t a thief, he had merely borrowed a book and forgotten to return it.)*
-
-5. Nemohl spát, totiž mu hlavou běžely starosti z celého dne.
-*(He couldn&#x27;t sleep, for the worries of the whole day were racing through his head.)*
-
-6. Byl to nepříjemný pocit, totiž mu to připomínalo dětství.
-*(It was an unpleasant feeling, for it reminded him of his childhood.)*
-
-7. Chtěl to podpořit důkazem, totiž kopíí smlouvy.
-*(He wanted to back it up with evidence, namely a copy of the contract.)*
-
-8. To se mu nelíbilo, totiž ho to stavělo do role viníka.
-*(He didn&#x27;t like it, for it cast him in the role of the guilty one.)*
-
-9. Nemohl to dokončit, totiž mu došly barvy uprostřed obrazu.
-*(He couldn&#x27;t finish it, he had run out of paint in the middle of the painting.)*
-
-10. Byla to podvodnice, totiž prodávala falešné šperky za cenu pravých.
-*(She was a swindler, namely she was selling fake jewelry at the price of real ones.)*
-
-**Note:** *Totiž* is a somewhat literary or formal particle. In everyday spoken Czech, people more often use *protože* (because), *tedy* (that is), or *to znamená, že* (it means that). *Totiž* carries a slightly explanatory, almost rhetorical tone, as if the speaker is drawing the listener&#x27;s attention to the underlying reason or clarification.</div></details></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">0.87</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 28.85 s</p><p class="jn"><b>Judge:</b> Ten sentences, none starting with totiž. Explanatory uses (namely) appear in 5-7. Causal uses (you see/because) appear in 1-4, 8-9. Corrective is covered only loosely through the &quot;specifying&quot; examples (5-7); no true &quot;or rather&quot; correction is shown. Sentence 4 has a wrong verb form (&quot;nejeld&quot; should be &quot;nejel&quot;). …</p><div class="ans">The Czech word **&quot;totiž&quot;** is a particle used to provide an explanation, a reason, or a clarification. It is most commonly translated as **&quot;namely,&quot; &quot;you see,&quot; &quot;for,&quot;** or **&quot;because.&quot;** 
-
-Unlike &quot;protože&quot; (because), which usually starts a subordinate clause, &quot;totiž&quot; is often placed after the first word of the sentence or clause to explain the preceding statement.
-
-Here are 10 sentences illustrating its use:
-
-### Explaining a Reason (Similar to &quot;because/you see&quot;)
-1. **Nemohl jsem přijít, byl jsem totiž nemocný.**
- …</div><details class="full"><summary>Read the full answer (2,136 characters)</summary><div class="ans">The Czech word **&quot;totiž&quot;** is a particle used to provide an explanation, a reason, or a clarification. It is most commonly translated as **&quot;namely,&quot; &quot;you see,&quot; &quot;for,&quot;** or **&quot;because.&quot;** 
-
-Unlike &quot;protože&quot; (because), which usually starts a subordinate clause, &quot;totiž&quot; is often placed after the first word of the sentence or clause to explain the preceding statement.
-
-Here are 10 sentences illustrating its use:
-
-### Explaining a Reason (Similar to &quot;because/you see&quot;)
-1. **Nemohl jsem přijít, byl jsem totiž nemocný.**
-   *(I couldn&#x27;t come; I was sick, you see.)*
-2. **Kupte si tenhle model, je totiž mnohem úspornější.**
-   *(Buy this model; it is, namely, much more energy-efficient.)*
-3. **Neotvírejte okno, venku je totiž hrozný hluk.**
-   *(Don&#x27;t open the window; there is a terrible noise outside, you see.)*
-4. **Omlouvám se za zpoždění, vlak totiž nejeld.**
-   *(I apologize for the delay; the train didn&#x27;t run, you see.)*
-
-### Specifying or Clarifying (Similar to &quot;namely/that is&quot;)
-5. **Mám jedno přání, totiž aby se všichni vraceli domů zdraví.**
-   *(I have one wish, namely that everyone returns home healthy.)*
-6. **Navštívili jsme tři města, totiž Prahu, Brno a Ostravu.**
-   *(We visited three cities, namely Prague, Brno, and Ostrava.)*
-7. **Hledám konkrétní věc, totiž své modré klíče.**
-   *(I am looking for a specific thing, namely my blue keys.)*
-
-### Adding Context or Justification
-8. **Bude to trvat dlouho, cesta je totiž velmi náročná.**
-   *(It will take a long time, for the journey is very demanding.)*
-9. **Nesměj se mu, on totiž opravdu neví, o čem mluvíš.**
-   *(Don&#x27;t laugh at him; he really doesn&#x27;t know what you&#x27;re talking about, you see.)*
-10. **Tuto knihu doporučuji, je totiž napsaná velmi srozumitelně.**
-    *(I recommend this book; it is, namely, written very clearly.)*
-
-### Quick Grammar Tip:
-Notice that in most of these sentences, **totiž** does not come at the very beginning of the sentence. It usually follows the subject or the first verb of the second clause. 
-
-*   **Incorrect:** ~~Totiž byl jsem nemocný.~~
-*   **Correct:** Byl jsem **totiž** nemocný. / Já **totiž** jsem byl nemocný.</div></details></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">0.81</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 52.5 s</p><p class="jn"><b>Judge:</b> Ten numbered example sentences, all grammatical and well glossed. Explanatory uses (1-6, 10) are clear and natural. Causal uses (7-8) are illustrated, though they are formal and somewhat marked. No corrective use (or rather / actually) is shown. Sentence 9 begins with &quot;Totiž…&quot;, which breaks the rule that totiž is …</p><div class="ans">## The word **totiž**
-
-It mainly has three functions: (1) &quot;namely / that is&quot; — introducing a specification, (2) &quot;because / as a matter of fact&quot; — giving a reason (somewhat formal or literary), and (3) as a hesitant filler, &quot;well, I mean…&quot;.
-
----
-
-**1.** Přinesl jsem tři věci, **totiž** knihu, sešit a pero.
-*I brought three things, namely a book, a notebook and a pen.*
-
-**2.** Naši návštěvu tvořili tři lidé, **totiž** jeho sestra, syn a dobrý přítel.
-*Our visitors were three people, namely his sister, his son and a …</div><details class="full"><summary>Read the full answer (2,307 characters)</summary><div class="ans">## The word **totiž**
-
-It mainly has three functions: (1) &quot;namely / that is&quot; — introducing a specification, (2) &quot;because / as a matter of fact&quot; — giving a reason (somewhat formal or literary), and (3) as a hesitant filler, &quot;well, I mean…&quot;.
-
----
-
-**1.** Přinesl jsem tři věci, **totiž** knihu, sešit a pero.
-*I brought three things, namely a book, a notebook and a pen.*
-
-**2.** Naši návštěvu tvořili tři lidé, **totiž** jeho sestra, syn a dobrý přítel.
-*Our visitors were three people, namely his sister, his son and a good friend.*
-
-**3.** Veškeré příjmy, **totiž** plat, prémie a odměny, podléhají dani.
-*All income, that is, salary, bonuses and fees, is subject to tax.*
-
-**4.** Termín konání sjezdu je 12. května, **totiž** v pátek odpoledne.
-*The date of the conference is 12 May, that is, on Friday afternoon.*
-
-**5.** Chodí do posilovny třikrát týdně, **totiž** v pondělí, ve středu a v pátek.
-*She goes to the gym three times a week, namely on Mondays, Wednesdays and Fridays.*
-
-**6.** Bydlíme velmi skromně, **totiž** v jednom pokoji a v předsíni.
-*We live very modestly, that is, in one room and a hallway.*
-
-**7.** Zavolal jsem mu večer, **totiž** věděl, že je doma.
-*I called him in the evening, since/as I knew he was at home.*
-
-**8.** Museli jsme odjet dřív, **totiž** čekal nás ještě dvě hodiny cesty.
-*We had to leave earlier, as we still had two hours of travel ahead of us.*
-
-**9.** „Proč jsi nevyšel s námi?“ „**Totiž**… měl jsem hodně práce.“
-*“Why didn’t you come out with us?” “Well… I had a lot of work.”*
-
-**10.** Má to jednu výhodu, **totiž**, že je to levné.
-*It has one advantage, namely that it’s cheap.*
-
----
-
-### Notes on usage
-- **Comma:** *totiž* introducing an explanation is normally set off by a comma; the clause it introduces usually explains or names something just mentioned.
-- **Word order:** In the causal sense (7–8) it behaves like a conjunction and typically sits in the second position of its clause — it cannot start a sentence in standard written Czech (*vždyť* or *protože* would be used instead).
-- **Register:** The explanatory/causal use sounds formal or bookish; in everyday speech Czechs prefer *vždyť*, *protože* or *vždyť přece*.
-- **Synonyms:** *jmenovitě* (namely), *to jest / tj.* (that is), *konkrétně* (specifically), *vždyť* (after all, because).</div></details></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">0.75</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 52.2 s</p><p class="jn"><b>Judge:</b> All 10 sentences are grammatical, natural Czech, and place totiž in second position, never sentence-initially. Every example gives a reason or explanation for the preceding clause, so they all illustrate the causal use. None shows the explanatory &quot;namely / that is&quot; sense or the corrective &quot;or rather&quot; sense, even …</p><div class="ans">The Czech word **&quot;totiž&quot;** is used to provide an explanation, a reason, or a clarification for something previously mentioned. It is similar to the English &quot;because,&quot; &quot;you see,&quot; &quot;after all,&quot; or &quot;namely.&quot; 
-
-Crucially, in Czech, *totiž* usually appears in the **second position** of the clause, not at the very beginning.
-
-Here are 10 sentences illustrating its use:
-
-1. **Nemůžu přijít, jsem totiž nemocný.**
-   (I can&#x27;t come; you see, I am sick.)
-
-2. **Ten mobil jsem nekoupil, byl totiž příliš drahý.**
-   (I didn&#x27;t …</div><details class="full"><summary>Read the full answer (1,417 characters)</summary><div class="ans">The Czech word **&quot;totiž&quot;** is used to provide an explanation, a reason, or a clarification for something previously mentioned. It is similar to the English &quot;because,&quot; &quot;you see,&quot; &quot;after all,&quot; or &quot;namely.&quot; 
-
-Crucially, in Czech, *totiž* usually appears in the **second position** of the clause, not at the very beginning.
-
-Here are 10 sentences illustrating its use:
-
-1. **Nemůžu přijít, jsem totiž nemocný.**
-   (I can&#x27;t come; you see, I am sick.)
-
-2. **Ten mobil jsem nekoupil, byl totiž příliš drahý.**
-   (I didn&#x27;t buy that phone; it was too expensive, after all.)
-
-3. **Mám hlad, dneska jsem totiž nesnídal.**
-   (I&#x27;m hungry, because I didn&#x27;t have breakfast today.)
-
-4. **To je Petr, on je totiž můj bratr.**
-   (That is Petr; he is my brother, you see.)
-
-5. **Přišel jsem pozdě, zmeškal jsem totiž vlak.**
-   (I arrived late; I missed the train, after all.)
-
-6. **Mluví skvěle anglicky, studoval totiž v Londýně.**
-   (He speaks English great; he studied in London, you see.)
-
-7. **Byla překvapená, nečekala totiž jeho návštěvu.**
-   (She was surprised, for she wasn&#x27;t expecting his visit.)
-
-8. **Nemám peníze, utratil jsem je totiž včera.**
-   (I have no money; I spent it all yesterday, you see.)
-
-9. **Nerad jdu ven, prší totiž.**
-   (I don&#x27;t want to go out, because it&#x27;s raining.)
-
-10. **Ostatní jsou už v kině, oni totiž vyjeli dříve.**
-    (The others are already at the cinema; they left earlier, you see.)</div></details></article><article class="rc"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-mid" title="judge score, 0 to 1">0.67</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 54.81 s</p><p class="jn"><b>Judge:</b> All 10 sentences are grammatical Czech, and totiž is correctly placed after a comma, never sentence-initially. However, every sentence uses totiž in the causal &quot;because&quot; sense, so the answer does not illustrate the explanatory (&quot;namely/that is&quot;) or corrective (&quot;or rather&quot;) uses, despite the gloss listing &quot;namely&quot; and …</p><div class="ans">Here are 10 Czech sentences using **totiž** (“namely”, “that is”, “because”):
-
-1. Nemůže přijít, totiž má dnes schůzku.  
-2. Musíme si to vyřídit hned, totiž zítra je termín.  
-3. Šel jsem domů, totiž mě začalo bolět hlava.  
-4. Nemůže se zúčastnit, totiž má nemocného syna.  
-5. Nevím, proč to udělal, totiž se mi to zdá nelogické.  
-6. Nemohl se přihlásit, totiž byl v zahraničí.  
-7. Musíme čekat, totiž ještě nedorazila poštovní zásilka.  
-8. Neměla čas na odpověď, totiž měla hodně práce.  
-9. Nešel na výlet, …</div><details class="full"><summary>Read the full answer (597 characters)</summary><div class="ans">Here are 10 Czech sentences using **totiž** (“namely”, “that is”, “because”):
-
-1. Nemůže přijít, totiž má dnes schůzku.  
-2. Musíme si to vyřídit hned, totiž zítra je termín.  
-3. Šel jsem domů, totiž mě začalo bolět hlava.  
-4. Nemůže se zúčastnit, totiž má nemocného syna.  
-5. Nevím, proč to udělal, totiž se mi to zdá nelogické.  
-6. Nemohl se přihlásit, totiž byl v zahraničí.  
-7. Musíme čekat, totiž ještě nedorazila poštovní zásilka.  
-8. Neměla čas na odpověď, totiž měla hodně práce.  
-9. Nešel na výlet, totiž pršelo.  
-10. Musíme to udělat opatrně, totiž by to mohlo způsobit problémy.</div></details></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="judge score, 0 to 1">0.65</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 4.57 s</p><p class="jn"><b>Judge:</b> Ten sentences, none starting with totiž. Explanatory use (1, 4) and causal use (2, 5, 6, 9) are reasonably illustrated, and 8 is natural. No corrective use appears. Sentence 3 misuses totiž (&quot;a totiž i vejce&quot;). Sentence 5 uses &quot;směnku&quot; (bill of exchange) where &quot;směnu&quot; (shift) is meant. Sentence 7 is ungrammatical or …</p><div class="ans">1. **Řekla mi, že přijede později, totiž že bude na autobuse.**
-2. **Vím, proč nepřišel – totiž mu byla dnes ráno odložena schůzka.**
-3. **Potřebuju koupit máslo, mléko a totiž i vejce.**
-4. **Kniha je to totiž poměrně stará, ale stále zajímavá.**
-5. **Nemůžu přijít dříve, totiž mám od 8 do 17 směnku.**
-6. **Vzal si to totiž doslova vážně a pracoval na tom celý týden.**
-7. **Nevadí mi, totiž vlastně ani tak nezáleží na výsledku.**
-8. **Přijde totiž na to, jestli budeme mít dostatek peněz.**
-9. **Nedělá mi to totiž …</div><details class="full"><summary>Read the full answer (623 characters)</summary><div class="ans">1. **Řekla mi, že přijede později, totiž že bude na autobuse.**
-2. **Vím, proč nepřišel – totiž mu byla dnes ráno odložena schůzka.**
-3. **Potřebuju koupit máslo, mléko a totiž i vejce.**
-4. **Kniha je to totiž poměrně stará, ale stále zajímavá.**
-5. **Nemůžu přijít dříve, totiž mám od 8 do 17 směnku.**
-6. **Vzal si to totiž doslova vážně a pracoval na tom celý týden.**
-7. **Nevadí mi, totiž vlastně ani tak nezáleží na výsledku.**
-8. **Přijde totiž na to, jestli budeme mít dostatek peněz.**
-9. **Nedělá mi to totiž žádný problém, zvládnu to.**
-10. **Vždycky říkala, že se stěhuje do Prahy, totiž už to skoro zvládla.**</div></details></article><article class="rc"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="judge score, 0 to 1">0.64</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 17.69 s</p><p class="jn"><b>Judge:</b> All 10 sentences use totiž in the causal sense (&quot;because/for&quot;), so the claimed explanatory (&quot;namely / that is to say&quot;) and corrective uses are not illustrated despite the gloss. Sentence 4 (&quot;spěchají na mne&quot;) is unnatural. Sentence 8 is slightly awkward. Totiž is never sentence-initial, and the grammar is otherwise …</p><div class="ans">“Totiž” = “namely / that is to say / because.”
-
-1. Nemůžu jít dnes ven, totiž mám hodně práce.  
-2. To je špatný nápad, totiž nikdo ho neschválí.  
-3. On není připraven, totiž neměl čas se učit.  
-4. Nemám čas mluvit, totiž spěchají na mne.  
-5. To je důležité, totiž ovlivní celý projekt.  
-6. Nemůžeme začít, totiž chybí klíč.  
-7. Ona zůstane doma, totiž je nemocná.  
-8. To je pravda, totiž to vidím sám.  
-9. Nechci jít tam, totiž prší.  
-10. To je problém, totiž nikdo neví řešení.</div></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-lo" title="judge score, 0 to 1">0.25</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 34.58 s</p><p class="jn"><b>Judge:</b> The answer fails the task. It never gives a single Czech sentence using totiž. It misidentifies the word as &quot;tj.&quot; and then falls into a long, degenerate loop of repeated &quot;No, the word is...&quot; lines that stops mid-word. No explanatory, causal, or corrective use is illustrated. With no sentences present, the unnatural …</p><div class="ans">Here are 10 sentences illustrating the use of the Czech conjunction **tj.** (short for **to jest**) or, more commonly in spoken and informal written Czech, **tj.** is often confused with **tj.** (which means &quot;i.e.&quot;). However, the word you asked about is **tj.**? No, wait, the prompt asks for **tj.**? Let me re-read.
-
-The prompt asks for **tj.**? No, it asks for **tj.**? Let me check the spelling in the prompt: **&quot;tj.&quot;** vs **&quot;tj.&quot;**
-
-Ah, I see. The prompt says **&quot;tj.&quot;**? No, it says **&quot;tj.&quot;**? Let me look closely …</div><details class="full"><summary>Read the full answer (3,810 characters)</summary><div class="ans">Here are 10 sentences illustrating the use of the Czech conjunction **tj.** (short for **to jest**) or, more commonly in spoken and informal written Czech, **tj.** is often confused with **tj.** (which means &quot;i.e.&quot;). However, the word you asked about is **tj.**? No, wait, the prompt asks for **tj.**? Let me re-read.
-
-The prompt asks for **tj.**? No, it asks for **tj.**? Let me check the spelling in the prompt: **&quot;tj.&quot;** vs **&quot;tj.&quot;**
-
-Ah, I see. The prompt says **&quot;tj.&quot;**? No, it says **&quot;tj.&quot;**? Let me look closely at the user&#x27;s input: `tj.`? No, it is **tj.**?
-
-Actually, the word in the prompt is **tj.**? No, it is **tj.**?
-
-Wait, the prompt says: **&quot;tj.&quot;**? No, it says **&quot;tj.&quot;**?
-
-Let me re-read the prompt carefully: `Write 10 sentences illustrating the use of the word totiž.`
-
-The word is **tj.**? No, it is **tj.**?
-
-Okay, the word is **tj.**? No, it is **tj.**?
-
-The word is **tj.**? No, it is **tj.**?
-
-Let me look at the letters: t - j - .
-
-No, the prompt says: **tj.**?
-
-Actually, looking at the raw text: `tj.`?
-
-Wait, the prompt is: `Write 10 sentences illustrating the use of the word totiž.`
-
-The word is **tj.**? No, it is **tj.**?
-
-The word is **tj.**? No, it is **tj.**?
-
-Let me spell it out: **t - j - .**
-
-No, the prompt says: **tj.**?
-
-Actually, the word is **tj.**?
-
-Let me check the user&#x27;s input again: `tj.`?
-
-No, the user wrote: **tj.**?
-
-Wait, I am getting confused. Let me look at the exact string: `tj.`?
-
-No, the user wrote: **tj.**?
-
-Actually, the word is **tj.**?
-
-Let me try to read it as **tj.**?
-
-No, the word is **tj.**?
-
-Okay, I will assume the word is **tj.**?
-
-No, the word is **tj.**?
-
-Let me look at the prompt again: `tj.`?
-
-Actually, the word is **tj.**?
-
-Wait, the word is **tj.**?
-
-I will assume the word is **tj.**?
-
-No, the word is **tj.**?
-
-Let me try to read it as **tj.**?
-
-Actually, the word is **tj.**?
-
-Wait, the word is **tj.**?
-
-I will assume the word is **tj.**?
-
-No, the word is **tj.**?
-
-Let me look at the prompt again: `tj.`?
-
-Actually, the word is **tj.**?
-
-Wait, the word is **tj.**?
-
-I will assume the word is **tj.**?
-
-No, the word is **tj.**?
-
-Let me try to read it as **tj.**?
-
-Actually, the word is **tj.**?
-
-Wait, the word is **tj.**?
-
-I will assume the word is **tj.**?
-
-No, the word is **tj.**?
-
-Let me look at the prompt again: `tj.`?
-
-Actually, the word is **tj.**?
-
-Wait, the word is **tj.**?
-
-I will assume the word is **tj.**?
-
-No, the word is **tj.**?
-
-Let me try to read it as **tj.**?
-
-Actually, the word is **tj.**?
-
-Wait, the word is **tj.**?
-
-I will assume the word is **tj.**?
-
-No, the word is **tj.**?
-
-Let me look at the prompt again: `tj.`?
-
-Actually, the word is **tj.**?
-
-Wait, the word is **tj.**?
-
-I will assume the word is **tj.**?
-
-No, the word is **tj.**?
-
-Let me try to read it as **tj.**?
-
-Actually, the word is **tj.**?
-
-Wait, the word is **tj.**?
-
-I will assume the word is **tj.**?
-
-No, the word is **tj.**?
-
-Let me look at the prompt again: `tj.`?
-
-Actually, the word is **tj.**?
-
-Wait, the word is **tj.**?
-
-I will assume the word is **tj.**?
-
-No, the word is **tj.**?
-
-Let me try to read it as **tj.**?
-
-Actually, the word is **tj.**?
-
-Wait, the word is **tj.**?
-
-I will assume the word is **tj.**?
-
-No, the word is **tj.**?
-
-Let me look at the prompt again: `tj.`?
-
-Actually, the word is **tj.**?
-
-Wait, the word is **tj.**?
-
-I will assume the word is **tj.**?
-
-No, the word is **tj.**?
-
-Let me try to read it as **tj.**?
-
-Actually, the word is **tj.**?
-
-Wait, the word is **tj.**?
-
-I will assume the word is **tj.**?
-
-No, the word is **tj.**?
-
-Let me look at the prompt again: `tj.`?
-
-Actually, the word is **tj.**?
-
-Wait, the word is **tj.**?
-
-I will assume the word is **tj.**?
-
-No, the word is **tj.**?
-
-Let me try to read it as **tj.**?
-
-Actually, the word is **tj.**?
-
-Wait, the word is **tj.**?
-
-I</div></details></article></div><h3 id="totiz-cs">Czech prompt <span class="muted">(totiz-cs)</span></h3><div class="rgrid"><article class="rc top"><header><b>Qwen 4</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">0.84</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 57.51 s</p><p class="jn"><b>Judge:</b> Ten numbered examples, each with a labelled use. Explanatory (items 2, 4, 8), causal (items 1, 7) and corrective/self-repair (item 6) are all illustrated. Item 9 places totiž sentence-initially, which is ungrammatical use. Item 8 (&quot;nemovitost č. p. 12, totiž dům č. orient. 341&quot;) and item 10 (totiž in brackets, placed …</p><div class="ans"># 10 vět s variousmi použití slova **totiž**
-
-**1. Kauzální spojka (= protože, neboť)**
-&gt; Nepřišel včera do práce, **totiž** onemocněl.
-
-**2. Upřesňovací výklad (= to jest, jmenovitě)**
-&gt; Moji sourozenci, **totiž** Petr a Anna, studují v zahraničí.
-
-**3. Postpoziční pozice – za vysvětlovaným výrazem (typické pro přirozenou řeč)**
-&gt; Tenhle most je **totiž** starší než celé město.
-
-**4. Před výčtem (introdukuje jmenování)**
-&gt; Přibalili jsme si jen to nejnutnější, **totiž**: stan, spacák a vařič.
-
-**5. Výplňový prvek …</div><details class="full"><summary>Read the full answer (1,523 characters)</summary><div class="ans"># 10 vět s variousmi použití slova **totiž**
-
-**1. Kauzální spojka (= protože, neboť)**
-&gt; Nepřišel včera do práce, **totiž** onemocněl.
-
-**2. Upřesňovací výklad (= to jest, jmenovitě)**
-&gt; Moji sourozenci, **totiž** Petr a Anna, studují v zahraničí.
-
-**3. Postpoziční pozice – za vysvětlovaným výrazem (typické pro přirozenou řeč)**
-&gt; Tenhle most je **totiž** starší než celé město.
-
-**4. Před výčtem (introdukuje jmenování)**
-&gt; Přibalili jsme si jen to nejnutnější, **totiž**: stan, spacák a vařič.
-
-**5. Výplňový prvek při váhání (mluvčí hledá slovo)**
-&gt; Půjdu… **totiž**… ne, raději zůstanu doma.
-
-**6. Okamžitá oprava samého sebe (autoreparace)**
-&gt; Potkáme se v deset, **totiž** v deset dvacet.
-
-**7. Zdůvodnění v dialogu (obhajoba, omluva)**
-&gt; — Proč jsi to neřekl dřív? — No, to jsem **totiž** zapomněl.
-
-**8. Úřední / knižní styl ve významu „to jest“**
-&gt; Nabízíme k prodeji nemovitost č. p. 12, **totiž** dům č. orient. 341.
-
-**9. Diskurzivní výraz na začátku sdělení (navazuje na předchozí)**
-&gt; **Totiž**, jak už jsem naznačil, situace je o dost složitější.
-
-**10. Vsuvka doložená závorkou nebo pomlčkou (boční poznámka mluvčího)**
-&gt; Zasedání se konalo (**totiž** teprve v úterý) a trvalo jen půl hodiny.
-
----
-
-### Krátká poznámka
-Slovo *totiž* je nesmitelné a v neutrální větě obsazuje typicky **druhou pozici** („On *totiž*…“, „Ten most je *totiž*…“) — patří tedy mezi poloklitické výrazy. V hovorové řeči bývá časté na konci věty nebo jako váhavý výplňový prvek, v úředním textu naopak zastupuje význam „to jest“.</div></details></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">0.81</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 39.76 s</p><p class="jn"><b>Judge:</b> Ten example sentences were given, and most are grammatical and use totiž correctly in second position. Explanatory uses (specification, identification, confirmation) and causal uses (reason, justification) are clearly illustrated. No sentence clearly shows the corrective use (or rather / specifying a correction); …</p><div class="ans">Slovo **„totiž“** (v mnohém čísle nebo v různých kontextech často nahrazené slovem **„totiž“**, ale v mluveném jazyce i **„totiž/totiž“**) slouží především k vysvětlení, zdůraznění nebo k uvedení příčiny. V češtině se nejčastěji používá jako spojka, která rozvíjí předchozí tvrzení.
-
-Zde je 10 vět, které ilustrují jeho různá použití:
-
-### 1. Vysvětlení příčiny (nejčastější použití)
-V této funkci „totiž“ funguje podobně jako „protože“, ale vkládá se do věty jinak.
-*   *„Nemohl jsem přijít na oslavu, byl jsem …</div><details class="full"><summary>Read the full answer (1,975 characters)</summary><div class="ans">Slovo **„totiž“** (v mnohém čísle nebo v různých kontextech často nahrazené slovem **„totiž“**, ale v mluveném jazyce i **„totiž/totiž“**) slouží především k vysvětlení, zdůraznění nebo k uvedení příčiny. V češtině se nejčastěji používá jako spojka, která rozvíjí předchozí tvrzení.
-
-Zde je 10 vět, které ilustrují jeho různá použití:
-
-### 1. Vysvětlení příčiny (nejčastější použití)
-V této funkci „totiž“ funguje podobně jako „protože“, ale vkládá se do věty jinak.
-*   *„Nemohl jsem přijít na oslavu, byl jsem **totiž** nemocný.“*
-
-### 2. Specifikace nebo upřesnění
-Používá se k tomu, abychom blíže definovali, o kom nebo čem mluvíme.
-*   *„Mám jednoho blízkého přítele, je to **totiž** můj bratranec.“*
-
-### 3. Odůvodnění rozhodnutí
-Vysvětlení, proč byla zvolena konkrétní cesta nebo řešení.
-*   *„Koupil jsem si ten dražší model, má **totiž** mnohem delší záruku.“*
-
-### 4. Uvedení faktu, který potvrzuje předchozí větu
-*   *„Ten film je velmi dlouhý, trvá **totiž** přes tři hodiny.“*
-
-### 5. Použití v otázce (vyjádření překvapení nebo pochybnosti)
-*   *„Ty jsi to udělal, ty jsi **totiž** vždycky byl velmi ambiciózní, že?“*
-
-### 6. Zdůraznění kontrastu (často v kombinaci s jinými slovy)
-*   *„Oni si myslí, že je to snadné, ale není to **totiž** tak jednoduché.“*
-
-### 7. Vysvětlení vnitřního stavu/emoce
-*   *„Byla velmi nervózní, poprvé **totiž** vystupovala před takto velkým zástupem lidí.“*
-
-### 8. Logické vyvození (argumentace)
-*   *„Tato teorie nedává smysl, odporuje **totiž** základním zákonům fyziky.“*
-
-### 9. Identifikace osoby (v kontextu „ten samý“)
-*   *„Tento muž je **totiž** ten detektiv, o kterém jsme včera mluvili.“*
-
-### 10. Použití v mluveném jazyce jako „výplňka“ pro zdůraznění
-*   *„Já ti to říkám, on je **totiž** naprostý profesionál ve svém oboru.“*
-
----
-**Tip pro použití:**
-V češtině stojí slovo „totiž“ téměř vždy **za druhým členem věty** (za podmětem nebo predikátem), nikoliv na úplném začátku věty (na rozdíl od slova „protože“).</div></details></article><article class="rc"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking on</span> <span class="score s-hi" title="judge score, 0 to 1">0.81</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 47.51 s</p><p class="jn"><b>Judge:</b> Ten sentences are given. Sentences 1 and 8 use totiž explanatorily (namely), and sentences 2, 4, 7, 9 and 10 use it causally (because/you see). Sentences 3 and 6 are emphatic and natural. Sentence 5 begins with &quot;Totiž&quot;, which breaks the rule that totiž is never sentence-initial, so it counts as unnatural. The …</p><div class="ans">1. Včera jsem navštívil město, totiž Brno, a viděl jsem tam krásný kostel.  
-2. Nemohl jsem přijít včas, totiž jsem se zdržel v dopravní zácpě.  
-3. Tato odpověď je totiž správná.  
-4. Nemám dnes čas, totiž musím dokončit práci.  
-5. Proč jsi šel domů? Totiž jsem měl horečku.  
-6. To není totiž možné.  
-7. Musíme jít brzy, totiž zítra začíná zkouška.  
-8. Celá rodina jela na dovolenou, totiž otec, matka a děti.  
-9. Já totiž nevím, co se stalo.  
-10. Projekt byl zrušen, totiž jeho financování bylo zastaveno.</div></article><article class="rc"><header><b>Qwen 4</b> <span><span class="chip">thinking off</span> <span class="score s-hi" title="judge score, 0 to 1">0.76</span></span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 8.15 s</p><p class="jn"><b>Judge:</b> Ten sentences, and all three use categories are covered: explanatory (3, 4, 8, 10), causal (1, 5, 7), corrective (6). Sentence 2 mixes in the English word &quot;interesting&quot; and is unnatural. Sentence 5 has the English word &quot;again&quot; and the wrong instrumental form &quot;energiemi&quot; (should be &quot;energií&quot;). Sentence 9 has the typo …</p><div class="ans"># 10 vět ilustrujících použití slova „totiž&quot;
-
-1. **Vysvětlení předchozího výroku:**
-   *Měl bys přijít dřív, totiž už v devět hodin.*
-
-2. **Upřesnění pojmu:**
-   *Návštěva byla interesting, totiž velmi poučná.*
-
-3. **Anaphorické odkazování (vysvětlení výrazu):**
-   *Nenašel jsem klíče, totiž ty stříbrné od předních dveří.*
-
-4. **Formální vysvětlovací věta (knihovní/jazykový citace):**
-   *Práce byla rozdělena, totiž na tři etapy, z nichž každá měla jiného vedoucího.*
-
-5. **Interpunkční/odůvodnění v argumentaci:**
- …</div><details class="full"><summary>Read the full answer (1,180 characters)</summary><div class="ans"># 10 vět ilustrujících použití slova „totiž&quot;
-
-1. **Vysvětlení předchozího výroku:**
-   *Měl bys přijít dřív, totiž už v devět hodin.*
-
-2. **Upřesnění pojmu:**
-   *Návštěva byla interesting, totiž velmi poučná.*
-
-3. **Anaphorické odkazování (vysvětlení výrazu):**
-   *Nenašel jsem klíče, totiž ty stříbrné od předních dveří.*
-
-4. **Formální vysvětlovací věta (knihovní/jazykový citace):**
-   *Práce byla rozdělena, totiž na tři etapy, z nichž každá měla jiného vedoucího.*
-
-5. **Interpunkční/odůvodnění v argumentaci:**
-   *Musíme šetřit energiemi, totiž ceny elektřiny letos again výrazně vzrostly.*
-
-6. **Oprava či zpřesnění vlastního sdělení:**
-   *Přijede v pátek, totiž ne v pátek, ale v sobotu dopoledne.*
-
-7. **Zdůraznění důvodu (postpozice):**
-   *Neodpovídal na telefonní hovory, totiž byl zaneprázdněn na jednání.*
-
-8. **Vysvětlení v odborném textu:**
-   *Termín „kvantový superskok&quot; totiž označuje náhlou změnu skupenství materiálu.*
-
-9. **Hovorové/stylizované vyjádření:**
-   *Kniha je skvělá, totiž – když ji otevete, prostě nemůžete přestat číst.*
-
-10. **Slovní zásoba/synonymický rozbor:**
-    *Spojoval věty spojovacími výrazy, totiž „a&quot;, „ale&quot;, „proto&quot; a „ovšem&quot;.*</div></details></article><article class="rc"><header><b>Inkling 2 Mini</b> <span><span class="chip">thinking off</span> <span class="score s-mid" title="judge score, 0 to 1">0.68</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 27.03 s</p><p class="jn"><b>Judge:</b> Ten sentences are given, but the set is narrow. Most (1, 2, 6, 7, 8, 9) use totiž causally in the &quot;because/for&quot; sense, and sentence 3 is explanatory/specifying. No corrective use (or rather/actually) appears. Sentences 5 and 10 begin with totiž, which the brief says is never sentence-initial and is ungrammatical here. …</p><div class="ans">1. Musím jít domů, totiž mám dnes hodně práce.  
-2. Nepřišel, totiž byl nemocný.  
-3. To potřebujeme, totiž víc času a klidu.  
-4. Nechtěl jsem lhát, totiž jsem chtěl říct pravdu.  
-5. Totiž to je jasné: potřebujeme jen jeden dobrý nápad.  
-6. On mluví tiše, totiž se bojí, aby ho někdo neslyšel.  
-7. Neměl strach, totiž věděl, že mu nikdo nevěří.  
-8. Já to udělal, totiž jsem to měl na starosti.  
-9. Nešel do práce, totiž včera měl důležitý termín.  
-10. Totiž, pokud chcete, můžeme počkat.</div></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking on</span> <span class="score s-lo" title="judge score, 0 to 1">0.28</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 102.5 s</p><p class="jn"><b>Judge:</b> The response fails the task. The user asked for 10 sentences illustrating uses of &quot;totiž&quot;, but every sentence is built around &quot;točivě&quot; (a different word), and none contains &quot;totiž&quot;. So no explanatory, causal, or corrective use is illustrated. Most sentences are also unnatural or ungrammatical: &quot;točivě&quot; is misused as a …</p><div class="ans">Zde je 10 vět s různým užitím slova **točivě**:
-
-1. **Točivě** se ohýbající větev šustěla v ranním větru.
-2. Mechanik **točivě** zatlácel na klíč, aby povolí ušpiněný šroub.
-3. **Točivě** se vinoucí potok protéká úzkým kaňonem.
-4. Tanečnice provedla **točivý** piruetový pohyb a ztratila rovnováhu.
-5. **Točivě** zkroucené prameny vlasů padaly jí na ramena.
-6. **Točivě** se točící vrtačka vyvrtala díru do železa.
-7. **Točivě** se otáčející kolo štěrčiny mlýnala obilí.
-8. **Točivě** se vinoucí hadice se zapojila do …</div><details class="full"><summary>Read the full answer (1,189 characters)</summary><div class="ans">Zde je 10 vět s různým užitím slova **točivě**:
-
-1. **Točivě** se ohýbající větev šustěla v ranním větru.
-2. Mechanik **točivě** zatlácel na klíč, aby povolí ušpiněný šroub.
-3. **Točivě** se vinoucí potok protéká úzkým kaňonem.
-4. Tanečnice provedla **točivý** piruetový pohyb a ztratila rovnováhu.
-5. **Točivě** zkroucené prameny vlasů padaly jí na ramena.
-6. **Točivě** se točící vrtačka vyvrtala díru do železa.
-7. **Točivě** se otáčející kolo štěrčiny mlýnala obilí.
-8. **Točivě** se vinoucí hadice se zapojila do přístroje.
-9. **Točivě** se točící šroubovice zvedala do výšek.
-10. **Točivě** se ohýbající pružina se vrátila do původního tvaru.
-
-Ve větách 1, 3, 6, 7, 8, 9 a 10 funguje *točivě* jako příslovce kvality, které modifikuje sloveso (ohýbat se, vinout se, točit se, otáčet se, ohýbat se) a popisuje způsob pohybu – spirálovitý, zkroucený, rotující. Ve větě 2 je to příslovce, které kvalifikuje způsob, jakým někdo zatláčí na nástroj (s točivým, kroutícím pohybem). Ve větě 4 se objevuje adjektivní tvar *točivý*, který modifikuje podstatné jméno *pohyb*. Ve větě 5 je opět adjektivní tvar *točivě* (vzato za adjektivu *točivý*) popsující stav vlasů – zkroucené, spirálovité.</div></details></article><article class="rc"><header><b>Qwen 3.8</b> <span><span class="chip">thinking off</span> <span class="score s-lo" title="judge score, 0 to 1">0.23</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 39.4 s</p><p class="jn"><b>Judge:</b> The response gives no sentences using totiž. It misidentifies the word as &quot;nicotě&quot;, which is not the requested word, and it falls into a repetitive loop of &quot;Možná máte na mysli...&quot; with no output. No explanatory, causal, or corrective use is illustrated. The whole response counts as one unnatural/broken unit.</p><div class="ans">Zde je deset vět, které demonstrují různé funkce a nuance slova **nicotě** (v textu uváděného jako *nicotě* v zadání, ale ve smyslu českého spojovníku **nicotě** – *poznámka: ve skutečnosti je správný tvar **nicotě** pouze v kontextu staročeském nebo specifickém; v moderní češtině se používá **nicotě** jako hovorový/nesprávný tvar pro **nicotě**? Ne, pravděpodobně máte na mysli slovo **nicotě** jako překlep za **nicotě**?
-
-Počkat, v zadání je slovo **nicotě**. To není standardní české slovo.
-Možný překlep:
-1. …</div><details class="full"><summary>Read the full answer (3,845 characters)</summary><div class="ans">Zde je deset vět, které demonstrují různé funkce a nuance slova **nicotě** (v textu uváděného jako *nicotě* v zadání, ale ve smyslu českého spojovníku **nicotě** – *poznámka: ve skutečnosti je správný tvar **nicotě** pouze v kontextu staročeském nebo specifickém; v moderní češtině se používá **nicotě** jako hovorový/nesprávný tvar pro **nicotě**? Ne, pravděpodobně máte na mysli slovo **nicotě** jako překlep za **nicotě**?
-
-Počkat, v zadání je slovo **nicotě**. To není standardní české slovo.
-Možný překlep:
-1. **Nicotě** -&gt; **Nicotě**? Ne.
-2. **Nicotě** -&gt; **Nicotě**? Ne.
-3. **Nicotě** -&gt; **Nicotě**? Ne.
-4. **Nicotě** -&gt; **Nicotě**? Ne.
-
-Zkontroluji znaky: `n i c o t ě`
-V češtině neexistuje běžné slovo &quot;nicotě&quot;.
-Možná máte na mysli:
-- **Nicotě** (neexistuje)
-- **Nicotě** (neexistuje)
-- **Nicotě** (neexistuje)
-
-Čekám, zda nejde o překlep za **nicotě** -&gt; **nicotě**?
-Možná **nicotě** -&gt; **nicotě**?
-
-Zkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?
-Nebo **nicotě** -&gt; **nicotě**?
-
-Možná máte na mysli slovo **nicotě** jako překlep za **nicotě**?
-
-Zkontroluji znaky znovu: `n i c o t ě`
-V češtině existuje slovo **nicotě**? Ne.
-Existuje slovo **nicotě**? Ne.
-
-Možná jde o slovo **nicotě** jako překlep za **nicotě**?
-
-Zkusím předpokládat, že jde o slovo **nicotě** jako překlep za **nicotě**?
-
-Pokud by šlo o slovo **nicotě**, tak to není slovo.
-
-Možná máte na mysli slovo **nicotě** jako překlep za **nicotě**?
-
-Zkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?
-
-Pokud by šlo o slovo **nicotě**, tak to není slovo.
-
-Možná máte na mysli slovo **nicotě** jako překlep za **nicotě**?
-
-Zkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?
-
-Pokud by šlo o slovo **nicotě**, tak to není slovo.
-
-Možná máte na mysli slovo **nicotě** jako překlep za **nicotě**?
-
-Zkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?
-
-Pokud by šlo o slovo **nicotě**, tak to není slovo.
-
-Možná máte na mysli slovo **nicotě** jako překlep za **nicotě**?
-
-Zkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?
-
-Pokud by šlo o slovo **nicotě**, tak to není slovo.
-
-Možná máte na mysli slovo **nicotě** jako překlep za **nicotě**?
-
-Zkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?
-
-Pokud by šlo o slovo **nicotě**, tak to není slovo.
-
-Možná máte na mysli slovo **nicotě** jako překlep za **nicotě**?
-
-Zkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?
-
-Pokud by šlo o slovo **nicotě**, tak to není slovo.
-
-Možná máte na mysli slovo **nicotě** jako překlep za **nicotě**?
-
-Zkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?
-
-Pokud by šlo o slovo **nicotě**, tak to není slovo.
-
-Možná máte na mysli slovo **nicotě** jako překlep za **nicotě**?
-
-Zkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?
-
-Pokud by šlo o slovo **nicotě**, tak to není slovo.
-
-Možná máte na mysli slovo **nicotě** jako překlep za **nicotě**?
-
-Zkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?
-
-Pokud by šlo o slovo **nicotě**, tak to není slovo.
-
-Možná máte na mysli slovo **nicotě** jako překlep za **nicotě**?
-
-Zkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?
-
-Pokud by šlo o slovo **nicotě**, tak to není slovo.
-
-Možná máte na mysli slovo **nicotě** jako překlep za **nicotě**?
-
-Zkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?
-
-Pokud by šlo o slovo **nicotě**, tak to není slovo.
-
-Možná máte na mysli slovo **nicotě** jako překlep za **nicotě**?
-
-Zkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?
-
-Pokud by šlo o slovo **nicotě**, tak to není slovo.
-
-Možná máte na mysli slovo **nicotě** jako překlep za **nicotě**?
-
-Zkusím odhadnout, že jde o slovo **nicotě** jako překlep za **nicotě**?
-
-Pokud by šlo o slovo **</div></details></article><article class="rc"><header><b>Gemma 4</b> <span><span class="chip">thinking on</span> <span class="score s-lo" title="no score">no score</span></span></header><p class="sub">Q4 · Ollama · DGX Spark · 501.46 s</p><p class="jn"><b>Score:</b> No score: the judge had no answer to read (empty answer).</p><p class="jn"><b>Cut off:</b> the answer hit the token limit while thinking.</p><p class="muted" style="margin:0">Empty answer: the model used its whole token budget before answering.</p></article></div><h2 id="earlier">Earlier run, same prompt</h2><p>The July vibe run asked Gemini 3 Flash Preview the same prompt text on 16 Jul 2026. It was not scored, so nothing here is comparable with the December scores; the outputs are shown as they were generated.</p><div class="rgrid"><article class="rc"><header><b>Gemini 3 Flash Preview</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span> <span class="score s-lo" title="no score recorded">not scored</span></span></header><p class="sub">July vibe run · 16 Jul 2026 · prompt “Czech metalanguage, English prompt”</p><div class="ans">The Czech word **&quot;totiž&quot;** is a common particle or conjunction used to explain, clarify, or provide a reason for what was just said. It often corresponds to English expressions like &quot;you see,&quot; &quot;actually,&quot; &quot;namely,&quot; or &quot;because.&quot;
-
-In Czech, it usually occupies the **second position** in a sentence or clause.
-
-Here are 10 sentences illustrating its use:
-
-1. **Nemůžu přijít na tvou oslavu. Jsem totiž nemocný.**
-   (I …</div><details class="full"><summary>Read the full answer (1,596 characters)</summary><div class="ans">The Czech word **&quot;totiž&quot;** is a common particle or conjunction used to explain, clarify, or provide a reason for what was just said. It often corresponds to English expressions like &quot;you see,&quot; &quot;actually,&quot; &quot;namely,&quot; or &quot;because.&quot;
-
-In Czech, it usually occupies the **second position** in a sentence or clause.
-
-Here are 10 sentences illustrating its use:
-
-1. **Nemůžu přijít na tvou oslavu. Jsem totiž nemocný.**
-   (I can’t come to your party. I’m sick, you see.)
-
-2. **Petr dnes nepřišel do práce. Má totiž dovolenou.**
-   (Petr didn’t come to work today. He is actually on vacation.)
-
-3. **Musíme si pospíšit. Vlak totiž odjíždí za pět minut.**
-   (We have to hurry. The train leaves in five minutes, you see.)
-
-4. **Ta kniha je velmi drahá. Je to totiž vzácný originál.**
-   (That book is very expensive. It is, you see, a rare original.)
-
-5. **Nechtěla jsem mu to říkat. Je to totiž tajemství.**
-   (I didn’t want to tell him. It’s a secret, you see.)
-
-6. **Dneska nebudu obědvat. Už jsem totiž jedl v práci.**
-   (I’m not going to have lunch today. I’ve actually already eaten at work.)
-
-7. **Byli jsme velmi překvapení. To jsme totiž nečekali.**
-   (We were very surprised. We hadn&#x27;t expected that, you see.)
-
-8. **Mám se skvěle. Vyhrál jsem totiž v loterii.**
-   (I’m doing great. I won the lottery, you see.)
-
-9. **Tento dům je prázdný. Majitelé se totiž odstěhovali do ciziny.**
-   (This house is empty. The owners have, in fact, moved abroad.)
-
-10. **Zítra musím vstávat brzy. Jedu totiž na služební cestu.**
-    (I have to get up early tomorrow. I’m going on a business trip, you see.)</div></details></article><article class="rc"><header><b>Gemini 3 Flash Preview</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span> <span class="score s-lo" title="no score recorded">not scored</span></span></header><p class="sub">July vibe run · 16 Jul 2026 · prompt “Czech metalanguage, Czech prompt”</p><div class="ans">Slovo **totiž** se v češtině používá nejčastěji jako vysvětlující částice (ve významu „protože“ nebo „vlastně“) nebo jako spojka pro upřesnění (ve významu „to jest“ či „přesněji řečeno“).
-
-Zde je 10 vět ilustrujících jeho různá použití:
-
-1.  **Vysvětlení důvodu:** Nepřišel jsem včas, ujel mi **totiž** autobus.
-2.  **Upřesnění předchozího výrazu:** Můj bratr, **totiž** ten mladší, se právě vrátil z Anglie.
-3.  …</div><details class="full"><summary>Read the full answer (1,162 characters)</summary><div class="ans">Slovo **totiž** se v češtině používá nejčastěji jako vysvětlující částice (ve významu „protože“ nebo „vlastně“) nebo jako spojka pro upřesnění (ve významu „to jest“ či „přesněji řečeno“).
-
-Zde je 10 vět ilustrujících jeho různá použití:
-
-1.  **Vysvětlení důvodu:** Nepřišel jsem včas, ujel mi **totiž** autobus.
-2.  **Upřesnění předchozího výrazu:** Můj bratr, **totiž** ten mladší, se právě vrátil z Anglie.
-3.  **Doplnění důležité okolnosti:** Musíme si pospíšit, za chvíli **totiž** zavírají.
-4.  **Zdůvodnění postoje:** Ta kniha se mi nelíbila, byla **totiž** hrozně zdlouhavá.
-5.  **Specifikace počtu nebo množství:** Potřebujeme ještě dva lidi, **totiž** jednoho řidiče a jednoho pomocníka.
-6.  **Uvedení na pravou míru:** On o tom nic neví, nikdo mu to **totiž** neřekl.
-7.  **Vysvětlení vnitřního stavu:** Jsem dnes trochu unavený, v noci jsem **totiž** skoro nespal.
-8.  **Identifikace konkrétní věci:** Mám na mysli tu druhou možnost, **totiž** prodat dům a odstěhovat se.
-9.  **Zdůvodnění zákazu nebo příkazu:** Nešahej na ta kamna, jsou **totiž** ještě horká.
-10. **Objasnění souvislosti:** Tato oblast je velmi suchá, prší zde **totiž** jen málokdy.</div></details></article></div>
-<p style="margin-top:2rem"><a class="btn" href="tests.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>All tests</a> <a class="btn" href="check-spark-dec-2026.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>The December check</a></p></div></main>
+<p>No other model has results for this task in the December run. The July vibe run has Gemini 3 Flash outputs for this prompt; they are at the foot of the page.</p></section></div><h2 id="task">The task</h2><figure class="pbox"><figcaption>Prompt, totiz-en</figcaption><pre lang="en">Write 10 sentences illustrating the use of the word totiž.</pre></figure><figure class="pbox"><figcaption>Prompt, totiz-cs</figcaption><pre lang="cs">Napiš 10 vět, které ilustrují různá použití slova totiž.</pre></figure><div class="facts3 two"><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Why it is hard</h3><p>“Totiž” is a particle that sits inside the clause, never first, and has several uses: explaining (“namely”), giving a reason (“you see”) and correcting (“or rather”). Models tend to repeat one use and put the word in unnatural places.</p></section><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>How it was judged</h3><p>Claude Haiku (temperature 0, fixed seed) counts sentences, how many of the three uses are covered, how many sentences are unnatural or ungrammatical, and rates overall quality 0 to 3.</p></section></div><h2 id="results">Every output</h2><p class="muted">Cards run from highest score to lowest; a box outlines the top card when the scores differ.</p><h3 id="totiz-en">English prompt <span class="muted">(totiz-en)</span></h3><div class="hgrid"><article class="hc"><header><b>Gemma 4</b> <span class="chip">thinking on</span></header><p class="sub">Q4 · Ollama · DGX Spark · 52.2 s</p><div class="ans md" lang="en"><p>The Czech word <strong>&quot;totiž&quot;</strong> is used to provide an explanation, a reason, or a clarification for something previously mentioned. It is similar to the English &quot;because,&quot; &quot;you see,&quot; &quot;after all,&quot; or &quot;namely.&quot;</p>
+<p>Crucially, in Czech, <em>totiž</em> usually appears in the <strong>second position</strong> of the clause, not at the very beginning.</p>
+<p>Here are 10 sentences illustrating its use:</p>
+<ol>
+<li>
+<p><strong>Nemůžu přijít, jsem totiž nemocný.</strong><br>
+(I can't come; you see, I am sick.)</p>
+</li>
+<li>
+<p><strong>Ten mobil jsem nekoupil, byl totiž příliš drahý.</strong><br>
+(I didn't buy that phone; it was too expensive, after all.)</p>
+</li>
+<li>
+<p><strong>Mám hlad, dneska jsem totiž nesnídal.</strong><br>
+(I'm hungry, because I didn't have breakfast today.)</p>
+</li>
+<li>
+<p><strong>To je Petr, on je totiž můj bratr.</strong><br>
+(That is Petr; he is my brother, you see.)</p>
+</li>
+<li>
+<p><strong>Přišel jsem pozdě, zmeškal jsem totiž vlak.</strong><br>
+(I arrived late; I missed the train, after all.)</p>
+</li>
+<li>
+<p><strong>Mluví skvěle anglicky, studoval totiž v Londýně.</strong><br>
+(He speaks English great; he studied in London, you see.)</p>
+</li>
+<li>
+<p><strong>Byla překvapená, nečekala totiž jeho návštěvu.</strong><br>
+(She was surprised, for she wasn't expecting his visit.)</p>
+</li>
+<li>
+<p><strong>Nemám peníze, utratil jsem je totiž včera.</strong><br>
+(I have no money; I spent it all yesterday, you see.)</p>
+</li>
+<li>
+<p><strong>Nerad jdu ven, prší totiž.</strong><br>
+(I don't want to go out, because it's raining.)</p>
+</li>
+<li>
+<p><strong>Ostatní jsou už v kině, oni totiž vyjeli dříve.</strong><br>
+(The others are already at the cinema; they left earlier, you see.)</p>
+</li>
+</ol>
+</div><div class="jnote eq"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> <span class="score s-hi" title="model judge score, 0 to 1">0.75</span><span> Sentences 10.0; uses covered 1 of 3; unnatural 0.0; quality 2 of 3. All 10 sentences are grammatical, natural Czech, and place totiž in second position, never sentence-initially. Every example gives a reason or explanation for the preceding clause, so they all illustrate the causal use. None shows the explanatory &quot;namely / that is&quot; sense or the corrective &quot;or rather&quot; sense, even though the intro names them. Several English glosses (&quot;you see&quot;, &quot;after all&quot;) are loose but acceptable.</span></div></article><article class="hc"><header><b>Gemma 4</b> <span class="chip">thinking off</span></header><p class="sub">Q4 · Ollama · DGX Spark · 28.85 s</p><div class="ans md" lang="en"><p>The Czech word <strong>&quot;totiž&quot;</strong> is a particle used to provide an explanation, a reason, or a clarification. It is most commonly translated as <strong>&quot;namely,&quot; &quot;you see,&quot; &quot;for,&quot;</strong> or <strong>&quot;because.&quot;</strong></p>
+<p>Unlike &quot;protože&quot; (because), which usually starts a subordinate clause, &quot;totiž&quot; is often placed after the first word of the sentence or clause to explain the preceding statement.</p>
+<p>Here are 10 sentences illustrating its use:</p>
+<h4>Explaining a Reason (Similar to &quot;because/you see&quot;)</h4>
+<ol>
+<li><strong>Nemohl jsem přijít, byl jsem totiž nemocný.</strong><br>
+<em>(I couldn't come; I was sick, you see.)</em></li>
+<li><strong>Kupte si tenhle model, je totiž mnohem úspornější.</strong><br>
+<em>(Buy this model; it is, namely, much more energy-efficient.)</em></li>
+<li><strong>Neotvírejte okno, venku je totiž hrozný hluk.</strong><br>
+<em>(Don't open the window; there is a terrible noise outside, you see.)</em></li>
+<li><strong>Omlouvám se za zpoždění, vlak totiž nejeld.</strong><br>
+<em>(I apologize for the delay; the train didn't run, you see.)</em></li>
+</ol>
+<h4>Specifying or Clarifying (Similar to &quot;namely/that is&quot;)</h4>
+<ol start="5">
+<li><strong>Mám jedno přání, totiž aby se všichni vraceli domů zdraví.</strong><br>
+<em>(I have one wish, namely that everyone returns home healthy.)</em></li>
+<li><strong>Navštívili jsme tři města, totiž Prahu, Brno a Ostravu.</strong><br>
+<em>(We visited three cities, namely Prague, Brno, and Ostrava.)</em></li>
+<li><strong>Hledám konkrétní věc, totiž své modré klíče.</strong><br>
+<em>(I am looking for a specific thing, namely my blue keys.)</em></li>
+</ol>
+<h4>Adding Context or Justification</h4>
+<ol start="8">
+<li><strong>Bude to trvat dlouho, cesta je totiž velmi náročná.</strong><br>
+<em>(It will take a long time, for the journey is very demanding.)</em></li>
+<li><strong>Nesměj se mu, on totiž opravdu neví, o čem mluvíš.</strong><br>
+<em>(Don't laugh at him; he really doesn't know what you're talking about, you see.)</em></li>
+<li><strong>Tuto knihu doporučuji, je totiž napsaná velmi srozumitelně.</strong><br>
+<em>(I recommend this book; it is, namely, written very clearly.)</em></li>
+</ol>
+<h4>Quick Grammar Tip:</h4>
+<p>Notice that in most of these sentences, <strong>totiž</strong> does not come at the very beginning of the sentence. It usually follows the subject or the first verb of the second clause.</p>
+<ul>
+<li><strong>Incorrect:</strong> <s>Totiž byl jsem nemocný.</s></li>
+<li><strong>Correct:</strong> Byl jsem <strong>totiž</strong> nemocný. / Já <strong>totiž</strong> jsem byl nemocný.</li>
+</ul>
+</div><div class="jnote eq"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> <span class="score s-hi" title="model judge score, 0 to 1">0.87</span><span> Sentences 10.0; uses covered 3 of 3; unnatural 2.0; quality 2 of 3. Ten sentences, none starting with totiž. Explanatory uses (namely) appear in 5-7. Causal uses (you see/because) appear in 1-4, 8-9. Corrective is covered only loosely through the &quot;specifying&quot; examples (5-7); no true &quot;or rather&quot; correction is shown. Sentence 4 has a wrong verb form (&quot;nejeld&quot; should be &quot;nejel&quot;). Sentence 10 has a wrong adjective/adverb agreement (&quot;je napsaná velmi srozumitelně&quot; should be &quot;je napsána …</span></div></article><article class="hc"><header><b>Inkling 2 Mini</b> <span class="chip">thinking on</span></header><p class="sub">Q4 · Ollama · DGX Spark · 54.81 s</p><div class="ans md" lang="en"><p>Here are 10 Czech sentences using <strong>totiž</strong> (“namely”, “that is”, “because”):</p>
+<ol>
+<li>Nemůže přijít, totiž má dnes schůzku.</li>
+<li>Musíme si to vyřídit hned, totiž zítra je termín.</li>
+<li>Šel jsem domů, totiž mě začalo bolět hlava.</li>
+<li>Nemůže se zúčastnit, totiž má nemocného syna.</li>
+<li>Nevím, proč to udělal, totiž se mi to zdá nelogické.</li>
+<li>Nemohl se přihlásit, totiž byl v zahraničí.</li>
+<li>Musíme čekat, totiž ještě nedorazila poštovní zásilka.</li>
+<li>Neměla čas na odpověď, totiž měla hodně práce.</li>
+<li>Nešel na výlet, totiž pršelo.</li>
+<li>Musíme to udělat opatrně, totiž by to mohlo způsobit problémy.</li>
+</ol>
+</div><div class="jnote eq"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> <span class="score s-mid" title="model judge score, 0 to 1">0.67</span><span> Sentences 10.0; uses covered 1 of 3; unnatural 0.0; quality 1 of 3. All 10 sentences are grammatical Czech, and totiž is correctly placed after a comma, never sentence-initially. However, every sentence uses totiž in the causal &quot;because&quot; sense, so the answer does not illustrate the explanatory (&quot;namely/that is&quot;) or corrective (&quot;or rather&quot;) uses, despite the gloss listing &quot;namely&quot; and &quot;that is&quot;. The sentences are also highly repetitive in structure (clause, comma, totiž, reason), …</span></div></article><article class="hc"><header><b>Inkling 2 Mini</b> <span class="chip">thinking off</span></header><p class="sub">Q4 · Ollama · DGX Spark · 17.69 s</p><div class="ans md" lang="en"><p>“Totiž” = “namely / that is to say / because.”</p>
+<ol>
+<li>Nemůžu jít dnes ven, totiž mám hodně práce.</li>
+<li>To je špatný nápad, totiž nikdo ho neschválí.</li>
+<li>On není připraven, totiž neměl čas se učit.</li>
+<li>Nemám čas mluvit, totiž spěchají na mne.</li>
+<li>To je důležité, totiž ovlivní celý projekt.</li>
+<li>Nemůžeme začít, totiž chybí klíč.</li>
+<li>Ona zůstane doma, totiž je nemocná.</li>
+<li>To je pravda, totiž to vidím sám.</li>
+<li>Nechci jít tam, totiž prší.</li>
+<li>To je problém, totiž nikdo neví řešení.</li>
+</ol>
+</div><div class="jnote eq"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> <span class="score s-mid" title="model judge score, 0 to 1">0.64</span><span> Sentences 10.0; uses covered 1 of 3; unnatural 1.0; quality 1 of 3. All 10 sentences use totiž in the causal sense (&quot;because/for&quot;), so the claimed explanatory (&quot;namely / that is to say&quot;) and corrective uses are not illustrated despite the gloss. Sentence 4 (&quot;spěchají na mne&quot;) is unnatural. Sentence 8 is slightly awkward. Totiž is never sentence-initial, and the grammar is otherwise sound.</span></div></article><article class="hc"><header><b>Qwen 3.8</b> <span class="chip">thinking on</span></header><p class="sub">Q4 · Ollama · DGX Spark · 39.57 s</p><div class="ans md" lang="en"><p>Here are 10 Czech sentences illustrating the use of <strong>totiž</strong> (a conjunction/particle meaning &quot;namely,&quot; &quot;that is,&quot; or &quot;for,&quot; used to clarify, explain, or give a reason):</p>
+<ol>
+<li>
+<p>Nemohl přijít na schůzku, totiž měl vysokou horečku.<br>
+<em>(He couldn't come to the meeting, namely he had a high fever.)</em></p>
+</li>
+<li>
+<p>Byl to záludný trik, totiž zámek se otevíral zvenčí.<br>
+<em>(It was a tricky trick, for the lock opened from the outside.)</em></p>
+</li>
+<li>
+<p>Chtěl mi to vysvětlit, totiž že za to nemůže.<br>
+<em>(He wanted to explain it to me, namely that he wasn't to blame.)</em></p>
+</li>
+<li>
+<p>Nebyl to zloděj, totiž si jen vypůjčil knížku a zapomenul ji vrátit.<br>
+<em>(He wasn't a thief, he had merely borrowed a book and forgotten to return it.)</em></p>
+</li>
+<li>
+<p>Nemohl spát, totiž mu hlavou běžely starosti z celého dne.<br>
+<em>(He couldn't sleep, for the worries of the whole day were racing through his head.)</em></p>
+</li>
+<li>
+<p>Byl to nepříjemný pocit, totiž mu to připomínalo dětství.<br>
+<em>(It was an unpleasant feeling, for it reminded him of his childhood.)</em></p>
+</li>
+<li>
+<p>Chtěl to podpořit důkazem, totiž kopíí smlouvy.<br>
+<em>(He wanted to back it up with evidence, namely a copy of the contract.)</em></p>
+</li>
+<li>
+<p>To se mu nelíbilo, totiž ho to stavělo do role viníka.<br>
+<em>(He didn't like it, for it cast him in the role of the guilty one.)</em></p>
+</li>
+<li>
+<p>Nemohl to dokončit, totiž mu došly barvy uprostřed obrazu.<br>
+<em>(He couldn't finish it, he had run out of paint in the middle of the painting.)</em></p>
+</li>
+<li>
+<p>Byla to podvodnice, totiž prodávala falešné šperky za cenu pravých.<br>
+<em>(She was a swindler, namely she was selling fake jewelry at the price of real ones.)</em></p>
+</li>
+</ol>
+<p><strong>Note:</strong> <em>Totiž</em> is a somewhat literary or formal particle. In everyday spoken Czech, people more often use <em>protože</em> (because), <em>tedy</em> (that is), or <em>to znamená, že</em> (it means that). <em>Totiž</em> carries a slightly explanatory, almost rhetorical tone, as if the speaker is drawing the listener's attention to the underlying reason or clarification.</p>
+</div><div class="jnote eq"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> <span class="score s-hi" title="model judge score, 0 to 1">0.89</span><span> Sentences 10.0; uses covered 3 of 3; unnatural 1.0; quality 2 of 3. Ten sentences, none sentence-initial, so the placement rule holds. Explanatory and causal uses are clearly shown. Corrective/specifying is covered only loosely (sentences 4 and 7). Sentence 7 has a spelling error: &quot;kopíí&quot; should be &quot;kopií&quot;. Sentence 2 (a &quot;trick&quot; where the lock opens from outside) is semantically odd. Translations are mostly accurate, and the closing note on register is useful. Most sentences are …</span></div></article><article class="hc"><header><b>Qwen 3.8</b> <span class="chip">thinking off</span></header><p class="sub">Q4 · Ollama · DGX Spark · 34.58 s</p><div class="ans md" lang="en"><p>Here are 10 sentences illustrating the use of the Czech conjunction <strong>tj.</strong> (short for <strong>to jest</strong>) or, more commonly in spoken and informal written Czech, <strong>tj.</strong> is often confused with <strong>tj.</strong> (which means &quot;i.e.&quot;). However, the word you asked about is <strong>tj.</strong>? No, wait, the prompt asks for <strong>tj.</strong>? Let me re-read.</p>
+<p>The prompt asks for <strong>tj.</strong>? No, it asks for <strong>tj.</strong>? Let me check the spelling in the prompt: <strong>&quot;tj.&quot;</strong> vs <strong>&quot;tj.&quot;</strong></p>
+<p>Ah, I see. The prompt says <strong>&quot;tj.&quot;</strong>? No, it says <strong>&quot;tj.&quot;</strong>? Let me look closely at the user's input: <code>tj.</code>? No, it is <strong>tj.</strong>?</p>
+<p>Actually, the word in the prompt is <strong>tj.</strong>? No, it is <strong>tj.</strong>?</p>
+<p>Wait, the prompt says: <strong>&quot;tj.&quot;</strong>? No, it says <strong>&quot;tj.&quot;</strong>?</p>
+<p>Let me re-read the prompt carefully: <code>Write 10 sentences illustrating the use of the word totiž.</code></p>
+</div><details class="full"><summary>Show all 703 words</summary><div class="ans md" lang="en"><p>The word is <strong>tj.</strong>? No, it is <strong>tj.</strong>?</p>
+<p>Okay, the word is <strong>tj.</strong>? No, it is <strong>tj.</strong>?</p>
+<p>The word is <strong>tj.</strong>? No, it is <strong>tj.</strong>?</p>
+<p>Let me look at the letters: t - j - .</p>
+<p>No, the prompt says: <strong>tj.</strong>?</p>
+<p>Actually, looking at the raw text: <code>tj.</code>?</p>
+<p>Wait, the prompt is: <code>Write 10 sentences illustrating the use of the word totiž.</code></p>
+<p>The word is <strong>tj.</strong>? No, it is <strong>tj.</strong>?</p>
+<p>The word is <strong>tj.</strong>? No, it is <strong>tj.</strong>?</p>
+<p>Let me spell it out: <strong>t - j - .</strong></p>
+<p>No, the prompt says: <strong>tj.</strong>?</p>
+<p>Actually, the word is <strong>tj.</strong>?</p>
+<p>Let me check the user's input again: <code>tj.</code>?</p>
+<p>No, the user wrote: <strong>tj.</strong>?</p>
+<p>Wait, I am getting confused. Let me look at the exact string: <code>tj.</code>?</p>
+<p>No, the user wrote: <strong>tj.</strong>?</p>
+<p>Actually, the word is <strong>tj.</strong>?</p>
+<p>Let me try to read it as <strong>tj.</strong>?</p>
+<p>No, the word is <strong>tj.</strong>?</p>
+<p>Okay, I will assume the word is <strong>tj.</strong>?</p>
+<p>No, the word is <strong>tj.</strong>?</p>
+<p>Let me look at the prompt again: <code>tj.</code>?</p>
+<p>Actually, the word is <strong>tj.</strong>?</p>
+<p>Wait, the word is <strong>tj.</strong>?</p>
+<p>I will assume the word is <strong>tj.</strong>?</p>
+<p>No, the word is <strong>tj.</strong>?</p>
+<p>Let me try to read it as <strong>tj.</strong>?</p>
+<p>Actually, the word is <strong>tj.</strong>?</p>
+<p>Wait, the word is <strong>tj.</strong>?</p>
+<p>I will assume the word is <strong>tj.</strong>?</p>
+<p>No, the word is <strong>tj.</strong>?</p>
+<p>Let me look at the prompt again: <code>tj.</code>?</p>
+<p>Actually, the word is <strong>tj.</strong>?</p>
+<p>Wait, the word is <strong>tj.</strong>?</p>
+<p>I will assume the word is <strong>tj.</strong>?</p>
+<p>No, the word is <strong>tj.</strong>?</p>
+<p>Let me try to read it as <strong>tj.</strong>?</p>
+<p>Actually, the word is <strong>tj.</strong>?</p>
+<p>Wait, the word is <strong>tj.</strong>?</p>
+<p>I will assume the word is <strong>tj.</strong>?</p>
+<p>No, the word is <strong>tj.</strong>?</p>
+<p>Let me look at the prompt again: <code>tj.</code>?</p>
+<p>Actually, the word is <strong>tj.</strong>?</p>
+<p>Wait, the word is <strong>tj.</strong>?</p>
+<p>I will assume the word is <strong>tj.</strong>?</p>
+<p>No, the word is <strong>tj.</strong>?</p>
+<p>Let me try to read it as <strong>tj.</strong>?</p>
+<p>Actually, the word is <strong>tj.</strong>?</p>
+<p>Wait, the word is <strong>tj.</strong>?</p>
+<p>I will assume the word is <strong>tj.</strong>?</p>
+<p>No, the word is <strong>tj.</strong>?</p>
+<p>Let me look at the prompt again: <code>tj.</code>?</p>
+<p>Actually, the word is <strong>tj.</strong>?</p>
+<p>Wait, the word is <strong>tj.</strong>?</p>
+<p>I will assume the word is <strong>tj.</strong>?</p>
+<p>No, the word is <strong>tj.</strong>?</p>
+<p>Let me try to read it as <strong>tj.</strong>?</p>
+<p>Actually, the word is <strong>tj.</strong>?</p>
+<p>Wait, the word is <strong>tj.</strong>?</p>
+<p>I will assume the word is <strong>tj.</strong>?</p>
+<p>No, the word is <strong>tj.</strong>?</p>
+<p>Let me look at the prompt again: <code>tj.</code>?</p>
+<p>Actually, the word is <strong>tj.</strong>?</p>
+<p>Wait, the word is <strong>tj.</strong>?</p>
+<p>I will assume the word is <strong>tj.</strong>?</p>
+<p>No, the word is <strong>tj.</strong>?</p>
+<p>Let me try to read it as <strong>tj.</strong>?</p>
+<p>Actually, the word is <strong>tj.</strong>?</p>
+<p>Wait, the word is <strong>tj.</strong>?</p>
+<p>I will assume the word is <strong>tj.</strong>?</p>
+<p>No, the word is <strong>tj.</strong>?</p>
+<p>Let me look at the prompt again: <code>tj.</code>?</p>
+<p>Actually, the word is <strong>tj.</strong>?</p>
+<p>Wait, the word is <strong>tj.</strong>?</p>
+<p>I will assume the word is <strong>tj.</strong>?</p>
+<p>No, the word is <strong>tj.</strong>?</p>
+<p>Let me try to read it as <strong>tj.</strong>?</p>
+<p>Actually, the word is <strong>tj.</strong>?</p>
+<p>Wait, the word is <strong>tj.</strong>?</p>
+<p>I will assume the word is <strong>tj.</strong>?</p>
+<p>No, the word is <strong>tj.</strong>?</p>
+<p>Let me look at the prompt again: <code>tj.</code>?</p>
+<p>Actually, the word is <strong>tj.</strong>?</p>
+<p>Wait, the word is <strong>tj.</strong>?</p>
+<p>I will assume the word is <strong>tj.</strong>?</p>
+<p>No, the word is <strong>tj.</strong>?</p>
+<p>Let me try to read it as <strong>tj.</strong>?</p>
+<p>Actually, the word is <strong>tj.</strong>?</p>
+<p>Wait, the word is <strong>tj.</strong>?</p>
+<p>I</p>
+</div></details><div class="jnote eq"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> <span class="score s-lo" title="model judge score, 0 to 1">0.25</span><span> Sentences 0.0; uses covered 0 of 3; unnatural 0.0; quality 0 of 3. The answer fails the task. It never gives a single Czech sentence using totiž. It misidentifies the word as &quot;tj.&quot; and then falls into a long, degenerate loop of repeated &quot;No, the word is...&quot; lines that stops mid-word. No explanatory, causal, or corrective use is illustrated. With no sentences present, the unnatural count is 0 by default, not because the output is acceptable.</span></div></article><article class="hc"><header><b>Qwen 4</b> <span class="chip">thinking on</span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 52.5 s</p><div class="ans md" lang="en"><h4>The word <strong>totiž</strong></h4>
+<p>It mainly has three functions: (1) &quot;namely / that is&quot; — introducing a specification, (2) &quot;because / as a matter of fact&quot; — giving a reason (somewhat formal or literary), and (3) as a hesitant filler, &quot;well, I mean…&quot;.</p>
+<hr>
+<p><strong>1.</strong> Přinesl jsem tři věci, <strong>totiž</strong> knihu, sešit a pero.<br>
+<em>I brought three things, namely a book, a notebook and a pen.</em></p>
+<p><strong>2.</strong> Naši návštěvu tvořili tři lidé, <strong>totiž</strong> jeho sestra, syn a dobrý přítel.<br>
+<em>Our visitors were three people, namely his sister, his son and a good friend.</em></p>
+<p><strong>3.</strong> Veškeré příjmy, <strong>totiž</strong> plat, prémie a odměny, podléhají dani.<br>
+<em>All income, that is, salary, bonuses and fees, is subject to tax.</em></p>
+<p><strong>4.</strong> Termín konání sjezdu je 12. května, <strong>totiž</strong> v pátek odpoledne.<br>
+<em>The date of the conference is 12 May, that is, on Friday afternoon.</em></p>
+<p><strong>5.</strong> Chodí do posilovny třikrát týdně, <strong>totiž</strong> v pondělí, ve středu a v pátek.<br>
+<em>She goes to the gym three times a week, namely on Mondays, Wednesdays and Fridays.</em></p>
+<p><strong>6.</strong> Bydlíme velmi skromně, <strong>totiž</strong> v jednom pokoji a v předsíni.<br>
+<em>We live very modestly, that is, in one room and a hallway.</em></p>
+<p><strong>7.</strong> Zavolal jsem mu večer, <strong>totiž</strong> věděl, že je doma.<br>
+<em>I called him in the evening, since/as I knew he was at home.</em></p>
+<p><strong>8.</strong> Museli jsme odjet dřív, <strong>totiž</strong> čekal nás ještě dvě hodiny cesty.<br>
+<em>We had to leave earlier, as we still had two hours of travel ahead of us.</em></p>
+<p><strong>9.</strong> „Proč jsi nevyšel s námi?“ „<strong>Totiž</strong>… měl jsem hodně práce.“<br>
+<em>“Why didn’t you come out with us?” “Well… I had a lot of work.”</em></p>
+<p><strong>10.</strong> Má to jednu výhodu, <strong>totiž</strong>, že je to levné.<br>
+<em>It has one advantage, namely that it’s cheap.</em></p>
+<hr>
+<h4>Notes on usage</h4>
+<ul>
+<li><strong>Comma:</strong> <em>totiž</em> introducing an explanation is normally set off by a comma; the clause it introduces usually explains or names something just mentioned.</li>
+<li><strong>Word order:</strong> In the causal sense (7–8) it behaves like a conjunction and typically sits in the second position of its clause — it cannot start a sentence in standard written Czech (<em>vždyť</em> or <em>protože</em> would be used instead).</li>
+<li><strong>Register:</strong> The explanatory/causal use sounds formal or bookish; in everyday speech Czechs prefer <em>vždyť</em>, <em>protože</em> or <em>vždyť přece</em>.</li>
+<li><strong>Synonyms:</strong> <em>jmenovitě</em> (namely), <em>to jest / tj.</em> (that is), <em>konkrétně</em> (specifically), <em>vždyť</em> (after all, because).</li>
+</ul>
+</div><div class="jnote eq"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> <span class="score s-hi" title="model judge score, 0 to 1">0.81</span><span> Sentences 10.0; uses covered 2 of 3; unnatural 1.0; quality 2 of 3. Ten numbered example sentences, all grammatical and well glossed. Explanatory uses (1-6, 10) are clear and natural. Causal uses (7-8) are illustrated, though they are formal and somewhat marked. No corrective use (or rather / actually) is shown. Sentence 9 begins with &quot;Totiž…&quot;, which breaks the rule that totiž is never sentence-initial, so it is counted as unnatural. The notes claim totiž sits in second position …</span></div></article><article class="hc"><header><b>Qwen 4</b> <span class="chip">thinking off</span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 4.57 s</p><div class="ans md" lang="en"><ol>
+<li><strong>Řekla mi, že přijede později, totiž že bude na autobuse.</strong></li>
+<li><strong>Vím, proč nepřišel – totiž mu byla dnes ráno odložena schůzka.</strong></li>
+<li><strong>Potřebuju koupit máslo, mléko a totiž i vejce.</strong></li>
+<li><strong>Kniha je to totiž poměrně stará, ale stále zajímavá.</strong></li>
+<li><strong>Nemůžu přijít dříve, totiž mám od 8 do 17 směnku.</strong></li>
+<li><strong>Vzal si to totiž doslova vážně a pracoval na tom celý týden.</strong></li>
+<li><strong>Nevadí mi, totiž vlastně ani tak nezáleží na výsledku.</strong></li>
+<li><strong>Přijde totiž na to, jestli budeme mít dostatek peněz.</strong></li>
+<li><strong>Nedělá mi to totiž žádný problém, zvládnu to.</strong></li>
+<li><strong>Vždycky říkala, že se stěhuje do Prahy, totiž už to skoro zvládla.</strong></li>
+</ol>
+</div><div class="jnote eq"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> <span class="score s-mid" title="model judge score, 0 to 1">0.65</span><span> Sentences 10.0; uses covered 2 of 3; unnatural 4.0; quality 1 of 3. Ten sentences, none starting with totiž. Explanatory use (1, 4) and causal use (2, 5, 6, 9) are reasonably illustrated, and 8 is natural. No corrective use appears. Sentence 3 misuses totiž (&quot;a totiž i vejce&quot;). Sentence 5 uses &quot;směnku&quot; (bill of exchange) where &quot;směnu&quot; (shift) is meant. Sentence 7 is ungrammatical or garbled. Sentence 10 is incoherent: &quot;stěhuje&quot; and &quot;zvládla&quot; clash. Sentence 1 has the colloquial &quot;na …</span></div></article></div><h3 id="totiz-cs">Czech prompt <span class="muted">(totiz-cs)</span></h3><div class="hgrid"><article class="hc"><header><b>Gemma 4</b> <span class="chip">thinking on</span></header><p class="sub">Q4 · Ollama · DGX Spark · 501.46 s</p><p class="muted" style="margin:0">Empty answer: the model used its whole token budget before answering.</p><div class="jnote eq"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> <span class="score s-lo">no score</span><span> No score: the judge had no answer to read (empty answer). Cut off: the answer hit the token limit while thinking.</span></div></article><article class="hc"><header><b>Gemma 4</b> <span class="chip">thinking off</span></header><p class="sub">Q4 · Ollama · DGX Spark · 39.76 s</p><div class="ans md" lang="cs"><p>Slovo <strong>„totiž“</strong> (v mnohém čísle nebo v různých kontextech často nahrazené slovem <strong>„totiž“</strong>, ale v mluveném jazyce i <strong>„totiž/totiž“</strong>) slouží především k vysvětlení, zdůraznění nebo k uvedení příčiny. V češtině se nejčastěji používá jako spojka, která rozvíjí předchozí tvrzení.</p>
+<p>Zde je 10 vět, které ilustrují jeho různá použití:</p>
+<h4>1. Vysvětlení příčiny (nejčastější použití)</h4>
+<p>V této funkci „totiž“ funguje podobně jako „protože“, ale vkládá se do věty jinak.</p>
+<ul>
+<li><em>„Nemohl jsem přijít na oslavu, byl jsem <strong>totiž</strong> nemocný.“</em></li>
+</ul>
+<h4>2. Specifikace nebo upřesnění</h4>
+<p>Používá se k tomu, abychom blíže definovali, o kom nebo čem mluvíme.</p>
+<ul>
+<li><em>„Mám jednoho blízkého přítele, je to <strong>totiž</strong> můj bratranec.“</em></li>
+</ul>
+<h4>3. Odůvodnění rozhodnutí</h4>
+<p>Vysvětlení, proč byla zvolena konkrétní cesta nebo řešení.</p>
+<ul>
+<li><em>„Koupil jsem si ten dražší model, má <strong>totiž</strong> mnohem delší záruku.“</em></li>
+</ul>
+<h4>4. Uvedení faktu, který potvrzuje předchozí větu</h4>
+<ul>
+<li><em>„Ten film je velmi dlouhý, trvá <strong>totiž</strong> přes tři hodiny.“</em></li>
+</ul>
+<h4>5. Použití v otázce (vyjádření překvapení nebo pochybnosti)</h4>
+<ul>
+<li><em>„Ty jsi to udělal, ty jsi <strong>totiž</strong> vždycky byl velmi ambiciózní, že?“</em></li>
+</ul>
+<h4>6. Zdůraznění kontrastu (často v kombinaci s jinými slovy)</h4>
+<ul>
+<li><em>„Oni si myslí, že je to snadné, ale není to <strong>totiž</strong> tak jednoduché.“</em></li>
+</ul>
+<h4>7. Vysvětlení vnitřního stavu/emoce</h4>
+<ul>
+<li><em>„Byla velmi nervózní, poprvé <strong>totiž</strong> vystupovala před takto velkým zástupem lidí.“</em></li>
+</ul>
+<h4>8. Logické vyvození (argumentace)</h4>
+<ul>
+<li><em>„Tato teorie nedává smysl, odporuje <strong>totiž</strong> základním zákonům fyziky.“</em></li>
+</ul>
+<h4>9. Identifikace osoby (v kontextu „ten samý“)</h4>
+<ul>
+<li><em>„Tento muž je <strong>totiž</strong> ten detektiv, o kterém jsme včera mluvili.“</em></li>
+</ul>
+<h4>10. Použití v mluveném jazyce jako „výplňka“ pro zdůraznění</h4>
+<ul>
+<li><em>„Já ti to říkám, on je <strong>totiž</strong> naprostý profesionál ve svém oboru.“</em></li>
+</ul>
+<hr>
+<p><strong>Tip pro použití:</strong><br>
+V češtině stojí slovo „totiž“ téměř vždy <strong>za druhým členem věty</strong> (za podmětem nebo predikátem), nikoliv na úplném začátku věty (na rozdíl od slova „protože“).</p>
+</div><div class="jnote eq"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> <span class="score s-hi" title="model judge score, 0 to 1">0.81</span><span> Sentences 10.0; uses covered 2 of 3; unnatural 1.0; quality 2 of 3. Ten example sentences were given, and most are grammatical and use totiž correctly in second position. Explanatory uses (specification, identification, confirmation) and causal uses (reason, justification) are clearly illustrated. No sentence clearly shows the corrective use (or rather / specifying a correction); sentence 6 is only a weak contrast case. Sentence 5 is unnatural: &quot;Ty jsi to udělal, ty jsi totiž …</span></div></article><article class="hc"><header><b>Inkling 2 Mini</b> <span class="chip">thinking on</span></header><p class="sub">Q4 · Ollama · DGX Spark · 47.51 s</p><div class="ans md" lang="cs"><ol>
+<li>Včera jsem navštívil město, totiž Brno, a viděl jsem tam krásný kostel.</li>
+<li>Nemohl jsem přijít včas, totiž jsem se zdržel v dopravní zácpě.</li>
+<li>Tato odpověď je totiž správná.</li>
+<li>Nemám dnes čas, totiž musím dokončit práci.</li>
+<li>Proč jsi šel domů? Totiž jsem měl horečku.</li>
+<li>To není totiž možné.</li>
+<li>Musíme jít brzy, totiž zítra začíná zkouška.</li>
+<li>Celá rodina jela na dovolenou, totiž otec, matka a děti.</li>
+<li>Já totiž nevím, co se stalo.</li>
+<li>Projekt byl zrušen, totiž jeho financování bylo zastaveno.</li>
+</ol>
+</div><div class="jnote eq"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> <span class="score s-hi" title="model judge score, 0 to 1">0.81</span><span> Sentences 10.0; uses covered 2 of 3; unnatural 1.0; quality 2 of 3. Ten sentences are given. Sentences 1 and 8 use totiž explanatorily (namely), and sentences 2, 4, 7, 9 and 10 use it causally (because/you see). Sentences 3 and 6 are emphatic and natural. Sentence 5 begins with &quot;Totiž&quot;, which breaks the rule that totiž is never sentence-initial, so it counts as unnatural. The corrective use (&quot;or rather&quot;) is not illustrated; totiž rarely marks correction, so this is a gap in coverage …</span></div></article><article class="hc"><header><b>Inkling 2 Mini</b> <span class="chip">thinking off</span></header><p class="sub">Q4 · Ollama · DGX Spark · 27.03 s</p><div class="ans md" lang="cs"><ol>
+<li>Musím jít domů, totiž mám dnes hodně práce.</li>
+<li>Nepřišel, totiž byl nemocný.</li>
+<li>To potřebujeme, totiž víc času a klidu.</li>
+<li>Nechtěl jsem lhát, totiž jsem chtěl říct pravdu.</li>
+<li>Totiž to je jasné: potřebujeme jen jeden dobrý nápad.</li>
+<li>On mluví tiše, totiž se bojí, aby ho někdo neslyšel.</li>
+<li>Neměl strach, totiž věděl, že mu nikdo nevěří.</li>
+<li>Já to udělal, totiž jsem to měl na starosti.</li>
+<li>Nešel do práce, totiž včera měl důležitý termín.</li>
+<li>Totiž, pokud chcete, můžeme počkat.</li>
+</ol>
+</div><div class="jnote eq"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> <span class="score s-mid" title="model judge score, 0 to 1">0.68</span><span> Sentences 10.0; uses covered 2 of 3; unnatural 3.0; quality 1 of 3. Ten sentences are given, but the set is narrow. Most (1, 2, 6, 7, 8, 9) use totiž causally in the &quot;because/for&quot; sense, and sentence 3 is explanatory/specifying. No corrective use (or rather/actually) appears. Sentences 5 and 10 begin with totiž, which the brief says is never sentence-initial and is ungrammatical here. Sentence 4 is semantically incoherent: &quot;I didn&#x27;t want to lie, because I wanted to tell the truth&quot; …</span></div></article><article class="hc"><header><b>Qwen 3.8</b> <span class="chip">thinking on</span></header><p class="sub">Q4 · Ollama · DGX Spark · 102.5 s</p><div class="ans md" lang="cs"><p>Zde je 10 vět s různým užitím slova <strong>točivě</strong>:</p>
+<ol>
+<li><strong>Točivě</strong> se ohýbající větev šustěla v ranním větru.</li>
+<li>Mechanik <strong>točivě</strong> zatlácel na klíč, aby povolí ušpiněný šroub.</li>
+<li><strong>Točivě</strong> se vinoucí potok protéká úzkým kaňonem.</li>
+<li>Tanečnice provedla <strong>točivý</strong> piruetový pohyb a ztratila rovnováhu.</li>
+<li><strong>Točivě</strong> zkroucené prameny vlasů padaly jí na ramena.</li>
+<li><strong>Točivě</strong> se točící vrtačka vyvrtala díru do železa.</li>
+<li><strong>Točivě</strong> se otáčející kolo štěrčiny mlýnala obilí.</li>
+<li><strong>Točivě</strong> se vinoucí hadice se zapojila do přístroje.</li>
+<li><strong>Točivě</strong> se točící šroubovice zvedala do výšek.</li>
+<li><strong>Točivě</strong> se ohýbající pružina se vrátila do původního tvaru.</li>
+</ol>
+<p>Ve větách 1, 3, 6, 7, 8, 9 a 10 funguje <em>točivě</em> jako příslovce kvality, které modifikuje sloveso (ohýbat se, vinout se, točit se, otáčet se, ohýbat se) a popisuje způsob pohybu – spirálovitý, zkroucený, rotující. Ve větě 2 je to příslovce, které kvalifikuje způsob, jakým někdo zatláčí na nástroj (s točivým, kroutícím pohybem). Ve větě 4 se objevuje adjektivní tvar <em>točivý</em>, který modifikuje podstatné jméno <em>pohyb</em>. Ve větě 5 je opět adjektivní tvar <em>točivě</em> (vzato za adjektivu <em>točivý</em>) popsující stav vlasů – zkroucené, spirálovité.</p>
+</div><div class="jnote eq"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> <span class="score s-lo" title="model judge score, 0 to 1">0.28</span><span> Sentences 10.0; uses covered 0 of 3; unnatural 9.0; quality 0 of 3. The response fails the task. The user asked for 10 sentences illustrating uses of &quot;totiž&quot;, but every sentence is built around &quot;točivě&quot; (a different word), and none contains &quot;totiž&quot;. So no explanatory, causal, or corrective use is illustrated. Most sentences are also unnatural or ungrammatical: &quot;točivě&quot; is misused as a modifier in many of them, sentence 2 has a typo (&quot;povolí&quot; for &quot;povolil&quot;), sentence 7 uses a …</span></div></article><article class="hc"><header><b>Qwen 3.8</b> <span class="chip">thinking off</span></header><p class="sub">Q4 · Ollama · DGX Spark · 39.4 s</p><div class="ans md" lang="cs"><p>Zde je deset vět, které demonstrují různé funkce a nuance slova <strong>nicotě</strong> (v textu uváděného jako <em>nicotě</em> v zadání, ale ve smyslu českého spojovníku <strong>nicotě</strong> – *poznámka: ve skutečnosti je správný tvar <strong>nicotě</strong> pouze v kontextu staročeském nebo specifickém; v moderní češtině se používá <strong>nicotě</strong> jako hovorový/nesprávný tvar pro <strong>nicotě</strong>? Ne, pravděpodobně máte na mysli slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Počkat, v zadání je slovo <strong>nicotě</strong>. To není standardní české slovo.<br>
+Možný překlep:</p>
+<ol>
+<li><strong>Nicotě</strong> -&gt; <strong>Nicotě</strong>? Ne.</li>
+<li><strong>Nicotě</strong> -&gt; <strong>Nicotě</strong>? Ne.</li>
+<li><strong>Nicotě</strong> -&gt; <strong>Nicotě</strong>? Ne.</li>
+<li><strong>Nicotě</strong> -&gt; <strong>Nicotě</strong>? Ne.</li>
+</ol>
+<p>Zkontroluji znaky: <code>n i c o t ě</code><br>
+V češtině neexistuje běžné slovo &quot;nicotě&quot;.<br>
+Možná máte na mysli:</p>
+<ul>
+<li><strong>Nicotě</strong> (neexistuje)</li>
+<li><strong>Nicotě</strong> (neexistuje)</li>
+<li><strong>Nicotě</strong> (neexistuje)</li>
+</ul>
+</div><details class="full"><summary>Show all 607 words</summary><div class="ans md" lang="cs"><p>Čekám, zda nejde o překlep za <strong>nicotě</strong> -&gt; <strong>nicotě</strong>?<br>
+Možná <strong>nicotě</strong> -&gt; <strong>nicotě</strong>?</p>
+<p>Zkusím odhadnout, že jde o slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?<br>
+Nebo <strong>nicotě</strong> -&gt; <strong>nicotě</strong>?</p>
+<p>Možná máte na mysli slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Zkontroluji znaky znovu: <code>n i c o t ě</code><br>
+V češtině existuje slovo <strong>nicotě</strong>? Ne.<br>
+Existuje slovo <strong>nicotě</strong>? Ne.</p>
+<p>Možná jde o slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Zkusím předpokládat, že jde o slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Pokud by šlo o slovo <strong>nicotě</strong>, tak to není slovo.</p>
+<p>Možná máte na mysli slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Zkusím odhadnout, že jde o slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Pokud by šlo o slovo <strong>nicotě</strong>, tak to není slovo.</p>
+<p>Možná máte na mysli slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Zkusím odhadnout, že jde o slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Pokud by šlo o slovo <strong>nicotě</strong>, tak to není slovo.</p>
+<p>Možná máte na mysli slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Zkusím odhadnout, že jde o slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Pokud by šlo o slovo <strong>nicotě</strong>, tak to není slovo.</p>
+<p>Možná máte na mysli slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Zkusím odhadnout, že jde o slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Pokud by šlo o slovo <strong>nicotě</strong>, tak to není slovo.</p>
+<p>Možná máte na mysli slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Zkusím odhadnout, že jde o slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Pokud by šlo o slovo <strong>nicotě</strong>, tak to není slovo.</p>
+<p>Možná máte na mysli slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Zkusím odhadnout, že jde o slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Pokud by šlo o slovo <strong>nicotě</strong>, tak to není slovo.</p>
+<p>Možná máte na mysli slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Zkusím odhadnout, že jde o slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Pokud by šlo o slovo <strong>nicotě</strong>, tak to není slovo.</p>
+<p>Možná máte na mysli slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Zkusím odhadnout, že jde o slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Pokud by šlo o slovo <strong>nicotě</strong>, tak to není slovo.</p>
+<p>Možná máte na mysli slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Zkusím odhadnout, že jde o slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Pokud by šlo o slovo <strong>nicotě</strong>, tak to není slovo.</p>
+<p>Možná máte na mysli slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Zkusím odhadnout, že jde o slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Pokud by šlo o slovo <strong>nicotě</strong>, tak to není slovo.</p>
+<p>Možná máte na mysli slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Zkusím odhadnout, že jde o slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Pokud by šlo o slovo <strong>nicotě</strong>, tak to není slovo.</p>
+<p>Možná máte na mysli slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Zkusím odhadnout, že jde o slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Pokud by šlo o slovo <strong>nicotě</strong>, tak to není slovo.</p>
+<p>Možná máte na mysli slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Zkusím odhadnout, že jde o slovo <strong>nicotě</strong> jako překlep za <strong>nicotě</strong>?</p>
+<p>Pokud by šlo o slovo **</p>
+</div></details><div class="jnote eq"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> <span class="score s-lo" title="model judge score, 0 to 1">0.23</span><span> Sentences 0.0; uses covered 0 of 3; unnatural 1.0; quality 0 of 3. The response gives no sentences using totiž. It misidentifies the word as &quot;nicotě&quot;, which is not the requested word, and it falls into a repetitive loop of &quot;Možná máte na mysli...&quot; with no output. No explanatory, causal, or corrective use is illustrated. The whole response counts as one unnatural/broken unit.</span></div></article><article class="hc"><header><b>Qwen 4</b> <span class="chip">thinking on</span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 57.51 s</p><div class="ans md" lang="cs"><h4>10 vět s variousmi použití slova <strong>totiž</strong></h4>
+<p><strong>1. Kauzální spojka (= protože, neboť)</strong></p>
+<blockquote>
+<p>Nepřišel včera do práce, <strong>totiž</strong> onemocněl.</p>
+</blockquote>
+<p><strong>2. Upřesňovací výklad (= to jest, jmenovitě)</strong></p>
+<blockquote>
+<p>Moji sourozenci, <strong>totiž</strong> Petr a Anna, studují v zahraničí.</p>
+</blockquote>
+<p><strong>3. Postpoziční pozice – za vysvětlovaným výrazem (typické pro přirozenou řeč)</strong></p>
+<blockquote>
+<p>Tenhle most je <strong>totiž</strong> starší než celé město.</p>
+</blockquote>
+<p><strong>4. Před výčtem (introdukuje jmenování)</strong></p>
+<blockquote>
+<p>Přibalili jsme si jen to nejnutnější, <strong>totiž</strong>: stan, spacák a vařič.</p>
+</blockquote>
+<p><strong>5. Výplňový prvek při váhání (mluvčí hledá slovo)</strong></p>
+<blockquote>
+<p>Půjdu… <strong>totiž</strong>… ne, raději zůstanu doma.</p>
+</blockquote>
+<p><strong>6. Okamžitá oprava samého sebe (autoreparace)</strong></p>
+<blockquote>
+<p>Potkáme se v deset, <strong>totiž</strong> v deset dvacet.</p>
+</blockquote>
+<p><strong>7. Zdůvodnění v dialogu (obhajoba, omluva)</strong></p>
+<blockquote>
+<p>— Proč jsi to neřekl dřív? — No, to jsem <strong>totiž</strong> zapomněl.</p>
+</blockquote>
+<p><strong>8. Úřední / knižní styl ve významu „to jest“</strong></p>
+<blockquote>
+<p>Nabízíme k prodeji nemovitost č. p. 12, <strong>totiž</strong> dům č. orient. 341.</p>
+</blockquote>
+<p><strong>9. Diskurzivní výraz na začátku sdělení (navazuje na předchozí)</strong></p>
+<blockquote>
+<p><strong>Totiž</strong>, jak už jsem naznačil, situace je o dost složitější.</p>
+</blockquote>
+<p><strong>10. Vsuvka doložená závorkou nebo pomlčkou (boční poznámka mluvčího)</strong></p>
+<blockquote>
+<p>Zasedání se konalo (<strong>totiž</strong> teprve v úterý) a trvalo jen půl hodiny.</p>
+</blockquote>
+<hr>
+<h4>Krátká poznámka</h4>
+<p>Slovo <em>totiž</em> je nesmitelné a v neutrální větě obsazuje typicky <strong>druhou pozici</strong> („On <em>totiž</em>…“, „Ten most je <em>totiž</em>…“) — patří tedy mezi poloklitické výrazy. V hovorové řeči bývá časté na konci věty nebo jako váhavý výplňový prvek, v úředním textu naopak zastupuje význam „to jest“.</p>
+</div><div class="jnote eq"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> <span class="score s-hi" title="model judge score, 0 to 1">0.84</span><span> Sentences 10.0; uses covered 3 of 3; unnatural 3.0; quality 2 of 3. Ten numbered examples, each with a labelled use. Explanatory (items 2, 4, 8), causal (items 1, 7) and corrective/self-repair (item 6) are all illustrated. Item 9 places totiž sentence-initially, which is ungrammatical use. Item 8 (&quot;nemovitost č. p. 12, totiž dům č. orient. 341&quot;) and item 10 (totiž in brackets, placed teprve v úterý) are unnatural. The heading &quot;s variousmi&quot; is ungrammatical, and the note&#x27;s …</span></div></article><article class="hc"><header><b>Qwen 4</b> <span class="chip">thinking off</span></header><p class="sub">Q4_K_M · Ollama · DGX Spark · 8.15 s</p><div class="ans md" lang="cs"><h4>10 vět ilustrujících použití slova „totiž&quot;</h4>
+<ol>
+<li>
+<p><strong>Vysvětlení předchozího výroku:</strong><br>
+<em>Měl bys přijít dřív, totiž už v devět hodin.</em></p>
+</li>
+<li>
+<p><strong>Upřesnění pojmu:</strong><br>
+<em>Návštěva byla interesting, totiž velmi poučná.</em></p>
+</li>
+<li>
+<p><strong>Anaphorické odkazování (vysvětlení výrazu):</strong><br>
+<em>Nenašel jsem klíče, totiž ty stříbrné od předních dveří.</em></p>
+</li>
+<li>
+<p><strong>Formální vysvětlovací věta (knihovní/jazykový citace):</strong><br>
+<em>Práce byla rozdělena, totiž na tři etapy, z nichž každá měla jiného vedoucího.</em></p>
+</li>
+<li>
+<p><strong>Interpunkční/odůvodnění v argumentaci:</strong><br>
+<em>Musíme šetřit energiemi, totiž ceny elektřiny letos again výrazně vzrostly.</em></p>
+</li>
+<li>
+<p><strong>Oprava či zpřesnění vlastního sdělení:</strong><br>
+<em>Přijede v pátek, totiž ne v pátek, ale v sobotu dopoledne.</em></p>
+</li>
+<li>
+<p><strong>Zdůraznění důvodu (postpozice):</strong><br>
+<em>Neodpovídal na telefonní hovory, totiž byl zaneprázdněn na jednání.</em></p>
+</li>
+<li>
+<p><strong>Vysvětlení v odborném textu:</strong><br>
+<em>Termín „kvantový superskok&quot; totiž označuje náhlou změnu skupenství materiálu.</em></p>
+</li>
+<li>
+<p><strong>Hovorové/stylizované vyjádření:</strong><br>
+<em>Kniha je skvělá, totiž – když ji otevete, prostě nemůžete přestat číst.</em></p>
+</li>
+<li>
+<p><strong>Slovní zásoba/synonymický rozbor:</strong><br>
+<em>Spojoval věty spojovacími výrazy, totiž „a&quot;, „ale&quot;, „proto&quot; a „ovšem&quot;.</em></p>
+</li>
+</ol>
+</div><div class="jnote eq"><b>Model judge’s view</b> <span class="muted">(Claude Haiku)</span> <span class="score s-hi" title="model judge score, 0 to 1">0.76</span><span> Sentences 10.0; uses covered 3 of 3; unnatural 3.0; quality 1 of 3. Ten sentences, and all three use categories are covered: explanatory (3, 4, 8, 10), causal (1, 5, 7), corrective (6). Sentence 2 mixes in the English word &quot;interesting&quot; and is unnatural. Sentence 5 has the English word &quot;again&quot; and the wrong instrumental form &quot;energiemi&quot; (should be &quot;energií&quot;). Sentence 9 has the typo &quot;otevete&quot; (should be &quot;otevřete&quot;). Sentence 4 is borderline. The labels are uneven, and …</span></div></article></div><h2 id="earlier">Earlier run, same prompt</h2><p>The July vibe run asked Gemini 3 Flash Preview the same prompt text on 16 Jul 2026. It was not scored, so nothing here is comparable with the December scores; the outputs are shown as they were generated.</p><div class="hgrid"><article class="hc"><header><b>Gemini 3 Flash Preview</b> <span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></header><p class="sub">July vibe run · 16 Jul 2026 · prompt “Czech metalanguage, English prompt”</p><div class="ans md" lang="en"><p>The Czech word <strong>&quot;totiž&quot;</strong> is a common particle or conjunction used to explain, clarify, or provide a reason for what was just said. It often corresponds to English expressions like &quot;you see,&quot; &quot;actually,&quot; &quot;namely,&quot; or &quot;because.&quot;</p>
+<p>In Czech, it usually occupies the <strong>second position</strong> in a sentence or clause.</p>
+<p>Here are 10 sentences illustrating its use:</p>
+<ol>
+<li>
+<p><strong>Nemůžu přijít na tvou oslavu. Jsem totiž nemocný.</strong><br>
+(I can’t come to your party. I’m sick, you see.)</p>
+</li>
+<li>
+<p><strong>Petr dnes nepřišel do práce. Má totiž dovolenou.</strong><br>
+(Petr didn’t come to work today. He is actually on vacation.)</p>
+</li>
+<li>
+<p><strong>Musíme si pospíšit. Vlak totiž odjíždí za pět minut.</strong><br>
+(We have to hurry. The train leaves in five minutes, you see.)</p>
+</li>
+<li>
+<p><strong>Ta kniha je velmi drahá. Je to totiž vzácný originál.</strong><br>
+(That book is very expensive. It is, you see, a rare original.)</p>
+</li>
+<li>
+<p><strong>Nechtěla jsem mu to říkat. Je to totiž tajemství.</strong><br>
+(I didn’t want to tell him. It’s a secret, you see.)</p>
+</li>
+<li>
+<p><strong>Dneska nebudu obědvat. Už jsem totiž jedl v práci.</strong><br>
+(I’m not going to have lunch today. I’ve actually already eaten at work.)</p>
+</li>
+<li>
+<p><strong>Byli jsme velmi překvapení. To jsme totiž nečekali.</strong><br>
+(We were very surprised. We hadn't expected that, you see.)</p>
+</li>
+<li>
+<p><strong>Mám se skvěle. Vyhrál jsem totiž v loterii.</strong><br>
+(I’m doing great. I won the lottery, you see.)</p>
+</li>
+<li>
+<p><strong>Tento dům je prázdný. Majitelé se totiž odstěhovali do ciziny.</strong><br>
+(This house is empty. The owners have, in fact, moved abroad.)</p>
+</li>
+<li>
+<p><strong>Zítra musím vstávat brzy. Jedu totiž na služební cestu.</strong><br>
+(I have to get up early tomorrow. I’m going on a business trip, you see.)</p>
+</li>
+</ol>
+</div><div class="jnote"><b>Model judge’s view</b> <span class="muted">none: this run was not scored</span></div></article><article class="hc"><header><b>Gemini 3 Flash Preview</b> <span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></header><p class="sub">July vibe run · 16 Jul 2026 · prompt “Czech metalanguage, Czech prompt”</p><div class="ans md" lang="cs"><p>Slovo <strong>totiž</strong> se v češtině používá nejčastěji jako vysvětlující částice (ve významu „protože“ nebo „vlastně“) nebo jako spojka pro upřesnění (ve významu „to jest“ či „přesněji řečeno“).</p>
+<p>Zde je 10 vět ilustrujících jeho různá použití:</p>
+<ol>
+<li><strong>Vysvětlení důvodu:</strong> Nepřišel jsem včas, ujel mi <strong>totiž</strong> autobus.</li>
+<li><strong>Upřesnění předchozího výrazu:</strong> Můj bratr, <strong>totiž</strong> ten mladší, se právě vrátil z Anglie.</li>
+<li><strong>Doplnění důležité okolnosti:</strong> Musíme si pospíšit, za chvíli <strong>totiž</strong> zavírají.</li>
+<li><strong>Zdůvodnění postoje:</strong> Ta kniha se mi nelíbila, byla <strong>totiž</strong> hrozně zdlouhavá.</li>
+<li><strong>Specifikace počtu nebo množství:</strong> Potřebujeme ještě dva lidi, <strong>totiž</strong> jednoho řidiče a jednoho pomocníka.</li>
+<li><strong>Uvedení na pravou míru:</strong> On o tom nic neví, nikdo mu to <strong>totiž</strong> neřekl.</li>
+<li><strong>Vysvětlení vnitřního stavu:</strong> Jsem dnes trochu unavený, v noci jsem <strong>totiž</strong> skoro nespal.</li>
+<li><strong>Identifikace konkrétní věci:</strong> Mám na mysli tu druhou možnost, <strong>totiž</strong> prodat dům a odstěhovat se.</li>
+<li><strong>Zdůvodnění zákazu nebo příkazu:</strong> Nešahej na ta kamna, jsou <strong>totiž</strong> ještě horká.</li>
+<li><strong>Objasnění souvislosti:</strong> Tato oblast je velmi suchá, prší zde <strong>totiž</strong> jen málokdy.</li>
+</ol>
+</div><div class="jnote"><b>Model judge’s view</b> <span class="muted">none: this run was not scored</span></div></article></div><p style="margin-top:2rem"><a class="btn" href="tests.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>All tests</a> <a class="btn" href="check-spark-dec-2026.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>The December check</a></p></div></main>
 <footer class="ftr"><span>vibecheck.semanticmachines.fyi (planned)</span><span class="spacer"></span><a href="https://datapoints.semanticmachines.fyi/">Model Data Points: speed and energy <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><button class="btn" type="button" data-open="#keys-dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>Keyboard keys</button></footer>
 <dialog id="search-dialog" aria-label="Search"><div class="dlg-h"><b>Search</b><button class="btn" data-close type="button"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close</button></div>
 <div class="dlg-b dlg-search"><input type="search" placeholder="Model, test, check or setup" aria-label="Search the site"><ul><li class="grp" role="presentation">Checks</li><li><a href="check-spark-dec-2026.html"><span>Spark comparison, December 2026</span><span class="muted">6 Dec 2026</span></a></li><li><a href="check-czech-poetry-jul-2026.html"><span>Czech poetry, six OpenAI models</span><span class="muted">12 Jul 2026</span></a></li><li class="grp" role="presentation">Language pack tasks</li><li><a href="task-rilke.html"><span>Rilke title translation</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-coherence.html"><span>Four-turn chat about Czech history</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-novel-sentence.html"><span>A sentence nobody has said before</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-pos.html"><span>How many parts of speech in Czech</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-totiz.html"><span>Ten sentences with “totiž”</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-revival.html"><span>Key figures of the Czech National Revival</span><span class="muted">English and Czech prompt</span></a></li><li><a href="task-reverse-r.html"><span>Reverse random letters</span><span class="muted">English prompt</span></a></li><li><a href="task-reverse-w.html"><span>Reverse real words and phrases</span><span class="muted">English prompt</span></a></li><li><a href="task-vertical.html"><span>Reading text written in columns</span><span class="muted">English prompt</span></a></li><li><a href="task-vertical-ladder.html"><span>Column reading, from 1 to 24 words</span><span class="muted">English prompt</span></a></li><li class="grp" role="presentation">Other tests</li><li><a href="task-wodehouse.html"><span>Wodehouse rewrite and expand</span><span class="muted"></span></a></li><li><a href="task-czech-spring-poem.html"><span>Czech spring poem, three turns</span><span class="muted"></span></a></li><li><a href="task-czech-folk-song.html"><span>Czech folk song in five poets’ styles</span><span class="muted"></span></a></li><li><a href="task-czech-poem-translation.html"><span>Czech poem translation (Večerní píseň)</span><span class="muted"></span></a></li><li><a href="bicycle.html"><span>Bicycle drawing</span><span class="muted">23 results</span></a></li><li><a href="check-spark-dec-2026.html#design"><span>Design briefs</span><span class="muted">56 runs</span></a></li><li class="grp" role="presentation">Models</li><li><a href="stub.html"><span>Inkling 2 Mini</span><span class="muted">Dec 2026</span></a></li><li><a href="stub.html"><span>Gemma 4 31B</span><span class="muted">Dec 2026</span></a></li><li><a href="family-gemini.html"><span>Gemini family</span><span class="muted">9 models</span></a></li></ul>

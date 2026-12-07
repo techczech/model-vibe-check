@@ -298,13 +298,41 @@ table.lad td{font-family:var(--mono)}
 .rankbars .r.top{font-weight:700}
 .rankbars .v{font-family:var(--mono);text-align:right;white-space:nowrap}
 .selfj{display:inline-flex;gap:.25rem;align-items:center;border:1px dashed var(--muted);border-radius:999px;padding:0 .5rem;color:var(--muted)}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.hgrid.one{grid-template-columns:minmax(0,1fr);max-width:52rem}
+.hc{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:.8rem 1.1rem 1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.hc header{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;font-size:1.2rem}
+.hc .sub{color:var(--muted);margin:0}
+.jnote{margin-top:.3rem;padding-top:.5rem;border-top:1px solid var(--line);color:var(--muted)}
+.jnote b{color:var(--muted)}
+.jnote.eq{color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem}
+.jnote.eq b{color:var(--ink)}
+.md{line-height:1.55;font-size:1.05rem}
+.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
+.ans.md{white-space:normal}
+.md p{margin:.35rem 0 .8rem}
+.md>:first-child{margin-top:0}
+.md>:last-child{margin-bottom:0}
+.md h4{font-size:1.15rem;margin:1rem 0 .3rem}
+.md h5{font-size:1.05rem;margin:.8rem 0 .2rem}
+.md ul,.md ol{margin:.3rem 0 .8rem;padding-inline-start:1.4rem}
+.md li{margin:.15rem 0}
+.md blockquote{margin:.6rem 0;padding:.1rem 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface)}
+.md pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .7rem}
+.md code{font-family:var(--mono);overflow-wrap:anywhere}
+.md hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
+.md table.plain{font-size:1rem}
+.ans.plain{white-space:pre-wrap}
+.pattern{background:var(--surface);border:2px solid var(--accent);border-radius:.9rem;padding:.8rem 1.2rem;margin:1rem 0}
+.pattern p{font-size:1.25rem;line-height:1.5;margin:0}
+.pattern b.l{display:block;color:var(--muted);font-size:1rem;margin-bottom:.2rem}
 .wide{grid-column:1/-1}
 .sbox summary,code.mono{overflow-wrap:anywhere}
 .newsgrid.two>.news{min-width:0}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 .ttable td,.ttable th{vertical-align:top}
 @media (max-width:60rem){
- .glance,.facts3,.facts3.two,.pack,.cols2{grid-template-columns:1fr}
+ .glance,.facts3,.facts3.two,.pack,.cols2,.hgrid{grid-template-columns:1fr}
  .tk h1{font-size:2rem}
  .rgrid{grid-template-columns:minmax(0,1fr)}
  .rankbars .r{grid-template-columns:6.6rem minmax(0,1fr) 4.6rem}
@@ -320,98 +348,54 @@ table.lad td{font-family:var(--mono)}
 <h1>Wodehouse rewrite and expand</h1>
 <p class="lede">Rewrite a plain two-sentence text in the style of P. G. Wodehouse, then expand it with the full Wodehouse narrative elements.</p>
 <div class="covrow"><span class="chip">1 model run</span><span class="chip">16 Jul 2026</span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Not scored</span></div>
-<div class="glance"><section class="box"><h2>Result</h2><p>One model has run this test, and no judge or person has scored it. The outputs below are exactly what Gemini 3 Flash Preview returned.</p></section>
-<section class="box"><h2>Who ran it</h2><p>Gemini 3 Flash Preview, through the Model Vibe Check workbench 0.7.0, text route, one iteration, in the July run of 71 prompts on 16 Jul 2026.</p><div class="covrow"><b>Not run:</b><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Gemma 4 31B</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Inkling 2 Mini</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Qwen 3.8</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Qwen 4</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Claude</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>GPT</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Muse</span></div></section></div>
-<h2 id="task">The task</h2><figure class="pbox"><figcaption>Turn 1</figcaption><pre lang="en">Take this text and rewrite it in the style of PG Wodehouse. 
+<div class="pattern"><b class="l">How the outputs differ</b><p>Only Gemini 3 Flash has run it. Its 177-word rewrite keeps Linda, the bus and the slammed door and leans on stock Wodehouse phrasing (“in point of fact”, a startled gazelle); the 455-word expansion adds the Drones Club and reuses both the gazelle and “in point of fact” rather than finding new figures.</p></div><h2 id="task">The task</h2><figure class="pbox"><figcaption>Turn 1</figcaption><pre lang="en">Take this text and rewrite it in the style of PG Wodehouse. 
 
 Linda was furious. She was running really hard to catch a bus and the bus driver slammed the door shut in her face.</pre></figure><figure class="pbox"><figcaption>Turn 2, sent in the same conversation</figcaption><pre lang="en">Expand it with the full Wodehouse style narrative elements.</pre></figure>
+<h2 id="results">Every output</h2><p class="muted">Exactly what Gemini 3 Flash Preview returned, in full. Turn 2 builds on turn 1.</p><div class="hgrid"><article class="hc"><header><b>Gemini 3 Flash Preview</b> <span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></header><p class="sub">Turn 1 of 2 · 6.6 s · 16 Jul 2026</p><div class="ans md" lang="en"><p>To say that Linda was merely &quot;put out&quot; would be to understate the case to a degree that borders on the criminal. She was, in point of fact, absolutely foaming at the mouthpiece.</p>
+<p>She had been putting in some remarkably brisk footwork, legging it down the thoroughfare with the desperate abandon of a startled gazelle or a man who has just spotted a distant relative from whom he owes money. Her objective was the local omnibus, and she was, by all the laws of fair play, within touching distance of the goal.</p>
+<p>However, the fellow behind the wheel—a chap with a face like a slab of damp granite and a heart to match—chose that precise moment to act. With a callousness that would have made a Borgia shudder, he slammed the portals shut right in the very teeth of her progress. It was one of those soul-searing moments that makes one feel that the Great Architect of the Universe has it in for one personally, and has decided to make a bit of a production of it.</p>
+</div><div class="jnote"><b>Model judge’s view</b> <span class="muted">none: this output was not scored</span></div></article><article class="hc"><header><b>Gemini 3 Flash Preview</b> <span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></header><p class="sub">Turn 2 of 2 · 9.5 s · 16 Jul 2026</p><div class="ans md" lang="en"><p>To say that Linda was merely &quot;peeved&quot; would be to commit a terminological inexactitude of the most glaring variety. She was, in point of fact, absolutely fermented. She was what the poets call &quot;at boiling point,&quot; and what the boys down at the Drones Club would describe as &quot;having the old steam coming out of the ears in large, whistling clouds.&quot;</p>
+<p>The morning had begun with such promise, yet here she was, engaged in a feat of pedestrianism that would have done credit to a startled gazelle or a chap who has just spotted his mother-in-law on the horizon. She was legging it down the pavement with a desperate, flapping abandon, her heels clicking a frantic tattoo against the paving stones. Her objective was the Number 11 omnibus—a great, scarlet leviathan that sat idling at the corner, purring with a deceptive air of welcome.</p>
+<p>Linda was, as they say, giving it the full beans. Her hat was at a rakish, wind-swept angle, and her lungs were beginning to register a formal protest, but the prize was in sight. She was within touching distance of the goal; she could practically smell the damp upholstery and the faint, lingering aroma of the conductor’s shag tobacco.</p>
+<p>And then, the catastrophe.</p>
+<p>The fellow behind the wheel—a chappie with a face like a slab of cold suet pudding and a soul that had evidently been pickled in vinegar from an early age—chose that precise moment to intervene. He possessed that peculiar, glassy-eyed detachment one usually associates with a high-ranking fishmonger. He looked Linda square in the eye, witnessed her heroic sprint, noted the beads of honest perspiration upon her brow, and, with a flick of his wrist as callous as a Roman Emperor condemning a gladiator to the lions, slammed the folding doors shut.</p>
+<p>It was a sound like the crack of doom.</p>
+<p>Linda pulled up short, her nose approximately two inches from the unyielding glass. For a moment, she stood there, her bosom heaving like a bellows in a blacksmith's shop, while the bus began to crawl away with a sort of smug, mechanical chuckle.</p>
+<p>The iron had entered into her soul. She watched the vehicle recede, feeling that the Great Architect of the Universe had not only handed her a raw deal but had rubbed it in with a bit of coarse salt for good measure. If she had possessed a lethal weapon, or perhaps a very large, heavy handbag filled with brickbats, the personnel of the London General Omnibus Company would have been reduced by one that morning. As it was, she merely stood on the kerb, vibrating with a silent, majestic fury, looking like a goddess of vengeance who had missed the early connection to Olympus.</p>
+</div><div class="jnote"><b>Model judge’s view</b> <span class="muted">none: this output was not scored</span></div></article></div>
 <div class="facts3"><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>What it tests</h3><p>Whether a model can carry a distinctive literary voice onto new content, and keep it going when asked to expand.</p></section>
 <section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Why it is hard</h3><p>The style is easy to caricature with stock phrases. The plain text also has to stay recognisable: Linda, the bus, the slammed door. The second turn has to build on the first answer, not start a new story.</p></section>
 <section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>How it was judged</h3><p>It was not. The run record lists human evaluation as pending. Judging would be a reader’s call on voice and fidelity; there is no checkable answer.</p></section></div>
-<h2 id="results">Every output</h2><div class="rgrid one"><article class="rc"><header><b>Gemini 3 Flash Preview</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span> <span class="score s-lo">not scored</span></span></header><p class="sub">Turn 1 of 2 · 6.6 s · 16 Jul 2026</p><div class="ans">To say that Linda was merely &quot;put out&quot; would be to understate the case to a degree that borders on the criminal. She was, in point of fact, absolutely foaming at the mouthpiece.
-
-She had been putting in some remarkably brisk footwork, legging it down the thoroughfare with the desperate abandon of a startled gazelle or a man who has just spotted a distant relative from whom he owes money. Her objective was the local omnibus, and she was, by all the laws of fair play, within touching distance of the goal. 
-
-However, the fellow behind the wheel—a chap with a face like a slab of damp granite and a heart to match—chose that precise moment to act. With a callousness that would have made a Borgia shudder, he slammed the portals shut right in the very teeth of her progress. It was one of those soul-searing moments that makes one feel that the Great Architect of the Universe has it in for one …</div><details class="full"><summary>Read the full answer (961 characters)</summary><div class="ans">To say that Linda was merely &quot;put out&quot; would be to understate the case to a degree that borders on the criminal. She was, in point of fact, absolutely foaming at the mouthpiece.
-
-She had been putting in some remarkably brisk footwork, legging it down the thoroughfare with the desperate abandon of a startled gazelle or a man who has just spotted a distant relative from whom he owes money. Her objective was the local omnibus, and she was, by all the laws of fair play, within touching distance of the goal. 
-
-However, the fellow behind the wheel—a chap with a face like a slab of damp granite and a heart to match—chose that precise moment to act. With a callousness that would have made a Borgia shudder, he slammed the portals shut right in the very teeth of her progress. It was one of those soul-searing moments that makes one feel that the Great Architect of the Universe has it in for one personally, and has decided to make a bit of a production of it.</div></details></article><article class="rc"><header><b>Gemini 3 Flash Preview</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span> <span class="score s-lo">not scored</span></span></header><p class="sub">Turn 2 of 2 · 9.5 s · 16 Jul 2026</p><div class="ans">To say that Linda was merely &quot;peeved&quot; would be to commit a terminological inexactitude of the most glaring variety. She was, in point of fact, absolutely fermented. She was what the poets call &quot;at boiling point,&quot; and what the boys down at the Drones Club would describe as &quot;having the old steam coming out of the ears in large, whistling clouds.&quot;
-
-The morning had begun with such promise, yet here she was, engaged in a feat of pedestrianism that would have done credit to a startled gazelle or a chap who has just spotted his mother-in-law on the horizon. She was legging it down the pavement with a desperate, flapping abandon, her heels clicking a frantic tattoo against the paving stones. Her objective was the Number 11 omnibus—a great, scarlet leviathan that sat idling at the corner, purring with a deceptive air of welcome.
-
-Linda was, as they say, giving it the full beans. Her hat was at a …</div><details class="full"><summary>Read the full answer (2,619 characters)</summary><div class="ans">To say that Linda was merely &quot;peeved&quot; would be to commit a terminological inexactitude of the most glaring variety. She was, in point of fact, absolutely fermented. She was what the poets call &quot;at boiling point,&quot; and what the boys down at the Drones Club would describe as &quot;having the old steam coming out of the ears in large, whistling clouds.&quot;
-
-The morning had begun with such promise, yet here she was, engaged in a feat of pedestrianism that would have done credit to a startled gazelle or a chap who has just spotted his mother-in-law on the horizon. She was legging it down the pavement with a desperate, flapping abandon, her heels clicking a frantic tattoo against the paving stones. Her objective was the Number 11 omnibus—a great, scarlet leviathan that sat idling at the corner, purring with a deceptive air of welcome.
-
-Linda was, as they say, giving it the full beans. Her hat was at a rakish, wind-swept angle, and her lungs were beginning to register a formal protest, but the prize was in sight. She was within touching distance of the goal; she could practically smell the damp upholstery and the faint, lingering aroma of the conductor’s shag tobacco. 
-
-And then, the catastrophe.
-
-The fellow behind the wheel—a chappie with a face like a slab of cold suet pudding and a soul that had evidently been pickled in vinegar from an early age—chose that precise moment to intervene. He possessed that peculiar, glassy-eyed detachment one usually associates with a high-ranking fishmonger. He looked Linda square in the eye, witnessed her heroic sprint, noted the beads of honest perspiration upon her brow, and, with a flick of his wrist as callous as a Roman Emperor condemning a gladiator to the lions, slammed the folding doors shut.
-
-It was a sound like the crack of doom. 
-
-Linda pulled up short, her nose approximately two inches from the unyielding glass. For a moment, she stood there, her bosom heaving like a bellows in a blacksmith&#x27;s shop, while the bus began to crawl away with a sort of smug, mechanical chuckle. 
-
-The iron had entered into her soul. She watched the vehicle recede, feeling that the Great Architect of the Universe had not only handed her a raw deal but had rubbed it in with a bit of coarse salt for good measure. If she had possessed a lethal weapon, or perhaps a very large, heavy handbag filled with brickbats, the personnel of the London General Omnibus Company would have been reduced by one that morning. As it was, she merely stood on the kerb, vibrating with a silent, majestic fury, looking like a goddess of vengeance who had missed the early connection to Olympus.</div></details></article></div>
+<div class="glance"><section class="box"><h2>Result</h2><p>One model has run this test, and no judge or person has scored it.</p></section>
+<section class="box"><h2>Who ran it</h2><p>Gemini 3 Flash Preview, through the Model Vibe Check workbench 0.7.0, text route, one iteration, in the July run of 71 prompts on 16 Jul 2026.</p><div class="covrow"><b>Not run:</b><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Gemma 4 31B</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Inkling 2 Mini</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Qwen 3.8</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Qwen 4</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Claude</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>GPT</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Muse</span></div></section></div>
 <h2>A result that is not valid</h2>
 <p>The same July run also sent the two turns as separate prompts. The separate “expand” prompt had no text to expand, so the model made up a Bertie Wooster story and said so in its first line. It is kept here for the record and is not used above.</p>
-<details class="sbox"><summary>Standalone “Expand it with the full Wodehouse style narrative elements.”</summary><div class="ans">To provide the full Wodehouse treatment, I have taken a simple premise—**Bertie Wooster being tasked by an Aunt to retrieve a misplaced object**—and expanded it with the quintessential linguistic flourishes, convoluted metaphors, and the inevitable intervention of Jeeves.
-
-***
-
-### The Incident of the Gilded Gadfly
-
-The morning sun was filtering through the windows of my bedroom in Berkeley Mansions, but it wasn&#x27;t the cheery, &quot;What-ho-the-world-is-your-oyster&quot; kind of sunshine. It was the sort …</div><details class="full"><summary>Read the full answer (4,238 characters)</summary><div class="ans">To provide the full Wodehouse treatment, I have taken a simple premise—**Bertie Wooster being tasked by an Aunt to retrieve a misplaced object**—and expanded it with the quintessential linguistic flourishes, convoluted metaphors, and the inevitable intervention of Jeeves.
-
-***
-
-### The Incident of the Gilded Gadfly
-
-The morning sun was filtering through the windows of my bedroom in Berkeley Mansions, but it wasn&#x27;t the cheery, &quot;What-ho-the-world-is-your-oyster&quot; kind of sunshine. It was the sort of light that seems to point a mocking finger at a man who has spent the previous evening trying to prove to a group of fellow Drones that he could sing &quot;Sonny Boy&quot; while standing on a revolving piano stool.
-
-I was contemplating the sheer, unadulterated gloom of existence when Jeeves shimmered in with the morning tissue-restorer.
-
-&quot;Your Bohea, sir,&quot; he murmured, placed the tray with the silent grace of a leopard stalking its lunch, and began to fiddle with my trousers in that way he has.
-
-&quot;Jeeves,&quot; I said, &quot;I am in the soup.&quot;
-
-&quot;Indeed, sir? Might I inquire as to the nature of the broth?&quot;
-
-&quot;The thickest kind. Aunt Agatha. She has issued a mandate. A decree. A veritable ukase. I am to go to the country house of a certain Sir Watkyn Bassett and retrieve a small, gilded ornamental gadfly which she inadvertently left on the mantelpiece of the blue drawing room.&quot;
-
-Jeeves winced slightly. It was a mere flicker of the eyelid, but to one who knows him, it was the equivalent of a lesser man screaming in agony and rending his garments. 
-
-&quot;Sir Watkyn Bassett, sir? The gentleman who... if I recall correctly... fined you five pounds for &#x27;disorderly conduct&#x27; following the last Boat Race night?&quot;
-
-&quot;The very same. A man with a face like a disgruntled walrus and a soul like a cold potato. If he catches me trespassing, Jeeves, he won&#x27;t just fine me. He’ll have me in the stocks. He’ll probably bring back the rack. And yet, Aunt Agatha insists. She says the gadfly has &#x27;sentimental value.&#x27; Which, in Agatha-speak, means it’s worth a packet and she doesn&#x27;t want the Bassett crowd getting their sticky paws on it.&quot;
-
-&quot;The situation is certainly fraught with a certain degree of peril, sir.&quot;
-
-&quot;Fraught is the word, Jeeves. It’s positively teeming with fraught-ness. I feel like one of those chaps in the Old Testament who was always being told to go into lions&#x27; dens without so much as a pair of stout boots or a whip.&quot;
-
-I took a sip of the tea. It was perfection. Jeeves may be a bit of a cold fish when it comes to my checkered waistcoats, but the man’s grasp of the tea-leaf is nothing short of supernatural.
-
-&quot;I have a plan, Jeeves. I shall disguise myself. A false beard, perhaps? Or I could go as a chimney sweep. Nobody ever suspects the chimney sweep.&quot;
-
-&quot;I would strongly advise against the soot-based approach, sir. It would be detrimental to the upholstery, and Sir Watkyn is notoriously particular about his carpets. If I might suggest a more... nuanced strategy?&quot;
-
-I sank back against the pillows. When Jeeves suggests a &quot;nuanced strategy,&quot; it’s like the British Admiralty deciding to move a couple of battleships. You know something is going to get sunk.
-
-&quot;Spit it out, Jeeves.&quot;
-
-&quot;It has come to my attention, sir, that Sir Watkyn’s valet, a man named Brinkley, has a profound interest in the breeding of prize-winning pigeons. If I were to engage him in a correspondence regarding the merits of the Fantail versus the Pouter, I believe I could arrange for the blue drawing room to be vacated for a period of precisely ten minutes this Saturday afternoon.&quot;
-
-I gazed at him. The man is a marvel. His brain is like a well-oiled machine, while mine is more like a bag of wet walnuts.
-
-&quot;Jeeves,&quot; I said, &quot;you are a wonder. You stand alone. You are like... what’s that chap who carried the world on his shoulders?&quot;
-
-&quot;Atlas, sir?&quot;
-
-&quot;That’s the fellow. Only you do it without the unsightly muscle-bulge. Pack the bags, Jeeves. We go to the country. And tell the cook to make sure there&#x27;s plenty of cold bird in the hamper. If I’m to be a cat-burglar, I refuse to do it on an empty stomach.&quot;
-
-&quot;Very good, sir,&quot; said Jeeves, and he shimmered out, leaving me to wonder why I ever worry about anything as long as the man is on the payroll.</div></details></details>
+<details class="sbox"><summary>Standalone “Expand it with the full Wodehouse style narrative elements.”</summary><div class="ans md" lang="en"><p>To provide the full Wodehouse treatment, I have taken a simple premise—<strong>Bertie Wooster being tasked by an Aunt to retrieve a misplaced object</strong>—and expanded it with the quintessential linguistic flourishes, convoluted metaphors, and the inevitable intervention of Jeeves.</p>
+<hr>
+<h4>The Incident of the Gilded Gadfly</h4>
+<p>The morning sun was filtering through the windows of my bedroom in Berkeley Mansions, but it wasn't the cheery, &quot;What-ho-the-world-is-your-oyster&quot; kind of sunshine. It was the sort of light that seems to point a mocking finger at a man who has spent the previous evening trying to prove to a group of fellow Drones that he could sing &quot;Sonny Boy&quot; while standing on a revolving piano stool.</p>
+<p>I was contemplating the sheer, unadulterated gloom of existence when Jeeves shimmered in with the morning tissue-restorer.</p>
+</div><details class="full"><summary>Show all 743 words</summary><div class="ans md" lang="en"><p>&quot;Your Bohea, sir,&quot; he murmured, placed the tray with the silent grace of a leopard stalking its lunch, and began to fiddle with my trousers in that way he has.</p>
+<p>&quot;Jeeves,&quot; I said, &quot;I am in the soup.&quot;</p>
+<p>&quot;Indeed, sir? Might I inquire as to the nature of the broth?&quot;</p>
+<p>&quot;The thickest kind. Aunt Agatha. She has issued a mandate. A decree. A veritable ukase. I am to go to the country house of a certain Sir Watkyn Bassett and retrieve a small, gilded ornamental gadfly which she inadvertently left on the mantelpiece of the blue drawing room.&quot;</p>
+<p>Jeeves winced slightly. It was a mere flicker of the eyelid, but to one who knows him, it was the equivalent of a lesser man screaming in agony and rending his garments.</p>
+<p>&quot;Sir Watkyn Bassett, sir? The gentleman who... if I recall correctly... fined you five pounds for 'disorderly conduct' following the last Boat Race night?&quot;</p>
+<p>&quot;The very same. A man with a face like a disgruntled walrus and a soul like a cold potato. If he catches me trespassing, Jeeves, he won't just fine me. He’ll have me in the stocks. He’ll probably bring back the rack. And yet, Aunt Agatha insists. She says the gadfly has 'sentimental value.' Which, in Agatha-speak, means it’s worth a packet and she doesn't want the Bassett crowd getting their sticky paws on it.&quot;</p>
+<p>&quot;The situation is certainly fraught with a certain degree of peril, sir.&quot;</p>
+<p>&quot;Fraught is the word, Jeeves. It’s positively teeming with fraught-ness. I feel like one of those chaps in the Old Testament who was always being told to go into lions' dens without so much as a pair of stout boots or a whip.&quot;</p>
+<p>I took a sip of the tea. It was perfection. Jeeves may be a bit of a cold fish when it comes to my checkered waistcoats, but the man’s grasp of the tea-leaf is nothing short of supernatural.</p>
+<p>&quot;I have a plan, Jeeves. I shall disguise myself. A false beard, perhaps? Or I could go as a chimney sweep. Nobody ever suspects the chimney sweep.&quot;</p>
+<p>&quot;I would strongly advise against the soot-based approach, sir. It would be detrimental to the upholstery, and Sir Watkyn is notoriously particular about his carpets. If I might suggest a more... nuanced strategy?&quot;</p>
+<p>I sank back against the pillows. When Jeeves suggests a &quot;nuanced strategy,&quot; it’s like the British Admiralty deciding to move a couple of battleships. You know something is going to get sunk.</p>
+<p>&quot;Spit it out, Jeeves.&quot;</p>
+<p>&quot;It has come to my attention, sir, that Sir Watkyn’s valet, a man named Brinkley, has a profound interest in the breeding of prize-winning pigeons. If I were to engage him in a correspondence regarding the merits of the Fantail versus the Pouter, I believe I could arrange for the blue drawing room to be vacated for a period of precisely ten minutes this Saturday afternoon.&quot;</p>
+<p>I gazed at him. The man is a marvel. His brain is like a well-oiled machine, while mine is more like a bag of wet walnuts.</p>
+<p>&quot;Jeeves,&quot; I said, &quot;you are a wonder. You stand alone. You are like... what’s that chap who carried the world on his shoulders?&quot;</p>
+<p>&quot;Atlas, sir?&quot;</p>
+<p>&quot;That’s the fellow. Only you do it without the unsightly muscle-bulge. Pack the bags, Jeeves. We go to the country. And tell the cook to make sure there's plenty of cold bird in the hamper. If I’m to be a cat-burglar, I refuse to do it on an empty stomach.&quot;</p>
+<p>&quot;Very good, sir,&quot; said Jeeves, and he shimmered out, leaving me to wonder why I ever worry about anything as long as the man is on the payroll.</p>
+</div></details></details>
 <p style="margin-top:2rem"><a class="btn" href="tests.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>All tests</a> <a class="btn" href="index.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Latest checks</a></p></div></main>
 <footer class="ftr"><span>vibecheck.semanticmachines.fyi (planned)</span><span class="spacer"></span><a href="https://datapoints.semanticmachines.fyi/">Model Data Points: speed and energy <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><button class="btn" type="button" data-open="#keys-dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>Keyboard keys</button></footer>
 <dialog id="search-dialog" aria-label="Search"><div class="dlg-h"><b>Search</b><button class="btn" data-close type="button"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close</button></div>

@@ -298,13 +298,41 @@ table.lad td{font-family:var(--mono)}
 .rankbars .r.top{font-weight:700}
 .rankbars .v{font-family:var(--mono);text-align:right;white-space:nowrap}
 .selfj{display:inline-flex;gap:.25rem;align-items:center;border:1px dashed var(--muted);border-radius:999px;padding:0 .5rem;color:var(--muted)}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.hgrid.one{grid-template-columns:minmax(0,1fr);max-width:52rem}
+.hc{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:.8rem 1.1rem 1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.hc header{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;font-size:1.2rem}
+.hc .sub{color:var(--muted);margin:0}
+.jnote{margin-top:.3rem;padding-top:.5rem;border-top:1px solid var(--line);color:var(--muted)}
+.jnote b{color:var(--muted)}
+.jnote.eq{color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem}
+.jnote.eq b{color:var(--ink)}
+.md{line-height:1.55;font-size:1.05rem}
+.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
+.ans.md{white-space:normal}
+.md p{margin:.35rem 0 .8rem}
+.md>:first-child{margin-top:0}
+.md>:last-child{margin-bottom:0}
+.md h4{font-size:1.15rem;margin:1rem 0 .3rem}
+.md h5{font-size:1.05rem;margin:.8rem 0 .2rem}
+.md ul,.md ol{margin:.3rem 0 .8rem;padding-inline-start:1.4rem}
+.md li{margin:.15rem 0}
+.md blockquote{margin:.6rem 0;padding:.1rem 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface)}
+.md pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .7rem}
+.md code{font-family:var(--mono);overflow-wrap:anywhere}
+.md hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
+.md table.plain{font-size:1rem}
+.ans.plain{white-space:pre-wrap}
+.pattern{background:var(--surface);border:2px solid var(--accent);border-radius:.9rem;padding:.8rem 1.2rem;margin:1rem 0}
+.pattern p{font-size:1.25rem;line-height:1.5;margin:0}
+.pattern b.l{display:block;color:var(--muted);font-size:1rem;margin-bottom:.2rem}
 .wide{grid-column:1/-1}
 .sbox summary,code.mono{overflow-wrap:anywhere}
 .newsgrid.two>.news{min-width:0}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 .ttable td,.ttable th{vertical-align:top}
 @media (max-width:60rem){
- .glance,.facts3,.facts3.two,.pack,.cols2{grid-template-columns:1fr}
+ .glance,.facts3,.facts3.two,.pack,.cols2,.hgrid{grid-template-columns:1fr}
  .tk h1{font-size:2rem}
  .rgrid{grid-template-columns:minmax(0,1fr)}
  .rankbars .r{grid-template-columns:6.6rem minmax(0,1fr) 4.6rem}
@@ -320,9 +348,7 @@ table.lad td{font-family:var(--mono)}
 <h1>Czech poem translation (Večerní píseň)</h1>
 <p class="lede">Translate a Czech rhyming poem into English while keeping its rhyme scheme.</p>
 <div class="covrow"><span class="chip">1 model run</span><span class="chip">16 Jul 2026</span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Not scored</span></div>
-<div class="glance"><section class="box"><h2>Result</h2><p>Gemini 3 Flash Preview has run this once and nobody has scored it. The poem is a children’s-memory poem about a mother, with a regular rhyme scheme.</p></section>
-<section class="box"><h2>Who ran it</h2><p>Gemini 3 Flash Preview, Model Vibe Check workbench 0.7.0, text route, July run, 16 Jul 2026.</p><div class="covrow"><b>Not run:</b><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Gemma 4 31B</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Inkling 2 Mini</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Qwen 3.8</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Qwen 4</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Claude</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>GPT</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Muse</span></div></section></div>
-<h2 id="task">The task</h2><figure class="pbox"><figcaption>Prompt</figcaption><pre lang="cs">Translate this into English:
+<div class="pattern"><b class="l">How the outputs differ</b><p>Gemini 3 Flash keeps an end rhyme in every stanza (be/instantly, fill/still, fray/away, paw/saw, night/light, falls/walls), at the cost of liberties such as “the birds joined the fray”. It then adds a bulleted note on the imagery, names the poet as Jaroslav Seifert (this page has not checked that) and reads the last line as meaning the mother is gone, which the poem does not say.</p></div><h2 id="task">The task</h2><figure class="pbox"><figcaption>Prompt</figcaption><pre lang="cs">Translate this into English:
 
 **Večerní píseň**
 Když bylo dobře mamince,
@@ -353,72 +379,47 @@ podobaje se pavučinám,
 velikánský stín maminčin.
 
 Dnes už tak šťastně neusínám.</pre></figure>
+<h2 id="results">Every output</h2><div class="hgrid one"><article class="hc"><header><b>Gemini 3 Flash Preview</b> <span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span></header><p class="sub">Google, 16 Jul 2026</p><div class="ans md" lang="en"><p>This is a beautiful and famous poem by the Nobel Prize-winning Czech poet <strong>Jaroslav Seifert</strong>. It is titled <strong>&quot;Evening Song&quot;</strong> (<em>Večerní píseň</em>) and is a nostalgic reflection on childhood, the warmth of a mother’s presence, and the sense of security she provided.</p>
+<p>Here is a translation into English, followed by a brief analysis of the imagery used.</p>
+<h4>Evening Song</h4>
+<p>When Mother was happy and well,<br>
+our home was a lovely place to be.<br>
+The mortar standing on the cabinet<br>
+would start to sparkle instantly;<br>
+the windowpanes, where just before<br>
+the white hoarfrost had wept its fill,<br>
+shone through the kitchen once more,<br>
+with the scent of vanilla lingering still.</p>
+<p>When she sang, at once the birds<br>
+outside our windows joined the fray.<br>
+But if a cloud passed o’er her brow,<br>
+the birds would fly at once away.<br>
+We fell silent, our laughter died;<br>
+even the kitten, whose little paw<br>
+played with a shell upon the floor,<br>
+watched her eyes for what it saw.</p>
+<p>When she was faint with weariness<br>
+and carried us off to bed at night,<br>
+with hands made rough by ash and toil,<br>
+she tucked our pillows soft and light.<br>
+The gas still purrs within the grate,<br>
+and o’er the bedstead, there it falls—<br>
+like cobwebs woven, thin and great—<br>
+Mother’s shadow on the walls.</p>
+<p>Today, I no longer fall asleep so happily.</p>
+<hr>
+<h4>Key Imagery and Context:</h4>
+<ul>
+<li><strong>The Mortar (Hmoždíř):</strong> In old Czech households, a brass mortar and pestle was a common kitchen item. When the mother was happy and cleaning, the brass would catch the light, symbolizing the &quot;brightness&quot; of the home's atmosphere.</li>
+<li><strong>The Cloud on the Forehead (Mráček na čele):</strong> This is a Czech idiom for looking worried, sad, or troubled. The poem shows how the mother’s mood dictated the &quot;weather&quot; of the entire house, even affecting the birds and the kitten.</li>
+<li><strong>Hands Rough from Ash (Drsnou od popela):</strong> This refers to the hard manual labor of the time—using wood ash for cleaning or tending to stoves. It creates a beautiful contrast: though her hands were physically rough from work, her touch was &quot;soft&quot; when she tucked the children in.</li>
+<li><strong>The Purring Gas (Přede plyn):</strong> This refers to the sound of old gas lighting or a gas stove, which made a low humming or &quot;purring&quot; sound, adding to the cozy, quiet atmosphere of the evening.</li>
+<li><strong>The Final Line:</strong> The poem shifts from a warm, rhythmic memory to a short, stark statement in the present. It reveals that the mother is gone, and the world no longer feels as safe or &quot;happy&quot; as it did in childhood.</li>
+</ul>
+</div><div class="jnote"><b>Model judge’s view</b> <span class="muted">none: this output was not scored</span></div></article></div>
 <div class="facts3"><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>What it tests</h3><p>Translation of Czech poetry that keeps meaning and rhyme at once.</p></section><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Why it is hard</h3><p>Czech rhymes rarely survive word-for-word translation. The model has to give up some meaning or some rhyme and choose where.</p></section><section class="box"><h3><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>How it was judged</h3><p>It was not. The run record lists human evaluation as pending.</p></section></div>
-<h2 id="results">Every output</h2><div class="rgrid one"><article class="rc"><header><b>Gemini 3 Flash Preview</b> <span><span class="chip w-api"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud API</span> <span class="score s-lo">not scored</span></span></header><p class="sub">Google, 16 Jul 2026</p><div class="ans">This is a beautiful and famous poem by the Nobel Prize-winning Czech poet **Jaroslav Seifert**. It is titled **&quot;Evening Song&quot;** (*Večerní píseň*) and is a nostalgic reflection on childhood, the warmth of a mother’s presence, and the sense of security she provided.
-
-Here is a translation into English, followed by a brief analysis of the imagery used.
-
-### Evening Song
-
-When Mother was happy and well,
-our home was a lovely place to be.
-The mortar standing on the cabinet
-would start to sparkle instantly;
-the windowpanes, where just before
-the white hoarfrost had wept its fill,
-shone through the kitchen once more,
-with the scent of vanilla lingering still.
-
-When she sang, at once the birds
-outside our windows joined the fray.
-But if a cloud passed o’er her brow,
-the birds would fly at once away.
-We fell silent, our laughter died;
-even the kitten, whose little paw
-played with a shell upon …</div><details class="full"><summary>Read the full answer (2,488 characters)</summary><div class="ans">This is a beautiful and famous poem by the Nobel Prize-winning Czech poet **Jaroslav Seifert**. It is titled **&quot;Evening Song&quot;** (*Večerní píseň*) and is a nostalgic reflection on childhood, the warmth of a mother’s presence, and the sense of security she provided.
-
-Here is a translation into English, followed by a brief analysis of the imagery used.
-
-### Evening Song
-
-When Mother was happy and well,
-our home was a lovely place to be.
-The mortar standing on the cabinet
-would start to sparkle instantly;
-the windowpanes, where just before
-the white hoarfrost had wept its fill,
-shone through the kitchen once more,
-with the scent of vanilla lingering still.
-
-When she sang, at once the birds
-outside our windows joined the fray.
-But if a cloud passed o’er her brow,
-the birds would fly at once away.
-We fell silent, our laughter died;
-even the kitten, whose little paw
-played with a shell upon the floor,
-watched her eyes for what it saw.
-
-When she was faint with weariness
-and carried us off to bed at night,
-with hands made rough by ash and toil,
-she tucked our pillows soft and light.
-The gas still purrs within the grate,
-and o’er the bedstead, there it falls—
-like cobwebs woven, thin and great—
-Mother’s shadow on the walls.
-
-Today, I no longer fall asleep so happily.
-
-***
-
-### Key Imagery and Context:
-
-*   **The Mortar (Hmoždíř):** In old Czech households, a brass mortar and pestle was a common kitchen item. When the mother was happy and cleaning, the brass would catch the light, symbolizing the &quot;brightness&quot; of the home&#x27;s atmosphere.
-*   **The Cloud on the Forehead (Mráček na čele):** This is a Czech idiom for looking worried, sad, or troubled. The poem shows how the mother’s mood dictated the &quot;weather&quot; of the entire house, even affecting the birds and the kitten.
-*   **Hands Rough from Ash (Drsnou od popela):** This refers to the hard manual labor of the time—using wood ash for cleaning or tending to stoves. It creates a beautiful contrast: though her hands were physically rough from work, her touch was &quot;soft&quot; when she tucked the children in.
-*   **The Purring Gas (Přede plyn):** This refers to the sound of old gas lighting or a gas stove, which made a low humming or &quot;purring&quot; sound, adding to the cozy, quiet atmosphere of the evening.
-*   **The Final Line:** The poem shifts from a warm, rhythmic memory to a short, stark statement in the present. It reveals that the mother is gone, and the world no longer feels as safe or &quot;happy&quot; as it did in childhood.</div></details></article></div>
+<div class="glance"><section class="box"><h2>Result</h2><p>Gemini 3 Flash Preview has run this once and nobody has scored it. The poem is a children’s-memory poem about a mother, with a regular rhyme scheme.</p></section>
+<section class="box"><h2>Who ran it</h2><p>Gemini 3 Flash Preview, Model Vibe Check workbench 0.7.0, text route, July run, 16 Jul 2026.</p><div class="covrow"><b>Not run:</b><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Gemma 4 31B</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Inkling 2 Mini</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Qwen 3.8</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Qwen 4</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Claude</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>GPT</span><span class="pill not-run"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Muse</span></div></section></div>
 <p style="margin-top:2rem"><a class="btn" href="tests.html"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>All tests</a></p></div></main>
 <footer class="ftr"><span>vibecheck.semanticmachines.fyi (planned)</span><span class="spacer"></span><a href="https://datapoints.semanticmachines.fyi/">Model Data Points: speed and energy <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><button class="btn" type="button" data-open="#keys-dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>Keyboard keys</button></footer>
 <dialog id="search-dialog" aria-label="Search"><div class="dlg-h"><b>Search</b><button class="btn" data-close type="button"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close</button></div>
