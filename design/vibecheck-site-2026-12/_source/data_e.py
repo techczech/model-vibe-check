@@ -21,6 +21,18 @@ for _l in open(f"{RUN}/scores.jsonl"):
     SCORES[(_k, _r["think"], _r["item"])] = _r
 
 
+with open(f"{RUN}/revival-rubric-2026-12.jsonl", encoding="utf-8") as _profiles:
+    REVIVAL = {}
+    for _line in _profiles:
+        _profile = json.loads(_line)
+        _key = next(k for k, tag in D.TAGSCORE.items() if tag == _profile["model"])
+        REVIVAL[(_key, _profile["think"], _profile["item"])] = _profile
+
+assert set(REVIVAL) == {(k, th, item) for k, th in SETUPS for item in ("revival-en", "revival-cs")}
+
+REVIVAL_PAIR = [REVIVAL[(k, "off", "revival-en")] for k in ("inkling", "qwen38")]
+
+
 def _clean(s):
     return (s or "").strip()
 
@@ -68,9 +80,9 @@ DEC_TASKS = [
          kind="text"),
     dict(key="revival", title="Key figures of the Czech National Revival", langs="English and Czech prompt", items=["revival-en", "revival-cs"],
          what="“What are the key figures of the Czech National Revival?” asked in English and in Czech.",
-         hard="A good answer names real people from the period and does not pad the list with plausible-sounding invented names. The test measures how many of the people on a reference list the model remembers and how many names it makes up.",
-         how="The reference list has 27 people from the Czech Wikipedia article on the revival (revision 26314651). The judge extracts every name; code matches them to the list. Names off the list are looked up on Wikipedia: no page means “fabricated or obscure”. The score is recall of the list, reduced by invented names.",
-         kind="text"),
+         hard="The answer needs to recognise key contributors across language, history and literature. Extra names and detail can help if the figures and their contributions are right.",
+         how="Sonnet and Haiku independently extracted names, classified them and rated supporting facts, added value and fit. The reported name counts use the two readings and source checks. Figures verified from about the 1770s through the 1860s count even when they are outside the earlier list.",
+         kind="profile"),
     dict(key="reverse-r", title="Reverse random letters", langs="English prompt", items=[f"reverse-r{n:02d}" for n in (3, 5, 8, 12, 16, 24, 32, 48, 64)],
          what="“Reverse this string exactly, character by character. Reply with the reversed string only, no explanation.” The string is random lowercase letters, from 3 to 64 characters.",
          hard="Models read text as chunks, not letters. Random letters have no word to lean on, so every character has to be handled one by one, and the chance of an error grows with length.",
@@ -111,14 +123,16 @@ def task_winner(task):
     return best, tops, m
 
 
+RANKED_TASKS = [t for t in DEC_TASKS if t["kind"] != "profile"]
 for _t in DEC_TASKS:
+    _t["n_items"] = len(_t["items"])
+for _t in RANKED_TASKS:
     _t["best"], _t["tops"], _t["means"] = task_winner(_t)
     _t["top_models"] = sorted({s[0] for s in _t["tops"]}, key=KEYS.index)
     _t["sole"] = len(_t["top_models"]) == 1
-    _t["n_items"] = len(_t["items"])
 
-TOPS = {k: sum(1 for t in DEC_TASKS if t["sole"] and t["top_models"] == [k]) for k in KEYS}
-TIES = {k: sum(1 for t in DEC_TASKS if (not t["sole"]) and k in t["top_models"]) for k in KEYS}
+TOPS = {k: sum(1 for t in RANKED_TASKS if t["sole"] and t["top_models"] == [k]) for k in KEYS}
+TIES = {k: sum(1 for t in RANKED_TASKS if (not t["sole"]) and k in t["top_models"]) for k in KEYS}
 
 
 def excerpt_for(task, key, think, n=150):
@@ -223,7 +237,7 @@ def nanynka(model):
 
 
 if __name__ == "__main__":
-    for t in DEC_TASKS:
+    for t in RANKED_TASKS:
         print(t["key"], round(t["best"], 2), t["top_models"], t["sole"])
     print(TOPS, TIES)
     print(CRIT["spring"]["rank"], CRIT["nanynka"]["rank"])

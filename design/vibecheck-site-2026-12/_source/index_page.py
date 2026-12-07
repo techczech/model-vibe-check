@@ -72,7 +72,7 @@ def html():
 <body><a class="skip" href="#main">Skip to content</a>
 <div class="ribbon" role="note"><span><b>Mockups for choosing a direction.</b> Nothing is built. Round 3 is the latest. 6 Dec 2026 (Sun, today).</span><span class="spacer"></span><button class="btn" id="theme-btn" type="button">{ic("theme")}<span class="lbl">System</span></button></div>
 <main id="main" class="wrap"><h1>Model Vibe Check: site directions</h1>
-<div class="top"><p class="ask">Decision required: is round 3 the direction to build, or what should change?</p><p style="margin:0">Round 3 answers your note on round 2: the full language pack is shown, task by task, and articles point to the task pages as well as the model results. Rounds 1 and 2 are below, unchanged.</p></div>
+<div class="top"><p class="ask">Decision required: is round 3 the direction to build, or what should change?</p><p style="margin:0">Round 3 gives each language task its own page. The <a href="e-round-3/task-revival.html">Czech National Revival task</a> now shows accuracy, usefulness and the two answers side by side.</p></div>
 {R3}
 <h2 class="sec">Round 2: news-style front page</h2>
 <section class="r2"><a href="d-round-2/index.html" tabindex="-1" aria-hidden="true"><img src="screens/d-home.png" alt="" loading="lazy"></a><div class="in"><p class="kick2">Round 2 · 6 Dec 2026 (Sun, today), after your verdict on round 1</p><h2>A’s look with a news-style front page</h2>

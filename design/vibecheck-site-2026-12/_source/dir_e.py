@@ -8,6 +8,7 @@ import data_e as X
 import dir_a
 import dir_d
 import parts as P
+import revival_page as revival
 from ui import ic, page, where_chip, DATAPOINTS_URL
 
 SHORT = X.SHORT
@@ -170,8 +171,6 @@ def score_text(tkey, sc):
         return "States " + str(m.get("stated_count")) + " parts of speech; " + str(m.get("reference_matched")) + " of the reference ten listed; " + str(m.get("wrong_examples")) + " wrong examples."
     if tkey == "totiz":
         return "Sentences " + str(m.get("sentences")) + "; uses covered " + str(m.get("uses_covered")) + " of 3; unnatural " + str(m.get("unnatural")) + "; quality " + format(m.get("quality", 0), "g") + " of 3."
-    if tkey == "revival":
-        return "Names " + str(m.get("named")) + " people; " + str(m.get("on_checklist")) + " of the 27 on the reference list; " + str(m.get("fabricated_or_obscure")) + " fabricated or obscure."
     if "exact" in m:
         return "Exact match." if m.get("exact") else ("Not an exact match; got: " + str(m.get("got")))
     if "fraction" in m:
@@ -251,6 +250,9 @@ def best_per_model(t):
 
 
 def pack_tile(t):
+    if t["kind"] == "profile":
+        return ttile("task-revival.html", t["title"], "16 answers · English and Czech prompts",
+                     state=f'<span>{E(revival.pack_finding())}</span>')
     names = [SHORT[k] for k in t["top_models"]]
     if t["sole"]:
         who = win(names[0]) + f' <span class="muted">{t["best"]:.2f}</span>'
@@ -274,13 +276,13 @@ def pack_strip():
 
 def pack_headline():
     g, i = X.TOPS["gemma4"], X.TOPS["inkling"]
-    return f"Gemma 4 leads the language pack on average, but wins only {g} of its 10 tasks outright; Inkling 2 Mini wins {i}"
+    return f"Gemma 4 leads the original language-pack average and wins {g} of nine tasks outright. Inkling 2 Mini wins {i}"
 
 
 def pack_intro_text():
-    rev = X.DEC_BY_KEY["revival"]["best"]
-    return (f"Across all 42 items Gemma 4 scores 0.85 with thinking on. Task by task the picture is mixed: Inkling 2 Mini is first on parts of speech, column reading and the Czech National Revival, "
-            f"Qwen 4 on random-letter reversal, and {sum(1 for t in X.DEC_TASKS if not t['sole'])} tasks end in a tie. No model passes {rev:.2f} on naming the people of the Czech National Revival.")
+    tied = sum(1 for t in X.RANKED_TASKS if not t["sole"])
+    return (f"Across all 42 items Gemma 4 scores 0.85 with thinking on under the original scoring. "
+            f"Of the nine tasks still reported with one score, {tied} end in a tie. {revival.pack_finding()}")
 
 
 # ---------- Dec task pages ----------
@@ -581,7 +583,7 @@ def home():
     tot = X.dec_cell("totiz-cs", "qwen38", "off"); toq = X.dec_cell("totiz-cs", "gemma4", "off")
     packnews = f'''<article class="news lead" id="language-pack"><div class="kick"><b>6 Dec 2026 (Sun, today)</b><span>·</span><span>Check, part of the Spark comparison</span><span class="chip w-spark">{ic("server")}DGX Spark</span><span class="chip">10 tasks · 42 items</span></div>
 <h2><a href="check-spark-dec-2026.html#language">{E(pack_headline())}</a></h2>
-<p class="d">{E(pack_intro_text())} Each tile is one task: who scored highest on it, how all four compare, and an excerpt of the winner’s answer. Open a tile for the prompt, the judging and every output.</p>
+<p class="d">{E(pack_intro_text())} Open a task for the prompt, every answer and how it was scored.</p>
 {pack_strip()}
 <div class="quotes"><div class="qt"><b>Gemma 4</b> {P.score_badge(X.SCORES[("gemma4", "off", "totiz-cs")]["headline"])} <span class="muted">ten sentences with “totiž”, thinking off</span><q lang="cs">{E(D.trim(toq["turns"][0]["a"], 150))}</q></div>
 <div class="qt"><b>Qwen 3.8</b> {P.score_badge(X.SCORES[("qwen38", "off", "totiz-cs")]["headline"])} <span class="muted">same prompt, thinking off</span><q lang="cs">{E(D.trim(tot["turns"][0]["a"], 150))}</q></div></div>
@@ -683,8 +685,8 @@ def dec_article():
     sg = X.SCORES[("gemma4", "off", "totiz-cs")]; sq = X.SCORES[("qwen38", "off", "totiz-cs")]
     rv = {k: X.dec_cell("revival-cs", k, "on") for k in KEYS}
     revcards = "".join(
-        f'<figure class="quote"><figcaption><b>{E(SHORT[k])}</b> {sbadge(X.SCORES[(k, "on", "revival-cs")]["headline"])}<br><span class="muted">{E(score_text("revival", X.SCORES[(k, "on", "revival-cs")]))}</span></figcaption><blockquote lang="cs">{E(D.trim(rv[k]["turns"][0]["a"], 230))}</blockquote></figure>'
-        for k in sorted(KEYS, key=lambda k: -X.SCORES[(k, "on", "revival-cs")]["headline"]))
+        f'<figure class="quote"><figcaption><b>{E(SHORT[k])}</b><br><span class="muted">{E(revival.summary(X.REVIVAL[(k, "on", "revival-cs")]))}</span></figcaption><blockquote lang="cs">{E(D.trim(rv[k]["turns"][0]["a"], 230))}</blockquote></figure>'
+        for k in KEYS)
     body = f'''<div class="art"><nav class="toc" aria-label="On this page"><b>On this page</b>{tocs}</nav>
 <article class="story"><div class="kick"><b>6 Dec 2026</b><span>·</span><span>Check</span><span class="chip w-spark">{ic("server")}DGX Spark</span><span class="muted">tests ran 5–6 Dec</span></div>
 <h1>No one model wins on the Spark: Qwen 4 is fastest, Gemma 4 leads the language pack, Inkling 2 Mini designs best</h1>
@@ -699,16 +701,16 @@ def dec_article():
 <div class="w"><span class="muted">Design, blind</span>{win("Highest")}<b>Inkling 2 Mini</b><span>3.5 of 4</span></div></div>
 <h2 id="setup">What ran where</h2>
 <details class="sbox" open><summary>{ic("server")} Setup records for all four models</summary><div class="tablewrap">{P.model_setup_table()}</div>
-<p>Machine: NVIDIA DGX Spark (GB10). Language pack scored by Claude Haiku; design scored by Sonnet 5.5 and GPT Sol 6.2 from screenshots, without the model names. Agent tasks ran in the Spark Agent Lab. 144 runs.</p><div class="covrow">{chips}</div></details>
+<p>Machine: NVIDIA DGX Spark (GB10). Claude Haiku judged the original language pack. Sonnet and Haiku rescored the revival answers. Design scored by Sonnet 5.5 and GPT Sol 6.2 from screenshots, without the model names. Agent tasks ran in the Spark Agent Lab. 144 runs.</p><div class="covrow">{chips}</div></details>
 <h2 id="speed">Speed</h2>
 <div class="secind"><div class="indc"><h4><span>{ic("zap")} Tokens a second, short answer</span>{win("Qwen 4")}</h4>{mbars(dir_d.speed, fmt="{:.1f}")}</div></div>
 <p>Part of the reason Qwen 4 is fast: only about 3 billion of its 35 billion parameters work on each token. First-token time at 8k and 32k context and energy per answer are in <a href="{DATAPOINTS_URL}">Model Data Points {ic("ext")}</a>; this site does not copy them.</p>
 <h2 id="language">Language pack</h2>
-<p>{E(pack_headline())}. The pack has ten tasks and 42 items; each was run with thinking off and on, and scored 0 to 1. Gemma 4’s lead is an average: {E(pack_intro_text())}</p>
+<p>{E(pack_headline())}. The pack has ten tasks and 42 items, run with thinking off and on. Nine tasks have a single score in the breakdown below. The revival task has an accuracy and usefulness profile. {E(pack_intro_text())}</p>
 <div class="secind"><div class="indc"><h4><span>Thinking on</span>{win("Gemma 4")}</h4>{mbars(dir_d.pack_on, fmt="{:.2f}", scale=1)}</div><div class="indc"><h4><span>Thinking off</span>{win("Gemma 4")}</h4>{mbars(dir_d.pack_off, fmt="{:.2f}", scale=1)}</div></div>
-<div class="sub-h">{ic("layers")}The ten tasks: who scored highest on each, with an excerpt of that answer</div>
+<div class="sub-h">{ic("layers")}The ten tasks and their results</div>
 {pack_strip()}
-<p class="muted">Each tile opens the task: the prompt in full, what it checks and why it is hard, how it was judged, and all eight outputs with their scores. <a href="tests.html">{ic("arrow")}All tests</a></p>
+<p class="muted">Each tile opens the task: the prompt in full, what it checks and why it is hard, how it was judged, and every output with its results. <a href="tests.html">{ic("arrow")}All tests</a></p>
 <h2 id="quotes">Three tasks up close</h2>
 <h3>Rilke title translation <a class="muted" href="task-rilke.html">(task page)</a></h3>
 <p>Prompt, thinking on: <i>“{E(D.RILKE_PROMPT)}”</i>. German “nicht müssen” means “do not have to”, not “must not”. The judge marked Gemma 4 and Qwen 3.8 right, Inkling 2 Mini wrong, and Qwen 4 0.25.</p>
@@ -718,7 +720,7 @@ def dec_article():
 <div class="cmp"><figure class="quote"><figcaption><b>Gemma 4</b> {sbadge(sg["headline"])}<br><span class="muted">{E(cut(tg["note"], 300))}</span></figcaption><blockquote lang="cs">{E(D.trim(tg["turns"][0]["a"], 300))}</blockquote></figure>
 <figure class="quote"><figcaption><b>Qwen 3.8</b> {sbadge(sq["headline"])}<br><span class="muted">{E(cut(tq["note"], 300))}</span></figcaption><blockquote lang="cs">{E(D.trim(tq["turns"][0]["a"], 300))}</blockquote></figure></div>
 <h3>Key figures of the Czech National Revival <a class="muted" href="task-revival.html">(task page)</a></h3>
-<p>The best score on this task is {X.DEC_BY_KEY["revival"]["best"]:.2f}: no model names more than a third of the 27 people on the reference list. The Czech prompt, thinking on:</p>
+<p>{E(revival.pack_finding())} Here are the results for the Czech prompt with thinking on.</p>
 <div class="cmp">{revcards}</div>
 <h3>Letter reversal <a class="muted" href="task-reverse-r.html">(task page)</a></h3>
 <p>Reverse <code class="mono">fvzdukhfjkya</code>; the right answer is <code class="mono">{D.REV_TARGET}</code>. With thinking off only Inkling 2 Mini got it. All four got it with thinking on.</p>
@@ -794,7 +796,12 @@ def all_pages():
     pages = {"index.html": home(), "tests.html": tests_page(), "check-spark-dec-2026.html": dec_article(), "check-czech-poetry-jul-2026.html": czech_article(),
              "task-wodehouse.html": wodehouse_page(), "task-czech-spring-poem.html": spring_page(), "task-czech-folk-song.html": folk_page(), "task-czech-poem-translation.html": translation_page()}
     for t in X.DEC_TASKS:
-        pages[f"task-{t['key']}.html"] = dec_task_page(t)
+        if t["kind"] == "profile":
+            pages["task-revival.html"] = page("E", "task-revival.html", t["title"], revival.body(t),
+                                              CSS + revival.CSS, NAV, "tests", SEARCH, "E", DNAME,
+                                              back_label="All rounds")
+        else:
+            pages[f"task-{t['key']}.html"] = dec_task_page(t)
     pages["wall.html"] = dir_a.home()
     pages["bicycle.html"] = dir_a.bicycle()
     pages["family-gemini.html"] = dir_a.family_gemini()
