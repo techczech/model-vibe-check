@@ -232,7 +232,7 @@ if (location.hash) openResult();
                 check_list = f'<details class="full"><summary>Host checks</summary><ul>{checks}</ul></details>'
         context = f'<p class="sub">Context window {row["context"]:,} tokens</p>' if row.get("context") else ""
         inline_facts = facts(row.get("facts"))
-        body = inline_facts + cards if self.tasks[row["task"]]["level"] == "judge" else cards + inline_facts
+        body = inline_facts + cards if self.tasks[row["task"]].get("level") == "judge" else cards + inline_facts
         return (f'<article class="hc site-result" id="result-{esc(row["id"])}" tabindex="-1">'
                 f'{header}{status}{body}{context}{check_list}{self.ratings(row)}'
                 f'<details class="site-source"><summary>Source record</summary><code>{esc(row["source"])}</code></details></article>')
@@ -250,10 +250,13 @@ if (location.hash) openResult();
         if key == "bicycle":
             spark = [r for r in rows if r["machine"].startswith("NVIDIA")]
             dec = [r for r in rows if r["date"].startswith("2026-12") and r not in spark]
+            google = [r for r in dec if r["engine"] == "Google Gemini API"]
+            cloud = [r for r in dec if r["engine"] != "Google Gemini API"]
             earlier = [r for r in rows if r not in dec and r not in spark]
             results = "".join(
                 f'<h3>{title}</h3><div class="hgrid">{"".join(self.result(row) for row in group)}</div>'
-                for title, group in (("December · DGX Spark", spark), ("December · Google Gemini API", dec), ("Earlier comparisons", earlier))
+                for title, group in (("December · DGX Spark", spark), ("December · Google Gemini API", google),
+                                     ("December · Cloud APIs", cloud), ("Earlier comparisons", earlier)) if group
             )
         else:
             results = f'<div class="hgrid">{"".join(self.result(r) for r in rows)}</div>'
@@ -430,10 +433,17 @@ if (location.hash) openResult();
         yield "check-czech-poetry-jul-2026.html", self.poetry_article()
         yield "bicycle.html", self.page("bicycle.html", "Bicycle drawing", '<div class="tk"><h1>Bicycle drawing</h1><p><a href="task-bicycle.html">See the bicycle drawings and exact prompt</a>.</p></div>')
         for task in self.lang.DEC_TASKS:
+            rows = self.by_task.get(task["key"], [])
+            additional = ""
+            if rows:
+                note = ("<p>Cloud answers use the original 27-name checklist, Haiku and Wikipedia lookups.</p>"
+                        if task["key"] == "revival" else "")
+                cards = "".join(self.result(row) for row in rows)
+                additional = f'<h2 id="cloud-results">December cloud runs</h2>{note}<div class="hgrid">{cards}</div>'
             if task["key"] == "revival":
-                yield url("revival"), self.page(url("revival"), task["title"], self.approved.revival.body(task), extra_css=self.approved.revival.CSS)
+                yield url("revival"), self.page(url("revival"), task["title"], self.approved.revival.body(task, additional), extra_css=self.approved.revival.CSS)
             else:
-                yield url(task["key"]), self.approved.dec_task_page(task, self.page, production=True)
+                yield url(task["key"]), self.approved.dec_task_page(task, self.page, production=True, additional=additional)
         for task in self.extra_tasks:
             yield url(task["key"]), self.task_page(task)
         for name, rows in sorted(self.by_model.items()):

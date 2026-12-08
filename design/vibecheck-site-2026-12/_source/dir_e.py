@@ -386,7 +386,7 @@ def earlier_section(t):
             f'<div class="hgrid">{cards}</div>')
 
 
-def dec_task_page(t, render=epage, production=False):
+def dec_task_page(t, render=epage, production=False, additional=""):
     key = t["key"]
     order = sorted(X.SETUPS, key=lambda s: -(t["means"][s][0] if t["means"][s][0] is not None else -1))
     bars = mbars([(f'{SHORT[k]} · {th}', t["means"][(k, th)][0]) for k, th in order if t["means"][(k, th)][0] is not None], fmt="{:.2f}", scale=1)
@@ -457,10 +457,10 @@ def dec_task_page(t, render=epage, production=False):
     if human:
         order_note = "Every output is shown in full, in the same order for each prompt. The model judge’s score and reason sit under each one as a small note."
         outs = f'<h2 id="results">Every output</h2><p class="muted">{E(order_note)}</p>{results}'
-        body = head + f'<h2 id="task">The task</h2>{prompts}' + outs + facts + glance + earlier_section(t) + tail
+        body = head + f'<h2 id="task">The task</h2>{prompts}' + outs + facts + glance + earlier_section(t) + additional + tail
     else:
         order_note = "Cards run from highest score to lowest; a box outlines the top card when the scores differ."
-        body = head + glance + f'<h2 id="task">The task</h2>{prompts}' + facts + f'<h2 id="results">Every output</h2><p class="muted">{E(order_note)}</p>{results}' + earlier_section(t) + tail
+        body = head + glance + f'<h2 id="task">The task</h2>{prompts}' + facts + f'<h2 id="results">Every output</h2><p class="muted">{E(order_note)}</p>{results}' + earlier_section(t) + additional + tail
     return render(f"task-{key}.html", t["title"], body)
 
 

@@ -1,0 +1,45 @@
+<svg
+  width="400"
+  height="220"
+  viewBox="0 0 400 220"
+  xmlns="http://www.w3.org/2000/svg"
+  stroke="black"
+  stroke-width="4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  fill="none">
+
+  <!-- Wheels -->
+  <circle cx="100" cy="150" r="50"/>
+  <circle cx="300" cy="150" r="50"/>
+
+  <!-- Frame -->
+  <!-- Bottom-bracket (crank center) -->
+  <circle cx="190" cy="150" r="6" fill="black"/>
+
+  <!-- Seat tube -->
+  <line x1="100" y1="150" x2="190" y2="100"/>
+  <!-- Top tube -->
+  <line x1="190" y1="100" x2="260" y2="100"/>
+  <!-- Down tube -->
+  <line x1="260" y1="100" x2="300" y2="150"/>
+  <!-- Chain stay -->
+  <line x1="100" y1="150" x2="190" y2="150"/>
+  <!-- Seat stay -->
+  <line x1="100" y1="150" x2="260" y2="100"/>
+
+  <!-- Seat -->
+  <line x1="180" y1="90" x2="210" y2="90" stroke-width="6"/>
+
+  <!-- Handlebars -->
+  <!-- Stem -->
+  <line x1="260" y1="100" x2="260" y2="70"/>
+  <!-- Bar -->
+  <line x1="240" y1="70" x2="280" y2="70"/>
+
+  <!-- Crank & pedals -->
+  <line x1="190" y1="150" x2="170" y2="130"/>
+  <line x1="190" y1="150" x2="210" y2="170"/>
+  <circle cx="170" cy="130" r="4" fill="black"/>
+  <circle cx="210" cy="170" r="4" fill="black"/>
+</svg>

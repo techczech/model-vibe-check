@@ -404,7 +404,7 @@ def main():
         return
 
     cfg = json.load(open(os.path.join(HERE, "models.json"), encoding="utf-8"))
-    if a.run_dir and not a.dry_run:
+    if not a.dry_run:
         os.makedirs(run_dir, exist_ok=True)
         directory_lock = os.open(run_dir, os.O_RDONLY)
         try:

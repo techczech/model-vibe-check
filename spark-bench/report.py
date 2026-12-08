@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a self-contained results.html from a run folder.
 Usage: python3 report.py runs/<run-id> [out.html]"""
-import html, json, os, sys, statistics
+import html, json, os, re, sys, statistics
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -36,7 +36,9 @@ def lang_of(rec):
 
 
 def pre(s):
-    return "<pre>%s</pre>" % esc(s)
+    # Keep the original line endings and visible spacing in the HTML text.
+    text = re.sub(r"[ \t]+(?=\r?\n|$)", lambda match: "".join(f"&#{ord(c)};" for c in match[0]), esc(s))
+    return "<pre>%s</pre>" % text
 
 
 def fnum(x, nd=1):
@@ -92,6 +94,8 @@ def main():
     for m in man["models"]:
         minfo[m["tag"]] = dict(meta.get(m["tag"], {}), **{k: v for k, v in m.items() if v is not None})
     recs = [json.loads(l) for l in open(os.path.join(run_dir, "scores.jsonl"), encoding="utf-8") if l.strip()]
+    if "comparison_models" in man:
+        recs = [rec for rec in recs if rec["model"] in man["comparison_models"]]
     by = defaultdict(list)  # (model, think, test, lang) -> recs
     byt = defaultdict(list)  # (model, think) -> recs
     for r in recs:
@@ -326,14 +330,15 @@ var r=(!isNaN(nx)&&!isNaN(ny))?nx-ny:String(x).localeCompare(String(y));return a
     heading = "Cloud model vibe check" if set(providers) - {"ollama"} else "Spark open-model vibe check"
     setup = ", ".join(providers) if set(providers) - {"ollama"} else "Ollama " + str(man.get("ollama_version") or "")
     extra_html = "<h2>Bicycle and creative writing</h2>" + "".join(other) if other else ""
+    coverage_note = "<p>%s</p>" % esc(man["coverage_note"]) if man.get("coverage_note") else ""
     page = ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Model Vibe Check · %s</title><style>%s</style></head><body>"
             "<h1>%s</h1><p>Run <b>%s</b> &middot; %s &middot; pack v%s &middot; judge %s &middot; click a cell for full answers and judge notes. "
             "Flags: <span class=\"tr\">T</span> truncated, <span class=\"sj\">S</span> self-judged, <span class=\"er\">!</span> error. "
             "Ladder strips: <i class=\"strip s-pass\">pass</i> <i class=\"strip s-partial\">partial</i> <i class=\"strip s-fail\">fail</i> per size; break point = largest size passed exactly / first size failed.</p>"
-            "<h2>Overview</h2>%s<h2>Break points, speed and tokens (click a header to sort)</h2>%s"
+            "%s<h2>Overview</h2>%s<h2>Break points, speed and tokens (click a header to sort)</h2>%s"
             "<h2>Mixture-of-experts vs dense</h2>%s<h2>Generations</h2>%s%s<div id=\"panel\"></div><script>%s</script></body></html>") % (
         esc(man["run_id"]), css, esc(heading), esc(man["run_id"]), esc(setup), esc(man.get("pack_version")), esc(man.get("judge_model")),
-        overview, speed_tbl, moe_sec, "".join(gen_html), extra_html, js)
+        coverage_note, overview, speed_tbl, moe_sec, "".join(gen_html), extra_html, js)
     with open(outp, "w", encoding="utf-8") as f:
         f.write(page)
     print("wrote", outp, len(page), "bytes")

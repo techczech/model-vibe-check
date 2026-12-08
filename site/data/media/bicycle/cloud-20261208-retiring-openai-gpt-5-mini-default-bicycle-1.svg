@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" width="560" height="320">
+  <!-- Styles -->
+  <defs>
+    <style>
+      .frame { fill: none; stroke: #222; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+      .wheel { fill: none; stroke: #222; stroke-width: 6; }
+      .spoke { stroke: #666; stroke-width: 2; stroke-linecap: round; }
+      .accent { fill: #333; }
+      .seat, .grip { fill: #6b3f2f; }
+    </style>
+  </defs>
+
+  <!-- Wheels -->
+  <circle class="wheel" cx="140" cy="200" r="60" />
+  <circle class="wheel" cx="420" cy="200" r="60" />
+
+  <!-- Spokes (8 each) -->
+  <!-- Left wheel spokes -->
+  <g>
+    <line class="spoke" x1="140" y1="200" x2="200" y2="200" />
+    <line class="spoke" x1="140" y1="200" x2="182.4" y2="157.6" />
+    <line class="spoke" x1="140" y1="200" x2="140" y2="140" />
+    <line class="spoke" x1="140" y1="200" x2="97.6" y2="157.6" />
+    <line class="spoke" x1="140" y1="200" x2="80" y2="200" />
+    <line class="spoke" x1="140" y1="200" x2="97.6" y2="242.4" />
+    <line class="spoke" x1="140" y1="200" x2="140" y2="260" />
+    <line class="spoke" x1="140" y1="200" x2="182.4" y2="242.4" />
+  </g>
+
+  <!-- Right wheel spokes -->
+  <g>
+    <line class="spoke" x1="420" y1="200" x2="480" y2="200" />
+    <line class="spoke" x1="420" y1="200" x2="462.4" y2="157.6" />
+    <line class="spoke" x1="420" y1="200" x2="420" y2="140" />
+    <line class="spoke" x1="420" y1="200" x2="377.6" y2="157.6" />
+    <line class="spoke" x1="420" y1="200" x2="360" y2="200" />
+    <line class="spoke" x1="420" y1="200" x2="377.6" y2="242.4" />
+    <line class="spoke" x1="420" y1="200" x2="420" y2="260" />
+    <line class="spoke" x1="420" y1="200" x2="462.4" y2="242.4" />
+  </g>
+
+  <!-- Frame (diamond style) -->
+  <!-- Chainstay -->
+  <line class="frame" x1="140" y1="200" x2="280" y2="200" />
+  <!-- Seat tube -->
+  <line class="frame" x1="140" y1="200" x2="230" y2="120" />
+  <!-- Top tube -->
+  <line class="frame" x1="230" y1="120" x2="360" y2="140" />
+  <!-- Down tube -->
+  <line class="frame" x1="360" y1="140" x2="280" y2="200" />
+  <!-- Seat stay -->
+  <line class="frame" x1="140" y1="200" x2="360" y2="140" />
+
+  <!-- Fork to front wheel (two blades) -->
+  <line class="frame" x1="360" y1="140" x2="420" y2="200" />
+  <line class="frame" x1="365" y1="150" x2="420" y2="200" />
+
+  <!-- Pedal axle and chainring -->
+  <circle class="accent" cx="280" cy="200" r="10" />
+  <circle class="frame" cx="280" cy="200" r="18" />
+
+  <!-- Pedals -->
+  <rect x="245" y="194" width="30" height="12" rx="2" class="frame" transform="rotate(0 260 200)" />
+  <rect x="305" y="194" width="30" height="12" rx="2" class="frame" transform="rotate(0 320 200)" />
+
+  <!-- Seat -->
+  <rect x="215" y="108" width="40" height="8" rx="3" class="seat" />
+
+  <!-- Handlebars / stem -->
+  <line class="frame" x1="360" y1="140" x2="382" y2="120" />
+  <line class="frame" x1="372" y1="112" x2="398" y2="112" />
+  <rect x="396" y="108" width="8" height="8" rx="2" class="grip" />
+  <rect x="366" y="108" width="8" height="8" rx="2" class="grip" />
+</svg>

@@ -122,7 +122,7 @@ def evidence_card(row, k, lang):
             f'{md.block(row["answer"], lang, links=False)}</article>')
 
 
-def body(task):
+def body(task, additional=""):
     inkling, qwen = X.REVIVAL_PAIR
     pair = compare_card(inkling, "Inkling 2 Mini", "Short answer") + compare_card(qwen, "Qwen 3.8", "Essay")
     tables = []
@@ -154,5 +154,5 @@ def body(task):
 <p><strong>Usefulness</strong> adds core coverage (up to eight), added value (up to three) and fit (up to three). Supporting facts get a separate rating from zero to three. The table gives the two ratings when they differ by more than one point. The usefulness calculation uses the means for added value and fit.</p>
 <p><strong>The eight core names</strong> span language codification, national history, Slavonic scholarship and literature. {E(core)}.</p>
 <p><strong>Earlier score</strong> is the share of 27 names from a Czech Wikipedia revision that the answer included. The old report tracked unverified names separately. It gave no headline credit for off-list figures such as Tyl, Havlíček Borovský and Erben. The earlier 0.26 was the best two-language mean.</p>
-<h2 id="answers">Answers and evidence</h2>{"".join(answers)}
+<h2 id="answers">Answers and evidence</h2>{"".join(answers)}{additional}
 <p><a href="#profiles">Back to the profiles</a> · <a href="tests.html">All tests</a></p></div>'''

@@ -16,6 +16,9 @@ DEFAULT_BENCHMARKS = ROOT / "07_webapps-websites/02_lovable/semanticmachines/src
 DATA = SITE / "data"
 MEDIA = DATA / "media"
 LANGUAGE = "spark-20261205-compare"
+PRO_BATCH = "cloud-20261208-openrouter-pro"
+CLOUD_BATCHES = ("cloud-20261208-retiring-openai", PRO_BATCH,
+                 "cloud-20261208-muse-ember", "cloud-20261208-january-openai")
 DESIGN_RUN = "agentlab-20261206-design"
 SPARK = "NVIDIA DGX Spark (GB10)"
 OLLAMA = "Ollama 0.40.21"
@@ -174,24 +177,27 @@ def sahara(runs, X):
                        method="Words are counted by whitespace, including headings and references. The benchmark threshold is 5,000 words. Claude Haiku 5.5 scored coherence, academic style, references and verisimilitude out of 4. The papers and their citations are model-generated parody.")
     return [task_record], results
 
-def safe_svg(src, dest):
-    # Preserve the submitted drawing. Publish it only as a passive SVG image.
-    text = src.read_text()
+def check_svg(text, name):
+    # Preserve the submitted drawing. Render it only as a passive SVG image.
     if re.search(r"<!DOCTYPE|<!ENTITY", text, re.I):
-        raise ValueError(f"Document declaration in {src.name}")
+        raise ValueError(f"Document declaration in {name}")
     root = ElementTree.fromstring(text)
     ns = "{http://www.w3.org/2000/svg}"
-    assert root.tag == ns + "svg", src
+    if root.tag != ns + "svg":
+        raise ValueError(f"Invalid SVG root in {name}")
     for node in root.iter():
         tag = node.tag.removeprefix(ns).lower()
         if not node.tag.startswith(ns) or tag in {"script", "foreignobject", "iframe", "a", "audio", "video"}:
-            raise ValueError(f"Active SVG element in {src.name}")
+            raise ValueError(f"Active SVG element in {name}")
         for key, value in node.attrib.items():
             key = key.rsplit("}", 1)[-1].lower()
             if key.startswith("on") or (key in {"src", "href"} and not value.startswith("#")):
-                raise ValueError(f"Active SVG attribute in {src.name}")
+                raise ValueError(f"Active SVG attribute in {name}")
     if re.search(r"url\(\s*['\"]?(?!#|['\"])", text, re.I) or "@import" in text:
-        raise ValueError(f"External SVG resource in {src.name}")
+        raise ValueError(f"External SVG resource in {name}")
+
+def safe_svg(src, dest):
+    check_svg(src.read_text(), src.name)
     copy(src, dest)
 
 def asset(src, path, svg=False):
@@ -248,6 +254,77 @@ def bicycles(runs, D, design_dir):
     return [task("bicycle", "Bicycle drawing", "The same short prompt produced everything from simple outlines to detailed bikes. The December Gemini rerun returned a different model for the Gemini 3.5 Flash request, so those drawings are listed under the returned model.",
                  "Draw a bicycle as SVG from a single sentence.", "human", [prompt("Exact prompt, original spelling", data["prompt"])],
                  method="An automated check verifies that a drawing is a complete SVG. The appearance of each bicycle is for the reader to judge.")], results
+
+def cloud_bench(runs):
+    """Import answer exhibits and comparable scores from the authorised cloud batches."""
+    creative_tasks = {code: entry[0] for code, entry in CREATIVE.items()}
+    engines = {"openai": "OpenAI API", "openrouter": "OpenRouter"}
+    results = []
+    for batch in CLOUD_BATCHES:
+        folder = runs / batch
+        if not (folder / "scores.jsonl").is_file():
+            continue
+        manifest = read(folder / "manifest.json")
+        models = {model["tag"]: model for model in manifest["models"]}
+        scores = {(row["model"], row["item"]): row for row in lines(folder / "scores.jsonl")}
+        for src in sorted((folder / "outputs").glob("*.json")):
+            out = read(src)
+            if not out.get("exact_model") or not out.get("turns"):
+                continue
+            if batch == CLOUD_BATCHES[0] and out["model"] in {"o3-pro", "gpt-5-pro"}:
+                continue  # First-party access probes predate the approved OpenRouter-only Pro comparison.
+            key = out["model"], out["item"]
+            score = scores.get(key)
+            if score is None:
+                continue  # A running batch writes individual outputs before refreshing scores.
+            task_id = creative_tasks.get(score["test"], score["test"])
+            model = models[out["model"]]
+            ident = "cloud-" + batch.removeprefix("cloud-") + "-" + src.stem.replace("__", "-")
+            judgement_path = folder / "judgements" / src.name
+            grade = read(judgement_path) if judgement_path.is_file() else {}
+            criteria = {name: [f"{value['score']}/4", value["reason"]]
+                        for name, value in (grade.get("judge") or {}).items()}
+            if grade.get("result") and not grade.get("error") and score["headline"] is not None:
+                criteria = {"Rubric score": [f"{score['headline']:.2f} / 1", grade["result"].get("note", "")]}
+            elif task_id == "revival" and score["headline"] is not None:
+                m = score["metrics"]
+                criteria = {"Checklist recall": [f"{m['on_checklist']} of {m['on_checklist'] + m['missing_key']}",
+                            "December Spark checklist and Wikipedia lookup method."]}
+            source = f"{batch}/outputs/{src.name}"
+            exhibit = [dict(label=f"{out['item']} · turn {i}" if len(out["turns"]) > 1 else out["item"],
+                            text=turn["answer"], lang=score["lang"]) for i, turn in enumerate(out["turns"], 1)]
+            facts = [("Pack item", out["item"])]
+            if batch == PRO_BATCH:
+                facts.append(("Planned coverage", "Four vertical-text puzzles and two bicycle attempts"))
+                coverage = manifest.get("coverage", {}).get(out["model"], {})
+                if coverage:
+                    count = coverage["pack_returned"] + coverage["bicycles_returned"]
+                    facts.append(("Returned responses", f"{count} of 6"))
+                if manifest.get("status") == "blocked by OpenRouter credit":
+                    facts.append(("Run status", "Remaining requests blocked by OpenRouter credit"))
+            if score["scoring"] == "auto" and score["label"]:
+                facts.append(("Format check" if task_id == "bicycle" else "Exact check", score["label"]))
+            if out["cost_usd"] is not None:
+                estimated = any(turn["cost_source"] != "api" for turn in out["turns"])
+                facts.append(("Generation cost" + (" (estimated)" if estimated else ""), f"USD {out['cost_usd']:.6f}"))
+            status = out["error"] or ("Reached the output-token cap." if out["truncated"] else "")
+            image = None
+            if task_id == "bicycle" and score["metrics"].get("valid_svg"):
+                for match in re.finditer(r"<svg\b[\s\S]*?</svg\s*>", exhibit[0]["text"], re.I):
+                    try:
+                        check_svg(match[0], src.name)
+                    except (ValueError, ElementTree.ParseError):
+                        continue
+                    path = Path("bicycle") / f"{ident}.svg"
+                    drawing = re.sub(r"(?m)^[ \t]+(?=\r?$)", "", match[0])
+                    (MEDIA / path).write_text(drawing + "\n", encoding="utf-8")
+                    image = f"assets/{path}"
+                    break
+            results.append(cloud(task_id, ident, out["exact_model"], model["family"], engines[out["provider"]],
+                                 out["reasoning_effort"], out["date"], source, image=image, status=status,
+                                 facts=facts, answers=exhibit, judges=[judge(HAIKU, criteria)] if criteria else []))
+    return [], results
+
 
 def vertical(runs):
     folder = runs / "vertical-bare-spark-2026-12"
@@ -397,7 +474,7 @@ def main():
     tasks, results = [], []
     for extra_tasks, extra_results in (
         creative(args.runs, approved.X), sahara(args.runs, approved.X), bicycles(args.runs, approved.D, args.repo / "design/vibecheck-site-2026-12"),
-        vertical(args.runs), variation(args.runs), designs(args.runs), speed(approved.D),
+        vertical(args.runs), variation(args.runs), designs(args.runs), speed(approved.D), cloud_bench(args.runs),
     ):
         tasks.extend(extra_tasks)
         results.extend(extra_results)

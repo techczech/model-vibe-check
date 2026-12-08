@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-labelledby="title">
+  <title id="title">Bicycle</title>
+  <rect width="640" height="420" fill="#f8f9fa"/>
+  <line x1="30" y1="360" x2="610" y2="360" stroke="#dee2e6" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Rear Wheel -->
+  <g>
+    <circle cx="140" cy="280" r="80" fill="none" stroke="#212529" stroke-width="10"/>
+    <circle cx="140" cy="280" r="64" fill="none" stroke="#adb5bd" stroke-width="4"/>
+    <g stroke="#adb5bd" stroke-width="2">
+      <line x1="140" y1="280" x2="204" y2="280"/>
+      <line x1="140" y1="280" x2="185" y2="325"/>
+      <line x1="140" y1="280" x2="140" y2="344"/>
+      <line x1="140" y1="280" x2="95" y2="325"/>
+      <line x1="140" y1="280" x2="76" y2="280"/>
+      <line x1="140" y1="280" x2="95" y2="235"/>
+      <line x1="140" y1="280" x2="140" y2="216"/>
+      <line x1="140" y1="280" x2="185" y2="235"/>
+    </g>
+    <circle cx="204" cy="280" r="5" fill="#ff8500"/>
+    <circle cx="140" cy="280" r="10" fill="#212529"/>
+  </g>
+
+  <!-- Front Wheel -->
+  <g>
+    <circle cx="460" cy="280" r="80" fill="none" stroke="#212529" stroke-width="10"/>
+    <circle cx="460" cy="280" r="64" fill="none" stroke="#adb5bd" stroke-width="4"/>
+    <g stroke="#adb5bd" stroke-width="2">
+      <line x1="460" y1="280" x2="524" y2="280"/>
+      <line x1="460" y1="280" x2="505" y2="325"/>
+      <line x1="460" y1="280" x2="460" y2="344"/>
+      <line x1="460" y1="280" x2="415" y2="325"/>
+      <line x1="460" y1="280" x2="396" y2="280"/>
+      <line x1="460" y1="280" x2="415" y2="235"/>
+      <line x1="460" y1="280" x2="460" y2="216"/>
+      <line x1="460" y1="280" x2="505" y2="235"/>
+    </g>
+    <circle cx="524" cy="280" r="5" fill="#ff8500"/>
+    <circle cx="460" cy="280" r="10" fill="#212529"/>
+  </g>
+
+  <!-- Frame -->
+  <g fill="none" stroke="#e63946" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M140 280 L228 182"/>
+    <path d="M140 280 L295 280"/>
+    <path d="M295 280 L228 178"/>
+    <path d="M295 280 L418 192"/>
+    <path d="M232 180 L414 188"/>
+    <path d="M426 204 L460 280"/>
+    <path d="M414 176 L426 204"/>
+  </g>
+
+  <!-- Seat -->
+  <path d="M228 178 L218 160" stroke="#343a40" stroke-width="6" stroke-linecap="round"/>
+  <path d="M185 158 C195 148 235 148 248 158 C250 166 235 170 215 168 C195 166 182 166 185 158 Z" fill="#212529"/>
+
+  <!-- Handlebar -->
+  <path d="M418 178 L432 150" stroke="#343a40" stroke-width="6" stroke-linecap="round"/>
+  <path d="M432 150 C452 140 468 148 468 164 C468 176 458 184 448 182" fill="none" stroke="#212529" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Chain, Chainring and Pedals -->
+  <path d="M295 258 L140 267 M295 302 L140 293" stroke="#6c757d" stroke-width="3" stroke-dasharray="5 4" fill="none"/>
+  <circle cx="140" cy="280" r="13" fill="none" stroke="#495057" stroke-width="4"/>
+  <circle cx="295" cy="280" r="22" fill="none" stroke="#495057" stroke-width="5"/>
+  <path d="M295 280 L322 302 M295 280 L268 258" stroke="#495057" stroke-width="6" stroke-linecap="round"/>
+  <rect x="310" y="300" width="26" height="8" rx="3" fill="#212529"/>
+  <rect x="255" y="252" width="26" height="8" rx="3" fill="#212529"/>
+  <circle cx="295" cy="280" r="6" fill="#495057"/>
+</svg>

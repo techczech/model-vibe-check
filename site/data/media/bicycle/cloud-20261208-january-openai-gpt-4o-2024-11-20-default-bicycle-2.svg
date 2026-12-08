@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
+  <!-- Draw the wheels -->
+  <circle cx="100" cy="150" r="40" stroke="black" stroke-width="3" fill="none" />
+  <circle cx="300" cy="150" r="40" stroke="black" stroke-width="3" fill="none" />
+
+  <!-- Draw the frame -->
+  <line x1="100" y1="150" x2="180" y2="90" stroke="black" stroke-width="3" />
+  <line x1="180" y1="90" x2="300" y2="150" stroke="black" stroke-width="3" />
+  <line x1="100" y1="150" x2="200" y2="150" stroke="black" stroke-width="3" />
+  <line x1="200" y1="150" x2="180" y2="90" stroke="black" stroke-width="3" />
+
+  <!-- Draw the handlebars -->
+  <line x1="180" y1="90" x2="160" y2="70" stroke="black" stroke-width="3" />
+  <line x1="160" y1="70" x2="200" y2="70" stroke="black" stroke-width="3" />
+
+  <!-- Draw the seat -->
+  <line x1="180" y1="90" x2="190" y2="70" stroke="black" stroke-width="3" />
+  <line x1="190" y1="70" x2="170" y2="70" stroke="black" stroke-width="3" />
+
+  <!-- Draw the pedals -->
+  <circle cx="200" cy="150" r="10" stroke="black" stroke-width="3" fill="none" />
+  <line x1="200" y1="150" x2="210" y2="165" stroke="black" stroke-width="3" />
+  <line x1="200" y1="150" x2="190" y2="135" stroke="black" stroke-width="3" />
+</svg>
