@@ -77,7 +77,7 @@ def item_detail(rec, out, judgement, item):
             esc(t.get("done_reason")), esc(t.get("eval_count")), esc(t.get("gen_tok_per_s")), esc(t.get("wall_s")), pre(t["answer"])))
     if judgement:
         h.append("<details open><summary>judge output</summary>%s</details>" % pre(json.dumps(
-            {k: v for k, v in judgement.items() if k not in ("options",)}, ensure_ascii=False, indent=1)))
+            {k: v for k, v in judgement.items() if k not in ("options", "receipt", "receipts")}, ensure_ascii=False, indent=1)))
     return "".join(h)
 
 
@@ -85,8 +85,7 @@ def main():
     run_dir = sys.argv[1].rstrip("/")
     outp = sys.argv[2] if len(sys.argv) > 2 else os.path.join(run_dir, "results.html")
     scoremod.score_run(run_dir)
-    pack = json.load(open(os.path.join(HERE, "pack.json"), encoding="utf-8"))
-    items = {i["id"]: i for i in pack["items"]}
+    items = scoremod.load_items(run_dir)
     man = json.load(open(os.path.join(run_dir, "manifest.json"), encoding="utf-8"))
     meta = {m["tag"]: m for m in json.load(open(os.path.join(HERE, "models.json"), encoding="utf-8"))["models"]}
     minfo = {}
@@ -311,14 +310,30 @@ table.sortable th{cursor:pointer;background:#eef}h2{margin-top:28px}"""
 var th=e.target.closest('table.sortable th');if(th){var t=th.closest('table'),i=th.cellIndex,asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';
 var rs=Array.prototype.slice.call(t.rows,1);rs.sort(function(a,b){var x=a.cells[i].dataset.v,y=b.cells[i].dataset.v,nx=parseFloat(x),ny=parseFloat(y);
 var r=(!isNaN(nx)&&!isNaN(ny))?nx-ny:String(x).localeCompare(String(y));return asc?r:-r;});rs.forEach(function(r){t.tBodies[0].appendChild(r);});}});""" % dj
-    page = ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Spark vibe-check %s</title><style>%s</style></head><body>"
-            "<h1>Spark open-model vibe check</h1><p>Run <b>%s</b> &middot; Ollama %s &middot; pack v%s &middot; judge %s &middot; click a cell for full answers and judge notes. "
+    other = []
+    for rec in recs:
+        item = items[rec["item"]]
+        if not item.get("creative") and item["test"] != "bicycle":
+            continue
+        base = "%s__%s__%s.json" % (run_slug(rec["model"]), rec["think"], rec["item"])
+        path = os.path.join(run_dir, "judgements", base)
+        judgement = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else None
+        output = outs.get((rec["model"], rec["think"], rec["item"]))
+        other.append("<details><summary>%s · %s · %s</summary>%s</details>" % (
+            esc(rec["model"]), esc(rec["item"]), esc(rec["label"]),
+            item_detail(rec, output, judgement, item)))
+    providers = sorted({m.get("provider", "ollama") for m in man["models"]})
+    heading = "Cloud model vibe check" if set(providers) - {"ollama"} else "Spark open-model vibe check"
+    setup = ", ".join(providers) if set(providers) - {"ollama"} else "Ollama " + str(man.get("ollama_version") or "")
+    extra_html = "<h2>Bicycle and creative writing</h2>" + "".join(other) if other else ""
+    page = ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Model Vibe Check · %s</title><style>%s</style></head><body>"
+            "<h1>%s</h1><p>Run <b>%s</b> &middot; %s &middot; pack v%s &middot; judge %s &middot; click a cell for full answers and judge notes. "
             "Flags: <span class=\"tr\">T</span> truncated, <span class=\"sj\">S</span> self-judged, <span class=\"er\">!</span> error. "
             "Ladder strips: <i class=\"strip s-pass\">pass</i> <i class=\"strip s-partial\">partial</i> <i class=\"strip s-fail\">fail</i> per size; break point = largest size passed exactly / first size failed.</p>"
             "<h2>Overview</h2>%s<h2>Break points, speed and tokens (click a header to sort)</h2>%s"
-            "<h2>Mixture-of-experts vs dense</h2>%s<h2>Generations</h2>%s<div id=\"panel\"></div><script>%s</script></body></html>") % (
-        esc(man["run_id"]), css, esc(man["run_id"]), esc(man.get("ollama_version")), esc(man.get("pack_version")), esc(man.get("judge_model")),
-        overview, speed_tbl, moe_sec, "".join(gen_html), js)
+            "<h2>Mixture-of-experts vs dense</h2>%s<h2>Generations</h2>%s%s<div id=\"panel\"></div><script>%s</script></body></html>") % (
+        esc(man["run_id"]), css, esc(heading), esc(man["run_id"]), esc(setup), esc(man.get("pack_version")), esc(man.get("judge_model")),
+        overview, speed_tbl, moe_sec, "".join(gen_html), extra_html, js)
     with open(outp, "w", encoding="utf-8") as f:
         f.write(page)
     print("wrote", outp, len(page), "bytes")

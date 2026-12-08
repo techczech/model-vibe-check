@@ -40,3 +40,43 @@ Judge pass uses `gemma4:31b` and ends by writing `runs/<run-id>/scores.jsonl`.
 
     rsync -a spark-dominik:gitrepos/model-vibe-check-spark/runs/<run-id>/ \
       ~/gitrepos/02_writing-creation/ai-creations/tools/benchmark-results/runs/<run-id>/
+
+
+## Cloud runs
+
+Cloud models are listed in `models.json` and selected explicitly with
+`--models`. A run without a model selector still uses the local Ollama set.
+OpenAI and OpenRouter use their configured Chat Completions or Responses
+endpoint. Requests leave reasoning effort at the provider default and cap
+the combined output and reasoning at 16,384 tokens.
+
+Use Bitwarden Secrets Manager to inject exactly one provider credential
+(`OPENAI_API_KEY` or `OPENROUTER_API_KEY`) into the generation command.
+Use a separate judge command so Claude Code uses the logged-in plan.
+
+    python3 run.py --run-dir /path/to/runs/cloud-batch --phase gen \
+      --models o3 --items rilke-en,revival-cs --budget-usd 20 \
+      --judge-model claude:haiku
+    python3 run.py --run-dir /path/to/runs/cloud-batch --phase gen \
+      --models o3 --budget-usd 20 --extras-from /path/to/runs --cloud-jobs 6
+    python3 run.py --run-dir /path/to/runs/cloud-batch --phase judge \
+      --extras-from /path/to/runs --judge-jobs 4 \
+      --wiki-cache-from /path/to/runs/spark-20261205-compare/wikipedia-lookups.json
+    python3 report.py /path/to/runs/cloud-batch
+
+The first command supplies two existing pack items for a smoke test. Allow
+for those calls when setting the budget and use the same run directory to
+reuse completed outputs. A run's dollar ceiling includes its previous
+attempts. Allocate a separate portion of the total budget to each batch.
+Before sending a request the runner reserves its maximum cost. A failed
+request with uncertain billing keeps that reservation. Direct OpenAI cost
+is estimated at standard published rates from its returned usage.
+OpenRouter's reported costs take precedence over estimates.
+
+`--extras-from` reads the exact bicycle prompt from the Spark bicycle
+archive and the four writing conversations from the Spark creative archive.
+The latter also supplies its original Haiku assessor. The language pack
+and these extra items share `outputs/`, `judgements/` and `scores.jsonl`.
+Each cloud turn links to a raw attempt in `raw/`, including its full prompt
+history and response, without authorisation headers. A retry leaves earlier
+attempts available for reconciliation.

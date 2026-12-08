@@ -519,6 +519,126 @@
    "role": "older-gen",
    "arch": "dense",
    "active_params_b": 32
+  },
+  {
+   "tag": "o3",
+   "provider": "openai",
+   "family": "OpenAI o-series",
+   "api": "responses",
+   "role": "cloud",
+   "input_usd_per_m": 2,
+   "output_usd_per_m": 8,
+   "default_reasoning": "medium"
+  },
+  {
+   "tag": "o3-pro",
+   "provider": "openai",
+   "family": "OpenAI o-series",
+   "api": "responses",
+   "role": "cloud",
+   "input_usd_per_m": 20,
+   "output_usd_per_m": 80,
+   "default_reasoning": "provider default"
+  },
+  {
+   "tag": "gpt-5",
+   "provider": "openai",
+   "family": "GPT-5",
+   "api": "responses",
+   "role": "cloud",
+   "input_usd_per_m": 1.25,
+   "output_usd_per_m": 10,
+   "default_reasoning": "medium"
+  },
+  {
+   "tag": "gpt-5-pro",
+   "provider": "openai",
+   "family": "GPT-5",
+   "api": "responses",
+   "role": "cloud",
+   "input_usd_per_m": 15,
+   "output_usd_per_m": 120,
+   "default_reasoning": "high"
+  },
+  {
+   "tag": "gpt-5-mini",
+   "provider": "openai",
+   "family": "GPT-5",
+   "api": "responses",
+   "role": "cloud",
+   "input_usd_per_m": 0.25,
+   "output_usd_per_m": 2,
+   "default_reasoning": "medium"
+  },
+  {
+   "tag": "gpt-5-nano",
+   "provider": "openai",
+   "family": "GPT-5",
+   "api": "responses",
+   "role": "cloud",
+   "input_usd_per_m": 0.05,
+   "output_usd_per_m": 0.4,
+   "default_reasoning": "medium"
+  },
+  {
+   "tag": "meta/muse-ember-1.1:free",
+   "provider": "openrouter",
+   "family": "Muse Ember",
+   "api": "chat",
+   "role": "cloud",
+   "input_usd_per_m": 0,
+   "output_usd_per_m": 0,
+   "default_reasoning": "provider default"
+  },
+  {
+   "tag": "meta/muse-ember",
+   "provider": "openrouter",
+   "family": "Muse Ember",
+   "api": "chat",
+   "role": "cloud",
+   "input_usd_per_m": 0.1,
+   "output_usd_per_m": 0.5,
+   "default_reasoning": "provider default"
+  },
+  {
+   "tag": "gpt-4o-2024-11-20",
+   "provider": "openai",
+   "family": "GPT-4o",
+   "api": "chat",
+   "role": "cloud",
+   "input_usd_per_m": 2.5,
+   "output_usd_per_m": 10,
+   "default_reasoning": "n/a"
+  },
+  {
+   "tag": "gpt-4.1-2025-04-14",
+   "provider": "openai",
+   "family": "GPT-4.1",
+   "api": "chat",
+   "role": "cloud",
+   "input_usd_per_m": 2,
+   "output_usd_per_m": 8,
+   "default_reasoning": "n/a"
+  },
+  {
+   "tag": "openai/o3-pro",
+   "provider": "openrouter",
+   "family": "OpenAI o-series",
+   "api": "responses",
+   "role": "cloud",
+   "input_usd_per_m": 20,
+   "output_usd_per_m": 80,
+   "default_reasoning": "provider default"
+  },
+  {
+   "tag": "openai/gpt-5-pro",
+   "provider": "openrouter",
+   "family": "GPT-5",
+   "api": "responses",
+   "role": "cloud",
+   "input_usd_per_m": 15,
+   "output_usd_per_m": 120,
+   "default_reasoning": "high"
   }
  ],
  "judge_model": "gemma4:31b"

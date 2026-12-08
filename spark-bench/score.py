@@ -1,8 +1,10 @@
-import re
 #!/usr/bin/env python3
 """Auto scores plus judge-JSON combination. Writes <run>/scores.jsonl.
 Usage: python3 score.py runs/<run-id>"""
 import json, os, re, sys, glob, unicodedata
+
+from pathlib import Path
+from xml.etree import ElementTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -22,6 +24,45 @@ def clean_word(w):
 
 
 # ---------- auto scorers ----------
+def bicycle_svg(text):
+    """Use the Spark bicycle format check: a complete, parseable SVG with the SVG namespace."""
+    error = "No SVG element returned"
+    for match in re.finditer(r"<svg\b[\s\S]*?</svg\s*>", text, re.I):
+        candidate = match[0]
+        try:
+            svg = ElementTree.fromstring(candidate)
+        except ElementTree.ParseError as exc:
+            error = f"Malformed SVG XML ({exc})"
+            continue
+        if svg.tag == "{http://www.w3.org/2000/svg}svg":
+            return candidate, None
+        error = "SVG root does not declare the SVG namespace"
+    if error == "No SVG element returned" and re.search(r"<svg\b", text, re.I):
+        error = "SVG opens but has no closing tag"
+    return None, error
+
+
+def score_extra(out, item, judgement):
+    turns = out["turns"]
+    answer = turns[-1]["answer"] if turns else ""
+    if item["test"] == "bicycle":
+        drawing, error = bicycle_svg(answer)
+        return dict(metrics={"valid_svg": drawing is not None, "failure": error},
+                    headline=int(drawing is not None), label=error or "Valid SVG")
+    rubric = (judgement or {}).get("judge") or {}
+    metrics = {name: row["score"] for name, row in rubric.items()}
+    head = round(sum(metrics.values()) / (4 * len(metrics)), 4) if metrics else None
+    return dict(metrics=metrics, headline=head, label="Haiku mean / 4" if metrics else "No rubric scores")
+
+
+def load_items(run_dir):
+    pack = json.loads((Path(HERE) / "pack.json").read_text(encoding="utf-8"))
+    extra_path = Path(run_dir) / "extra-items.json"
+    extras = json.loads(extra_path.read_text(encoding="utf-8")) if extra_path.exists() else []
+    return {item["id"]: item for item in pack["items"] + extras}
+
+
+
 def score_vertical(item, answer):
     exp = [clean_word(w) for w in item["expected_words"][:item.get("score_first_n") or None]]
     toks = [clean_word(t) for t in re.split(r"\s+", answer) if clean_word(t)]
@@ -277,8 +318,7 @@ def score_record(out, item, judgement, judge_tag, people):
 
 
 def score_run(run_dir):
-    pack = json.load(open(os.path.join(HERE, "pack.json"), encoding="utf-8"))
-    items = {i["id"]: i for i in pack["items"]}
+    items = load_items(run_dir)
     manifest = {}
     mp = os.path.join(run_dir, "manifest.json")
     if os.path.exists(mp):
@@ -286,7 +326,9 @@ def score_run(run_dir):
     judge_tag = manifest.get("judge_model", "gemma4:31b")
     people = load_checklist()
     n = 0
-    with open(os.path.join(run_dir, "scores.jsonl"), "w", encoding="utf-8") as f:
+    output = Path(run_dir) / "scores.jsonl"
+    staged = output.with_suffix(".tmp")
+    with staged.open("w", encoding="utf-8") as f:
         for p in sorted(glob.glob(os.path.join(run_dir, "outputs", "*.json"))):
             out = json.load(open(p, encoding="utf-8"))
             item = items.get(out["item"])
@@ -294,14 +336,17 @@ def score_run(run_dir):
                 continue
             jp = os.path.join(run_dir, "judgements", os.path.basename(p))
             judgement = json.load(open(jp, encoding="utf-8")) if os.path.exists(jp) else None
-            if out.get("error") and not out.get("turns"):
+            if out.get("error") and (not out.get("turns") or not any(t["answer"] for t in out["turns"])):
                 rec = {"run_id": out.get("run_id"), "model": out["model"], "think": out["think"], "item": item["id"], "test": item["test"],
                        "lang": item["lang"], "scoring": item["scoring"], "size": item.get("size"), "status": "fail", "truncated": False, "error": out["error"], "judged": False,
                        "self_judged": False, "metrics": {}, "headline": None, "label": "error"}
             else:
                 rec = score_record(out, item, judgement, judge_tag, people)
+            if not rec["error"] and (item.get("creative") or item["test"] == "bicycle"):
+                rec.update(score_extra(out, item, judgement))
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
             n += 1
+    staged.replace(output)
     return n
 
 
