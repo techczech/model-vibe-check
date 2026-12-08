@@ -17,8 +17,9 @@ DATA = SITE / "data"
 MEDIA = DATA / "media"
 LANGUAGE = "spark-20261205-compare"
 PRO_BATCH = "cloud-20261208-openrouter-pro"
+EMBER_RAISED_CAP = "cloud-20261208-muse-ember-raised-cap"
 CLOUD_BATCHES = ("cloud-20261208-retiring-openai", PRO_BATCH,
-                 "cloud-20261208-muse-ember", "cloud-20261208-january-openai")
+                 "cloud-20261208-muse-ember", "cloud-20261208-january-openai", EMBER_RAISED_CAP)
 DESIGN_RUN = "agentlab-20261206-design"
 SPARK = "NVIDIA DGX Spark (GB10)"
 OLLAMA = "Ollama 0.40.21"
@@ -294,6 +295,12 @@ def cloud_bench(runs):
             exhibit = [dict(label=f"{out['item']} · turn {i}" if len(out["turns"]) > 1 else out["item"],
                             text=turn["answer"], lang=score["lang"]) for i, turn in enumerate(out["turns"], 1)]
             facts = [("Pack item", out["item"])]
+            variant = manifest.get("variant_label") if batch == EMBER_RAISED_CAP else None
+            if variant:
+                for label, key in (("Output tokens", "eval_count"), ("Reasoning tokens", "reasoning_tokens")):
+                    counts = [turn.get(key) for turn in out["turns"]]
+                    if all(count is not None for count in counts):
+                        facts.append((label, f"{sum(counts):,}"))
             if batch == PRO_BATCH:
                 facts.append(("Planned coverage", "Four vertical-text puzzles and two bicycle attempts"))
                 coverage = manifest.get("coverage", {}).get(out["model"], {})
@@ -322,7 +329,8 @@ def cloud_bench(runs):
                     break
             results.append(cloud(task_id, ident, out["exact_model"], model["family"], engines[out["provider"]],
                                  out["reasoning_effort"], out["date"], source, image=image, status=status,
-                                 facts=facts, answers=exhibit, judges=[judge(HAIKU, criteria)] if criteria else []))
+                                 facts=facts, answers=exhibit, judges=[judge(HAIKU, criteria)] if criteria else [],
+                                 **({"variant": variant} if variant else {})))
     return [], results
 
 

@@ -66,7 +66,8 @@ Use a separate judge command so Claude Code uses the logged-in plan.
 
 The first command supplies two existing pack items for a smoke test. Allow
 for those calls when setting the budget and use the same run directory to
-reuse completed outputs. A run's dollar ceiling includes its previous
+reuse completed outputs. Use a new run directory with `--max-output-tokens`
+for a changed-cap comparison. A run's dollar ceiling includes its previous
 attempts. Allocate a separate portion of the total budget to each batch.
 Before sending a request the runner reserves its maximum cost. A failed
 request with uncertain billing keeps that reservation. Direct OpenAI cost

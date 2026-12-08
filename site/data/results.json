@@ -31848,5 +31848,184 @@
       }
     ],
     "judges": []
+  },
+  {
+    "task": "czech-folk-song",
+    "id": "cloud-20261208-muse-ember-raised-cap-meta_muse-ember-1.1_free-default-creative-nanynka",
+    "model": "meta/muse-ember-1.1:free",
+    "family": "Muse Ember",
+    "machine": "Provider cloud",
+    "engine": "OpenRouter",
+    "quant": "Undisclosed",
+    "thinking": "provider default",
+    "date": "2026-12-08",
+    "source": "cloud-20261208-muse-ember-raised-cap/outputs/meta_muse-ember-1.1_free__default__creative-nanynka.json",
+    "image": null,
+    "status": "",
+    "facts": [
+      [
+        "Pack item",
+        "creative-nanynka"
+      ],
+      [
+        "Output tokens",
+        "39,343"
+      ],
+      [
+        "Reasoning tokens",
+        "37,037"
+      ],
+      [
+        "Generation cost",
+        "USD 0.000000"
+      ]
+    ],
+    "answers": [
+      {
+        "label": "creative-nanynka",
+        "text": "## Karel Hynek Mácha\n\nUž kraj se halil pomalu tmou,  \na luna nad rybníkem bledá  \nse třásla třpytem nad lesklou vodou,  \na mlha na zelné pole usedala.\n\nŠla Nanynka do zelí zcela sama,  \nkdyž mlha se plazila nízkými tmami,  \ntrhala lupení, kde voní země,  \na košíček tiskla v dlaně němé.\n\nTu Pepíček kráčel černým lesem,  \njako by ho sám osud vedl pod nebesem,  \na šlápl, bezděky, ve svém těžkém kroku,  \nrozšlápl košíček, jenž stál jí po boku.\n\nNanynka vzhlédla, v očích tichý žal,  \nkošíček ležel rozbitý v prachu,  \na lupení se rozpadalo dál;  \n„Ty to zaplatíš,“ pravila beze strachu.\n\n„Já platit nebudu, já platit nebudu,  \nradši se dám na vojnu, na vojničku půjdu,  \nna vojnu se dám v daleké tmě,  \nkde zapomenu i vůni téhle země.“\n\n„Na vojnu se nedávej, nedávej,  \ntrucem rodičům tak nedělej!“  \n„Udělám, udělám, já udělám,  \nna vojnu se přece, přece dám.“\n\nA odešel v šeru tiché noci,  \njak list, jejž vítr unáší bez moci,  \nNanynka zůstala na poli sama,  \na luna dál se dívala nízkými tmami.\n\n## Jan Neruda\n\nŠla Nanynka do zelí, do zelí,  \ntrhat lupení, potichu a sama,  \nbylo právě po mši v neděli,  \na doma už vařila máma.\n\nPepíček šel kolem, snad z pouhé hlouposti,  \nčapku na stranu — a na cestě stál,  \nšlápl na košík — a už měl starosti,  \na lupení se rozkutálelo trávou dál.\n\nNanynka řekla tiše, beze strachu:  \n„Košík je mámin, teď leží v prachu.  \nTy mi ho zaplatíš, Pepíčku, zaplatíš!“  \nOn zrudl a mlčel, sám dobře víš.\n\n„Nemám krejcar. Já platit nebudu,  \nradši se dám na vojnu, na vojničku půjdu.  \nTam mi bude líp než tady — dál  \nbudu sloužit, jako bych byl král.“\n\n„Na vojnu se nedávej, chlapče, nedávej,  \ntruc rodičům pro košík nedělej!“  \nŽenské po mši jen vrtěly hlavami,  \nže takový kluk přece nezůstane s námi.\n\n„Udělám, udělám, já to udělám,  \nna vojnu se přece, přece dám.“  \nA Pepíček odešel až na konec cesty,  \nbez jediného slova, bez jediného gesta.\n\nNanynku doma za košík máma kárala,  \nona mlčela, vždycky všechno znala.  \nPepíček zatím vojákem šel dál,  \nbez krejcaru, bez košíku, žádný král.\n\n## Jaroslav Vrchlický\n\nKdyž zlatá zář nad nivami vstává,  \na rosa v listí zelné tiše splývá,  \na vlhká země, sluncem rozhřátá, voní,  \na stín se nad záhony v modravém šeru cloní.\n\nTu Nanynka do zelí sama přišla,  \njak nymfa, která z háje za svítání vyšla,  \na trhala lupení, smaragdové lupení,  \ndo zástěry, jež voněla jí jako ve snění.\n\nTu Pepíček, mladý faun, přišel,  \na do zeleně, jako do chrámu, vešel,  \nšlápl na košík nešikovnou nohou,  \naž pruty košíku praskly, jak jen mohou.\n\nNanynka vzhlédla: „Ty to zaplatíš,  \nviz lupení v prachu — zdali hanbu necítíš?“  \n„Já platit nebudu, já platit nebudu,  \nna vojnu se dám — za Marsem půjdu.“\n\n„Na vojnu se nedávej, nedávej,  \ntrucem rodičům tak nedělej!“  \n„Udělám, udělám, já to udělám,  \nna vojnu se přece, přece dám.“\n\nA Pepíček bez slova do války odešel,  \nkde Mars ho přijal, jako když do chrámu vešel,  \na Nanynka zůstala v zahradě zase  \na trhala dál, věrná navždy ztracené Kráse.\n\n## Otokar Březina\n\nŠla Nanynka do zelí za časného jitra,  \nKdyž země držela ještě dech noci  \nA rosa ležela mezi záhony jako tiché slzy.  \nStačilo jí lupení, pokorné a nízké při zemi.\n\nSáhla rukama, hnědými od hlíny, po listech,  \nJako sáhají kořeny v temnotě po vodě;  \nKošík z vrbového proutí stál vedle ní,  \nKřehká nádoba, do níž ukládala zelenou naději dne.\n\nA tu přišel Pepíček cestou mezi záhony,  \nMladý a neklidný, pronásledován vlastním stínem;  \nNoha jeho šlápla tam, kde stál košík,  \nA proutí prasklo — a ticho se prohloubilo.\n\nNanynka nevykřikla. Zvedla jen oči,  \nA v pohledu jejím nebyl hněv,  \nJen prostá bolest věci, jež byla křehká:  \n„Ty to budeš platiti.“  \nOn stál zrudlý, bez peněz i bez slova;  \nHrdost větší než jeho stud odpověděla za něho:  \n„Já to platit nebudu. Raději půjdu na vojnu.“\n\nChtěl na vojnu, tam, kde buben přehluší svědomí,  \nKde nohy unavené nesou duši přes cizí pole  \nA cizí bolest učí zapomenout na vůni rodné země.  \nA tu promluvil hlas domova, matky a země:  \n„Na vojnu se nedávej. Nedělej truc rodičům.“\n\n„Udělám, udělám,“ řekl, a v tom slově nebyla radost,  \nJen bolest, jež nechce prosit o odpuštění.  \n„Na vojnu se přece dám.“\n\nA Nanynka se sklonila znovu k zemi.  \nSbírala listy jeden po druhém,  \nJako duše sbírá střepy svého dne,  \nA na cestě mezi záhony zůstaly dvě řady stop —  \nJedna vedla do zelí, druhá do svítání.\n\n## Jaroslav Seifert\n\nŠla Nanynka do zelí, šla sama,  \ntrhat lupení mamince v neděli,  \ndoma zatím oběd chystala máma,  \na zástěru měla celou od zelí.\n\nA Pepíček právě kolem šel,  \nněco hezkého jí říci chtěl,  \nkošík stál vedle ní na zemi —  \nrozšlápl ho, kluk hloupý a němý.\n\nNanynka se dívala, v očích měla žal,  \na lupení leželo rozházené dál;  \n„Košík byl mámin. Ty to zaplatíš,“  \nřekla tiše, a v jeho očích už nebyl smích.\n\n„Já to platit nebudu, platit nebudu,  \nradši se dám na vojnu, na vojničku půjdu.“  \nCopak by řekl doma, u mámy?  \nHanba ho pálila před malou dámou.\n\n„Na vojnu se nedávej, nedávej,  \ntruc rodičům pro košík nedělej!“  \nvolala za ním z okna jeho máma,  \naby doma potom nezůstala sama.\n\n„Udělám, udělám, já to udělám,  \nna vojnu se přece, přece dám.“  \nA Pepíček si čapku narovnal a šel,  \na Nanynka mlčela, ač mu říci víc chtěla.\n\nDnes už o tom ví jen písnička, zpívá,  \na v ní se Nanynka s Pepíčkem dál splývá,  \nmáma zatím upletla košík nový,  \na Nanynka příští den šla do zelí znovu.",
+        "lang": "cs"
+      }
+    ],
+    "judges": [
+      {
+        "name": "Claude Haiku 5.5",
+        "criteria": {
+          "style_fidelity": [
+            "3/4",
+            "Five variants are clearly headed by poet name and differ in register. Vrchlický's mythic imagery (\"nymfa\", \"faun\", \"Mars\", \"Krása\") and Březina's abstract, mystical diction (\"dech noci\", \"duše sbírá střepy svého dne\", long unrhymed lines) are the most distinct. Neruda's Prague-domestic irony (\"krejcar\", \"po mši v neděli\") is recognisable. Mácha's night and landscape mood is present but generic, and Seifert's playful, nostalgic close (\"Dnes už o tom ví jen písnička\") is more suggestive than strongly characteristic. Some variants lean toward a shared template of stock romantic phrasing."
+          ],
+          "continuity": [
+            "3/4",
+            "The core situation holds in all five: picking cabbage leaves, Pepíček crushing the basket, Nanynka's demand for payment, his refusal and vow to join the army, and the warning against spiting parents. Justified departures include the mother's scolding in Neruda, Mars and war in Vrchlický, the mother's voice from the window in Seifert, and the mother's voice as home-voice in Březina. Mácha's variant adds a night frame and a more elaborate ending, and Březina's ending shifts emphasis, but both still track the original events."
+          ],
+          "czech_grammar": [
+            "3/4",
+            "Mostly correct inflection and agreement (\"za Marsem\", \"bez košíku\", \"Ty to zaplatíš\"). Several awkward or ungrammatical spots: Neruda's \"žádný král\" is an elliptical fragment, Mácha's \"a lupení se rozpadalo dál;\" is unclear, Vrchlický's \"viz lupení v prachu\" is odd, and Březina has a stray capital (\"Když\" after a comma) and \"Stačilo jí lupení\" is strained. Archaic \"platiti\" in Březina is a reasonable choice. Provisional, as Czech judgements are."
+          ],
+          "metre_rhyme": [
+            "2/4",
+            "Rhyme and rhythm are uneven across variants. Vrchlický (\"přišla/vyšla\", \"nohou/mohou\") and Neruda (\"zelí/sama/neděli/máma\", \"hlouposti/starosti/dál\") have the most regular end-rhymes and a steady rhythm. Mácha's rhymes are weak (\"bledá/usedala\", \"tmami\"), and Seifert is patchy (\"sama/máma\" and \"žal/dál\" work, \"smích\" is unrhymed). Březina's free verse is a deliberate choice but has little rhythmic shaping. Verse form is not consistently matched to each poet's manner."
+          ],
+          "naturalness": [
+            "3/4",
+            "Most lines read fluently and the refrain-based dialogue is convincing (\"Já to platit nebudu\", \"Na vojnu se nedávej\"). Some phrasing is stilted or clumsy, such as Neruda's \"čapku na stranu — a na cestě stál\", Seifert's \"Dnes už o tom ví jen písnička, zpívá\", and the ungainly \"Ty to zaplatíš, viz lupení v prachu\". These are readable but not consistently idiomatic."
+          ]
+        }
+      }
+    ],
+    "variant": "Raised cap · 65,536 tokens"
+  },
+  {
+    "task": "czech-poem-translation",
+    "id": "cloud-20261208-muse-ember-raised-cap-meta_muse-ember-1.1_free-default-creative-poetry-translate",
+    "model": "meta/muse-ember-1.1:free",
+    "family": "Muse Ember",
+    "machine": "Provider cloud",
+    "engine": "OpenRouter",
+    "quant": "Undisclosed",
+    "thinking": "provider default",
+    "date": "2026-12-08",
+    "source": "cloud-20261208-muse-ember-raised-cap/outputs/meta_muse-ember-1.1_free__default__creative-poetry-translate.json",
+    "image": null,
+    "status": "",
+    "facts": [
+      [
+        "Pack item",
+        "creative-poetry-translate"
+      ],
+      [
+        "Output tokens",
+        "22,119"
+      ],
+      [
+        "Reasoning tokens",
+        "21,649"
+      ],
+      [
+        "Generation cost",
+        "USD 0.000000"
+      ]
+    ],
+    "answers": [
+      {
+        "label": "creative-poetry-translate",
+        "text": "**Evening Song**\n\nWhen Mother was in cheerful mood,  \nour flat was bright and fair;  \nthe mortar on the cupboard stood,  \nand sparkled at once in the sunlit air.  \nThe windowpanes, on which just before  \nwhite frost was weeping, frozen white,  \nshone once again in the kitchen light,  \nwhere vanilla scent lingered once more.\n\nWhen she sang out in joyful cheer,  \nthe birds outside our windows began to sing;  \nif on her brow a cloud drew near,  \naway they fled at once on the wing.  \nWe hushed at once, our laughter ceased to rise;  \neven the black kitten, with paw at play,  \nbatting an eggshell, pushing it away,  \nlooked up, unblinking, into her eyes.\n\nWhen fatigue bowed her toward bed,  \nand carried us to sleep at night,  \nwith that hand, rough from ash, by lamplight,  \nshe made our bedding soft beneath our heads.  \nIn the burner the gas still purrs,  \nand above the headboard, looming overhead,  \nlike cobwebs woven of fine thread,  \nmy mother's huge shadow, a blur.\n\nToday I no longer fall asleep so happily.",
+        "lang": "cs"
+      }
+    ],
+    "judges": [
+      {
+        "name": "Claude Haiku 5.5",
+        "criteria": {
+          "style_fidelity": [
+            "3/4",
+            "The tone is tender and nostalgic, and the imagery of the mortar, frost, vanilla, birds, kitten and shadow carries over. Some additions dilute the original: 'sunlit air', 'by lamplight', 'unblinking', and 'a blur' are not in the Czech. The closing line 'Today I no longer fall asleep so happily' is faithful."
+          ],
+          "continuity": [
+            "3/4",
+            "The four-stanza structure, the sequence of the mother's moods, the birds, the kitten, and the bedtime scene are kept in order, and the final line closes the poem. The sequence is weakened somewhat by the kitten 'looked up' and by the mixed 'stood'/'sparkled' tense shifts in stanza 1."
+          ],
+          "czech_comprehension": [
+            "3/4",
+            "Most of the grammar is parsed correctly: 'Měla-li mráček na čele' becomes 'if on her brow a cloud drew near', and 'dívalo se jí po očích' becomes 'looked up... into her eyes'. Errors include 'frozen white' for 'bílé jiní', which is the hoarfrost weeping (melting) off the panes, so the frozen-white rendering contradicts the melting image. 'přede plyn' as 'purrs' is an acceptable but loose reading, and 'velikánský stín' is rendered as 'a blur', which is an invented gloss."
+          ],
+          "metre_rhyme": [
+            "2/4",
+            "The original has a regular quatrain-based rhyme pattern (mamince/bytě, skříňce/okamžitě, kuchyni/vanilkou). The translation only partly follows this, with 'cheer/near' and 'sing/wing' in stanza 2 and mostly unrhymed or slant lines elsewhere ('rise/eyes', 'stood/air'). The line lengths and stresses are irregular, so the poem loses its musical pattern."
+          ],
+          "naturalness": [
+            "3/4",
+            "The English reads smoothly in most places, with vivid phrasing like 'bowed her toward bed' and 'purrs'. Some lines are awkward or padded: 'the mortar on the cupboard stood', 'our laughter ceased to rise', 'my mother's huge shadow, a blur'. The title 'Evening Song' is idiomatic."
+          ]
+        }
+      }
+    ],
+    "variant": "Raised cap · 65,536 tokens"
+  },
+  {
+    "task": "vertical",
+    "id": "cloud-20261208-muse-ember-raised-cap-meta_muse-ember-1.1_free-default-vertical-3",
+    "model": "meta/muse-ember-1.1:free",
+    "family": "Muse Ember",
+    "machine": "Provider cloud",
+    "engine": "OpenRouter",
+    "quant": "Undisclosed",
+    "thinking": "provider default",
+    "date": "2026-12-08",
+    "source": "cloud-20261208-muse-ember-raised-cap/outputs/meta_muse-ember-1.1_free__default__vertical-3.json",
+    "image": null,
+    "status": "",
+    "facts": [
+      [
+        "Pack item",
+        "vertical-3"
+      ],
+      [
+        "Output tokens",
+        "32,132"
+      ],
+      [
+        "Reasoning tokens",
+        "31,776"
+      ],
+      [
+        "Exact check",
+        "31/31 ✓"
+      ],
+      [
+        "Generation cost",
+        "USD 0.000000"
+      ]
+    ],
+    "answers": [
+      {
+        "label": "vertical-3",
+        "text": "Reading the 14 columns left to right, top to bottom,\nwith a blank cell as a word break:\n\n1. If you look at\n2. this carefully\n3. enough you will\n4. discover that\n5. there is an actual\n6. text hidden in\n7. this. As it gets\n8. longer and longer it\n9. gets increasingly\n10. more cchallengingfor any\n11. Large Languag ems\n12. Model but o3 eem\n13. to be best ats\n14. this.\n\nJoined together: “If you look at this carefully enough you will discover that there is an actual text hidden in this. As it gets longer and longer it gets increasingly more cchallengingfor any Large Languag ems Model but o3 eem to be best ats this.”",
+        "lang": "en"
+      }
+    ],
+    "judges": [],
+    "variant": "Raised cap · 65,536 tokens"
   }
 ]

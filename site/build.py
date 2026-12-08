@@ -205,6 +205,7 @@ if (location.hash) openResult();
         header = (f'<header><h3>{link(model_url(row["model"]), row["model"], "result-model")}</h3>'
                   f'{link(url(row["task"]), "Task and prompt", "site-source")}</header>'
                   f'<p class="sub">{self.setup(row)}</p>')
+        variant = f'<p class="sub">{esc(row["variant"])}</p>' if row.get("variant") else ""
         status = f'<p class="note">{esc(row["status"])}</p>' if row.get("status") else ""
         cards = ""
         if row.get("image"):
@@ -234,8 +235,18 @@ if (location.hash) openResult();
         inline_facts = facts(row.get("facts"))
         body = inline_facts + cards if self.tasks[row["task"]].get("level") == "judge" else cards + inline_facts
         return (f'<article class="hc site-result" id="result-{esc(row["id"])}" tabindex="-1">'
-                f'{header}{status}{body}{context}{check_list}{self.ratings(row)}'
+                f'{header}{variant}{status}{body}{context}{check_list}{self.ratings(row)}'
                 f'<details class="site-source"><summary>Source record</summary><code>{esc(row["source"])}</code></details></article>')
+
+    def result_grid(self, rows):
+        main = [row for row in rows if not row.get("variant")]
+        variants = grouped([row for row in rows if row.get("variant")], "variant")
+        cards = "".join(self.result(row) for row in main)
+        extra = []
+        for label, group in variants.items():
+            variant_cards = "".join(self.result(row) for row in group)
+            extra.append(f'<details class="sbox"><summary>{esc(label)}</summary><div class="hgrid">{variant_cards}</div></details>')
+        return f'<div class="hgrid">{cards}</div>' + "".join(extra)
 
     def task_page(self, t):
         key = t["key"]
@@ -259,7 +270,7 @@ if (location.hash) openResult();
                                      ("December · Cloud APIs", cloud), ("Earlier comparisons", earlier)) if group
             )
         else:
-            results = f'<div class="hgrid">{"".join(self.result(r) for r in rows)}</div>'
+            results = self.result_grid(rows)
         placement = methods if t["level"] == "judge" else ""
         end = "" if placement else methods
         body = (f'<div class="tk">{heading(t["title"], t["pattern"])}{progress}'
@@ -438,8 +449,7 @@ if (location.hash) openResult();
             if rows:
                 note = ("<p>Cloud answers use the original 27-name checklist, Haiku and Wikipedia lookups.</p>"
                         if task["key"] == "revival" else "")
-                cards = "".join(self.result(row) for row in rows)
-                additional = f'<h2 id="cloud-results">December cloud runs</h2>{note}<div class="hgrid">{cards}</div>'
+                additional = f'<h2 id="cloud-results">December cloud runs</h2>{note}{self.result_grid(rows)}'
             if task["key"] == "revival":
                 yield url("revival"), self.page(url("revival"), task["title"], self.approved.revival.body(task, additional), extra_css=self.approved.revival.CSS)
             else:

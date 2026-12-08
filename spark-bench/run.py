@@ -374,6 +374,7 @@ def main():
     ap.add_argument("--judge-model", help="Override the configured judge (e.g. claude:haiku)")
     ap.add_argument("--extras-from", type=Path, help="Archive runs directory supplying the bicycle and chained creative inputs")
     ap.add_argument("--budget-usd", type=Decimal, help="Maximum cloud generation spend for this run, including earlier attempts")
+    ap.add_argument("--max-output-tokens", type=int, help="Override the cloud output cap in a separate run")
     ap.add_argument("--cloud-jobs", type=int, default=1, help="Concurrent cloud items within one model")
     ap.add_argument("--judge-jobs", type=int, default=1, help="Concurrent non-revival judge items")
     ap.add_argument("--wiki-cache-from", type=Path, help="Seed missing Wikipedia cache entries from a prior run")
@@ -432,6 +433,10 @@ def main():
     items_by_id = {i["id"]: i for i in all_items}
     selected = [m for m in cfg["models"] if matches(m["tag"], mpat)
                 and (mpat or m.get("provider", "ollama") == "ollama")]
+    if a.max_output_tokens is not None:
+        if a.max_output_tokens < 1 or not selected or any(m.get("provider", "ollama") == "ollama" for m in selected):
+            ap.error("--max-output-tokens needs a positive cap and an explicit cloud-only model selection.")
+        selected = [dict(m, max_output_tokens=a.max_output_tokens) for m in selected]
     generates = a.phase in ("gen", "all")
     has_cloud = any(m.get("provider", "ollama") != "ollama" for m in selected)
     if generates and has_cloud and not a.dry_run and (a.budget_usd is None or not a.budget_usd.is_finite() or a.budget_usd < 0):
