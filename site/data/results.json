@@ -24028,16 +24028,8 @@
         "bicycle-1"
       ],
       [
-        "Planned coverage",
-        "Four vertical-text puzzles and two bicycle attempts"
-      ],
-      [
-        "Returned responses",
-        "2 of 6"
-      ],
-      [
-        "Run status",
-        "Remaining requests blocked by OpenRouter credit"
+        "Run",
+        "Initial Pro smoke test"
       ],
       [
         "Format check",
@@ -24076,16 +24068,8 @@
         "vertical-3"
       ],
       [
-        "Planned coverage",
-        "Four vertical-text puzzles and two bicycle attempts"
-      ],
-      [
-        "Returned responses",
-        "2 of 6"
-      ],
-      [
-        "Run status",
-        "Remaining requests blocked by OpenRouter credit"
+        "Run",
+        "Initial Pro smoke test"
       ],
       [
         "Exact check",
@@ -24106,6 +24090,47 @@
     "judges": []
   },
   {
+    "task": "vertical-ladder",
+    "id": "cloud-20261208-openrouter-pro-openai_gpt-5-pro-default-vertical-n24",
+    "model": "openai/gpt-5-pro",
+    "family": "GPT-5",
+    "machine": "Provider cloud",
+    "engine": "OpenRouter",
+    "quant": "Undisclosed",
+    "thinking": "high",
+    "date": "2026-12-08",
+    "source": "cloud-20261208-openrouter-pro/outputs/openai_gpt-5-pro__default__vertical-n24.json",
+    "image": null,
+    "status": "",
+    "facts": [
+      [
+        "Pack item",
+        "vertical-n24"
+      ],
+      [
+        "Rule",
+        "Step down after a miss. Stop at an exact result."
+      ],
+      [
+        "Exact check",
+        "24/24 ✓"
+      ],
+      [
+        "Generation cost",
+        "USD 1.536723"
+      ]
+    ],
+    "answers": [
+      {
+        "label": "vertical-n24",
+        "text": "- every\n- evening\n- the\n- old\n- man\n- sat\n- by\n- the\n- window\n- and\n- read\n- the\n- newspaper\n- while\n- his\n- wife\n- made\n- tea\n- in\n- the\n- small\n- yellow\n- kitchen\n- downstairs",
+        "lang": "en"
+      }
+    ],
+    "judges": [],
+    "variant": "Vertical puzzles, hardest first"
+  },
+  {
     "task": "bicycle",
     "id": "cloud-20261208-openrouter-pro-openai_o3-pro-default-bicycle-1",
     "model": "openai/o3-pro",
@@ -24124,16 +24149,8 @@
         "bicycle-1"
       ],
       [
-        "Planned coverage",
-        "Four vertical-text puzzles and two bicycle attempts"
-      ],
-      [
-        "Returned responses",
-        "2 of 6"
-      ],
-      [
-        "Run status",
-        "Remaining requests blocked by OpenRouter credit"
+        "Run",
+        "Initial Pro smoke test"
       ],
       [
         "Format check",
@@ -24172,16 +24189,8 @@
         "vertical-3"
       ],
       [
-        "Planned coverage",
-        "Four vertical-text puzzles and two bicycle attempts"
-      ],
-      [
-        "Returned responses",
-        "2 of 6"
-      ],
-      [
-        "Run status",
-        "Remaining requests blocked by OpenRouter credit"
+        "Run",
+        "Initial Pro smoke test"
       ],
       [
         "Exact check",
@@ -24200,6 +24209,47 @@
       }
     ],
     "judges": []
+  },
+  {
+    "task": "vertical-ladder",
+    "id": "cloud-20261208-openrouter-pro-openai_o3-pro-default-vertical-n24",
+    "model": "openai/o3-pro",
+    "family": "OpenAI o-series",
+    "machine": "Provider cloud",
+    "engine": "OpenRouter",
+    "quant": "Undisclosed",
+    "thinking": "medium",
+    "date": "2026-12-08",
+    "source": "cloud-20261208-openrouter-pro/outputs/openai_o3-pro__default__vertical-n24.json",
+    "image": null,
+    "status": "",
+    "facts": [
+      [
+        "Pack item",
+        "vertical-n24"
+      ],
+      [
+        "Rule",
+        "Step down after a miss. Stop at an exact result."
+      ],
+      [
+        "Exact check",
+        "24/24 ✓"
+      ],
+      [
+        "Generation cost",
+        "USD 0.738599"
+      ]
+    ],
+    "answers": [
+      {
+        "label": "vertical-n24",
+        "text": "The vertical reading of the 24 columns gives the following words:\n\n1. every  \n2. evening  \n3. the  \n4. old  \n5. man  \n6. sat  \n7. by  \n8. the  \n9. window  \n10. and  \n11. read  \n12. the  \n13. newspaper  \n14. while  \n15. his  \n16. wife  \n17. made  \n18. tea  \n19. in  \n20. the  \n21. small  \n22. yellow  \n23. kitchen  \n24. downstairs\n\nPut together, they form the sentence:  \n“Every evening the old man sat by the window and read the newspaper while his wife made tea in the small yellow kitchen downstairs.”",
+        "lang": "en"
+      }
+    ],
+    "judges": [],
+    "variant": "Vertical puzzles, hardest first"
   },
   {
     "task": "bicycle",

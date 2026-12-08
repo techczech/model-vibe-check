@@ -302,13 +302,22 @@ def cloud_bench(runs):
                     if all(count is not None for count in counts):
                         facts.append((label, f"{sum(counts):,}"))
             if batch == PRO_BATCH:
-                facts.append(("Planned coverage", "Four vertical-text puzzles and two bicycle attempts"))
-                coverage = manifest.get("coverage", {}).get(out["model"], {})
-                if coverage:
-                    count = coverage["pack_returned"] + coverage["bicycles_returned"]
-                    facts.append(("Returned responses", f"{count} of 6"))
-                if manifest.get("status") == "blocked by OpenRouter credit":
-                    facts.append(("Run status", "Remaining requests blocked by OpenRouter credit"))
+                follow_up = manifest.get("vertical_ladder")
+                if follow_up:
+                    stages = follow_up["models"].get(out["model"], {}).get("attempts", [])
+                    if any(stage.get("raw") == out["turns"][0].get("raw") for stage in stages if stage.get("raw")):
+                        variant = "Vertical puzzles, hardest first"
+                        facts.append(("Rule", "Step down after a miss. Stop at an exact result."))
+                    else:
+                        facts.append(("Run", "Initial Pro smoke test"))
+                else:
+                    facts.append(("Planned coverage", "Four vertical-text puzzles and two bicycle attempts"))
+                    coverage = manifest.get("coverage", {}).get(out["model"], {})
+                    if coverage:
+                        count = coverage["pack_returned"] + coverage["bicycles_returned"]
+                        facts.append(("Returned responses", f"{count} of 6"))
+                    if manifest.get("status") == "blocked by OpenRouter credit":
+                        facts.append(("Run status", "Remaining requests blocked by OpenRouter credit"))
             if score["scoring"] == "auto" and score["label"]:
                 facts.append(("Format check" if task_id == "bicycle" else "Exact check", score["label"]))
             if out["cost_usd"] is not None:
