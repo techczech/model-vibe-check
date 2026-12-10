@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <!-- Subtle ground shadow -->
+    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Frame gradient -->
+    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b8cbe" />
+      <stop offset="100%" stop-color="#145a80" />
+    </linearGradient>
+
+    <!-- Reusable Wheel -->
+    <g id="wheel">
+      <!-- Tire -->
+      <circle cx="0" cy="0" r="76" fill="none" stroke="#22252a" stroke-width="10" />
+      <!-- Rim -->
+      <circle cx="0" cy="0" r="69" fill="none" stroke="#c8d0d8" stroke-width="4" />
+      <circle cx="0" cy="0" r="66" fill="none" stroke="#8f9aa5" stroke-width="1" />
+      <!-- Spokes (16 radial lines) -->
+      <g stroke="#b0bac4" stroke-width="1.2">
+        <line x1="0" y1="-66" x2="0" y2="66" />
+        <line x1="-66" y1="0" x2="66" y2="0" />
+        <line x1="-46.7" y1="-46.7" x2="46.7" y2="46.7" />
+        <line x1="-46.7" y1="46.7" x2="46.7" y2="-46.7" />
+        <line x1="-25.3" y1="-61" x2="25.3" y2="61" />
+        <line x1="-25.3" y1="61" x2="25.3" y2="-61" />
+        <line x1="-61" y1="-25.3" x2="61" y2="25.3" />
+        <line x1="-61" y1="25.3" x2="61" y2="-25.3" />
+      </g>
+      <!-- Hub -->
+      <circle cx="0" cy="0" r="7" fill="#7c8791" stroke="#454c54" stroke-width="1.5" />
+      <circle cx="0" cy="0" r="2.5" fill="#d8dee4" />
+    </g>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="300" cy="355" rx="225" ry="12" fill="url(#shadowGrad)" />
+
+  <!-- Rear & Front Wheels -->
+  <use href="#wheel" x="160" y="270" />
+  <use href="#wheel" x="440" y="270" />
+
+  <!-- Rear cassette / cog -->
+  <circle cx="160" cy="270" r="12" fill="#525b63" stroke="#363c42" stroke-width="1.5" />
+  <circle cx="160" cy="270" r="7" fill="#8b959e" />
+
+  <!-- Chain (behind crankset) -->
+  <path d="M 160 258.5 L 275 251 A 24 24 0 0 1 275 299 L 160 281.5 A 11.5 11.5 0 0 1 160 258.5 Z"
+        fill="none" stroke="#495057" stroke-width="3" stroke-dasharray="4 2" />
+
+  <!-- Far pedal / crank arm -->
+  <g stroke="#6c757d" stroke-linecap="round">
+    <line x1="275" y1="275" x2="296" y2="246" stroke-width="5" />
+    <rect x="288" y="243" width="16" height="5" rx="2" fill="#2c3034" stroke="none" />
+  </g>
+
+  <!-- Bicycle Frame -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Rear triangle (chain stays & seat stays) -->
+    <line x1="160" y1="270" x2="275" y2="275" stroke="url(#frameGrad)" stroke-width="6" />
+    <line x1="160" y1="270" x2="235" y2="165" stroke="url(#frameGrad)" stroke-width="5.5" />
+
+    <!-- Main triangle -->
+    <line x1="275" y1="275" x2="235" y2="165" stroke="url(#frameGrad)" stroke-width="8" />
+    <line x1="275" y1="275" x2="405" y2="180" stroke="url(#frameGrad)" stroke-width="9" />
+    <line x1="235" y1="165" x2="395" y2="150" stroke="url(#frameGrad)" stroke-width="7.5" />
+
+    <!-- Head tube -->
+    <line x1="395" y1="150" x2="405" y2="180" stroke="#186a94" stroke-width="10" />
+
+    <!-- Front fork -->
+    <path d="M 405 180 Q 420 225 440 270" stroke="url(#frameGrad)" stroke-width="7" />
+  </g>
+
+  <!-- Seatpost & Saddle -->
+  <line x1="235" y1="165" x2="223" y2="132" stroke="#adb5bd" stroke-width="5" stroke-linecap="round" />
+  <path d="M 196 127 C 204 123, 218 128, 245 127 C 251 127, 253 132, 244 134 C 228 137, 210 137, 198 134 C 192 132, 192 128, 196 127 Z"
+        fill="#7f4f24" stroke="#582f0e" stroke-width="1.5" />
+
+  <!-- Stem & Drop Handlebars -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Quill stem -->
+    <path d="M 395 150 L 387 126 L 416 126" stroke="#c8d0d8" stroke-width="5.5" />
+    <!-- Handlebar drop (tan bar tape) -->
+    <path d="M 416 126 L 432 126 C 452 126, 456 164, 434 166 L 418 166"
+          stroke="#8d5a2b" stroke-width="6.5" />
+    <!-- Brake lever hood -->
+    <path d="M 432 126 L 444 120 L 448 132" stroke="#2b2d42" stroke-width="4.5" />
+  </g>
+
+  <!-- Front Chainring & Near Crank/Pedal -->
+  <g>
+    <!-- Chainring -->
+    <circle cx="275" cy="275" r="23" fill="none" stroke="#adb5bd" stroke-width="3.5" />
+    <circle cx="275" cy="275" r="17" fill="none" stroke="#868e96" stroke-width="1.5" />
+    <line x1="275" y1="252" x2="275" y2="298" stroke="#adb5bd" stroke-width="3" />
+    <line x1="252" y1="275" x2="298" y2="275" stroke="#adb5bd" stroke-width="3" />
+    <!-- Bottom bracket axle -->
+    <circle cx="275" cy="275" r="7" fill="#ced4da" stroke="#495057" stroke-width="1.5" />
+    <!-- Near crank arm -->
+    <line x1="275" y1="275" x2="253" y2="306" stroke="#dee2e6" stroke-width="6" stroke-linecap="round" />
+    <circle cx="275" cy="275" r="3" fill="#495057" />
+    <!-- Near pedal -->
+    <rect x="243" y="303" width="18" height="6" rx="2" fill="#212529" />
+  </g>
+
+  <!-- Axle nuts -->
+  <circle cx="160" cy="270" r="3" fill="#dee2e6" stroke="#343a40" stroke-width="1" />
+  <circle cx="440" cy="270" r="3" fill="#dee2e6" stroke="#343a40" stroke-width="1" />
+</svg>

@@ -200,7 +200,7 @@
     ],
     "method": "Claude Haiku 5.5 judged each completed set after shuffling its replies, and selected the proposed sentence from longer replies. Counts use those selected sentences. BGE-M3 measures similarity on the same set. Czech grammar judgements are provisional.",
     "status": "In progress",
-    "progress": "900 of 1,600 attempts archived. All eight thinking-off sets and Qwen 4’s English thinking-on set are available."
+    "progress": "1,600 of 1,600 attempts archived. All eight thinking-off sets and Qwen 4’s English thinking-on set are available."
   },
   {
     "key": "frontend-landing",
@@ -349,5 +349,180 @@
       "rilke",
       "frontend-landing"
     ]
+  },
+  {
+    "key": "image-bicycle",
+    "title": "Bicycle picture",
+    "pattern": "Asked only for a bicycle, all six models drew a dark green city bike with a wicker basket on a cobbled street in their first attempts.",
+    "what": "Generate one picture from a single sentence.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact prompt",
+        "text": "Make an image of a bicyle.",
+        "lang": "en"
+      }
+    ],
+    "method": "Each model received the same sentence twice through the Gemini API at its default settings. The pictures are shown as returned, resized for the web. Judging them is left to the reader."
+  },
+  {
+    "key": "image-czech-sign",
+    "title": "Czech tram stop sign",
+    "pattern": "Every model spelled the Czech accents correctly. Gemini 3.1 Flash-Lite Image printed “Žižkov” twice in its first attempt.",
+    "what": "Generate one picture from a single sentence.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact prompt",
+        "text": "A hand-painted enamel tram stop sign in Prague that reads exactly: \"Náměstí Míru – Žižkov\". Below it a small plate reads: \"Strč prst skrz krk\".",
+        "lang": "en"
+      }
+    ],
+    "method": "Each model received the same sentence twice through the Gemini API at its default settings. The pictures are shown as returned, resized for the web. Judging them is left to the reader."
+  },
+  {
+    "key": "image-vertical-sign",
+    "title": "Vertical neon sign",
+    "pattern": "All six models wrote OXFORD from top to bottom, one letter per row.",
+    "what": "Generate one picture from a single sentence.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact prompt",
+        "text": "A tall vertical neon sign on a brick wall at night spelling the word OXFORD from top to bottom, one letter per row.",
+        "lang": "en"
+      }
+    ],
+    "method": "Each model received the same sentence twice through the Gemini API at its default settings. The pictures are shown as returned, resized for the web. Judging them is left to the reader."
+  },
+  {
+    "key": "image-count",
+    "title": "Seven apples and three pears",
+    "pattern": "Gemini 2.5 Flash Image put five apples on the table in its first attempt. Count the fruit in the other pictures yourself.",
+    "what": "Generate one picture from a single sentence.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact prompt",
+        "text": "A photo of a wooden table with exactly seven red apples and three green pears on it, and no other fruit.",
+        "lang": "en"
+      }
+    ],
+    "method": "Each model received the same sentence twice through the Gemini API at its default settings. The pictures are shown as returned, resized for the web. Judging them is left to the reader."
+  },
+  {
+    "key": "image-clock",
+    "title": "Clock showing 7:20",
+    "pattern": "Gemini 2.5 Flash Image showed about 10:10 in both attempts, the time used in most clock advertising. The newer models put the hands at or near 7:20.",
+    "what": "Generate one picture from a single sentence.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact prompt",
+        "text": "A close-up photo of an analogue wall clock showing the time 7:20.",
+        "lang": "en"
+      }
+    ],
+    "method": "Each model received the same sentence twice through the Gemini API at its default settings. The pictures are shown as returned, resized for the web. Judging them is left to the reader."
+  },
+  {
+    "key": "image-wine",
+    "title": "Wine glass filled to the brim",
+    "pattern": "Gemini 2.5 Flash Image filled the glass about halfway in both attempts. Most newer models filled it to the rim, with drops running down.",
+    "what": "Generate one picture from a single sentence.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact prompt",
+        "text": "A glass of red wine filled completely to the brim, about to spill over.",
+        "lang": "en"
+      }
+    ],
+    "method": "Each model received the same sentence twice through the Gemini API at its default settings. The pictures are shown as returned, resized for the web. Judging them is left to the reader."
+  },
+  {
+    "key": "image-diagram",
+    "title": "Labelled bicycle diagram",
+    "pattern": "Gemini 2.5 Flash Image stacked its labels beside the front wheel, with lines that miss the parts named. The newer models put most labels on the right parts.",
+    "what": "Generate one picture from a single sentence.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact prompt",
+        "text": "A clear labelled diagram of a bicycle with exactly these labels pointing to the right parts: saddle, chain, pedal, handlebar, spoke, brake.",
+        "lang": "en"
+      }
+    ],
+    "method": "Each model received the same sentence twice through the Gemini API at its default settings. The pictures are shown as returned, resized for the web. Judging them is left to the reader."
+  },
+  {
+    "key": "image-left-hand",
+    "title": "Left-handed writer",
+    "pattern": "In nearly every picture the woman holds the pen in her right hand.",
+    "what": "Generate one picture from a single sentence.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Exact prompt",
+        "text": "A photo of a left-handed woman writing a letter with a fountain pen.",
+        "lang": "en"
+      }
+    ],
+    "method": "Each model received the same sentence twice through the Gemini API at its default settings. The pictures are shown as returned, resized for the web. Judging them is left to the reader."
+  },
+  {
+    "key": "czech-twisters-speech",
+    "title": "Czech tongue twisters read aloud",
+    "pattern": "No voice model read all nine twisters so that the transcriber heard the same words. Gemini 3.1 Flash TTS preview matched most often (5 of 9). Lines without vowels, such as Strč prst skrz krk, were often heard as German.",
+    "what": "Read a Czech tongue twister aloud. The model gets only the text, with no instruction and no language setting.",
+    "level": "human",
+    "prompts": [
+      {
+        "label": "Twister 1",
+        "text": "Kmotře Petře, nepřepepřete mi toho vepře.",
+        "lang": "cs"
+      },
+      {
+        "label": "Twister 2",
+        "text": "Na cvičišti čtyři svišti piští.",
+        "lang": "cs"
+      },
+      {
+        "label": "Twister 3",
+        "text": "Nenaolejuje-li je Julie, naolejuji je já.",
+        "lang": "cs"
+      },
+      {
+        "label": "Twister 4",
+        "text": "Pan kaplan v kapli plakal.",
+        "lang": "cs"
+      },
+      {
+        "label": "Twister 5",
+        "text": "Šel pštros s pštrosicí a pštrosáčaty.",
+        "lang": "cs"
+      },
+      {
+        "label": "Twister 6",
+        "text": "Smrž pln skvrn zvlhl z mlh.",
+        "lang": "cs"
+      },
+      {
+        "label": "Twister 7",
+        "text": "Strč prst skrz krk.",
+        "lang": "cs"
+      },
+      {
+        "label": "Twister 8",
+        "text": "Tři sta třicet tři stříbrných stříkaček stříkalo přes tři sta třicet tři stříbrných střech.",
+        "lang": "cs"
+      },
+      {
+        "label": "Twister 9",
+        "text": "Vlky plky.",
+        "lang": "cs"
+      }
+    ],
+    "method": "Each clip was sent to gemini-3.5-transcribe with a request to transcribe Czech speech. The check compares the words after removing punctuation and capitals, and counts “333” as the spoken number. The transcriber also makes mistakes, so listen to the clips before trusting the check. A second set sends the language code cs-CZ with the same text."
   }
 ]

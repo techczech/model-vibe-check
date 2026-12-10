@@ -1,0 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <!-- Background & Shadow Filters -->
+    <radialGradient id="ground-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.3" />
+      <stop offset="60%" stop-color="#0f172a" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Metallic & Component Gradients -->
+    <linearGradient id="frame-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F2FE" />
+      <stop offset="45%" stop-color="#4FACFE" />
+      <stop offset="100%" stop-color="#0052D4" />
+    </linearGradient>
+
+    <linearGradient id="frame-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF007F" />
+      <stop offset="100%" stop-color="#7928CA" />
+    </linearGradient>
+
+    <linearGradient id="fork-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="50%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+
+    <linearGradient id="rim-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="50%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+
+    <linearGradient id="metal-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+
+    <linearGradient id="metal-light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0" />
+      <stop offset="50%" stop-color="#94A3B8" />
+      <stop offset="100%" stop-color="#64748B" />
+    </linearGradient>
+
+    <linearGradient id="saddle-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="70%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#FF007F" />
+    </linearGradient>
+
+    <linearGradient id="bottle-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.3" />
+    </linearGradient>
+
+    <!-- Wheel Pattern Definition -->
+    <g id="wheel">
+      <!-- Outer Tire -->
+      <circle cx="0" cy="0" r="96" fill="none" stroke="#1E293B" stroke-width="14" />
+      <!-- Tire Tread Detail -->
+      <circle cx="0" cy="0" r="101" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="3, 5" />
+      <circle cx="0" cy="0" r="90" fill="none" stroke="#334155" stroke-width="1" />
+      <!-- Rim Inner -->
+      <circle cx="0" cy="0" r="83" fill="none" stroke="url(#rim-grad)" stroke-width="12" />
+      <circle cx="0" cy="0" r="77" fill="none" stroke="#0F172A" stroke-width="1.5" />
+
+      <!-- Spokes (24 Spokes Cross Pattern) -->
+      <g stroke="url(#metal-light)" stroke-width="1" opacity="0.85">
+        <!-- Group 1 -->
+        <line x1="0" y1="0" x2="76.8" y2="7.9" />
+        <line x1="0" y1="0" x2="66.7" y2="38.5" />
+        <line x1="0" y1="0" x2="38.5" y2="66.7" />
+        <line x1="0" y1="0" x2="7.9" y2="76.8" />
+        <line x1="0" y1="0" x2="-23.8" y2="73.2" />
+        <line x1="0" y1="0" x2="-54.4" y2="54.4" />
+        <line x1="0" y1="0" x2="-73.2" y2="23.8" />
+        <line x1="0" y1="0" x2="-76.8" y2="-7.9" />
+        <line x1="0" y1="0" x2="-66.7" y2="-38.5" />
+        <line x1="0" y1="0" x2="-38.5" y2="-66.7" />
+        <line x1="0" y1="0" x2="-7.9" y2="-76.8" />
+        <line x1="0" y1="0" x2="23.8" y2="-73.2" />
+        <line x1="0" y1="0" x2="54.4" y2="-54.4" />
+        <line x1="0" y1="0" x2="73.2" y2="-23.8" />
+        <!-- Group 2 Tangential Offset -->
+        <line x1="0" y1="0" x2="73.2" y2="-23.8" />
+        <line x1="0" y1="0" x2="54.4" y2="54.4" />
+        <line x1="0" y1="0" x2="23.8" y2="73.2" />
+        <line x1="0" y1="0" x2="-7.9" y2="76.8" />
+        <line x1="0" y1="0" x2="-38.5" y2="66.7" />
+        <line x1="0" y1="0" x2="-66.7" y2="38.5" />
+        <line x1="0" y1="0" x2="-76.8" y2="7.9" />
+        <line x1="0" y1="0" x2="-73.2" y2="-23.8" />
+        <line x1="0" y1="0" x2="-54.4" y2="-54.4" />
+        <line x1="0" y1="0" x2="-23.8" y2="-73.2" />
+        <line x1="0" y1="0" x2="7.9" y2="-76.8" />
+        <line x1="0" y1="0" x2="38.5" y2="-66.7" />
+        <line x1="0" y1="0" x2="66.7" y2="-38.5" />
+        <line x1="0" y1="0" x2="76.8" y2="-7.9" />
+      </g>
+
+      <!-- Disc Brake Rotor -->
+      <circle cx="0" cy="0" r="32" fill="none" stroke="#E2E8F0" stroke-width="2" opacity="0.7" />
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#94A3B8" stroke-width="4" stroke-dasharray="4, 3" opacity="0.6" />
+      <path d="M-22 0 L22 0 M0 -22 L0 22 M-15 -15 L15 15 M-15 15 L15 -15" stroke="#94A3B8" stroke-width="1.5" opacity="0.8" />
+
+      <!-- Hub Center -->
+      <circle cx="0" cy="0" r="14" fill="url(#metal-dark)" />
+      <circle cx="0" cy="0" r="9" fill="url(#metal-light)" />
+      <circle cx="0" cy="0" r="4" fill="#0F172A" />
+
+      <!-- Valve Stem -->
+      <rect x="-1.5" y="-83" width="3" height="10" fill="#E2E8F0" />
+      <rect x="-1.5" y="-86" width="3" height="3" fill="#FF007F" />
+    </g>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="100%" height="100%" fill="#F8FAFC" />
+
+  <!-- Ground Shadows -->
+  <ellipse cx="200" cy="428" rx="110" ry="12" fill="url(#ground-shadow)" />
+  <ellipse cx="600" cy="428" rx="110" ry="12" fill="url(#ground-shadow)" />
+  <ellipse cx="370" cy="430" rx="180" ry="14" fill="url(#ground-shadow)" />
+
+  <!-- ==================== REAR WHEEL ==================== -->
+  <g transform="translate(200, 330)">
+    <use href="#wheel" />
+    <!-- Rear Cassette (Sprockets) -->
+    <circle cx="0" cy="0" r="22" fill="#64748B" stroke="#475569" stroke-width="1" />
+    <circle cx="0" cy="0" r="18" fill="#475569" />
+    <circle cx="0" cy="0" r="14" fill="#334155" />
+    <circle cx="0" cy="0" r="10" fill="#1E293B" />
+  </g>
+
+  <!-- ==================== FRONT WHEEL ==================== -->
+  <g transform="translate(600, 330)">
+    <use href="#wheel" />
+  </g>
+
+  <!-- ==================== DRIVETRAIN (CHAIN & CRANK) ==================== -->
+  <!-- Chain Lower Loop -->
+  <path d="M 200 348 L 340 366" stroke="#475569" stroke-width="3" stroke-dasharray="3,2" />
+  <!-- Chain Upper Loop -->
+  <path d="M 200 312 L 340 314" stroke="#94A3B8" stroke-width="3" stroke-dasharray="4,2" />
+
+  <!-- Rear Derailleur -->
+  <path d="M 195 330 L 190 355 L 205 365 L 200 345 Z" fill="#1E293B" />
+  <circle cx="190" cy="355" r="5" fill="#94A3B8" />
+  <circle cx="205" cy="365" r="5" fill="#94A3B8" />
+  <path d="M 195 330 L 185 350" stroke="#00F2FE" stroke-width="2" />
+
+  <!-- Chainring / Chainwheel (BB at X:340, Y:340) -->
+  <g transform="translate(340, 340)">
+    <circle cx="0" cy="0" r="28" fill="#1E293B" stroke="#475569" stroke-width="2" />
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#FF007F" stroke-width="1.5" stroke-dasharray="6,3" />
+    <!-- Chainring Spider Arms -->
+    <path d="M-18 -18 L18 18 M-18 18 L18 -18 M0 -25 L0 25" stroke="#475569" stroke-width="3.5" />
+    <circle cx="0" cy="0" r="12" fill="url(#metal-dark)" />
+
+    <!-- Left Crank Arm (Pointing Down-Back) -->
+    <line x1="0" y1="0" x2="-22" y2="38" stroke="#1E293B" stroke-width="8" stroke-linecap="round" />
+    <line x1="0" y1="0" x2="-22" y2="38" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+    <!-- Left Pedal -->
+    <polygon points="-34,36 -14,36 -10,42 -30,42" fill="#475569" />
+
+    <!-- Right Crank Arm (Pointing Up-Forward) -->
+    <line x1="0" y1="0" x2="22" y2="-38" stroke="#1E293B" stroke-width="9" stroke-linecap="round" />
+    <line x1="0" y1="0" x2="22" y2="-38" stroke="url(#metal-light)" stroke-width="4" stroke-linecap="round" />
+    <!-- Right Pedal -->
+    <polygon points="14,-44 34,-44 30,-38 10,-38" fill="#1E293B" />
+    <rect x="14" y="-43" width="16" height="3" fill="#FF9500" rx="1" />
+  </g>
+
+  <!-- ==================== FRAME ASSEMBLY ==================== -->
+  <!-- Geometry Keypoints:
+    Rear Hub: (200, 330)
+    Front Hub: (600, 330)
+    Bottom Bracket (BB): (340, 340)
+    Seat Joint (Top of Seat Tube): (295, 185)
+    Head Tube Top: (525, 140)
+    Head Tube Bottom: (540, 185)
+  -->
+
+  <!-- Chain Stays (BB to Rear Hub) -->
+  <line x1="340" y1="340" x2="200" y2="330" stroke="url(#frame-grad)" stroke-width="11" stroke-linecap="round" />
+  <line x1="340" y1="340" x2="200" y2="330" stroke="#0F172A" stroke-width="3" opacity="0.3" stroke-linecap="round" />
+
+  <!-- Seat Stays (Seat Joint to Rear Hub) -->
+  <line x1="295" y1="185" x2="200" y2="330" stroke="url(#frame-grad)" stroke-width="8" stroke-linecap="round" />
+  <line x1="295" y1="185" x2="200" y2="330" stroke="#4FACFE" stroke-width="3" opacity="0.7" stroke-linecap="round" />
+
+  <!-- Rear Disc Brake Caliper -->
+  <rect x="202" y="312" width="15" height="12" fill="#1E293B" rx="2" transform="rotate(-15, 202, 312)" />
+  <rect x="204" y="314" width="6" height="4" fill="#FF007F" transform="rotate(-15, 202, 312)" />
+
+  <!-- Seat Tube (BB to Seat Joint) -->
+  <line x1="340" y1="340" x2="295" y2="185" stroke="url(#frame-grad)" stroke-width="12" stroke-linecap="round" />
+
+  <!-- Down Tube (BB to Head Tube Bottom) -->
+  <path d="M 340 340 L 535 180" stroke="url(#frame-grad)" stroke-width="16" stroke-linecap="round" />
+  <!-- Down Tube Inner Accent Stripe -->
+  <path d="M 355 330 L 520 190" stroke="url(#frame-accent)" stroke-width="3" stroke-linecap="round" opacity="0.9" />
+
+  <!-- Top Tube (Seat Joint to Head Tube Top) -->
+  <path d="M 295 185 C 370 175, 450 165, 525 140" fill="none" stroke="url(#frame-grad)" stroke-width="11" stroke-linecap="round" />
+  <path d="M 300 183 C 370 173, 450 163, 520 141" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.4" stroke-linecap="round" />
+
+  <!-- Head Tube -->
+  <line x1="521" y1="133" x2="544" y2="192" stroke="url(#fork-grad)" stroke-width="15" stroke-linecap="round" />
+  <!-- Headset Rings -->
+  <line x1="518" y1="131" x2="525" y2="137" stroke="#FF007F" stroke-width="16" stroke-linecap="round" />
+  <line x1="540" y1="187" x2="547" y2="193" stroke="#334155" stroke-width="16" stroke-linecap="round" />
+
+  <!-- Front Fork -->
+  <!-- Steerer extension inside headtube down to front hub -->
+  <path d="M 540 187 L 575 280 L 600 330" fill="none" stroke="url(#fork-grad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 542 190 L 576 280 L 600 330" fill="none" stroke="#4FACFE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+
+  <!-- Front Disc Caliper -->
+  <rect x="586" y="308" width="14" height="14" fill="#1E293B" rx="2" transform="rotate(-20, 586, 308)" />
+
+  <!-- ==================== WATER BOTTLE & CAGE ==================== -->
+  <g transform="translate(410, 260) rotate(-42)">
+    <!-- Cage Base -->
+    <path d="M -5 0 L 45 0 L 48 -6 L -2 -6 Z" fill="#334155" />
+    <!-- Bottle Body -->
+    <rect x="0" y="-32" width="40" height="26" rx="4" fill="url(#bottle-grad)" stroke="#94A3B8" stroke-width="1" />
+    <path d="M 8 -32 L 8 -37 L 32 -37 L 32 -32 Z" fill="#E2E8F0" />
+    <rect x="14" y="-42" width="12" height="5" rx="1" fill="#FF007F" />
+    <!-- Cage Straps -->
+    <path d="M 5 -6 L 8 -34 L 14 -34 L 11 -6 Z" fill="#0F172A" opacity="0.8" />
+    <path d="M 25 -6 L 28 -34 L 34 -34 L 31 -6 Z" fill="#0F172A" opacity="0.8" />
+  </g>
+
+  <!-- ==================== SEAT & SEATPOST ==================== -->
+  <!-- Seatpost Collar -->
+  <rect x="289" y="177" width="13" height="10" rx="2" fill="#1E293B" transform="rotate(12, 289, 177)" />
+  <circle cx="297" cy="183" r="2" fill="#FF007F" />
+
+  <!-- Seatpost Tube -->
+  <line x1="295" y1="180" x2="277" y2="120" stroke="url(#fork-grad)" stroke-width="8.5" stroke-linecap="round" />
+  <!-- Height Scale Marks -->
+  <line x1="288" y1="160" x2="291" y2="161" stroke="#94A3B8" stroke-width="1" />
+  <line x1="286" y1="153" x2="289" y2="154" stroke="#94A3B8" stroke-width="1" />
+  <line x1="284" y1="146" x2="287" y2="147" stroke="#94A3B8" stroke-width="1" />
+
+  <!-- Saddle Rail Bracket -->
+  <path d="M 270 120 L 283 118 L 278 112 Z" fill="#334155" />
+  <line x1="258" y1="120" x2="292" y2="114" stroke="#64748B" stroke-width="3" />
+
+  <!-- Saddle Body -->
+  <path d="M 235 112 C 255 112, 275 106, 298 108 C 315 110, 325 117, 318 120 C 308 122, 290 121, 278 121 C 260 121, 242 118, 235 112 Z" fill="url(#saddle-grad)" />
+  <!-- Saddle Cutout / Accent Line -->
+  <path d="M 260 114 C 275 112, 295 113, 305 116" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Rear Reflector / Light under saddle -->
+  <rect x="268" y="124" width="6" height="10" rx="1" fill="#FF1E27" transform="rotate(12, 268, 124)" />
+  <rect x="269" y="126" width="4" height="6" rx="0.5" fill="#FFF" opacity="0.8" transform="rotate(12, 268, 124)" />
+
+  <!-- ==================== COCKPIT (HANDLEBARS & STEM) ==================== -->
+  <!-- Stem -->
+  <path d="M 521 133 L 498 116 L 485 122 L 512 140 Z" fill="#1E293B" />
+  <!-- Stem Cap -->
+  <ellipse cx="521" cy="133" rx="4" ry="6" fill="#334155" transform="rotate(-25, 521, 133)" />
+  <circle cx="520" cy="132" r="2" fill="#0F172A" />
+
+  <!-- Drop Handlebars -->
+  <!-- Top Flat Section -->
+  <path d="M 490 118 L 482 118" stroke="#334155" stroke-width="6" stroke-linecap="round" />
+  <!-- Drop Curves (Gravel/Road Style Flare) -->
+  <path d="M 485 118 C 465 118, 455 130, 460 150 C 463 162, 475 170, 495 170" fill="none" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" />
+  <!-- Handlebar Tape Highlight -->
+  <path d="M 482 120 C 468 122, 460 132, 464 148 C 466 156, 474 167, 492 167" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,2" opacity="0.8" />
+
+  <!-- Brake Levers / Hoods -->
+  <path d="M 462 128 C 458 126, 452 130, 454 138 C 456 144, 460 152, 463 158" fill="none" stroke="#0F172A" stroke-width="4" stroke-linecap="round" />
+  <path d="M 454 138 C 450 148, 453 162, 457 167" fill="none" stroke="url(#metal-light)" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- ==================== CABLE ROUTING ==================== -->
+  <!-- Rear Brake & Shifter Cables (Curving gracefully from hoods to frame) -->
+  <path d="M 458 136 C 440 145, 455 175, 490 165 C 505 160, 515 155, 528 165" fill="none" stroke="#1E293B" stroke-width="1.8" opacity="0.8" />
+  <path d="M 460 138 C 445 150, 460 180, 495 170 C 510 165, 525 150, 532 158" fill="none" stroke="#475569" stroke-width="1.8" opacity="0.8" />
+
+</svg>

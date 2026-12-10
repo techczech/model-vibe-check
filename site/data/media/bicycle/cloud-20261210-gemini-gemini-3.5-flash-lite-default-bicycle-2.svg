@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e0f7fa" />
+      <stop offset="100%" stop-color="#80deea" />
+    </linearGradient>
+
+    <!-- Metallic Gradient for Frame -->
+    <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff5252" />
+      <stop offset="50%" stop-color="#d32f2f" />
+      <stop offset="100%" stop-color="#8e0000" />
+    </linearGradient>
+
+    <!-- Chrome Gradient for Handlebars/Seatpost -->
+    <linearGradient id="chrome" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="50%" stop-color="#bdbdbd" />
+      <stop offset="100%" stop-color="#616161" />
+    </linearGradient>
+
+    <!-- Dark Metal for Chainring/Crank -->
+    <linearGradient id="darkMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#616161" />
+      <stop offset="100%" stop-color="#212121" />
+    </linearGradient>
+
+    <!-- Drop Shadow Filter -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="15" stdDeviation="8" flood-color="#000" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#sky)" />
+
+  <!-- Ground -->
+  <path d="M 0 420 Q 200 410 400 420 T 800 420 L 800 500 L 0 500 Z" fill="#b2dfdb" />
+  <path d="M 0 425 Q 300 415 800 430 L 800 500 L 0 500 Z" fill="#80cbc4" opacity="0.5" />
+
+  <!-- Bicycle Group with Shadow -->
+  <g filter="url(#shadow)">
+
+    <!-- ================= WHEELS ================= -->
+    <!-- Rear Wheel -->
+    <g id="rear-wheel" transform="translate(200, 320)">
+      <!-- Tire -->
+      <circle r="100" fill="none" stroke="#263238" stroke-width="16" />
+      <!-- Rim -->
+      <circle r="90" fill="none" stroke="#cfd8dc" stroke-width="4" />
+      <!-- Inner Hub -->
+      <circle r="12" fill="#78909c" />
+      <circle r="6" fill="#37474f" />
+      <!-- Spokes (Rotated lines) -->
+      <g stroke="#b0bec5" stroke-width="1.2" opacity="0.8">
+        <line x1="0" y1="-90" x2="0" y2="90" />
+        <line x1="-90" y1="0" x2="90" y2="0" />
+        <line x1="-63.6" y1="-63.6" x2="63.6" y2="63.6" />
+        <line x1="-63.6" y1="63.6" x2="63.6" y2="-63.6" />
+        <line x1="-90" y1="-30" x2="90" y2="30" />
+        <line x1="-90" y1="30" x2="90" y2="-30" />
+        <line x1="-30" y1="-90" x2="30" y2="90" />
+        <line x1="-30" y1="90" x2="30" y2="-90" />
+      </g>
+    </g>
+
+    <!-- Front Wheel -->
+    <g id="front-wheel" transform="translate(620, 320)">
+      <!-- Tire -->
+      <circle r="100" fill="none" stroke="#263238" stroke-width="16" />
+      <!-- Rim -->
+      <circle r="90" fill="none" stroke="#cfd8dc" stroke-width="4" />
+      <!-- Inner Hub -->
+      <circle r="12" fill="#78909c" />
+      <circle r="6" fill="#37474f" />
+      <!-- Spokes -->
+      <g stroke="#b0bec5" stroke-width="1.2" opacity="0.8">
+        <line x1="0" y1="-90" x2="0" y2="90" />
+        <line x1="-90" y1="0" x2="90" y2="0" />
+        <line x1="-63.6" y1="-63.6" x2="63.6" y2="63.6" />
+        <line x1="-63.6" y1="63.6" x2="63.6" y2="-63.6" />
+        <line x1="-90" y1="-30" x2="90" y2="30" />
+        <line x1="-90" y1="30" x2="90" y2="-30" />
+        <line x1="-30" y1="-90" x2="30" y2="90" />
+        <line x1="-30" y1="90" x2="30" y2="-90" />
+      </g>
+    </g>
+
+
+    <!-- ================= DRIVETRAIN ================= -->
+    <!-- Chain (Background layer) -->
+    <path d="M 380 340 L 620 340" stroke="#37474f" stroke-width="4" fill="none" />
+    <path d="M 380 316 L 620 316" stroke="#37474f" stroke-width="4" fill="none" />
+
+    <!-- Rear Cog -->
+    <circle cx="200" cy="320" r="25" fill="#455a64" />
+    <circle cx="200" cy="320" r="18" fill="#212121" />
+
+    <!-- Chainring (Crankset) -->
+    <g transform="translate(380, 328)">
+      <circle r="45" fill="none" stroke="#b0bec5" stroke-width="6" stroke-dasharray="12,4" />
+      <circle r="40" fill="url(#darkMetal)" />
+      <circle r="32" fill="#e0e0e0" />
+      <circle r="10" fill="#212121" />
+      <!-- Crank Arm -->
+      <line x1="0" y1="0" x2="-25" y2="50" stroke="url(#chrome)" stroke-width="12" stroke-linecap="round" />
+      <!-- Pedal -->
+      <rect x="-35" y="50" width="30" height="10" rx="3" fill="#212121" stroke="#ff5252" stroke-width="2" />
+    </g>
+
+
+    <!-- ================= FRAME ================= -->
+    <!-- Frame Drop Shadows / Layers using main 'metal' gradient -->
+    <!-- Chain Stay: Rear Hub to Crank -->
+    <line x1="200" y1="320" x2="380" y2="328" stroke="url(#metal)" stroke-width="14" stroke-linecap="round" />
+
+    <!-- Seat Stay: Rear Hub to Seat Cluster -->
+    <line x1="200" y1="320" x2="330" y2="160" stroke="url(#metal)" stroke-width="12" stroke-linecap="round" />
+
+    <!-- Seat Tube: Crank to Seat Cluster -->
+    <line x1="380" y1="328" x2="330" y2="160" stroke="url(#metal)" stroke-width="16" stroke-linecap="round" />
+
+    <!-- Down Tube: Crank to Head Tube -->
+    <line x1="380" y1="328" x2="570" y2="150" stroke="url(#metal)" stroke-width="18" stroke-linecap="round" />
+
+    <!-- Top Tube: Seat Cluster to Head Tube -->
+    <line x1="320" y1="160" x2="550" y2="150" stroke="url(#metal)" stroke-width="14" stroke-linecap="round" />
+
+    <!-- Head Tube: Connecting Top/Down tubes to Fork -->
+    <line x1="545" y1="135" x2="585" y2="175" stroke="url(#metal)" stroke-width="16" stroke-linecap="round" />
+
+    <!-- Front Fork: Head Tube to Front Wheel -->
+    <line x1="575" y1="165" x2="620" y2="320" stroke="url(#metal)" stroke-width="12" stroke-linecap="round" />
+
+
+    <!-- ================= COMPONENTS ================= -->
+
+    <!-- Seat Post & Saddle -->
+    <g>
+      <!-- Seat Post -->
+      <line x1="330" y1="160" x2="315" y2="110" stroke="url(#chrome)" stroke-width="10" stroke-linecap="round" />
+      <!-- Saddle -->
+      <path d="M 270 105 C 290 100, 350 90, 370 100 C 385 107, 380 120, 360 120 C 330 120, 290 115, 270 105 Z" fill="#212121" />
+      <path d="M 280 106 C 300 102, 340 95, 360 102 C 370 106, 365 115, 350 115 C 330 115, 300 112, 280 106 Z" fill="#424242" />
+    </g>
+
+    <!-- Handlebars & Stem -->
+    <g>
+      <!-- Stem -->
+      <path d="M 555 145 L 575 125 L 595 125" fill="none" stroke="url(#chrome)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- Drop / Urban Handlebars -->
+      <path d="M 585 115 C 570 115, 560 90, 580 80 C 595 75, 620 90, 620 105" fill="none" stroke="#212121" stroke-width="10" stroke-linecap="round" />
+      <!-- Handlebar Tape/Grips -->
+      <path d="M 610 90 C 615 95, 620 100, 620 110" fill="none" stroke="#ff5252" stroke-width="11" stroke-linecap="round" />
+    </g>
+
+    <!-- Bottle Cage & Water Bottle (Bonus detail for realism) -->
+    <g transform="translate(450, 210) rotate(15)">
+      <!-- Cage -->
+      <path d="M -5 -20 L -10 20 L 10 20 L 5 -20" fill="none" stroke="#78909c" stroke-width="3" />
+      <!-- Bottle -->
+      <rect x="-8" y="-15" width="16" height="35" rx="5" fill="#ffeb3b" />
+      <rect x="-5" y="-22" width="10" height="7" rx="2" fill="#212121" />
+    </g>
+
+  </g>
+</svg>

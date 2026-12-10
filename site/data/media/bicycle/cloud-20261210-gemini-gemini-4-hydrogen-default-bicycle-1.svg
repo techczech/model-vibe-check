@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <!-- Ground shadow -->
+  <ellipse cx="200" cy="233" rx="165" ry="6" fill="#000000" opacity="0.1" />
+
+  <!-- Rear Wheel -->
+  <g id="rear-wheel" stroke-linecap="round">
+    <!-- Spokes -->
+    <g stroke="#cbd5e1" stroke-width="1.2">
+      <line x1="100" y1="125" x2="100" y2="225" />
+      <line x1="50" y1="175" x2="150" y2="175" />
+      <line x1="64.6" y1="139.6" x2="135.4" y2="210.4" />
+      <line x1="135.4" y1="139.6" x2="64.6" y2="210.4" />
+      <line x1="80.9" y1="128.8" x2="119.1" y2="221.2" />
+      <line x1="119.1" y1="128.8" x2="80.9" y2="221.2" />
+      <line x1="53.8" y1="155.9" x2="146.2" y2="194.1" />
+      <line x1="146.2" y1="155.9" x2="53.8" y2="194.1" />
+    </g>
+    <!-- Rim & Tire -->
+    <circle cx="100" cy="175" r="50" fill="none" stroke="#94a3b8" stroke-width="3" />
+    <circle cx="100" cy="175" r="54" fill="none" stroke="#1e293b" stroke-width="6" />
+    <!-- Rear Hub & Cassette -->
+    <circle cx="100" cy="175" r="8" fill="#64748b" />
+    <circle cx="100" cy="175" r="4" fill="#e2e8f0" />
+  </g>
+
+  <!-- Front Wheel -->
+  <g id="front-wheel" stroke-linecap="round">
+    <!-- Spokes -->
+    <g stroke="#cbd5e1" stroke-width="1.2">
+      <line x1="300" y1="125" x2="300" y2="225" />
+      <line x1="250" y1="175" x2="350" y2="175" />
+      <line x1="264.6" y1="139.6" x2="335.4" y2="210.4" />
+      <line x1="335.4" y1="139.6" x2="264.6" y2="210.4" />
+      <line x1="280.9" y1="128.8" x2="319.1" y2="221.2" />
+      <line x1="319.1" y1="128.8" x2="280.9" y2="221.2" />
+      <line x1="253.8" y1="155.9" x2="346.2" y2="194.1" />
+      <line x1="346.2" y1="155.9" x2="253.8" y2="194.1" />
+    </g>
+    <!-- Rim & Tire -->
+    <circle cx="300" cy="175" r="50" fill="none" stroke="#94a3b8" stroke-width="3" />
+    <circle cx="300" cy="175" r="54" fill="none" stroke="#1e293b" stroke-width="6" />
+    <!-- Front Hub -->
+    <circle cx="300" cy="175" r="5" fill="#64748b" />
+    <circle cx="300" cy="175" r="2.5" fill="#e2e8f0" />
+  </g>
+
+  <!-- Chain -->
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <line x1="100" y1="167" x2="185" y2="165" />
+    <line x1="100" y1="183" x2="185" y2="195" />
+  </g>
+
+  <!-- Back Pedal & Crank Arm -->
+  <g stroke-linecap="round">
+    <line x1="185" y1="180" x2="168" y2="154" stroke="#64748b" stroke-width="4" />
+    <line x1="161" y1="154" x2="175" y2="154" stroke="#1e293b" stroke-width="4" />
+  </g>
+
+  <!-- Bicycle Frame -->
+  <g stroke="#e11d48" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Rear stays -->
+    <line x1="100" y1="175" x2="185" y2="180" stroke-width="4.5" />
+    <line x1="100" y1="175" x2="145" y2="95" stroke-width="4" />
+    <!-- Main triangle -->
+    <line x1="185" y1="180" x2="145" y2="95" stroke-width="6" />
+    <line x1="185" y1="180" x2="262" y2="104" stroke-width="6.5" />
+    <line x1="145" y1="95" x2="256" y2="88" stroke-width="5.5" />
+    <!-- Head tube & Fork -->
+    <line x1="255" y1="84" x2="264" y2="110" stroke-width="7" />
+    <path d="M 264 110 Q 280 145 300 175" stroke-width="5" />
+  </g>
+
+  <!-- Seatpost & Saddle -->
+  <line x1="145" y1="95" x2="136" y2="75" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+  <path d="M 116 74 Q 134 77 156 72 Q 160 72 158 76 Q 140 80 120 79 Q 114 77 116 74 Z" fill="#1e293b" />
+
+  <!-- Stem & Drop Handlebars -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 255 84 L 249 65 L 272 65" stroke="#94a3b8" stroke-width="4.5" />
+    <path d="M 272 65 C 296 65, 296 98, 272 98" stroke="#1e293b" stroke-width="5" />
+    <!-- Brake Lever -->
+    <path d="M 288 73 L 294 86" stroke="#64748b" stroke-width="3" />
+  </g>
+
+  <!-- Chainring, Front Crank Arm & Pedal -->
+  <g stroke-linecap="round">
+    <circle cx="185" cy="180" r="15" fill="none" stroke="#475569" stroke-width="3" />
+    <circle cx="185" cy="180" r="10" fill="none" stroke="#94a3b8" stroke-width="1.5" />
+    <circle cx="185" cy="180" r="5" fill="#64748b" />
+    <line x1="185" y1="180" x2="202" y2="206" stroke="#94a3b8" stroke-width="4.5" />
+    <line x1="195" y1="206" x2="209" y2="206" stroke="#1e293b" stroke-width="4" />
+  </g>
+</svg>

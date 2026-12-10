@@ -211,6 +211,8 @@ if (location.hash) openResult();
         if row.get("image"):
             alt = f'{self.tasks[row["task"]]["title"]} by {row["model"]}'
             cards += f'<img loading="lazy" src="{esc(row["image"])}" alt="{esc(alt)}">'
+        if row.get("audio"):
+            cards += f'<audio controls preload="none" src="{esc(row["audio"])}"></audio>'
         if row.get("exhibit"):
             cards += f'<p>{link("exhibit-" + row["id"] + ".html", "Open the generated page")}</p>'
         outs = []
@@ -312,7 +314,15 @@ if (location.hash) openResult();
                                f'<div class="indc"><h4>Without the hint</h4><p>{esc(self.tasks["vertical-bare"]["pattern"])}</p></div></div>')
         robot_image = next(r["image"] for r in self.by_task["frontend-robot-park"] if r.get("image"))
         bike_image = next(r["image"] for r in self.by_task["bicycle"] if r.get("image") and r["machine"].startswith("NVIDIA"))
-        news = [
+        gemini_news = []
+        if "image-clock" in self.tasks:
+            sign = next(r["image"] for r in self.by_task["image-czech-sign"] if r.get("image"))
+            gemini_news.append(self.news(
+                "Gemini models, old and new, on the same tasks",
+                "Eleven Gemini text models ran the language pack. Six image models each drew eight pictures, and five voice models read Czech tongue twisters aloud.",
+                "tests.html#gemini-pictures-and-speech", ["image-clock", "image-left-hand", "image-czech-sign", "czech-twisters-speech", "bicycle"], date="10 Dec 2026",
+                inner=f'<div class="mstrip"><figure><img src="{sign}" alt="A Prague tram stop sign drawn by a Gemini image model"></figure></div>'))
+        news = gemini_news + [
             self.news("Four local models try Wodehouse and Czech poetry", self.tasks["czech-spring-poem"]["pattern"],
                       "check-czech-poetry-jul-2026.html", ["wodehouse", "czech-spring-poem", "czech-folk-song", "czech-poem-translation"]),
             self.news("How long can a model sustain an academic parody?", self.tasks["sahara"]["pattern"], url("sahara"), ["sahara"]),
@@ -337,6 +347,7 @@ if (location.hash) openResult();
             ("December language pack", [t["key"] for t in self.lang.DEC_TASKS]),
             ("Writing and drawing", ["wodehouse", "czech-spring-poem", "czech-folk-song", "czech-poem-translation", "sahara", "novel-variation", "bicycle"]),
             ("Vertical text and speed", ["vertical-bare", "speed-spark"]),
+            ("Gemini pictures and speech", [t["key"] for t in self.extra_tasks if t["key"].startswith("image-")] + ["czech-twisters-speech"]),
             ("Agent Lab", [t["key"] for t in self.extra_tasks if t["key"].startswith(("frontend-", "generation-", "knowledge-"))]),
         ]
         content = "".join(f'<h2 id="{slug(name)}">{esc(name)}</h2>{self.tiles(keys, True)}' for name, keys in groups)

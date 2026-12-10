@@ -1,4 +1,4 @@
-"""OpenAI and OpenRouter text generation, with replayable raw attempts."""
+"""OpenAI, OpenRouter and Gemini text generation, with replayable raw attempts."""
 from datetime import datetime, timezone
 from decimal import Decimal
 import json
@@ -13,6 +13,8 @@ from uuid import uuid4
 PROVIDERS = {
     "openai": ("https://api.openai.com/v1", "OPENAI_API_KEY"),
     "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY"),
+    # Gemini through its OpenAI-compatible Chat Completions endpoint.
+    "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "GEMINI_API_KEY"),
 }
 MAX_OUTPUT = 16384
 
@@ -63,6 +65,12 @@ def unpack_response(api, response):
         reason = choice.get("finish_reason")
         prompt_tokens, generated = usage.get("prompt_tokens"), usage.get("completion_tokens")
         details = usage.get("completion_tokens_details") or {}
+        total = usage.get("total_tokens")
+        # Gemini's compatible endpoint leaves billed thinking tokens out of completion_tokens.
+        if (not details.get("reasoning_tokens") and None not in (total, prompt_tokens, generated)
+                and total > prompt_tokens + generated):
+            details = {"reasoning_tokens": total - prompt_tokens - generated}
+            generated = total - prompt_tokens
     return dict(answer=answer, thinking=thinking, done_reason=reason,
                 eval_count=generated, prompt_eval_count=prompt_tokens,
                 usage=usage, reasoning_tokens=details.get("reasoning_tokens"))

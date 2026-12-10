@@ -639,6 +639,118 @@
    "input_usd_per_m": 15,
    "output_usd_per_m": 120,
    "default_reasoning": "high"
+  },
+  {
+   "tag": "gemini-3-flash-preview",
+   "provider": "gemini",
+   "family": "Gemini 3",
+   "api": "chat",
+   "role": "cloud",
+   "input_usd_per_m": 0.5,
+   "output_usd_per_m": 3,
+   "default_reasoning": "provider default"
+  },
+  {
+   "tag": "gemini-3.1-pro-preview",
+   "provider": "gemini",
+   "family": "Gemini 3.1",
+   "api": "chat",
+   "role": "cloud",
+   "input_usd_per_m": 2,
+   "output_usd_per_m": 12,
+   "default_reasoning": "provider default"
+  },
+  {
+   "tag": "gemini-3.1-flash-lite",
+   "provider": "gemini",
+   "family": "Gemini 3.1",
+   "api": "chat",
+   "role": "cloud",
+   "input_usd_per_m": 0.25,
+   "output_usd_per_m": 1.5,
+   "default_reasoning": "provider default"
+  },
+  {
+   "tag": "gemini-3.5-flash",
+   "provider": "gemini",
+   "family": "Gemini 3.5",
+   "api": "chat",
+   "role": "cloud",
+   "input_usd_per_m": 0.75,
+   "output_usd_per_m": 3.75,
+   "default_reasoning": "provider default",
+   "price_note": "not on the Gemini price page on 10 Dec 2026; set to the 3.6/3.8 Flash rate"
+  },
+  {
+   "tag": "gemini-3.5-flash-lite",
+   "provider": "gemini",
+   "family": "Gemini 3.5",
+   "api": "chat",
+   "role": "cloud",
+   "input_usd_per_m": 0.3,
+   "output_usd_per_m": 2.5,
+   "default_reasoning": "provider default"
+  },
+  {
+   "tag": "gemini-3.6-flash",
+   "provider": "gemini",
+   "family": "Gemini 3.6",
+   "api": "chat",
+   "role": "cloud",
+   "input_usd_per_m": 0.75,
+   "output_usd_per_m": 3.75,
+   "default_reasoning": "provider default"
+  },
+  {
+   "tag": "gemini-3.7-flash",
+   "provider": "gemini",
+   "family": "Gemini 3.7",
+   "api": "chat",
+   "role": "cloud",
+   "input_usd_per_m": 0.75,
+   "output_usd_per_m": 3.75,
+   "default_reasoning": "provider default",
+   "price_note": "not on the Gemini price page on 10 Dec 2026; set to the 3.6/3.8 Flash rate"
+  },
+  {
+   "tag": "gemini-3.8-flash",
+   "provider": "gemini",
+   "family": "Gemini 3.8",
+   "api": "chat",
+   "role": "cloud",
+   "input_usd_per_m": 0.75,
+   "output_usd_per_m": 3.75,
+   "default_reasoning": "provider default"
+  },
+  {
+   "tag": "gemini-4-hydrogen",
+   "provider": "gemini",
+   "family": "Gemini 4",
+   "api": "chat",
+   "role": "cloud",
+   "input_usd_per_m": 1.5,
+   "output_usd_per_m": 7.5,
+   "default_reasoning": "provider default"
+  },
+  {
+   "tag": "gemini-4-neon",
+   "provider": "gemini",
+   "family": "Gemini 4",
+   "api": "chat",
+   "role": "cloud",
+   "input_usd_per_m": 3,
+   "output_usd_per_m": 15,
+   "default_reasoning": "provider default"
+  },
+  {
+   "tag": "gemini-4-carbon",
+   "provider": "gemini",
+   "family": "Gemini 4",
+   "api": "chat",
+   "role": "cloud",
+   "input_usd_per_m": 4,
+   "output_usd_per_m": 20,
+   "default_reasoning": "provider default"
   }
  ],
  "judge_model": "gemma4:31b"

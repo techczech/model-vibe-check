@@ -23,7 +23,7 @@ class Document(HTMLParser):
             self.ids.add(id_value)
         if tag in ("a", "link"):
             attr = "href"
-        elif tag in ("img", "iframe", "script"):
+        elif tag in ("img", "iframe", "script", "audio"):
             attr = "src"
         else:
             return

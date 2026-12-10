@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
 from xml.etree import ElementTree
 
 from approved import DESIGN, REPO, SITE, SNAPSHOT
@@ -18,8 +19,21 @@ MEDIA = DATA / "media"
 LANGUAGE = "spark-20261205-compare"
 PRO_BATCH = "cloud-20261208-openrouter-pro"
 EMBER_RAISED_CAP = "cloud-20261208-muse-ember-raised-cap"
+GEMINI_BATCH = "cloud-20261210-gemini"
 CLOUD_BATCHES = ("cloud-20261208-retiring-openai", PRO_BATCH,
-                 "cloud-20261208-muse-ember", "cloud-20261208-january-openai", EMBER_RAISED_CAP)
+                 "cloud-20261208-muse-ember", "cloud-20261208-january-openai", EMBER_RAISED_CAP, GEMINI_BATCH)
+IMAGE_RUN = "images-20261210-gemini"
+SPEECH_RUN = "tts-20261210-gemini"
+IMAGE_TASKS = {
+    "bicycle": ("Bicycle picture", "Asked only for a bicycle, all six models drew a dark green city bike with a wicker basket on a cobbled street in their first attempts."),
+    "czech-sign": ("Czech tram stop sign", "Every model spelled the Czech accents correctly. Gemini 3.1 Flash-Lite Image printed “Žižkov” twice in its first attempt."),
+    "vertical-sign": ("Vertical neon sign", "All six models wrote OXFORD from top to bottom, one letter per row."),
+    "count": ("Seven apples and three pears", "Gemini 2.5 Flash Image put five apples on the table in its first attempt. Count the fruit in the other pictures yourself."),
+    "clock": ("Clock showing 7:20", "Gemini 2.5 Flash Image showed about 10:10 in both attempts, the time used in most clock advertising. The newer models put the hands at or near 7:20."),
+    "wine": ("Wine glass filled to the brim", "Gemini 2.5 Flash Image filled the glass about halfway in both attempts. Most newer models filled it to the rim, with drops running down."),
+    "diagram": ("Labelled bicycle diagram", "Gemini 2.5 Flash Image stacked its labels beside the front wheel, with lines that miss the parts named. The newer models put most labels on the right parts."),
+    "left-hand": ("Left-handed writer", "In nearly every picture the woman holds the pen in her right hand."),
+}
 DESIGN_RUN = "agentlab-20261206-design"
 SPARK = "NVIDIA DGX Spark (GB10)"
 OLLAMA = "Ollama 0.40.21"
@@ -259,7 +273,7 @@ def bicycles(runs, D, design_dir):
 def cloud_bench(runs):
     """Import answer exhibits and comparable scores from the authorised cloud batches."""
     creative_tasks = {code: entry[0] for code, entry in CREATIVE.items()}
-    engines = {"openai": "OpenAI API", "openrouter": "OpenRouter"}
+    engines = {"openai": "OpenAI API", "openrouter": "OpenRouter", "gemini": "Google Gemini API"}
     results = []
     for batch in CLOUD_BATCHES:
         folder = runs / batch
@@ -336,12 +350,93 @@ def cloud_bench(runs):
                     (MEDIA / path).write_text(drawing + "\n", encoding="utf-8")
                     image = f"assets/{path}"
                     break
-            results.append(cloud(task_id, ident, out["exact_model"], model["family"], engines[out["provider"]],
+            results.append(cloud(task_id, ident, gemini_name(out["exact_model"]) if out["provider"] == "gemini" else out["exact_model"], "Gemini" if out["provider"] == "gemini" else model["family"], engines[out["provider"]],
                                  out["reasoning_effort"], out["date"], source, image=image, status=status,
                                  facts=facts, answers=exhibit, judges=[judge(HAIKU, criteria)] if criteria else [],
                                  **({"variant": variant} if variant else {})))
     return [], results
 
+
+GEMINI_NAMES = {"gemini-3-flash-preview": "Gemini 3 Flash Preview", "gemini-3.1-pro-preview": "Gemini 3.1 Pro preview",
+                "gemini-nano-banana-2.1": "Nano Banana 2.1", "gemini-nano-banana-3": "Nano Banana 3"}
+
+def gemini_name(model_id):
+    """Readable name matching the earlier Gemini records, e.g. gemini-3.1-flash-lite -> Gemini 3.1 Flash-Lite."""
+    if model_id in GEMINI_NAMES:
+        return GEMINI_NAMES[model_id]
+    words = model_id.removeprefix("gemini-").replace("flash-lite", "flash_lite").split("-")
+    nice = {"tts": "TTS", "flash_lite": "Flash-Lite", "preview": "preview"}
+    return "Gemini " + " ".join(nice.get(w, w.capitalize()) for w in words)
+
+def web_image(src, path):
+    """Copy a generated picture as a JPEG no wider or taller than 1200 pixels."""
+    dest = MEDIA / path
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["sips", "-Z", "1200", "-s", "format", "jpeg", "-s", "formatOptions", "80",
+                    str(src), "--out", str(dest)], check=True, capture_output=True)
+    return f"assets/{path}"
+
+def gemini_images(runs):
+    folder = runs / IMAGE_RUN
+    if not (folder / "manifest.json").is_file():
+        return [], []
+    manifest = read(folder / "manifest.json")
+    tasks, results = [], []
+    for key, (title, pattern) in IMAGE_TASKS.items():
+        tasks.append(task(f"image-{key}", title, pattern, "Generate one picture from a single sentence.", "human",
+                          [prompt("Exact prompt", manifest["prompts"][key])],
+                          method="Each model received the same sentence twice through the Gemini API at its default settings. The pictures are shown as returned, resized for the web. Judging them is left to the reader."))
+    for src in sorted((folder / "records").glob("*.json")):
+        rec = read(src)
+        if rec["error"] or not rec["images"]:
+            continue
+        image = web_image(folder / "images" / rec["images"][0], f"gemini-images/{src.stem}.jpg")
+        facts = [("Attempt", rec["repeat"]), ("Cost (published price)", f"USD {rec['cost_usd']:.4f}")]
+        answers_ = [dict(label="Text returned with the picture", text=rec["text"], lang="en")] if rec["text"].strip() else []
+        results.append(cloud(f"image-{rec['prompt_id']}", f"gemini-image-{src.stem.replace('__', '-')}",
+                             gemini_name(rec["exact_model"] or rec["model"]), "Gemini", "Google Gemini API", "Provider default",
+                             rec["date"], f"{IMAGE_RUN}/records/{src.name}", image=image, facts=facts, answers=answers_))
+    return tasks, results
+
+def gemini_speech(runs):
+    folder = runs / SPEECH_RUN
+    if not (folder / "manifest.json").is_file():
+        return [], []
+    manifest = read(folder / "manifest.json")
+    texts = {}
+    results = []
+    for src in sorted((folder / "records").glob("*.json")):
+        rec = read(src)
+        texts.setdefault(rec["slug"], rec["text"])
+        if not rec["audio"]:
+            audio, status = None, rec["error"] or "No audio returned."
+        else:
+            dest = MEDIA / "gemini-speech" / rec["audio"]
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(folder / "audio" / rec["audio"], dest)
+            audio, status = f"assets/gemini-speech/{rec['audio']}", ""
+        facts = [("Twister", rec["text"]), ("Voice", rec["voice"]),
+                 ("Transcript check", "Same words" if rec["exact_match"] else "Different words")]
+        answers_ = ([dict(label=f"What {manifest['transcriber']} heard", text=rec["transcript"], lang="cs")]
+                    if rec.get("transcript") else [])
+        row = cloud("czech-twisters-speech", f"gemini-speech-{src.stem.replace('__', '-')}", gemini_name(rec["exact_model"] or rec["model"]),
+                    "Gemini", "Google Gemini API", "Provider default", rec["date"], f"{SPEECH_RUN}/records/{src.name}",
+                    audio=audio, status=status, facts=facts, answers=answers_)
+        if rec.get("language_code"):
+            row["variant"] = f"Language code {rec['language_code']} sent with the text"
+        results.append(row)
+    matches = {}
+    for r in manifest["results"]:
+        if not r.get("language_code"):
+            matches.setdefault(r["model"], []).append(r["exact_match"])
+    best = max(matches, key=lambda m: sum(matches[m]))
+    tasks = [task("czech-twisters-speech", "Czech tongue twisters read aloud",
+                  f"No voice model read all nine twisters so that the transcriber heard the same words. {gemini_name(best)} matched most often ({sum(matches[best])} of 9). "
+                  "Lines without vowels, such as Strč prst skrz krk, were often heard as German.",
+                  "Read a Czech tongue twister aloud. The model gets only the text, with no instruction and no language setting.", "human",
+                  [prompt(f"Twister {i}", text, "cs") for i, text in enumerate(texts.values(), 1)],
+                  method=f"Each clip was sent to {manifest['transcriber']} with a request to transcribe Czech speech. The check compares the words after removing punctuation and capitals, and counts “333” as the spoken number. The transcriber also makes mistakes, so listen to the clips before trusting the check. A second set sends the language code cs-CZ with the same text.")]
+    return tasks, results
 
 def vertical(runs):
     folder = runs / "vertical-bare-spark-2026-12"
@@ -492,6 +587,7 @@ def main():
     for extra_tasks, extra_results in (
         creative(args.runs, approved.X), sahara(args.runs, approved.X), bicycles(args.runs, approved.D, args.repo / "design/vibecheck-site-2026-12"),
         vertical(args.runs), variation(args.runs), designs(args.runs), speed(approved.D), cloud_bench(args.runs),
+        gemini_images(args.runs), gemini_speech(args.runs),
     ):
         tasks.extend(extra_tasks)
         results.extend(extra_results)
