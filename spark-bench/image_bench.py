@@ -77,7 +77,9 @@ def run_one(run_dir, model, key, n, token):
                 (run_dir / "images" / name).write_bytes(base64.b64decode(data["data"]))
                 images.append(name)
                 data["data"] = f"[{name}]"
-            elif part.get("text") and not part.get("thought"):
+            if isinstance(part.get("thoughtSignature"), str):
+                part["thoughtSignature"] = f"[omitted: opaque signature, {len(part['thoughtSignature'])} characters]"
+            if part.get("text") and not part.get("thought"):
                 texts.append(part["text"])
     if response and isinstance(response, dict) and response.get("error"):
         error = ": ".join(filter(None, (error, response["error"].get("message"))))
