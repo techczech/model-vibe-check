@@ -463,8 +463,8 @@ def vertical(runs):
                        "Removing the instruction reduced word recovery for every tested setup. Thinking on helped all four models on the bare grids, but no setup solved every grid.",
                        "Recover the words hidden in 12 grids. The hinted prompts tell the model to read down the columns. The bare prompts show just the grid.",
                        "judge", [prompt(f"Bare grid {i}", row["text"]) for i, row in enumerate(inputs, 1)],
-                       method="Code checks whole words in order and counts fully solved grids. The earlier thinking-off runs used different output caps: 8,192 tokens with the hint and 16,384 without it. Both thinking-on conditions used 16,384. Claude Haiku judged explicit discovery in the final answer. Claude Sonnet 5.5 read 48 saved thinking-on traces and found that models often tried columns after rows gave gibberish or an indent suggested a word. Inkling solved one long grid in its thinking but ran out of room before answering.",
-                       related=["vertical", "vertical-ladder"], status="In progress", progress="The comparison below is complete. The follow-up sweep of thinking budgets is in progress.")
+                       method="Code checks whole words in order and counts fully solved grids. The earlier thinking-off runs used different output caps: 8,192 tokens with the hint and 16,384 without it. Both thinking-on conditions used 16,384. Claude Haiku judged explicit discovery in the final answer. Claude Sonnet 5.5 read 48 saved thinking-on traces and found that models often tried columns after rows gave gibberish or an indent suggested a word. Inkling solved one long grid in its thinking but ran out of room before answering. Follow-up tests changed the thinking budget and the quantisation or engine, and a third run is applying the same grids to older open-weight models.",
+                       related=["thinking-room", "quantisation-engine", "vertical-history", "vertical", "vertical-ladder"])
     return [task_record], results
 
 def variation(runs):
@@ -487,6 +487,7 @@ def variation(runs):
         facts = [
             ("Language", "English" if lang == "en" else "Czech"), ("Attempts", row["attempts"]),
             ("Selected sentences", scores["answers"]), ("Near-duplicate pairs", scores["near_duplicate_pairs"]),
+            ("Embedding clusters (of 100)", scores["clusters"]),
         ]
         if scores.get("pairwise_cosine") is not None:
             facts.append(("Mean similarity (BGE-M3)", f"{scores['pairwise_cosine']:.3f}"))
@@ -499,11 +500,147 @@ def variation(runs):
                              f"{folder.name}/raw.jsonl.gz", facts=facts, answers=outs, judges=ratings,
                              answer_summary=f"Read {len(outs)} complete replies"))
     return [task("novel-variation", "How much do 100 supposedly novel sentences vary?",
-                 "With thinking off, all four models came back to familiar images within their own sets. Qwen 4’s English set had fewer near-duplicates with thinking on, while the other thinking-on sets are incomplete.",
+                 "Every one of the 16 sets scored 1 or 2 out of 4 for variation. Gemma 4’s English set with thinking off collapsed to 17 embedding clusters with 31 near-duplicate pairs, and every thinking-on set had 99 or 100 clusters.",
                  "Repeat the same request in fresh conversations, in English and Czech, to see how much the sentences vary.",
                  "human", [prompt("English" if r["lang"] == "en" else "Czech", r["text"], r["lang"]) for r in inputs["items"]],
-                 method="Claude Haiku 5.5 judged each completed set after shuffling its replies, and selected the proposed sentence from longer replies. Counts use those selected sentences. BGE-M3 measures similarity on the same set. Czech grammar judgements are provisional.",
-                 status="In progress", progress=f"{metrics['attempted']:,} of {metrics['potential']:,} attempts archived. All eight thinking-off sets and Qwen 4’s English thinking-on set are available.")], results
+                 method="Claude Haiku 5.5 judged each set of 100 after shuffling its replies, and selected the proposed sentence from longer replies. It scored variation out of 4. Counts use those selected sentences. BGE-M3 measures similarity on the same sentences: near-duplicates are pairs with at least 0.85 character-sequence similarity, and a cluster is a group linked by cosine similarity of 0.82 or more. Thinking on raised the cluster count but did not raise Haiku’s variation score above 2. Czech grammar judgements are provisional.",
+                 reports=[report(runs, "novel-sentence-variation-spark-2026-12", "results.html", "novel-sentence-variation.html",
+                                 "Full report: all 1,600 replies and the BGE-M3 analysis")])], results
+
+VERTICAL = "vertical-bare-spark-2026-12"
+REPORTS = MEDIA / "reports"
+
+def report(runs, folder, source, name, label):
+    """Copy a self-contained report page into the site and return its link record."""
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(runs / folder / source, REPORTS / name)
+    return dict(label=label, href=f"assets/reports/{name}")
+
+def pp_signed(value):
+    return f"{value:+.1f}".replace("-", "\u2212") + " pp"
+
+def thinking_room(runs):
+    folder = runs / VERTICAL
+    summary = read(folder / "reasoning-sweep/summary.json")
+    started = {}
+    for row in lines(folder / "reasoning-sweep/raw.jsonl.gz"):
+        key = row["arm"], row["condition"]
+        started[key] = min(started.get(key, "9"), row["started_at"])
+    caps = {"4k": "4,096", "16k": "16,384", "64k": "65,536"}
+    order = ["off-16k", "on-4k", "on-16k", "on-64k"]
+    results = []
+    for row in sorted(summary, key=lambda r: (list(SPARK_MODELS).index(r["model"]),
+                                              order.index(r["think"]) if r["think"] in order else 9, r["think"])):
+        name = SPARK_MODELS[row["model"]][0]
+        setting = row["think"]
+        if setting == "off-16k":
+            thinking, label = "off, 16,384-token output cap", None
+        elif setting.startswith("on-"):
+            thinking, label = f"on, {caps[setting[3:]]}-token output cap", None
+        else:
+            level = setting.removeprefix("effort-")
+            thinking, label = f"effort {level}, 16,384-token output cap", "Named effort levels"
+        n = row["attempted"]
+        facts = [
+            ("Words found, with hint", f"{row['instructed']['mean']:.1%}"),
+            ("Words found, bare", f"{row['bare']['mean']:.1%}"),
+            ("Fully solved, with hint", f"{row['instructed']['exact']}/{row['paired']}"),
+            ("Fully solved, bare", f"{row['bare']['exact']}/{row['paired']}"),
+            ("Column reading named (Haiku)", f"{row['discovered']}/{row['judged']}"),
+            (f"Replies cut off at the cap (of {n})", row["length"]),
+            ("Empty answers", row["empty"]),
+            ("Mean visible thinking tokens", f"{row['mean_thinking_tokens']:,.0f}"),
+            ("Generation time", f"{row['raw_wall_hours']:.2f} hours"),
+        ]
+        extra = dict(variant=label) if label else {}
+        results.append(spark("thinking-room", f"{slug_id(name)}-{setting}", row["model"], thinking,
+                             started[row["model"], setting], f"{VERTICAL}/reasoning-sweep/summary.json",
+                             facts=facts, context=73728, **extra))
+    main_rows = [r for r in summary if r["think"].startswith(("on-", "off-"))]
+    def bare(setting):
+        rows = [r for r in main_rows if r["think"] == setting]
+        assert len(rows) == 4 and all(r["paired"] == 12 for r in rows)
+        return sum(r["bare"]["mean"] for r in rows) / 4, sum(r["bare"]["exact"] for r in rows), sum(r["length"] for r in rows)
+    small, middle, large = bare("on-4k"), bare("on-16k"), bare("on-64k")
+    assert [round(x[0] * 100, 1) for x in (small, middle, large)] == [48.4, 72.9, 77.9]
+    assert [x[1] for x in (small, middle, large)] == [22, 30, 30] and [x[2] for x in (small, middle, large)] == [44, 14, 5]
+    task_record = task("thinking-room", "How much thinking room helps on the vertical grids",
+                       f"Across the four models, bare word recovery rose from {small[0]:.1%} with a 4,096-token cap to {middle[0]:.1%} at 16,384 and {large[0]:.1%} at 65,536. Most of the gain came before 16k, and Gemma 4 and Inkling scored the same at 16k and 64k.",
+                       "Give each model the 12 vertical grids, with and without the instruction, while changing how many tokens it may spend on thinking and the answer together.",
+                       "judge", [prompt(f"Bare grid {i}", row["text"]) for i, row in enumerate(read(folder / "inputs.json")["items"], 1)],
+                       method=(f"Each model answered all 12 grids in both versions at each setting, 24 replies a row. Thinking and the final answer share the output cap. "
+                               f"Runs used a 73,728-token context, temperature 0.6 and seed 20261101 on the Spark with Ollama {OLLAMA.split()[-1]}. "
+                               f"Across the four models, fully solved bare grids went from {small[1]} to {middle[1]} to {large[1]} of 48, and replies cut off at the cap from {small[2]} to {middle[2]} to {large[2]} of 96 across both versions. "
+                               "Named effort levels run at the 16,384 cap. Qwen 4’s medium and high rows matched its plain thinking-on 16k row exactly. "
+                               "These reruns use a different context from the first comparison, so their figures differ slightly from the vertical text page. "
+                               "Code checks whole words in order. Claude Haiku 5.5 judged explicit discovery in the final answers."),
+                       related=["vertical-bare", "quantisation-engine", "vertical-history"],
+                       reports=[report(runs, VERTICAL, "reasoning-sweep.html", "thinking-room-sweep.html",
+                                       "Full report: every setting and outcome")])
+    return [task_record], results
+
+def slug_id(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+def quantisation(runs):
+    folder = runs / VERTICAL
+    summary = read(folder / "quant-run/summary.json")
+    started = {}
+    for row in lines(folder / "quant-run/raw.jsonl.gz"):
+        started[row["arm"]] = min(started.get(row["arm"], "9"), row["started_at"])
+    by = {(r["a"], r["b"], r["task"], r["sampling"]): r for r in summary}
+    labels = {"arithmetic-chain": "Arithmetic chain", "czech-copy": "Czech copying", "digit-reversal": "Digit reversal",
+              "letter-count": "Letter counting", "long-copy": "Long copying", "multiply": "Multiplication",
+              "retrieval": "Retrieval", "vertical-bare": "Vertical grids, bare", "vertical-instructed": "Vertical grids, with hint"}
+    results = []
+    for a, b, model, engine, quant, source in (
+        ("gemma-q4", "gemma-q8", "gemma4:31b", f"{OLLAMA} (both)", "Q4 vs Q8_0", "Q4 first, Q8_0 second"),
+        ("qwen-ollama-q4", "qwen-vllm-fp8", "qwen4:35b-a3b-q4_K_M", f"{OLLAMA} vs vLLM (image vllm/vllm-openai:qwen4)", "Q4_K_M vs FP8", "Ollama Q4_K_M first, vLLM FP8 second"),
+    ):
+        facts = [("Comparison", source)]
+        for task_key, title in labels.items():
+            parts = []
+            for sampling in ("greedy", "sampled"):
+                row = by[a, b, task_key, sampling]
+                assert row["paired_fixtures"] == row["planned_fixtures"] == 24
+                diff, low, high = (x * 100 for x in row["d_exact"])
+                parts.append(f"{sampling} {row['a_exact']:.1%} to {row['b_exact']:.1%} ({pp_signed(diff)}, interval {low:+.1f} to {high:+.1f})".replace("-", "\u2212"))
+            facts.append((f"{title}, exact", "; ".join(parts)))
+        row = spark("quantisation-engine", f"{slug_id(SPARK_MODELS[model][0])}-{a}-vs-{b}", model, False,
+                    min(started[a], started[b]), f"{VERTICAL}/quant-run/summary.json", engine=engine, facts=facts, context=24576)
+        row["quant"] = quant
+        results.append(row)
+    multiply = [by["qwen-ollama-q4", "qwen-vllm-fp8", "multiply", s] for s in ("greedy", "sampled")]
+    assert all(0.28 < r["d_exact"][0] < 0.30 and r["d_exact"][1] > 0 for r in multiply)
+    task_record = task("quantisation-engine", "Does quantisation or the engine change the answers?",
+                       "Gemma 4 at Q4 and Q8_0 differed by at most 5.6 percentage points in exact answers on any task. Qwen 4 got 29.2 points more exact multiplication answers on vLLM FP8 than on Ollama Q4_K_M, a comparison that changes engine, weight format and cache together.",
+                       "Run the same small tasks on two builds of the same model and compare exact answers: Gemma 4 at Q4 and Q8_0 in Ollama, and Qwen 4 as Ollama Q4_K_M and as vLLM FP8.",
+                       "judge", [],
+                       method="Each task has 24 fixed fixtures. Greedy runs use temperature 0. Sampled runs average three seeds at temperature 1.0. The 95% interval resamples paired fixture differences 5,000 times. Thinking was off throughout. The screen asks for a gap of at least 10 percentage points in both greedy and sampled runs, with the same sign and both intervals excluding zero. Only Qwen 4 multiplication met it. Letter counting also favoured vLLM FP8, by 20.8 points greedy and 16.7 sampled, but its greedy interval started at zero. The Gemma comparison disabled drafting. The Qwen comparison changes weight format, runtime and cache settings together, so it does not isolate quantisation. The 60 GB Qwen Q8 download was left out. The tasks are the vertical grids, retrieval, copying, counting and arithmetic probes defined in the full report.",
+                       related=["vertical-bare", "thinking-room"],
+                       reports=[report(runs, VERTICAL, "quant-probe.html", "quantisation-engine-probe.html",
+                                       "Full report: all 36 paired comparisons")])
+    return [task_record], results
+
+def vertical_history(runs, vertical_results):
+    release = {"Gemma 4 31B": "2 Apr 2026", "Qwen 3.8 27B": "14 Aug 2026",
+               "Inkling 2 Mini 26B-A5B": "20 Nov 2026", "Qwen 4 35B-A3B": "4 Dec 2026"}
+    results = []
+    for row in vertical_results:
+        if row["thinking"] is True:
+            results.append(dict(row, task="vertical-history", id=f"anchor-{slug_id(row['model'])}",
+                                facts=[("Public release", release[row["model"]]), *row["facts"]],
+                                answers=[], source=row["source"]))
+    assert len(results) == 4
+    return [task("vertical-history", "Vertical grids across model releases",
+                 "The same 12 grids are being run on open-weight models released between July 2023 and February 2026. None of the 18 earlier checkpoints is scored yet, so only the four December models are shown.",
+                 "Run the same 12 grids, with and without the instruction, on older open-weight checkpoints to see when models began naming the column reading unprompted.",
+                 "judge", [],
+                 method="The four December models ran with thinking on. The earlier checkpoints run one at a time on the Spark with each model’s default thinking setting, temperature 0.6, seed 20261101 and a 16,384-token output cap where the context allows. The provisional timeline lists every checkpoint as pending. A first observed discovery would apply only to this sample and these prompts.",
+                 related=["vertical-bare", "thinking-room"], status="In progress",
+                 progress="The Spark run is under way and none of the 18 earlier checkpoints is scored yet. The provisional timeline lists all 18 as pending.",
+                 reports=[report(runs, VERTICAL, "history-timeline.html", "vertical-history-timeline.html",
+                                 "Provisional timeline (in progress)")])], results
 
 def self_contained_html(source):
     text = source.read_text()
@@ -584,9 +721,11 @@ def main():
     from approved import load
     approved = load(args.design_source)
     tasks, results = [], []
+    vertical_tasks = vertical(args.runs)
     for extra_tasks, extra_results in (
         creative(args.runs, approved.X), sahara(args.runs, approved.X), bicycles(args.runs, approved.D, args.repo / "design/vibecheck-site-2026-12"),
-        vertical(args.runs), variation(args.runs), designs(args.runs), speed(approved.D), cloud_bench(args.runs),
+        vertical_tasks, variation(args.runs), thinking_room(args.runs), quantisation(args.runs),
+        vertical_history(args.runs, vertical_tasks[1]), designs(args.runs), speed(approved.D), cloud_bench(args.runs),
         gemini_images(args.runs), gemini_speech(args.runs),
     ):
         tasks.extend(extra_tasks)

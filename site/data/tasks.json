@@ -172,18 +172,19 @@
         "lang": "en"
       }
     ],
-    "method": "Code checks whole words in order and counts fully solved grids. The earlier thinking-off runs used different output caps: 8,192 tokens with the hint and 16,384 without it. Both thinking-on conditions used 16,384. Claude Haiku judged explicit discovery in the final answer. Claude Sonnet 5.5 read 48 saved thinking-on traces and found that models often tried columns after rows gave gibberish or an indent suggested a word. Inkling solved one long grid in its thinking but ran out of room before answering.",
+    "method": "Code checks whole words in order and counts fully solved grids. The earlier thinking-off runs used different output caps: 8,192 tokens with the hint and 16,384 without it. Both thinking-on conditions used 16,384. Claude Haiku judged explicit discovery in the final answer. Claude Sonnet 5.5 read 48 saved thinking-on traces and found that models often tried columns after rows gave gibberish or an indent suggested a word. Inkling solved one long grid in its thinking but ran out of room before answering. Follow-up tests changed the thinking budget and the quantisation or engine, and a third run is applying the same grids to older open-weight models.",
     "related": [
+      "thinking-room",
+      "quantisation-engine",
+      "vertical-history",
       "vertical",
       "vertical-ladder"
-    ],
-    "status": "In progress",
-    "progress": "The comparison below is complete. The follow-up sweep of thinking budgets is in progress."
+    ]
   },
   {
     "key": "novel-variation",
     "title": "How much do 100 supposedly novel sentences vary?",
-    "pattern": "With thinking off, all four models came back to familiar images within their own sets. Qwen 4’s English set had fewer near-duplicates with thinking on, while the other thinking-on sets are incomplete.",
+    "pattern": "Every one of the 16 sets scored 1 or 2 out of 4 for variation. Gemma 4’s English set with thinking off collapsed to 17 embedding clusters with 31 near-duplicate pairs, and every thinking-on set had 99 or 100 clusters.",
     "what": "Repeat the same request in fresh conversations, in English and Czech, to see how much the sentences vary.",
     "level": "human",
     "prompts": [
@@ -198,9 +199,134 @@
         "lang": "cs"
       }
     ],
-    "method": "Claude Haiku 5.5 judged each completed set after shuffling its replies, and selected the proposed sentence from longer replies. Counts use those selected sentences. BGE-M3 measures similarity on the same set. Czech grammar judgements are provisional.",
+    "method": "Claude Haiku 5.5 judged each set of 100 after shuffling its replies, and selected the proposed sentence from longer replies. It scored variation out of 4. Counts use those selected sentences. BGE-M3 measures similarity on the same sentences: near-duplicates are pairs with at least 0.85 character-sequence similarity, and a cluster is a group linked by cosine similarity of 0.82 or more. Thinking on raised the cluster count but did not raise Haiku’s variation score above 2. Czech grammar judgements are provisional.",
+    "reports": [
+      {
+        "label": "Full report: all 1,600 replies and the BGE-M3 analysis",
+        "href": "assets/reports/novel-sentence-variation.html"
+      }
+    ]
+  },
+  {
+    "key": "thinking-room",
+    "title": "How much thinking room helps on the vertical grids",
+    "pattern": "Across the four models, bare word recovery rose from 48.4% with a 4,096-token cap to 72.9% at 16,384 and 77.9% at 65,536. Most of the gain came before 16k, and Gemma 4 and Inkling scored the same at 16k and 64k.",
+    "what": "Give each model the 12 vertical grids, with and without the instruction, while changing how many tokens it may spend on thinking and the answer together.",
+    "level": "judge",
+    "prompts": [
+      {
+        "label": "Bare grid 1",
+        "text": "T   t   i   s   m\nh   e   t   e   e\ni   x       c   s\ns   t   o   r   s\n        n   e   a\n    h   e   t   g\n    a           e\n    s            \n\n    i            \n    n            ",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 2",
+        "text": "V t m s L\ne e a e L\nr x k n M\nt t e s s\ni   s e\nc\na   n t\nl   o o",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 3",
+        "text": "I  t  e  d  t  t  t  l  g  m  L  M  t  t\nf  h  n  i  h  e  h  o  e  o  a  o  o  h\n   i  o  s  e  x  i  n  t  r  r  d     i\ny  s  u  c  r  t  s  g  s  e  g  e  b  s\no     g  o  e     .  e        e  l  e  .\nu  c  h  v     h     r  i  c            \n   a     e  i  i  A     n  c  L  b  b   \nl  r  y  r  s  d  s  a  c  h  a  u  e   \no  e  o        d     n  r  a  n  t  s   \no  f  u  t  a  e  i  d  e  l  g     t   \nk  u     h  n  n  t     a  l  u  o      \n   l  w  a           l  s  e  a  3  a   \na  l  i  t  a  i  g  o  i  n  g     t   \nt  y  l     c  n  e  n  n  g        s   \n      l     t     t  g  g  i  e  e      \n            u     s  e  l  n  m  e      \n            a        r  y  g  s  m      \n            l              f            \n                     i     o            \n                     t     r            \n                                        \n                           a            \n                           n            \n                           y            ",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 4",
+        "text": "r\ni\nv\ne\nr",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 5",
+        "text": "g m\no o\no r\nd n\n  i\n  n\n  g",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 6",
+        "text": "t o b\nh l r\ne d i\n    d\n    g\n    e",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 7",
+        "text": "t c s q\nh a a u\ne t t i\n      e\n      t\n      l\n      y",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 8",
+        "text": "w w a t q r\ne a l h u i\n  l o e i v\n  k n   e e\n  e g   t r\n  d",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 9",
+        "text": "t o l k w s p s\nh l i e a h a l\ne d g e t i s o\n    h p c p s w\n    t e h s   l\n    h r e     y\n    o   d\n    u\n    s\n    e",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 10",
+        "text": "o a c w m t b o h s b s\nn   o i o h a p e h e u\n    l n r e k e r o f n\n    d t n   e n   p o r\n      e i   r e     r i\n      r n     d     e s\n        g             e",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 11",
+        "text": "w t m c t c r h t t n s t e w b\nh h a l h h a o h h a t o a a r\ne e r o e i n m r e r r   t r e\nn   k s   l   e o   r e     m a\n    e e   d     u   o e       d\n    t d   r     g   w t\n          e     h     s\n          n",
+        "lang": "en"
+      },
+      {
+        "label": "Bare grid 12",
+        "text": "e e t o m s b t w a r t n w h w m t i t s y k d\nv v h l a a y h i n e h e h i i a e n h m e i o\ne e e d n t   e n d a e w i s f d a   e a l t w\nr n             d   d   s l   e e       l l c n\ny i             o       p e             l o h s\n  n             w       a                 w e t\n  g                     p                   n a\n                        e                     i\n                        r                     r\n                                              s",
+        "lang": "en"
+      }
+    ],
+    "method": "Each model answered all 12 grids in both versions at each setting, 24 replies a row. Thinking and the final answer share the output cap. Runs used a 73,728-token context, temperature 0.6 and seed 20261101 on the Spark with Ollama 0.40.21. Across the four models, fully solved bare grids went from 22 to 30 to 30 of 48, and replies cut off at the cap from 44 to 14 to 5 of 96 across both versions. Named effort levels run at the 16,384 cap. Qwen 4’s medium and high rows matched its plain thinking-on 16k row exactly. These reruns use a different context from the first comparison, so their figures differ slightly from the vertical text page. Code checks whole words in order. Claude Haiku 5.5 judged explicit discovery in the final answers.",
+    "related": [
+      "vertical-bare",
+      "quantisation-engine",
+      "vertical-history"
+    ],
+    "reports": [
+      {
+        "label": "Full report: every setting and outcome",
+        "href": "assets/reports/thinking-room-sweep.html"
+      }
+    ]
+  },
+  {
+    "key": "quantisation-engine",
+    "title": "Does quantisation or the engine change the answers?",
+    "pattern": "Gemma 4 at Q4 and Q8_0 differed by at most 5.6 percentage points in exact answers on any task. Qwen 4 got 29.2 points more exact multiplication answers on vLLM FP8 than on Ollama Q4_K_M, a comparison that changes engine, weight format and cache together.",
+    "what": "Run the same small tasks on two builds of the same model and compare exact answers: Gemma 4 at Q4 and Q8_0 in Ollama, and Qwen 4 as Ollama Q4_K_M and as vLLM FP8.",
+    "level": "judge",
+    "prompts": [],
+    "method": "Each task has 24 fixed fixtures. Greedy runs use temperature 0. Sampled runs average three seeds at temperature 1.0. The 95% interval resamples paired fixture differences 5,000 times. Thinking was off throughout. The screen asks for a gap of at least 10 percentage points in both greedy and sampled runs, with the same sign and both intervals excluding zero. Only Qwen 4 multiplication met it. Letter counting also favoured vLLM FP8, by 20.8 points greedy and 16.7 sampled, but its greedy interval started at zero. The Gemma comparison disabled drafting. The Qwen comparison changes weight format, runtime and cache settings together, so it does not isolate quantisation. The 60 GB Qwen Q8 download was left out. The tasks are the vertical grids, retrieval, copying, counting and arithmetic probes defined in the full report.",
+    "related": [
+      "vertical-bare",
+      "thinking-room"
+    ],
+    "reports": [
+      {
+        "label": "Full report: all 36 paired comparisons",
+        "href": "assets/reports/quantisation-engine-probe.html"
+      }
+    ]
+  },
+  {
+    "key": "vertical-history",
+    "title": "Vertical grids across model releases",
+    "pattern": "The same 12 grids are being run on open-weight models released between July 2023 and February 2026. None of the 18 earlier checkpoints is scored yet, so only the four December models are shown.",
+    "what": "Run the same 12 grids, with and without the instruction, on older open-weight checkpoints to see when models began naming the column reading unprompted.",
+    "level": "judge",
+    "prompts": [],
+    "method": "The four December models ran with thinking on. The earlier checkpoints run one at a time on the Spark with each model’s default thinking setting, temperature 0.6, seed 20261101 and a 16,384-token output cap where the context allows. The provisional timeline lists every checkpoint as pending. A first observed discovery would apply only to this sample and these prompts.",
+    "related": [
+      "vertical-bare",
+      "thinking-room"
+    ],
     "status": "In progress",
-    "progress": "1,600 of 1,600 attempts archived. All eight thinking-off sets and Qwen 4’s English thinking-on set are available."
+    "progress": "The Spark run is under way and none of the 18 earlier checkpoints is scored yet. The provisional timeline lists all 18 as pending.",
+    "reports": [
+      {
+        "label": "Provisional timeline (in progress)",
+        "href": "assets/reports/vertical-history-timeline.html"
+      }
+    ]
   },
   {
     "key": "frontend-landing",

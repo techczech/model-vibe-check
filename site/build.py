@@ -257,6 +257,7 @@ if (location.hash) openResult();
             prompts = f'<details class="sbox"><summary>All {len(t["prompts"])} exact prompts</summary>{prompts}</details>'
         setup = f'<section id="task"><h2>The task</h2><p>{esc(t["what"])}</p>{prompts}</section>'
         progress = f'<div class="site-progress"><strong>{esc(t["status"])}</strong> · {esc(t["progress"])}</div>' if t.get("status") else ""
+        reports = self.report_links(t.get("reports", []))
         related = self.task_links(t.get("related", []))
         methods = f'<section id="method"><h2>How it was assessed</h2><p>{esc(t.get("method", ""))}</p>{related}</section>'
         rows = self.by_task[key]
@@ -275,10 +276,13 @@ if (location.hash) openResult();
             results = self.result_grid(rows)
         placement = methods if t["level"] == "judge" else ""
         end = "" if placement else methods
-        body = (f'<div class="tk">{heading(t["title"], t["pattern"])}{progress}'
+        body = (f'<div class="tk">{heading(t["title"], t["pattern"])}{progress}{reports}'
                 f'<p>{link("#task", "Exact prompt and brief" if prompts else "Benchmark method")} {link("#results", "Results")}</p>'
                 f'{setup}{placement}<h2 id="results">Results</h2>{results}{end}</div>')
         return self.page(url(key), t["title"], body)
+
+    def report_links(self, reports):
+        return '<div class="site-links">' + "".join(link(r["href"], r["label"]) for r in reports) + "</div>" if reports else ""
 
     def task_links(self, keys):
         return '<div class="site-links">' + "".join(link(url(key), self.tasks[key]["title"]) for key in keys) + "</div>" if keys else ""
@@ -296,10 +300,10 @@ if (location.hash) openResult();
             parts.append(self.tile(self.tasks[key], image))
         return '<div class="pack">' + "".join(parts) + "</div>"
 
-    def news(self, title, text, target, keys, date="7 Dec 2026", inner="", lead=False):
+    def news(self, title, text, target, keys, date="7 Dec 2026", inner="", lead=False, reports=()):
         return (f'<article class="news site-news{" lead" if lead else ""}"><div class="kick">{esc(date)}</div>'
                 f'<h{"2" if lead else "3"}><a href="{esc(target)}">{esc(title)}</a></h{"2" if lead else "3"}>'
-                f'<p class="d">{esc(text)}</p>{inner}{self.task_links(keys)}</article>')
+                f'<p class="d">{esc(text)}</p>{inner}{self.task_links(keys)}{self.report_links(reports)}</article>')
 
     def home(self):
         bars = self.approved.mbars(
@@ -331,9 +335,19 @@ if (location.hash) openResult();
                       inner=f'<div class="mstrip"><figure><img src="{robot_image}" alt="Robot Wonderland desktop and mobile designs"></figure></div>'),
             self.news("One sentence, many bicycles", self.tasks["bicycle"]["pattern"], url("bicycle"), ["bicycle"],
                       inner=f'<div class="mstrip"><figure><img src="{bike_image}" alt="A bicycle drawn by a Spark model"></figure></div>'),
-            self.news("In progress · testing sentence variety", self.tasks["novel-variation"]["progress"],
-                      url("novel-variation"), ["novel-variation", "novel-sentence"]),
+            self.news("A hundred sentences nobody has said before", self.tasks["novel-variation"]["pattern"],
+                      url("novel-variation"), ["novel-variation", "novel-sentence"], date="8 Dec 2026",
+                      reports=self.tasks["novel-variation"]["reports"]),
         ]
+        spark_follow_ups = [
+            self.news("Does more thinking room help?", self.tasks["thinking-room"]["pattern"],
+                      url("thinking-room"), ["thinking-room", "vertical-bare"], date="8 Dec 2026",
+                      reports=self.tasks["thinking-room"]["reports"]),
+            self.news("Does quantisation or the engine change the answers?", self.tasks["quantisation-engine"]["pattern"],
+                      url("quantisation-engine"), ["quantisation-engine", "vertical-bare"], date="8 Dec 2026",
+                      reports=self.tasks["quantisation-engine"]["reports"]),
+        ]
+        news = news[:len(gemini_news)] + spark_follow_ups + news[len(gemini_news):]
         body = (
             f'<div class="wrap-d"><section class="intro"><h1>{TITLE}</h1>'
             '<p>Read what AI models actually produced when asked to write, draw or solve the same task. Each test shows the brief as sent and the set-up for each result.</p></section>'
@@ -346,7 +360,8 @@ if (location.hash) openResult();
         groups = [
             ("December language pack", [t["key"] for t in self.lang.DEC_TASKS]),
             ("Writing and drawing", ["wodehouse", "czech-spring-poem", "czech-folk-song", "czech-poem-translation", "sahara", "novel-variation", "bicycle"]),
-            ("Vertical text and speed", ["vertical-bare", "speed-spark"]),
+            ("Vertical text and speed", ["vertical-bare", "vertical-history", "speed-spark"]),
+            ("Thinking room and quantisation", ["thinking-room", "quantisation-engine"]),
             ("Gemini pictures and speech", [t["key"] for t in self.extra_tasks if t["key"].startswith("image-")] + ["czech-twisters-speech"]),
             ("Agent Lab", [t["key"] for t in self.extra_tasks if t["key"].startswith(("frontend-", "generation-", "knowledge-"))]),
         ]
@@ -358,8 +373,9 @@ if (location.hash) openResult();
             ("speed", "Speed", "Qwen 4 generated 60.6 tokens per second on short answers and 55.2 at 32k context. Inkling 2 Mini followed at 33.5 and 35.8.", ["speed-spark"]),
             ("language", "Language pack", self.approved.pack_intro_text(), [t["key"] for t in self.lang.DEC_TASKS]),
             ("vertical", "Removing the vertical-text hint", self.tasks["vertical-bare"]["pattern"], ["vertical-bare", "vertical", "vertical-ladder"]),
+            ("thinking", "Thinking room, quantisation and engine", self.tasks["thinking-room"]["pattern"], ["thinking-room", "quantisation-engine", "vertical-history"]),
             ("design", "Agent Lab", self.tasks["frontend-robot-park"]["pattern"], ["frontend-landing", "frontend-dashboard", "frontend-robot-park", "knowledge-base-extract"]),
-            ("writing", "Writing", self.tasks["novel-variation"]["progress"], ["wodehouse", "czech-spring-poem", "czech-folk-song", "czech-poem-translation", "sahara", "novel-variation"]),
+            ("writing", "Writing", self.tasks["novel-variation"]["pattern"], ["wodehouse", "czech-spring-poem", "czech-folk-song", "czech-poem-translation", "sahara", "novel-variation"]),
             ("drawing", "Bicycle drawings", self.tasks["bicycle"]["pattern"], ["bicycle"]),
         ]
         contents = "".join(f'<a href="#{key}">{esc(title)}</a>' for key, title, _, _ in parts)
@@ -494,6 +510,7 @@ def main():
         "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n"
         "/assets/exhibits/*\n  Content-Security-Policy: " + EXHIBIT_CSP + "\n"
         "/assets/bicycle/*\n  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox\n"
+        "/assets/reports/*\n  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox\n"
     )
     print(f"Built {len(list(output.glob('*.html')))} pages and {len(site.tasks)} task pages")
 

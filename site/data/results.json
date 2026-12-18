@@ -4306,6 +4306,10 @@
         8
       ],
       [
+        "Embedding clusters (of 100)",
+        74
+      ],
+      [
         "Mean similarity (BGE-M3)",
         "0.512"
       ],
@@ -4856,6 +4860,10 @@
       [
         "Near-duplicate pairs",
         0
+      ],
+      [
+        "Embedding clusters (of 100)",
+        99
       ],
       [
         "Mean similarity (BGE-M3)",
@@ -5410,6 +5418,10 @@
         0
       ],
       [
+        "Embedding clusters (of 100)",
+        100
+      ],
+      [
         "Mean similarity (BGE-M3)",
         "0.484"
       ],
@@ -5960,6 +5972,10 @@
       [
         "Near-duplicate pairs",
         0
+      ],
+      [
+        "Embedding clusters (of 100)",
+        100
       ],
       [
         "Mean similarity (BGE-M3)",
@@ -6514,6 +6530,10 @@
         0
       ],
       [
+        "Embedding clusters (of 100)",
+        100
+      ],
+      [
         "Mean similarity (BGE-M3)",
         "0.548"
       ],
@@ -7064,6 +7084,10 @@
       [
         "Near-duplicate pairs",
         0
+      ],
+      [
+        "Embedding clusters (of 100)",
+        100
       ],
       [
         "Mean similarity (BGE-M3)",
@@ -7618,6 +7642,10 @@
         0
       ],
       [
+        "Embedding clusters (of 100)",
+        100
+      ],
+      [
         "Mean similarity (BGE-M3)",
         "0.541"
       ],
@@ -8168,6 +8196,10 @@
       [
         "Near-duplicate pairs",
         0
+      ],
+      [
+        "Embedding clusters (of 100)",
+        100
       ],
       [
         "Mean similarity (BGE-M3)",
@@ -8722,6 +8754,10 @@
         0
       ],
       [
+        "Embedding clusters (of 100)",
+        89
+      ],
+      [
         "Mean similarity (BGE-M3)",
         "0.548"
       ],
@@ -9272,6 +9308,10 @@
       [
         "Near-duplicate pairs",
         0
+      ],
+      [
+        "Embedding clusters (of 100)",
+        100
       ],
       [
         "Mean similarity (BGE-M3)",
@@ -9826,6 +9866,10 @@
         0
       ],
       [
+        "Embedding clusters (of 100)",
+        100
+      ],
+      [
         "Mean similarity (BGE-M3)",
         "0.490"
       ],
@@ -10376,6 +10420,10 @@
       [
         "Near-duplicate pairs",
         0
+      ],
+      [
+        "Embedding clusters (of 100)",
+        100
       ],
       [
         "Mean similarity (BGE-M3)",
@@ -10930,6 +10978,10 @@
         31
       ],
       [
+        "Embedding clusters (of 100)",
+        17
+      ],
+      [
         "Mean similarity (BGE-M3)",
         "0.702"
       ],
@@ -11480,6 +11532,10 @@
       [
         "Near-duplicate pairs",
         1
+      ],
+      [
+        "Embedding clusters (of 100)",
+        78
       ],
       [
         "Mean similarity (BGE-M3)",
@@ -12034,6 +12090,10 @@
         0
       ],
       [
+        "Embedding clusters (of 100)",
+        99
+      ],
+      [
         "Mean similarity (BGE-M3)",
         "0.513"
       ],
@@ -12586,6 +12646,10 @@
         0
       ],
       [
+        "Embedding clusters (of 100)",
+        99
+      ],
+      [
         "Mean similarity (BGE-M3)",
         "0.486"
       ],
@@ -13108,6 +13172,1868 @@
       }
     ],
     "answer_summary": "Read 100 complete replies"
+  },
+  {
+    "task": "thinking-room",
+    "id": "qwen-4-35b-a3b-off-16k",
+    "model": "Qwen 4 35B-A3B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4_K_M",
+    "thinking": "off, 16,384-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "59.8%"
+      ],
+      [
+        "Words found, bare",
+        "34.4%"
+      ],
+      [
+        "Fully solved, with hint",
+        "3/12"
+      ],
+      [
+        "Fully solved, bare",
+        "2/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "6/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        0
+      ],
+      [
+        "Empty answers",
+        0
+      ],
+      [
+        "Mean visible thinking tokens",
+        "0"
+      ],
+      [
+        "Generation time",
+        "0.05 hours"
+      ]
+    ],
+    "context": 73728
+  },
+  {
+    "task": "thinking-room",
+    "id": "qwen-4-35b-a3b-on-4k",
+    "model": "Qwen 4 35B-A3B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4_K_M",
+    "thinking": "on, 4,096-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "41.7%"
+      ],
+      [
+        "Words found, bare",
+        "41.7%"
+      ],
+      [
+        "Fully solved, with hint",
+        "5/12"
+      ],
+      [
+        "Fully solved, bare",
+        "5/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "4/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        14
+      ],
+      [
+        "Empty answers",
+        14
+      ],
+      [
+        "Mean visible thinking tokens",
+        "2,660"
+      ],
+      [
+        "Generation time",
+        "0.27 hours"
+      ]
+    ],
+    "context": 73728
+  },
+  {
+    "task": "thinking-room",
+    "id": "qwen-4-35b-a3b-on-16k",
+    "model": "Qwen 4 35B-A3B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4_K_M",
+    "thinking": "on, 16,384-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "82.3%"
+      ],
+      [
+        "Words found, bare",
+        "77.8%"
+      ],
+      [
+        "Fully solved, with hint",
+        "9/12"
+      ],
+      [
+        "Fully solved, bare",
+        "8/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "9/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        4
+      ],
+      [
+        "Empty answers",
+        3
+      ],
+      [
+        "Mean visible thinking tokens",
+        "6,395"
+      ],
+      [
+        "Generation time",
+        "0.66 hours"
+      ]
+    ],
+    "context": 73728
+  },
+  {
+    "task": "thinking-room",
+    "id": "qwen-4-35b-a3b-on-64k",
+    "model": "Qwen 4 35B-A3B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4_K_M",
+    "thinking": "on, 65,536-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "92.7%"
+      ],
+      [
+        "Words found, bare",
+        "89.4%"
+      ],
+      [
+        "Fully solved, with hint",
+        "9/12"
+      ],
+      [
+        "Fully solved, bare",
+        "8/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "11/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        0
+      ],
+      [
+        "Empty answers",
+        0
+      ],
+      [
+        "Mean visible thinking tokens",
+        "8,155"
+      ],
+      [
+        "Generation time",
+        "0.86 hours"
+      ]
+    ],
+    "context": 73728
+  },
+  {
+    "task": "thinking-room",
+    "id": "qwen-4-35b-a3b-effort-high",
+    "model": "Qwen 4 35B-A3B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4_K_M",
+    "thinking": "effort high, 16,384-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "82.3%"
+      ],
+      [
+        "Words found, bare",
+        "77.8%"
+      ],
+      [
+        "Fully solved, with hint",
+        "9/12"
+      ],
+      [
+        "Fully solved, bare",
+        "8/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "9/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        4
+      ],
+      [
+        "Empty answers",
+        3
+      ],
+      [
+        "Mean visible thinking tokens",
+        "6,520"
+      ],
+      [
+        "Generation time",
+        "0.68 hours"
+      ]
+    ],
+    "context": 73728,
+    "variant": "Named effort levels"
+  },
+  {
+    "task": "thinking-room",
+    "id": "qwen-4-35b-a3b-effort-low",
+    "model": "Qwen 4 35B-A3B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4_K_M",
+    "thinking": "effort low, 16,384-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "87.7%"
+      ],
+      [
+        "Words found, bare",
+        "58.3%"
+      ],
+      [
+        "Fully solved, with hint",
+        "8/12"
+      ],
+      [
+        "Fully solved, bare",
+        "7/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "7/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        5
+      ],
+      [
+        "Empty answers",
+        5
+      ],
+      [
+        "Mean visible thinking tokens",
+        "6,713"
+      ],
+      [
+        "Generation time",
+        "0.71 hours"
+      ]
+    ],
+    "context": 73728,
+    "variant": "Named effort levels"
+  },
+  {
+    "task": "thinking-room",
+    "id": "qwen-4-35b-a3b-effort-max",
+    "model": "Qwen 4 35B-A3B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4_K_M",
+    "thinking": "effort max, 16,384-token output cap",
+    "date": "2026-12-08",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "89.9%"
+      ],
+      [
+        "Words found, bare",
+        "73.8%"
+      ],
+      [
+        "Fully solved, with hint",
+        "9/12"
+      ],
+      [
+        "Fully solved, bare",
+        "8/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "8/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        5
+      ],
+      [
+        "Empty answers",
+        4
+      ],
+      [
+        "Mean visible thinking tokens",
+        "7,184"
+      ],
+      [
+        "Generation time",
+        "0.74 hours"
+      ]
+    ],
+    "context": 73728,
+    "variant": "Named effort levels"
+  },
+  {
+    "task": "thinking-room",
+    "id": "qwen-4-35b-a3b-effort-medium",
+    "model": "Qwen 4 35B-A3B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4_K_M",
+    "thinking": "effort medium, 16,384-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "82.3%"
+      ],
+      [
+        "Words found, bare",
+        "77.8%"
+      ],
+      [
+        "Fully solved, with hint",
+        "9/12"
+      ],
+      [
+        "Fully solved, bare",
+        "8/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "9/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        4
+      ],
+      [
+        "Empty answers",
+        3
+      ],
+      [
+        "Mean visible thinking tokens",
+        "6,520"
+      ],
+      [
+        "Generation time",
+        "0.68 hours"
+      ]
+    ],
+    "context": 73728,
+    "variant": "Named effort levels"
+  },
+  {
+    "task": "thinking-room",
+    "id": "qwen-4-35b-a3b-effort-xhigh",
+    "model": "Qwen 4 35B-A3B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4_K_M",
+    "thinking": "effort xhigh, 16,384-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "89.9%"
+      ],
+      [
+        "Words found, bare",
+        "75.0%"
+      ],
+      [
+        "Fully solved, with hint",
+        "9/12"
+      ],
+      [
+        "Fully solved, bare",
+        "9/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "8/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        5
+      ],
+      [
+        "Empty answers",
+        4
+      ],
+      [
+        "Mean visible thinking tokens",
+        "7,196"
+      ],
+      [
+        "Generation time",
+        "0.74 hours"
+      ]
+    ],
+    "context": 73728,
+    "variant": "Named effort levels"
+  },
+  {
+    "task": "thinking-room",
+    "id": "qwen-3-8-27b-off-16k",
+    "model": "Qwen 3.8 27B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "off, 16,384-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "82.6%"
+      ],
+      [
+        "Words found, bare",
+        "54.4%"
+      ],
+      [
+        "Fully solved, with hint",
+        "7/12"
+      ],
+      [
+        "Fully solved, bare",
+        "4/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "8/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        0
+      ],
+      [
+        "Empty answers",
+        0
+      ],
+      [
+        "Mean visible thinking tokens",
+        "0"
+      ],
+      [
+        "Generation time",
+        "0.98 hours"
+      ]
+    ],
+    "context": 73728
+  },
+  {
+    "task": "thinking-room",
+    "id": "qwen-3-8-27b-on-4k",
+    "model": "Qwen 3.8 27B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "on, 4,096-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "49.3%"
+      ],
+      [
+        "Words found, bare",
+        "48.5%"
+      ],
+      [
+        "Fully solved, with hint",
+        "5/12"
+      ],
+      [
+        "Fully solved, bare",
+        "5/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "6/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        11
+      ],
+      [
+        "Empty answers",
+        11
+      ],
+      [
+        "Mean visible thinking tokens",
+        "2,546"
+      ],
+      [
+        "Generation time",
+        "0.47 hours"
+      ]
+    ],
+    "context": 73728
+  },
+  {
+    "task": "thinking-room",
+    "id": "qwen-3-8-27b-on-16k",
+    "model": "Qwen 3.8 27B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "on, 16,384-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "79.1%"
+      ],
+      [
+        "Words found, bare",
+        "60.0%"
+      ],
+      [
+        "Fully solved, with hint",
+        "8/12"
+      ],
+      [
+        "Fully solved, bare",
+        "5/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "8/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        5
+      ],
+      [
+        "Empty answers",
+        5
+      ],
+      [
+        "Mean visible thinking tokens",
+        "5,887"
+      ],
+      [
+        "Generation time",
+        "1.09 hours"
+      ]
+    ],
+    "context": 73728
+  },
+  {
+    "task": "thinking-room",
+    "id": "qwen-3-8-27b-on-64k",
+    "model": "Qwen 3.8 27B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "on, 65,536-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "93.6%"
+      ],
+      [
+        "Words found, bare",
+        "68.4%"
+      ],
+      [
+        "Fully solved, with hint",
+        "9/12"
+      ],
+      [
+        "Fully solved, bare",
+        "5/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "11/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        0
+      ],
+      [
+        "Empty answers",
+        0
+      ],
+      [
+        "Mean visible thinking tokens",
+        "8,265"
+      ],
+      [
+        "Generation time",
+        "1.56 hours"
+      ]
+    ],
+    "context": 73728
+  },
+  {
+    "task": "thinking-room",
+    "id": "qwen-3-8-27b-effort-low",
+    "model": "Qwen 3.8 27B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "effort low, 16,384-token output cap",
+    "date": "2026-12-08",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "75.2%"
+      ],
+      [
+        "Words found, bare",
+        "58.6%"
+      ],
+      [
+        "Fully solved, with hint",
+        "7/12"
+      ],
+      [
+        "Fully solved, bare",
+        "5/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "6/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        3
+      ],
+      [
+        "Empty answers",
+        4
+      ],
+      [
+        "Mean visible thinking tokens",
+        "4,838"
+      ],
+      [
+        "Generation time",
+        "0.90 hours"
+      ]
+    ],
+    "context": 73728,
+    "variant": "Named effort levels"
+  },
+  {
+    "task": "thinking-room",
+    "id": "qwen-3-8-27b-effort-medium",
+    "model": "Qwen 3.8 27B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "effort medium, 16,384-token output cap",
+    "date": "2026-12-08",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "79.1%"
+      ],
+      [
+        "Words found, bare",
+        "60.0%"
+      ],
+      [
+        "Fully solved, with hint",
+        "8/12"
+      ],
+      [
+        "Fully solved, bare",
+        "5/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "8/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        5
+      ],
+      [
+        "Empty answers",
+        5
+      ],
+      [
+        "Mean visible thinking tokens",
+        "5,831"
+      ],
+      [
+        "Generation time",
+        "1.08 hours"
+      ]
+    ],
+    "context": 73728,
+    "variant": "Named effort levels"
+  },
+  {
+    "task": "thinking-room",
+    "id": "qwen-3-8-27b-effort-xhigh",
+    "model": "Qwen 3.8 27B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "effort xhigh, 16,384-token output cap",
+    "date": "2026-12-08",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "90.3%"
+      ],
+      [
+        "Words found, bare",
+        "74.3%"
+      ],
+      [
+        "Fully solved, with hint",
+        "10/12"
+      ],
+      [
+        "Fully solved, bare",
+        "8/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "8/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        3
+      ],
+      [
+        "Empty answers",
+        3
+      ],
+      [
+        "Mean visible thinking tokens",
+        "5,978"
+      ],
+      [
+        "Generation time",
+        "1.34 hours"
+      ]
+    ],
+    "context": 73728,
+    "variant": "Named effort levels"
+  },
+  {
+    "task": "thinking-room",
+    "id": "inkling-2-mini-26b-a5b-off-16k",
+    "model": "Inkling 2 Mini 26B-A5B",
+    "family": "Inkling",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "off, 16,384-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "91.7%"
+      ],
+      [
+        "Words found, bare",
+        "44.4%"
+      ],
+      [
+        "Fully solved, with hint",
+        "11/12"
+      ],
+      [
+        "Fully solved, bare",
+        "3/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "4/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        4
+      ],
+      [
+        "Empty answers",
+        4
+      ],
+      [
+        "Mean visible thinking tokens",
+        "0"
+      ],
+      [
+        "Generation time",
+        "0.78 hours"
+      ]
+    ],
+    "context": 73728
+  },
+  {
+    "task": "thinking-room",
+    "id": "inkling-2-mini-26b-a5b-on-4k",
+    "model": "Inkling 2 Mini 26B-A5B",
+    "family": "Inkling",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "on, 4,096-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "66.7%"
+      ],
+      [
+        "Words found, bare",
+        "53.5%"
+      ],
+      [
+        "Fully solved, with hint",
+        "8/12"
+      ],
+      [
+        "Fully solved, bare",
+        "6/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "6/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        10
+      ],
+      [
+        "Empty answers",
+        9
+      ],
+      [
+        "Mean visible thinking tokens",
+        "2,803"
+      ],
+      [
+        "Generation time",
+        "0.38 hours"
+      ]
+    ],
+    "context": 73728
+  },
+  {
+    "task": "thinking-room",
+    "id": "inkling-2-mini-26b-a5b-on-16k",
+    "model": "Inkling 2 Mini 26B-A5B",
+    "family": "Inkling",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "on, 16,384-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "91.7%"
+      ],
+      [
+        "Words found, bare",
+        "66.7%"
+      ],
+      [
+        "Fully solved, with hint",
+        "11/12"
+      ],
+      [
+        "Fully solved, bare",
+        "8/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "7/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        5
+      ],
+      [
+        "Empty answers",
+        5
+      ],
+      [
+        "Mean visible thinking tokens",
+        "6,247"
+      ],
+      [
+        "Generation time",
+        "0.84 hours"
+      ]
+    ],
+    "context": 73728
+  },
+  {
+    "task": "thinking-room",
+    "id": "inkling-2-mini-26b-a5b-on-64k",
+    "model": "Inkling 2 Mini 26B-A5B",
+    "family": "Inkling",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "on, 65,536-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "91.7%"
+      ],
+      [
+        "Words found, bare",
+        "66.7%"
+      ],
+      [
+        "Fully solved, with hint",
+        "11/12"
+      ],
+      [
+        "Fully solved, bare",
+        "8/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "7/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        5
+      ],
+      [
+        "Empty answers",
+        5
+      ],
+      [
+        "Mean visible thinking tokens",
+        "16,461"
+      ],
+      [
+        "Generation time",
+        "2.10 hours"
+      ]
+    ],
+    "context": 73728
+  },
+  {
+    "task": "thinking-room",
+    "id": "inkling-2-mini-26b-a5b-effort-high",
+    "model": "Inkling 2 Mini 26B-A5B",
+    "family": "Inkling",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "effort high, 16,384-token output cap",
+    "date": "2026-12-08",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "91.7%"
+      ],
+      [
+        "Words found, bare",
+        "66.7%"
+      ],
+      [
+        "Fully solved, with hint",
+        "11/12"
+      ],
+      [
+        "Fully solved, bare",
+        "8/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "7/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        5
+      ],
+      [
+        "Empty answers",
+        5
+      ],
+      [
+        "Mean visible thinking tokens",
+        "6,247"
+      ],
+      [
+        "Generation time",
+        "0.84 hours"
+      ]
+    ],
+    "context": 73728,
+    "variant": "Named effort levels"
+  },
+  {
+    "task": "thinking-room",
+    "id": "inkling-2-mini-26b-a5b-effort-low",
+    "model": "Inkling 2 Mini 26B-A5B",
+    "family": "Inkling",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "effort low, 16,384-token output cap",
+    "date": "2026-12-08",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "91.7%"
+      ],
+      [
+        "Words found, bare",
+        "67.0%"
+      ],
+      [
+        "Fully solved, with hint",
+        "11/12"
+      ],
+      [
+        "Fully solved, bare",
+        "7/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "3/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        1
+      ],
+      [
+        "Empty answers",
+        1
+      ],
+      [
+        "Mean visible thinking tokens",
+        "3,207"
+      ],
+      [
+        "Generation time",
+        "0.46 hours"
+      ]
+    ],
+    "context": 73728,
+    "variant": "Named effort levels"
+  },
+  {
+    "task": "thinking-room",
+    "id": "inkling-2-mini-26b-a5b-effort-max",
+    "model": "Inkling 2 Mini 26B-A5B",
+    "family": "Inkling",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "effort max, 16,384-token output cap",
+    "date": "2026-12-08",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "91.3%"
+      ],
+      [
+        "Words found, bare",
+        "66.7%"
+      ],
+      [
+        "Fully solved, with hint",
+        "10/12"
+      ],
+      [
+        "Fully solved, bare",
+        "8/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "6/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        5
+      ],
+      [
+        "Empty answers",
+        5
+      ],
+      [
+        "Mean visible thinking tokens",
+        "6,550"
+      ],
+      [
+        "Generation time",
+        "0.88 hours"
+      ]
+    ],
+    "context": 73728,
+    "variant": "Named effort levels"
+  },
+  {
+    "task": "thinking-room",
+    "id": "inkling-2-mini-26b-a5b-effort-medium",
+    "model": "Inkling 2 Mini 26B-A5B",
+    "family": "Inkling",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "effort medium, 16,384-token output cap",
+    "date": "2026-12-08",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "82.8%"
+      ],
+      [
+        "Words found, bare",
+        "67.5%"
+      ],
+      [
+        "Fully solved, with hint",
+        "9/12"
+      ],
+      [
+        "Fully solved, bare",
+        "8/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "7/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        5
+      ],
+      [
+        "Empty answers",
+        5
+      ],
+      [
+        "Mean visible thinking tokens",
+        "6,427"
+      ],
+      [
+        "Generation time",
+        "0.90 hours"
+      ]
+    ],
+    "context": 73728,
+    "variant": "Named effort levels"
+  },
+  {
+    "task": "thinking-room",
+    "id": "inkling-2-mini-26b-a5b-effort-minimal",
+    "model": "Inkling 2 Mini 26B-A5B",
+    "family": "Inkling",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "effort minimal, 16,384-token output cap",
+    "date": "2026-12-08",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "91.1%"
+      ],
+      [
+        "Words found, bare",
+        "64.4%"
+      ],
+      [
+        "Fully solved, with hint",
+        "10/12"
+      ],
+      [
+        "Fully solved, bare",
+        "7/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "5/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        2
+      ],
+      [
+        "Empty answers",
+        2
+      ],
+      [
+        "Mean visible thinking tokens",
+        "3,311"
+      ],
+      [
+        "Generation time",
+        "0.45 hours"
+      ]
+    ],
+    "context": 73728,
+    "variant": "Named effort levels"
+  },
+  {
+    "task": "thinking-room",
+    "id": "inkling-2-mini-26b-a5b-effort-none",
+    "model": "Inkling 2 Mini 26B-A5B",
+    "family": "Inkling",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "effort none, 16,384-token output cap",
+    "date": "2026-12-08",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "91.7%"
+      ],
+      [
+        "Words found, bare",
+        "44.4%"
+      ],
+      [
+        "Fully solved, with hint",
+        "11/12"
+      ],
+      [
+        "Fully solved, bare",
+        "3/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "3/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        4
+      ],
+      [
+        "Empty answers",
+        4
+      ],
+      [
+        "Mean visible thinking tokens",
+        "0"
+      ],
+      [
+        "Generation time",
+        "0.78 hours"
+      ]
+    ],
+    "context": 73728,
+    "variant": "Named effort levels"
+  },
+  {
+    "task": "thinking-room",
+    "id": "inkling-2-mini-26b-a5b-effort-xhigh",
+    "model": "Inkling 2 Mini 26B-A5B",
+    "family": "Inkling",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "effort xhigh, 16,384-token output cap",
+    "date": "2026-12-08",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "91.3%"
+      ],
+      [
+        "Words found, bare",
+        "66.7%"
+      ],
+      [
+        "Fully solved, with hint",
+        "10/12"
+      ],
+      [
+        "Fully solved, bare",
+        "8/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "6/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        5
+      ],
+      [
+        "Empty answers",
+        5
+      ],
+      [
+        "Mean visible thinking tokens",
+        "6,550"
+      ],
+      [
+        "Generation time",
+        "0.88 hours"
+      ]
+    ],
+    "context": 73728,
+    "variant": "Named effort levels"
+  },
+  {
+    "task": "thinking-room",
+    "id": "gemma-4-31b-off-16k",
+    "model": "Gemma 4 31B",
+    "family": "Gemma",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "off, 16,384-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "59.7%"
+      ],
+      [
+        "Words found, bare",
+        "35.0%"
+      ],
+      [
+        "Fully solved, with hint",
+        "4/12"
+      ],
+      [
+        "Fully solved, bare",
+        "0/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "9/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        0
+      ],
+      [
+        "Empty answers",
+        0
+      ],
+      [
+        "Mean visible thinking tokens",
+        "0"
+      ],
+      [
+        "Generation time",
+        "0.04 hours"
+      ]
+    ],
+    "context": 73728
+  },
+  {
+    "task": "thinking-room",
+    "id": "gemma-4-31b-on-4k",
+    "model": "Gemma 4 31B",
+    "family": "Gemma",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "on, 4,096-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "66.7%"
+      ],
+      [
+        "Words found, bare",
+        "50.0%"
+      ],
+      [
+        "Fully solved, with hint",
+        "8/12"
+      ],
+      [
+        "Fully solved, bare",
+        "6/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "3/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        9
+      ],
+      [
+        "Empty answers",
+        9
+      ],
+      [
+        "Mean visible thinking tokens",
+        "2,182"
+      ],
+      [
+        "Generation time",
+        "0.51 hours"
+      ]
+    ],
+    "context": 73728
+  },
+  {
+    "task": "thinking-room",
+    "id": "gemma-4-31b-on-16k",
+    "model": "Gemma 4 31B",
+    "family": "Gemma",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "on, 16,384-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "98.7%"
+      ],
+      [
+        "Words found, bare",
+        "87.2%"
+      ],
+      [
+        "Fully solved, with hint",
+        "10/12"
+      ],
+      [
+        "Fully solved, bare",
+        "9/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "8/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        0
+      ],
+      [
+        "Empty answers",
+        0
+      ],
+      [
+        "Mean visible thinking tokens",
+        "3,789"
+      ],
+      [
+        "Generation time",
+        "0.89 hours"
+      ]
+    ],
+    "context": 73728
+  },
+  {
+    "task": "thinking-room",
+    "id": "gemma-4-31b-on-64k",
+    "model": "Gemma 4 31B",
+    "family": "Gemma",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": "on, 65,536-token output cap",
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/reasoning-sweep/summary.json",
+    "facts": [
+      [
+        "Words found, with hint",
+        "98.7%"
+      ],
+      [
+        "Words found, bare",
+        "87.2%"
+      ],
+      [
+        "Fully solved, with hint",
+        "10/12"
+      ],
+      [
+        "Fully solved, bare",
+        "9/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "8/12"
+      ],
+      [
+        "Replies cut off at the cap (of 24)",
+        0
+      ],
+      [
+        "Empty answers",
+        0
+      ],
+      [
+        "Mean visible thinking tokens",
+        "3,789"
+      ],
+      [
+        "Generation time",
+        "0.89 hours"
+      ]
+    ],
+    "context": 73728
+  },
+  {
+    "task": "quantisation-engine",
+    "id": "gemma-4-31b-gemma-q4-vs-gemma-q8",
+    "model": "Gemma 4 31B",
+    "family": "Gemma",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21 (both)",
+    "quant": "Q4 vs Q8_0",
+    "thinking": false,
+    "date": "2026-12-08",
+    "source": "vertical-bare-spark-2026-12/quant-run/summary.json",
+    "facts": [
+      [
+        "Comparison",
+        "Q4 first, Q8_0 second"
+      ],
+      [
+        "Arithmetic chain, exact",
+        "greedy 0.0% to 0.0% (+0.0 pp, interval +0.0 to +0.0); sampled 0.0% to 0.0% (+0.0 pp, interval +0.0 to +0.0)"
+      ],
+      [
+        "Czech copying, exact",
+        "greedy 100.0% to 100.0% (+0.0 pp, interval +0.0 to +0.0); sampled 100.0% to 100.0% (+0.0 pp, interval +0.0 to +0.0)"
+      ],
+      [
+        "Digit reversal, exact",
+        "greedy 91.7% to 95.8% (+4.2 pp, interval −8.3 to +16.7); sampled 91.7% to 95.8% (+4.2 pp, interval −8.3 to +16.7)"
+      ],
+      [
+        "Letter counting, exact",
+        "greedy 79.2% to 83.3% (+4.2 pp, interval +0.0 to +12.5); sampled 79.2% to 83.3% (+4.2 pp, interval +0.0 to +12.5)"
+      ],
+      [
+        "Long copying, exact",
+        "greedy 95.8% to 100.0% (+4.2 pp, interval +0.0 to +12.5); sampled 95.8% to 100.0% (+4.2 pp, interval +0.0 to +12.5)"
+      ],
+      [
+        "Multiplication, exact",
+        "greedy 54.2% to 50.0% (−4.2 pp, interval −12.5 to +0.0); sampled 52.8% to 50.0% (−2.8 pp, interval −12.5 to +4.2)"
+      ],
+      [
+        "Retrieval, exact",
+        "greedy 100.0% to 100.0% (+0.0 pp, interval +0.0 to +0.0); sampled 100.0% to 100.0% (+0.0 pp, interval +0.0 to +0.0)"
+      ],
+      [
+        "Vertical grids, bare, exact",
+        "greedy 8.3% to 8.3% (+0.0 pp, interval −12.5 to +12.5); sampled 5.6% to 0.0% (−5.6 pp, interval −12.5 to +0.0)"
+      ],
+      [
+        "Vertical grids, with hint, exact",
+        "greedy 0.0% to 0.0% (+0.0 pp, interval +0.0 to +0.0); sampled 0.0% to 0.0% (+0.0 pp, interval +0.0 to +0.0)"
+      ]
+    ],
+    "context": 24576
+  },
+  {
+    "task": "quantisation-engine",
+    "id": "qwen-4-35b-a3b-qwen-ollama-q4-vs-qwen-vllm-fp8",
+    "model": "Qwen 4 35B-A3B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21 vs vLLM (image vllm/vllm-openai:qwen4)",
+    "quant": "Q4_K_M vs FP8",
+    "thinking": false,
+    "date": "2026-12-08",
+    "source": "vertical-bare-spark-2026-12/quant-run/summary.json",
+    "facts": [
+      [
+        "Comparison",
+        "Ollama Q4_K_M first, vLLM FP8 second"
+      ],
+      [
+        "Arithmetic chain, exact",
+        "greedy 0.0% to 0.0% (+0.0 pp, interval +0.0 to +0.0); sampled 0.0% to 0.0% (+0.0 pp, interval +0.0 to +0.0)"
+      ],
+      [
+        "Czech copying, exact",
+        "greedy 100.0% to 100.0% (+0.0 pp, interval +0.0 to +0.0); sampled 100.0% to 100.0% (+0.0 pp, interval +0.0 to +0.0)"
+      ],
+      [
+        "Digit reversal, exact",
+        "greedy 20.8% to 12.5% (−8.3 pp, interval −25.0 to +8.3); sampled 15.3% to 8.3% (−6.9 pp, interval −19.4 to +5.6)"
+      ],
+      [
+        "Letter counting, exact",
+        "greedy 33.3% to 54.2% (+20.8 pp, interval +0.0 to +41.7); sampled 31.9% to 48.6% (+16.7 pp, interval +1.4 to +33.3)"
+      ],
+      [
+        "Long copying, exact",
+        "greedy 91.7% to 91.7% (+0.0 pp, interval −16.7 to +16.7); sampled 93.1% to 93.1% (+0.0 pp, interval −13.9 to +13.9)"
+      ],
+      [
+        "Multiplication, exact",
+        "greedy 45.8% to 75.0% (+29.2 pp, interval +8.3 to +50.0); sampled 44.4% to 73.6% (+29.2 pp, interval +8.3 to +48.6)"
+      ],
+      [
+        "Retrieval, exact",
+        "greedy 100.0% to 100.0% (+0.0 pp, interval +0.0 to +0.0); sampled 100.0% to 100.0% (+0.0 pp, interval +0.0 to +0.0)"
+      ],
+      [
+        "Vertical grids, bare, exact",
+        "greedy 0.0% to 0.0% (+0.0 pp, interval +0.0 to +0.0); sampled 0.0% to 0.0% (+0.0 pp, interval +0.0 to +0.0)"
+      ],
+      [
+        "Vertical grids, with hint, exact",
+        "greedy 4.2% to 0.0% (−4.2 pp, interval −12.5 to +0.0); sampled 2.8% to 0.0% (−2.8 pp, interval −6.9 to +0.0)"
+      ]
+    ],
+    "context": 24576
+  },
+  {
+    "task": "vertical-history",
+    "id": "anchor-gemma-4-31b",
+    "model": "Gemma 4 31B",
+    "family": "Gemma",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": true,
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/results.json and paired-baseline.md; trace-analysis.html for the trace findings",
+    "facts": [
+      [
+        "Public release",
+        "2 Apr 2026"
+      ],
+      [
+        "Words found, with hint",
+        "98.1%"
+      ],
+      [
+        "Words found, bare",
+        "87.7%"
+      ],
+      [
+        "Fully solved, with hint",
+        "9/12"
+      ],
+      [
+        "Fully solved, bare",
+        "8/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "8/12"
+      ]
+    ],
+    "answers": []
+  },
+  {
+    "task": "vertical-history",
+    "id": "anchor-inkling-2-mini-26b-a5b",
+    "model": "Inkling 2 Mini 26B-A5B",
+    "family": "Inkling",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": true,
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/results.json and paired-baseline.md; trace-analysis.html for the trace findings",
+    "facts": [
+      [
+        "Public release",
+        "20 Nov 2026"
+      ],
+      [
+        "Words found, with hint",
+        "91.3%"
+      ],
+      [
+        "Words found, bare",
+        "75.8%"
+      ],
+      [
+        "Fully solved, with hint",
+        "10/12"
+      ],
+      [
+        "Fully solved, bare",
+        "9/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "8/12"
+      ]
+    ],
+    "answers": []
+  },
+  {
+    "task": "vertical-history",
+    "id": "anchor-qwen-3-8-27b",
+    "model": "Qwen 3.8 27B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4",
+    "thinking": true,
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/results.json and paired-baseline.md; trace-analysis.html for the trace findings",
+    "facts": [
+      [
+        "Public release",
+        "14 Aug 2026"
+      ],
+      [
+        "Words found, with hint",
+        "86.4%"
+      ],
+      [
+        "Words found, bare",
+        "60.0%"
+      ],
+      [
+        "Fully solved, with hint",
+        "8/12"
+      ],
+      [
+        "Fully solved, bare",
+        "5/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "8/12"
+      ]
+    ],
+    "answers": []
+  },
+  {
+    "task": "vertical-history",
+    "id": "anchor-qwen-4-35b-a3b",
+    "model": "Qwen 4 35B-A3B",
+    "family": "Qwen",
+    "machine": "NVIDIA DGX Spark (GB10)",
+    "engine": "Ollama 0.40.21",
+    "quant": "Q4_K_M",
+    "thinking": true,
+    "date": "2026-12-07",
+    "source": "vertical-bare-spark-2026-12/results.json and paired-baseline.md; trace-analysis.html for the trace findings",
+    "facts": [
+      [
+        "Public release",
+        "4 Dec 2026"
+      ],
+      [
+        "Words found, with hint",
+        "77.1%"
+      ],
+      [
+        "Words found, bare",
+        "70.9%"
+      ],
+      [
+        "Fully solved, with hint",
+        "8/12"
+      ],
+      [
+        "Fully solved, bare",
+        "7/12"
+      ],
+      [
+        "Column reading named (Haiku)",
+        "8/12"
+      ]
+    ],
+    "answers": []
   },
   {
     "task": "frontend-landing",
