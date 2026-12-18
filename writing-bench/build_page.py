@@ -19,7 +19,7 @@ RUN = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "2026-12-18-astra-neon"
 
 TASKS = [
     {"id": "lyrics", "heading": "Funny lyrics", "prompt": "prompts/lyrics.md", "seed": 25, "kind": "verse",
-     "labels": ["lyrics-astra", "lyrics-sol", "lyrics-neon", "lyrics-hydrogen",
+     "labels": ["lyrics-astra", "lyrics-sol", "lyrics-neon-direct", "lyrics-hydrogen-direct",
                 "lyrics-opus", "lyrics-sonnet", "lyrics-haiku"]},
     {"id": "snack", "heading": "A Research Snack as main writer", "prompt": "prompts/snack-writer.md",
      "seed": 124, "kind": "prose",
