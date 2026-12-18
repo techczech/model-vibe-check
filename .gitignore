@@ -48,3 +48,8 @@ attachments/text/*
 attachments/images/*
 !attachments/text/.gitkeep
 !attachments/images/.gitkeep
+
+# Writing-bench runs hold private material (evidence packs, voice files, transcripts,
+# the blind review page) and a copy of the private interview kit's routes: kept local only.
+writing-bench/*/
+writing-bench/model_routes_snapshot.py
