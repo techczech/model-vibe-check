@@ -20,16 +20,16 @@ RUN = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "2026-12-18-astra-neon"
 TASKS = [
     {"id": "lyrics", "heading": "Funny lyrics", "prompt": "prompts/lyrics.md", "seed": 25, "kind": "verse",
      "labels": ["lyrics-astra", "lyrics-sol", "lyrics-neon-direct", "lyrics-hydrogen-direct",
-                "lyrics-opus", "lyrics-sonnet", "lyrics-haiku"]},
+                "lyrics-opus", "lyrics-sonnet", "lyrics-haiku", "lyrics-helium-direct"]},
     {"id": "snack", "heading": "A Research Snack as main writer", "prompt": "prompts/snack-writer.md",
      "seed": 124, "kind": "prose",
-     "labels": ["snack-astra", "snack-neon", "snack-sonnet", "snack-published"]},
+     "labels": ["snack-astra", "snack-neon", "snack-sonnet", "snack-published", "snack-helium"]},
 ]
 
 NAMES = {"gpt-6.3-astra": "GPT-6.3 Astra", "gpt-6.2-sol": "GPT-6.2 Sol",
          "gemini-4-neon-high": "Gemini 4 Neon", "gemini-4-hydrogen-high": "Gemini 4 Hydrogen",
          "claude-opus-5-5": "Claude Opus 5.5", "claude-sonnet-5-5": "Claude Sonnet 5.5",
-         "claude-haiku-5-5": "Claude Haiku 5.5"}
+         "claude-haiku-5-5": "Claude Haiku 5.5", "gemini-helium-high": "Gemini Helium"}
 
 
 def slug(text):
@@ -109,7 +109,11 @@ def main():
     for task in TASKS:
         labels = task["labels"][:]
         random.Random(task["seed"]).shuffle(labels)
-        letters = "ABCDEFG"
+        # Letters already shown to Dominik never move: reuse order.json, append new labels.
+        prev = json.loads((RUN / "order.json").read_text()).get(task["id"], {}) if (RUN / "order.json").exists() else {}
+        if prev:
+            labels = list(prev.values()) + [l for l in task["labels"] if l not in prev.values()]
+        letters = "ABCDEFGHIJ"
         order[task["id"]] = dict(zip(letters, labels))
         prompt = (RUN / task["prompt"]).read_text(encoding="utf-8")
         cols = "".join(column(letters[i], lab, task["kind"], meta) for i, lab in enumerate(labels))
